@@ -1,12 +1,16 @@
-# Luồng 2: Sinh viên (Student)
-# Phụ trách: Đăng viết — Phương review
-
 - id: STU_001
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Xem trang chủ Sinh viên và danh sách các kỳ thi được phân công"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -24,11 +28,18 @@
       result: "Not executed"
 
 - id: STU_002
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Xem màn hình giới thiệu kỳ thi và bắt đầu làm bài thi thích ứng"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -50,11 +61,18 @@
       result: "Not executed"
 
 - id: STU_003
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Không cho vào làm bài khi kỳ thi chưa tới giờ mở hoặc đã đóng"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -71,11 +89,18 @@
       result: "Not executed"
 
 - id: STU_004
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Không cho nộp câu trả lời khi chưa chọn đáp án và nộp thành công khi đã chọn"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -97,11 +122,18 @@
       result: "Not executed"
 
 - id: STU_005
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Bấm liên tiếp nhiều lần nút nộp đáp án không bị nộp trùng câu"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -118,11 +150,18 @@
       result: "Not executed"
 
 - id: STU_006
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Tải lại trang (F5) hoặc đăng nhập lại giữa chừng vẫn làm tiếp đúng câu đang dở"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -144,11 +183,18 @@
       result: "Not executed"
 
 - id: STU_007
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Hoàn thành bài thi khi trả lời đúng liên tiếp — kết quả xếp trình độ cao"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -165,11 +211,18 @@
       result: "Not executed"
 
 - id: STU_008
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Hoàn thành bài thi khi trả lời sai liên tiếp — kết quả xếp trình độ thấp"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -186,11 +239,18 @@
       result: "Not executed"
 
 - id: STU_009
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Hoàn thành bài thi khi trả lời xen kẽ đúng/sai — kết quả xếp mức trung bình"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -207,11 +267,18 @@
       result: "Not executed"
 
 - id: STU_010
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Hết giờ làm bài khi đã làm từ 8 câu trở lên vẫn được tính kết quả (Hết giờ)"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -228,11 +295,18 @@
       result: "Not executed"
 
 - id: STU_011
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Hết giờ làm bài khi mới làm dưới 8 câu bị đánh dấu Bỏ dở và không có kết quả xếp lớp"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -249,11 +323,18 @@
       result: "Not executed"
 
 - id: STU_012
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Xem trang Kết quả bài thi đầy đủ mức CEFR, phân tích kỹ năng và gợi ý học tập"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -270,11 +351,18 @@
       result: "Not executed"
 
 - id: STU_013
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Xem lại chi tiết từng câu đã làm kèm đáp án đúng và giải thích AI"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -291,11 +379,18 @@
       result: "Not executed"
 
 - id: STU_014
-  module: Student
+  module: "Student"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Xem trang Lịch sử thi và chặn xem kết quả bài thi của sinh viên khác"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""

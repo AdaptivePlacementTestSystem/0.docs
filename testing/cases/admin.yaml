@@ -1,12 +1,16 @@
-# Luồng 4: Quản trị viên (Admin)
-# Phụ trách: Phương viết — Đăng review
-
 - id: ADM_001
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Xem trang Tổng quan (Dashboard), lọc theo kỳ thi và chuyển đổi Biểu đồ / Bảng số liệu"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -28,11 +32,18 @@
       result: "Not executed"
 
 - id: ADM_002
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Tạo tài khoản Sinh viên và Giảng viên đơn lẻ thành công qua form"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -55,11 +66,18 @@
       result: "Not executed"
 
 - id: ADM_003
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Báo lỗi khi tạo hoặc sửa tài khoản bị trùng email / MSSV / Mã GV hoặc thiếu thông tin"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -81,11 +99,18 @@
       result: "Not executed"
 
 - id: ADM_004
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Tìm kiếm, phân trang và chỉnh sửa họ tên / email tài khoản"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -107,11 +132,18 @@
       result: "Not executed"
 
 - id: ADM_005
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Khóa / mở khóa tài khoản, gửi lại mật khẩu tạm và bảo vệ tài khoản Admin cuối"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -138,11 +170,18 @@
       result: "Not executed"
 
 - id: ADM_006
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Import danh sách tài khoản SV/GV từ file Excel qua lưới tạm và bấm Lưu"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -164,11 +203,18 @@
       result: "Not executed"
 
 - id: ADM_007
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Từ chối file import tài khoản sai định dạng hoặc quá dung lượng cho phép (> 2MB)"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -185,11 +231,18 @@
       result: "Not executed"
 
 - id: ADM_008
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Tạo kỳ thi mới ở trạng thái Nháp và kiểm tra lỗi khung giờ / thời lượng"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -207,16 +260,23 @@
       result: "Not executed"
     - step: 2
       detail: "Nhập đầy đủ thông tin hợp lệ rồi nhấn 'Lưu'."
-      expected: "Kỳ thi được tạo thành công ở trạng thái Nháp (DRAFT) và xuất hiện trong danh sách."
+      expected: "Kỳ thi được tạo thành công ở trạng thái Nháp và xuất hiện trong danh sách."
       actual: ""
       result: "Not executed"
 
 - id: ADM_009
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Import danh sách thí sinh (Roster) vào kỳ thi từ Excel, xem lưới tạm và lưu"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -238,11 +298,18 @@
       result: "Not executed"
 
 - id: ADM_010
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Công bố kỳ thi: chặn khi chưa có thí sinh hoặc giờ mở ở quá khứ, thành công khi đủ điều kiện"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -259,16 +326,23 @@
       result: "Not executed"
     - step: 2
       detail: "Ở kỳ Nháp đã có thí sinh và giờ mở ở tương lai, nhấn 'Công bố kỳ thi' và xác nhận."
-      expected: "Kỳ thi chuyển sang trạng thái 'Sắp mở' (SCHEDULED)."
+      expected: "Kỳ thi chuyển sang trạng thái 'Sắp mở'."
       actual: ""
       result: "Not executed"
 
 - id: ADM_011
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Chỉnh sửa kỳ thi theo đúng quy tắc từng trạng thái (Nháp / Sắp mở / Đang mở / Đã đóng)"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -290,11 +364,18 @@
       result: "Not executed"
 
 - id: ADM_012
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Đóng kỳ thi thủ công và theo dõi / xuất danh sách thí sinh (CSV/XLSX)"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -316,11 +397,18 @@
       result: "Not executed"
 
 - id: ADM_013
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Tạo lô câu hỏi bằng AI không nhập chủ đề — AI tự gán topic_tag cho từng câu"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -342,11 +430,18 @@
       result: "Not executed"
 
 - id: ADM_014
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Tạo lô câu hỏi bằng AI có chỉ định chủ đề cố định"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -363,11 +458,18 @@
       result: "Not executed"
 
 - id: ADM_015
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Import lô câu hỏi từ file Excel qua lưới tạm và bấm Lưu"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -389,11 +491,18 @@
       result: "Not executed"
 
 - id: ADM_016
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Xem danh sách lô câu hỏi, lọc theo trạng thái và mở chi tiết lô"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -415,17 +524,24 @@
       result: "Not executed"
 
 - id: ADM_017
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Giao việc duyệt lô câu hỏi cho nhóm GV A và 1 GV B chung kèm hạn duyệt"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Có 1 lô ở trạng thái 'Sẵn sàng giao việc' (READY_TO_ASSIGN) và ít nhất 2 tài khoản Giảng viên hoạt động."
+    - "Có 1 lô ở trạng thái 'Sẵn sàng giao việc' và ít nhất 2 tài khoản Giảng viên hoạt động."
   test_data:
     - "Chọn 1–2 GV làm vai A, chọn 1 GV khác làm vai B, hạn duyệt A trước hạn xác nhận B."
   steps:
@@ -436,22 +552,29 @@
       result: "Not executed"
     - step: 2
       detail: "Nhấn 'Xác nhận giao việc'."
-      expected: "Lô chuyển sang trạng thái 'Đang duyệt' (IN_REVIEW), các câu được gán đúng GV và thông báo được gửi."
+      expected: "Lô chuyển sang trạng thái 'Đang duyệt', các câu được gán đúng GV và thông báo được gửi."
       actual: ""
       result: "Not executed"
 
 - id: ADM_018
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Chặn giao việc khi chọn GV B trùng với GV A hoặc hạn xác nhận B trước hạn duyệt A"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Admin đang ở màn hình Giao việc của 1 lô READY_TO_ASSIGN."
+    - "Admin đang ở màn hình Giao việc của 1 lô Chờ giao việc."
   test_data:
     - "Ca 1: Chọn cùng 1 GV vừa ở nhóm A vừa làm GV B."
     - "Ca 2: Đặt hạn B sớm hơn hạn A."
@@ -468,17 +591,24 @@
       result: "Not executed"
 
 - id: ADM_019
-  module: Admin
-  description: "Giao lại (Reassign) các câu Chờ duyệt (DRAFT) sang GV A khác kèm lý do bắt buộc"
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
+  description: "Giao lại (Reassign) các câu Chờ duyệt sang GV A khác kèm lý do bắt buộc"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Có lô đang ở trạng thái Đang duyệt còn câu DRAFT chưa duyệt."
+    - "Có lô đang ở trạng thái Đang duyệt còn câu Chờ duyệt vòng 1 chưa duyệt."
   test_data:
     - "Chọn GV A mới (khác GV B), nhập lý do 'GV cũ bận công tác'."
   steps:
@@ -489,16 +619,23 @@
       result: "Not executed"
     - step: 2
       detail: "Nhập lý do hợp lệ, chọn GV A mới rồi xác nhận."
-      expected: "Chỉ các câu DRAFT chuyển sang GV A mới; câu đã duyệt và GV B chung giữ nguyên."
+      expected: "Chỉ các câu Chờ duyệt vòng 1 chuyển sang GV A mới; câu đã duyệt và GV B chung giữ nguyên."
       actual: ""
       result: "Not executed"
 
 - id: ADM_020
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Đổi GV B chung của lô (Reassign Confirmer) kèm lý do bắt buộc"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -515,11 +652,18 @@
       result: "Not executed"
 
 - id: ADM_021
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Điều chỉnh hạn duyệt của lô (bắt buộc nhập lý do và hạn B sau hạn A)"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -541,11 +685,18 @@
       result: "Not executed"
 
 - id: ADM_022
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Hủy các câu tồn đọng (Cancel Pending) kèm lý do mà vẫn giữ nguyên các câu đã duyệt"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -562,17 +713,24 @@
       result: "Not executed"
 
 - id: ADM_023
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Kiểm tra cuối (C3), xử lý cờ mềm và Import câu hỏi vào Ngân hàng câu hỏi"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Có lô đã hoàn tất 2 vòng duyệt GV A & GV B (READY_TO_FINALIZE)."
+    - "Có lô đã hoàn tất 2 vòng duyệt GV A & GV B."
   test_data:
     - "Màn hình kiểm tra cuối (/admin/item-batches/[batchId]/final-check)."
   steps:
@@ -583,16 +741,23 @@
       result: "Not executed"
     - step: 2
       detail: "Nhấn 'Import vào ngân hàng' (khi còn cờ mềm → Nhập một phần; sau khi quyết định hết cờ mềm → Hoàn tất)."
-      expected: "Các câu đạt chuyển sang 'Đã đưa vào ngân hàng' (FINAL_APPROVED) và xuất hiện trong Ngân hàng câu hỏi."
+      expected: "Các câu đạt chuyển sang 'Đã đưa vào ngân hàng' và xuất hiện trong Ngân hàng câu hỏi."
       actual: ""
       result: "Not executed"
 
 - id: ADM_024
-  module: Admin
+  module: "Admin"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Xem Ngân hàng câu hỏi (chỉ xem, không có nút sửa/tạo form) và Thống kê câu bị loại"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -612,3 +777,134 @@
       expected: "Hiển thị đúng thống kê số lượng câu bị loại theo lý do, theo lô và theo giảng viên duyệt."
       actual: ""
       result: "Not executed"
+
+- id: ADM_025
+  module: "Item Bank"
+  srs_ref: "F-02, SRS Mục 9.2"
+  ac_ref: "AC-F02-01"
+  case_type: "positive"
+  description: "Admin mở màn hình Ngân hàng câu hỏi (/admin/item-bank) tải và lọc danh sách câu hỏi Đã vào ngân hàng theo hợp đồng { data, total }"
+  created_by: "Phương"
+  reviewed_by: "Đăng"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Phương"
+    date_tested: "2026-11-29"
+    status: "Fail"
+  prerequisites:
+    - "Đăng nhập tài khoản ADMIN trên staging (https://staging.adaptiveplacementtest.id.vn)."
+    - "Ngân hàng câu hỏi có sẵn câu hỏi Đã vào ngân hàng (591 câu)."
+  test_data:
+    - "Màn hình /admin/item-bank, bộ lọc mặc định Trạng thái = Đã vào ngân hàng."
+  steps:
+    - step: 1
+      detail: "Mở trang đăng nhập https://staging.adaptiveplacementtest.id.vn/login và đăng nhập bằng tài khoản ADMIN (admin@example.test)."
+      expected: "Đăng nhập thành công và điều hướng vào trang Tổng quan hệ thống (/admin/dashboard)."
+      actual: "Đăng nhập thành công, hiển thị Dashboard với 591 câu hỏi đã vào ngân hàng."
+      result: "Pass"
+    - step: 2
+      detail: "Trên thanh điều hướng bên trái, bấm chọn mục 'Ngân hàng câu hỏi'."
+      expected: "Mở màn hình Ngân hàng câu hỏi với bộ lọc mặc định ở trạng thái 'Đã vào ngân hàng' và bắt đầu tải danh sách câu hỏi."
+      actual: "Mở đúng trang /admin/item-bank, bộ lọc mặc định hiển thị 'Đã vào ngân hàng'."
+      result: "Pass"
+    - step: 3
+      detail: "Quan sát khu vực bảng danh sách câu hỏi sau khi tải dữ liệu."
+      expected: "Hiển thị bảng danh sách các câu hỏi Đã vào ngân hàng kèm nội dung, kỹ năng, mức CEFR, độ khó b và nút xem chi tiết."
+      actual: "Không hiển thị bảng câu hỏi; màn hình báo lỗi 'Dữ liệu ngân hàng câu hỏi không đúng định dạng.' (do admin-item-bank.tsx:97 kiểm tra !Array.isArray(q.data)). [Ref: BUG-04]"
+      result: "Fail"
+    - step: 4
+      detail: "Thử nhập từ khóa tìm kiếm và đổi bộ lọc Kỹ năng / CEFR / Trạng thái."
+      expected: "Danh sách câu hỏi được lọc tương ứng theo điều kiện đã chọn."
+      actual: "Không thể kiểm thử lọc danh sách do bước 3 bị chặn hiển thị bảng."
+      result: "Suspended"
+
+- id: ADM_026
+  module: "Question Import"
+  srs_ref: "F-29, SRS Mục 9b"
+  ac_ref: "AC-F29-01"
+  case_type: "positive"
+  description: "Admin tải file Excel mẫu (.xlsx) tại màn hình Nhập Excel lô câu hỏi (/admin/item-batches/import) để chuẩn bị dữ liệu import đúng cấu trúc cột"
+  created_by: "Phương"
+  reviewed_by: "Đăng"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Phương"
+    date_tested: "2026-11-29"
+    status: "Fail"
+  prerequisites:
+    - "Đăng nhập tài khoản ADMIN trên staging (https://staging.adaptiveplacementtest.id.vn)."
+  test_data:
+    - "Màn hình /admin/item-batches/import."
+  steps:
+    - step: 1
+      detail: "Đăng nhập tài khoản ADMIN trên staging và bấm chọn mục 'Lô câu hỏi' (/admin/item-batches) trên Sidebar."
+      expected: "Hiển thị danh sách lô câu hỏi và các nút thao tác (Thống kê AI loại, Nhập Excel, Tạo lô AI)."
+      actual: "Hiển thị đúng màn hình Lô câu hỏi và nút 'Nhập Excel'."
+      result: "Pass"
+    - step: 2
+      detail: "Bấm nút 'Nhập Excel' để mở màn hình Import ngân hàng câu hỏi (/admin/item-batches/import)."
+      expected: "Chuyển sang màn hình Nhập Excel lô câu hỏi với khu vực tải tệp .xlsx và nút 'Tải file mẫu (.xlsx)'."
+      actual: "Chuyển đúng sang trang /admin/item-batches/import nhưng chỉ có ô chọn tệp, KHÔNG có nút tải file mẫu (.xlsx) và Backend (item-generation) chưa có endpoint xuất file mẫu. [Ref: BUG-06]"
+      result: "Fail"
+    - step: 3
+      detail: "Bấm nút 'Tải file mẫu (.xlsx)' và mở file tải về bằng Excel."
+      expected: "Tải xuống file .xlsx hợp lệ có đầy đủ các cột tiêu đề chuẩn kèm 1–2 dòng ví dụ minh họa."
+      actual: "Không thể thực hiện do bước 2 thiếu nút tải mẫu và chức năng xuất mẫu."
+      result: "Suspended"
+    - step: 4
+      detail: "Tải ngược lại file mẫu vừa tải lên khung chọn tệp để kiểm tra."
+      expected: "Lưới tạm đọc thành công các dòng mẫu mà không báo lỗi sai tiêu đề cột."
+      actual: "Không thể thực hiện do bước 2–3 chưa có file mẫu."
+      result: "Suspended"
+
+- id: ADM_027
+  module: "AI Item Generation"
+  srs_ref: "F-10, F-26, SRS Mục 9b"
+  ac_ref: "AC-F26-01"
+  case_type: "positive"
+  description: "Admin tạo lô câu hỏi bằng AI (/admin/item-batches/generate) trên môi trường staging đã cấu hình khóa Gemini"
+  created_by: "Phương"
+  reviewed_by: "Đăng"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Phương"
+    date_tested: "2026-11-29"
+    status: "Fail"
+  prerequisites:
+    - "Đăng nhập tài khoản ADMIN trên staging (https://staging.adaptiveplacementtest.id.vn)."
+    - "Môi trường triển khai đã cấu hình GEMINI_API_KEY và GEMINI_MODEL."
+  test_data:
+    - "Tên lô: TEST, Kỹ năng: GRAMMAR (Ngữ pháp), CEFR: A2, Chủ đề: trống, Số câu: 5."
+  steps:
+    - step: 1
+      detail: "Đăng nhập tài khoản ADMIN, mở mục 'Lô câu hỏi' (/admin/item-batches) và bấm nút 'Tạo lô AI'."
+      expected: "Mở biểu mẫu 'Tạo lô câu hỏi bằng AI' (/admin/item-batches/generate) với các trường Tên lô, Kỹ năng, CEFR, Chủ đề, Số câu."
+      actual: "Hiển thị đúng biểu mẫu Tạo lô câu hỏi bằng AI."
+      result: "Pass"
+    - step: 2
+      detail: "Nhập Tên lô = 'TEST', chọn Kỹ năng = 'Ngữ pháp', chọn CEFR = 'A2', để trống ô Chủ đề, nhập Số câu = 5."
+      expected: "Biểu mẫu nhận đủ dữ liệu hợp lệ, không báo lỗi nhập liệu."
+      actual: "Nhập dữ liệu thành công, nút 'Tạo lô' sẵn sàng bấm."
+      result: "Pass"
+    - step: 3
+      detail: "Bấm nút 'Tạo lô' để bắt đầu sinh lô câu hỏi bằng AI."
+      expected: "Hệ thống thông báo tạo lô thành công, chuyển sang trạng thái 'Đang sinh câu hỏi' và điều hướng sang trang chi tiết lô."
+      actual: "Giao diện hiển thị thông báo lỗi đỏ 'Chưa cấu hình dịch vụ AI cho tạo câu hỏi' (Backend trả 503 do create-ai-batch.use-case.ts:48-59 đòi biến LITELLM_BASE_URL và LITELLM_MODEL chưa được truyền trong docker-compose.yml / .env). [Ref: BUG-09]"
+      result: "Fail"
+    - step: 4
+      detail: "Theo dõi tiến trình sinh câu hỏi và kiểm tra tự động C1–C3 trên trang chi tiết lô."
+      expected: "Lô sinh đủ 5 câu hỏi có chủ đề, giải thích và chuyển sang trạng thái 'Chờ giao việc'."
+      actual: "Không thể thực hiện do bước 3 bị báo lỗi chưa cấu hình dịch vụ AI."
+      result: "Suspended"

@@ -1,12 +1,16 @@
-# Luồng 1: Xác thực & Phân quyền (Auth)
-# Phụ trách: Phương & Đăng (làm chung, review chéo)
-
 - id: AUTH_001
-  module: Auth
+  module: "Auth"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Đăng nhập thành công theo đúng vai trò (Sinh viên / Giảng viên / Admin)"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -29,11 +33,18 @@
       result: "Not executed"
 
 - id: AUTH_002
-  module: Auth
+  module: "Auth"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Đăng nhập thất bại khi bỏ trống ô hoặc nhập sai email / mật khẩu"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -56,11 +67,18 @@
       result: "Not executed"
 
 - id: AUTH_003
-  module: Auth
+  module: "Auth"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Cảnh báo chờ khi nhập sai mật khẩu quá số lần cho phép"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -77,11 +95,18 @@
       result: "Not executed"
 
 - id: AUTH_004
-  module: Auth
+  module: "Auth"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Tài khoản bị khóa không thể đăng nhập vào hệ thống"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -98,11 +123,18 @@
       result: "Not executed"
 
 - id: AUTH_005
-  module: Auth
+  module: "Auth"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Bắt buộc đổi mật khẩu ở lần đăng nhập đầu tiên bằng mật khẩu tạm"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -125,11 +157,18 @@
       result: "Not executed"
 
 - id: AUTH_006
-  module: Auth
+  module: "Auth"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Báo lỗi khi đổi mật khẩu không đạt yêu cầu bảo mật hoặc trùng mật khẩu cũ"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -152,11 +191,18 @@
       result: "Not executed"
 
 - id: AUTH_007
-  module: Auth
+  module: "Auth"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Quên mật khẩu và đặt lại mật khẩu thành công bằng mã OTP 6 số gửi qua email"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -178,11 +224,18 @@
       result: "Not executed"
 
 - id: AUTH_008
-  module: Auth
+  module: "Auth"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Nhập sai mã OTP nhiều lần khi đặt lại mật khẩu bị từ chối và hủy mã"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -199,11 +252,18 @@
       result: "Not executed"
 
 - id: AUTH_009
-  module: Auth
+  module: "Auth"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Chặn truy cập trái phép khi chưa đăng nhập hoặc truy cập nhầm khu vực vai trò khác"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -225,11 +285,18 @@
       result: "Not executed"
 
 - id: AUTH_010
-  module: Auth
+  module: "Auth"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Đăng xuất khỏi hệ thống và không thể quay lại trang nội bộ bằng nút Back"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""

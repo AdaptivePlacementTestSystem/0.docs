@@ -1,12 +1,16 @@
-# Luồng 3: Giảng viên (Teacher)
-# Phụ trách: Đăng viết — Phương review
-
 - id: TCH_001
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Xem báo cáo phân phối CEFR toàn lớp và lọc theo từng kỳ thi"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -29,11 +33,18 @@
       result: "Not executed"
 
 - id: TCH_002
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Xuất file CSV báo cáo kết quả lớp từ màn hình Báo cáo"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -50,11 +61,18 @@
       result: "Not executed"
 
 - id: TCH_003
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Tra cứu hồ sơ năng lực và lịch sử thi của sinh viên theo MSSV"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -76,11 +94,18 @@
       result: "Not executed"
 
 - id: TCH_004
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Xem Hộp việc Giảng viên (vai A — Cần duyệt) chỉ hiển thị các lô và câu được phân công"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -97,17 +122,24 @@
       result: "Not executed"
 
 - id: TCH_005
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "GV vai A mở chi tiết lô và duyệt thông qua một câu hỏi hợp lệ"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "GV vai A đang có ít nhất 1 câu ở trạng thái Chờ duyệt (DRAFT) trong lô được giao."
+    - "GV vai A đang có ít nhất 1 câu ở trạng thái Chờ duyệt trong lô được giao."
   test_data:
     - "Chọn 1 câu hỏi hợp lệ trong lô."
   steps:
@@ -123,17 +155,24 @@
       result: "Not executed"
 
 - id: TCH_006
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "GV vai A chỉnh sửa nội dung / đáp án / giải thích câu hỏi đang chờ duyệt rồi lưu"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "GV vai A đang xem 1 câu ở trạng thái Chờ duyệt (DRAFT)."
+    - "GV vai A đang xem 1 câu ở trạng thái Chờ duyệt."
   test_data:
     - "Chỉnh sửa nội dung câu hỏi và phần giải thích thành văn bản hợp lệ, không trùng câu khác."
   steps:
@@ -144,17 +183,24 @@
       result: "Not executed"
 
 - id: TCH_007
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Chặn GV vai A lưu sửa khi để trống phương án / giải thích hoặc sửa trùng câu khác"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "GV vai A đang mở form chỉnh sửa 1 câu DRAFT."
+    - "GV vai A đang mở form chỉnh sửa 1 câu Chờ duyệt vòng 1."
   test_data:
     - "Trường hợp 1: Xóa trống 1 phương án hoặc phần giải thích."
     - "Trường hợp 2: Sửa nội dung trùng hệt một câu khác trong lô."
@@ -171,17 +217,24 @@
       result: "Not executed"
 
 - id: TCH_008
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "GV vai A từ chối câu hỏi: bắt buộc nhập lý do và chuyển câu sang Đã loại"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "GV vai A đang xem 1 câu DRAFT được giao."
+    - "GV vai A đang xem 1 câu Chờ duyệt vòng 1 được giao."
   test_data:
     - "Lần 1: Bỏ trống lý do (hoặc chỉ nhập khoảng trắng)."
     - "Lần 2: Nhập lý do 'Câu hỏi mơ hồ, có hai đáp án đúng'."
@@ -198,11 +251,18 @@
       result: "Not executed"
 
 - id: TCH_009
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "GV vai B xem Hộp việc xác nhận và xác nhận từng câu đã qua vòng 1"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -224,11 +284,18 @@
       result: "Not executed"
 
 - id: TCH_010
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "GV vai B thực hiện 'Xác nhận tất cả' cho các câu đủ điều kiện trong lô"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -245,11 +312,18 @@
       result: "Not executed"
 
 - id: TCH_011
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "GV vai B loại bỏ một câu không đạt (bắt buộc nhập lý do, không trả ngược về GV A)"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -271,11 +345,18 @@
       result: "Not executed"
 
 - id: TCH_012
-  module: Teacher
+  module: "Teacher"
+  srs_ref: ""
+  ac_ref: ""
+  case_type: ""
   description: "Chặn Giảng viên truy cập trực tiếp lô/câu không thuộc phân công hoặc sau khi bị Admin đổi vai B"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
+  test_level: ""
+  automation: ""
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
