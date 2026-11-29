@@ -116,6 +116,48 @@
     "comments": [
       {
         "body": "### Resolution & Regression\n- **Fix PR / Commit:** `backend` nhánh `fix/staging-uat-bugs` (`openai-compatible-url.ts`, `create-ai-batch.use-case.ts`, `process-ai-batch.use-case.ts`, `deploy/docker-compose.yml`)\n- **Root Cause:** `CreateAiBatchUseCase` và `ProcessAiBatchUseCase` chỉ đọc `LITELLM_BASE_URL` & `LITELLM_MODEL` mà không fallback sang Gemini OpenAI-compatible endpoint khi môi trường chỉ cấu hình `GEMINI_API_KEY` + `GEMINI_MODEL`.\n- **Regression Test Ref:** `backend/src/modules/item-generation/application/create-ai-batch.use-case.spec.ts :: falls back to Gemini OpenAI-compatible gateway when only GEMINI_API_KEY is configured (BUG-09)`\n- **Verified By & Date:** Phương — 2026-11-29 (unit test BE 476/476 pass, chờ re-test trên staging)\n- **CI Run Link:** Chờ push PR vào `develop`"
+      },
+      {
+        "body": "### Resolution & Regression\n- **Fix PR / Commit:** `backend` nhánh `fix/admin-staging-uat-bugs` (`openai-compatible-url.ts`, `deploy/docker-compose.yml`) + cập nhật `GEMINI_MODEL=gemini-3.8-flash` trên staging\n- **Root Cause:** (1) `CreateAiBatchUseCase`/`ProcessAiBatchUseCase` thiếu fallback từ `GEMINI_API_KEY`; (2) khi test lại trên staging ngày 2026-11-30, `gemini-2.5-flash` bị Google ngừng cấp cho tài khoản mới (HTTP 404 NOT_FOUND), cần nâng lên `gemini-3.8-flash`.\n- **Regression Test Ref:** `backend/src/modules/item-generation/application/create-ai-batch.use-case.spec.ts :: falls back to Gemini OpenAI-compatible gateway when only GEMINI_API_KEY is configured (BUG-09)`\n- **Verified By & Date:** Phương — 2026-11-30 (đã đổi model `gemini-3.8-flash` và khởi động lại backend staging)\n- **CI Run Link:** Chờ merge PR vào `develop`"
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "title": "[BUG-19] Ngân hàng câu hỏi (/admin/item-bank) chỉ hiển thị 10 câu đầu tiên và thiếu phân trang cho toàn bộ 591 câu",
+    "state": "OPEN",
+    "author": {
+      "login": "Phuong"
+    },
+    "assignees": [
+      {
+        "login": "Phuong"
+      }
+    ],
+    "labels": [
+      {
+        "name": "type:defect"
+      },
+      {
+        "name": "severity:major"
+      },
+      {
+        "name": "priority:high"
+      },
+      {
+        "name": "module:fe"
+      },
+      {
+        "name": "status:fixed"
+      }
+    ],
+    "createdAt": "2026-11-30T00:03:00+07:00",
+    "closedAt": null,
+    "url": "https://github.com/AdaptivePlacementTestSystem/0.docs/issues",
+    "body": "### TestCase ID\n\nADM_028\n\n### Summary\n\nMàn hình Ngân hàng câu hỏi chỉ hiển thị 10 câu hỏi mặc định của trang 1 và thiếu phân trang cũng như lọc phía máy chủ.\n\n### URL / Endpoint\n\nhttps://staging.adaptiveplacementtest.id.vn/admin/item-bank\n\n### Platform\n\nWeb (Next.js App Router + NestJS API)\n\n### Operating System\n\nWindows 11\n\n### Browser\n\nGoogle Chrome\n\n### Severity\n\nMajor\n\n### Priority\n\nHigh\n\n### Description\n\nComponent `AdminItemBank` gọi danh sách câu hỏi không truyền tham số `page`, `limit`, `skill`, `cefr`, `q` nên máy chủ trả mặc định 10 câu đầu tiên; giao diện cũng không hiển thị tổng số câu hỏi và thanh phân trang.\n\n### Steps to Reproduce\n\n1. Đăng nhập tài khoản Quản trị viên trên staging.\n2. Mở mục 'Ngân hàng câu hỏi' trên thanh điều hướng bên trái.\n3. Kiểm tra số lượng câu hỏi hiển thị và tìm nút chuyển trang.\n\n### Expected Result\n\nHiển thị tổng số 591 câu hỏi, mỗi trang 20 câu kèm thanh phân trang (Trước / Trang X / Y / Sau) và bấm vào bất kỳ dòng nào mở hộp thoại chi tiết ở giữa màn hình.\n\n### Actual Result\n\nChỉ hiển thị 10 câu đầu tiên, không có thanh phân trang và không xem được các câu hỏi còn lại.\n\n### Screenshot / Log\n\nẢnh chụp UAT staging ngày 2026-11-30 (BUG-19)\n\n### Notes\n\nPhát hiện khi kiểm thử UAT đợt 2 trên môi trường staging.",
+    "comments": [
+      {
+        "body": "### Resolution & Regression\n- **Fix PR / Commit:** `frontend` nhánh `fix/admin-uat-round2` (`src/features/admin-item-batches/admin-item-bank.tsx`)\n- **Root Cause:** `AdminItemBank` không truyền `page`, `limit`, `skill`, `cefr`, `q` lên `GET /api/v1/items` (mặc định BE chỉ trả 10 bản ghi) và thiếu thanh phân trang.\n- **Regression Test Ref:** `frontend/tests/unit/admin-item-bank.test.tsx :: hiển thị dữ liệu và lọc tìm kiếm`\n- **Verified By & Date:** Phương — 2026-11-30 (unit test FE 321/321 pass, chờ re-test trên staging sau merge)\n- **CI Run Link:** Chờ push PR vào `develop`"
       }
     ]
   }

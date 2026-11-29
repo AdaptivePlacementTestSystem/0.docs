@@ -908,3 +908,41 @@
       expected: "Lô sinh đủ 5 câu hỏi có chủ đề, giải thích và chuyển sang trạng thái 'Chờ giao việc'."
       actual: "Không thể thực hiện do bước 3 bị báo lỗi chưa cấu hình dịch vụ AI."
       result: "Suspended"
+- id: ADM_028
+  module: "Item Bank"
+  srs_ref: "F-02, SRS Mục 9.2"
+  ac_ref: "AC-F02-02"
+  case_type: "boundary"
+  description: "Admin duyệt toàn bộ danh sách câu hỏi trong Ngân hàng câu hỏi có phân trang đầy đủ (trên 500 câu) và bấm vào dòng để xem chi tiết dạng hộp thoại"
+  created_by: "Phương"
+  reviewed_by: "Đăng"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Phương"
+    date_tested: "2026-11-30"
+    status: "Fail"
+  prerequisites:
+    - "Đăng nhập tài khoản Quản trị viên trên môi trường staging."
+    - "Ngân hàng câu hỏi có hơn 500 câu ở trạng thái Đã vào ngân hàng."
+  test_data:
+    - "Màn hình Ngân hàng câu hỏi, bộ lọc trạng thái Đã vào ngân hàng."
+  steps:
+    - step: 1
+      detail: "Mở mục 'Ngân hàng câu hỏi' trên thanh điều hướng bên trái."
+      expected: "Hiển thị tổng số câu hỏi (591 câu), bảng câu hỏi trang đầu và thanh phân trang (Trước / Trang 1 / N / Sau)."
+      actual: "Chỉ hiển thị đúng 10 câu đầu tiên, không có thanh phân trang và không thể xem các câu còn lại (do màn hình chưa truyền tham số trang và chưa có nút chuyển trang). [Ref: BUG-19]"
+      result: "Fail"
+    - step: 2
+      detail: "Bấm nút 'Sau' để chuyển sang trang 2 và kiểm tra danh sách câu hỏi."
+      expected: "Hiển thị 20 câu hỏi tiếp theo của trang 2 và cập nhật chỉ số 'Hiển thị 21–40 trong tổng số 591 câu hỏi'."
+      actual: "Không thể thực hiện do bước 1 chưa có thanh phân trang."
+      result: "Suspended"
+    - step: 3
+      detail: "Bấm trực tiếp vào một dòng câu hỏi bất kỳ trong bảng."
+      expected: "Mở hộp thoại chi tiết câu hỏi ngay giữa màn hình (hiển thị kỹ năng, mức CEFR, độ khó, nội dung và 4 đáp án A–D)."
+      actual: "Chưa hỗ trợ bấm trực tiếp vào dòng để mở hộp thoại giữa màn hình; trước đó chỉ hiện khung chi tiết ở cuối trang khi bấm chữ 'Xem'."
+      result: "Fail"
