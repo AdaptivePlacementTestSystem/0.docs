@@ -1,282 +1,251 @@
-# Nhóm Test Case Xác thực & Phân quyền (F-01, F-21, BR-14..BR-19)
+# Luồng 1: Xác thực & Phân quyền (Auth)
 # Phụ trách: Phương & Đăng (làm chung, review chéo)
 
 - id: AUTH_001
   module: Auth
-  srs_ref: "F-01"
-  ac_ref: "AC-F01-01"
-  case_type: "positive"
-  description: "Đăng nhập thành công bằng email & mật khẩu hợp lệ trả JWT và cờ mustChangePassword"
+  description: "Đăng nhập thành công theo đúng vai trò (Sinh viên / Giảng viên / Admin)"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
-  test_level: "unit"
-  automation: "auto"
-  spec_ref: "backend/src/modules/auth/application/use-cases/login.use-case.spec.ts"
-  test_name: "đăng nhập đúng: trả token và cờ mustChangePassword"
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Tài khoản đang hoạt động (isActive = true) có mật khẩu đã băm argon2 trong DB."
+    - "Trình duyệt đang ở trạng thái chưa đăng nhập."
+    - "Đã có sẵn 3 tài khoản đang hoạt động thuộc vai trò Sinh viên, Giảng viên và Admin."
   test_data:
-    - "Email và mật khẩu đúng định dạng của tài khoản hợp lệ."
+    - "Email và mật khẩu hợp lệ của từng tài khoản."
   steps:
     - step: 1
-      detail: "Gọi POST /api/v1/auth/login với email và mật khẩu đúng."
-      expected: "Trả HTTP 200 kèm accessToken hợp lệ và trạng thái mustChangePassword chính xác."
+      detail: "Mở trang đăng nhập (/login)."
+      expected: "Hiển thị giao diện đăng nhập với ô Email, ô Mật khẩu, nút Đăng nhập và liên kết Quên mật khẩu."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập email và mật khẩu đúng của tài khoản, sau đó nhấn nút 'Đăng nhập'."
+      expected: "Đăng nhập thành công và chuyển hướng đúng trang chủ theo vai trò (SV → /student/dashboard, GV → ngân hàng/hộp việc, Admin → /admin/dashboard)."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_002
   module: Auth
-  srs_ref: "F-01, SRS Mục 15.3"
-  ac_ref: "AC-F01-02"
-  case_type: "negative"
-  description: "Email không tồn tại và sai mật khẩu trả cùng mã lỗi 401 để không lộ danh sách tài khoản"
+  description: "Đăng nhập thất bại khi bỏ trống ô hoặc nhập sai email / mật khẩu"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
-  test_level: "unit"
-  automation: "auto"
-  spec_ref: "backend/src/modules/auth/application/use-cases/login.use-case.spec.ts"
-  test_name: "email không tồn tại và mật khẩu sai trả cùng một lỗi (không lộ email)"
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Hệ thống xác thực đang hoạt động."
+    - "Đang mở trang đăng nhập (/login)."
   test_data:
-    - "Cặp 1: email không tồn tại; Cặp 2: email tồn tại + mật khẩu sai."
+    - "Trường hợp 1: Bỏ trống cả hai ô."
+    - "Trường hợp 2: Email không tồn tại hoặc sai mật khẩu."
   steps:
     - step: 1
-      detail: "Gửi 2 yêu cầu đăng nhập với email không tồn tại và với email đúng nhưng sai mật khẩu."
-      expected: "Cả hai trả cùng mã lỗi 401 với thông điệp đồng nhất, không tiết lộ email có tồn tại hay không."
+      detail: "Để trống ô Email và Mật khẩu rồi nhấn nút 'Đăng nhập'."
+      expected: "Hiển thị thông báo lỗi dưới từng ô bắt buộc, không chuyển trang."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập email đúng kèm mật khẩu sai, rồi thử lại với email không tồn tại."
+      expected: "Cả hai trường hợp hiển thị cùng một thông báo lỗi đăng nhập chung, không tiết lộ email có tồn tại hay không; nút Đăng nhập vẫn bấm lại được."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_003
   module: Auth
-  srs_ref: "F-01, SRS Mục 15.3"
-  ac_ref: "AC-F01-03"
-  case_type: "boundary"
-  description: "Chặn 429 Too Many Requests khi đăng nhập sai vượt ngưỡng giới hạn rate-limit"
+  description: "Cảnh báo chờ khi nhập sai mật khẩu quá số lần cho phép"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
-  test_level: "unit"
-  automation: "auto"
-  spec_ref: "backend/src/modules/auth/infrastructure/throttling/login-failure-limiter.spec.ts"
-  test_name: "đếm lần sai thông tin, đặt TTL ở lần đầu, chặn 429 khi chạm ngưỡng"
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Redis throttling hoạt động bình thường."
+    - "Đang mở trang đăng nhập (/login)."
   test_data:
-    - "Cùng một cặp IP + email gửi liên tiếp yêu cầu sai mật khẩu chạm ngưỡng cấu hình."
+    - "1 tài khoản hợp lệ, nhập sai mật khẩu liên tiếp 6 lần."
   steps:
     - step: 1
-      detail: "Gửi liên tiếp các yêu cầu đăng nhập sai từ cùng IP + email cho tới khi chạm ngưỡng."
-      expected: "Lần chạm ngưỡng trả HTTP 429 kèm thời gian chờ thử lại; IP khác không bị ảnh hưởng."
+      detail: "Nhập đúng email nhưng sai mật khẩu và nhấn 'Đăng nhập' liên tiếp 5–6 lần."
+      expected: "Khi vượt ngưỡng, hệ thống hiển thị thông báo tạm khóa đăng nhập kèm số giây cần chờ trước khi thử lại."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_004
   module: Auth
-  srs_ref: "F-01, BR-18"
-  ac_ref: "AC-F01-04"
-  case_type: "negative"
-  description: "Tài khoản bị khóa bị từ chối đăng nhập (403) và JWT cũ đang cầm bị vô hiệu (401) ngay lập tức"
+  description: "Tài khoản bị khóa không thể đăng nhập vào hệ thống"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
-  test_level: "unit"
-  automation: "auto"
-  spec_ref: "backend/src/modules/auth/infrastructure/providers/jwt.strategy.spec.ts"
-  test_name: "từ chối khi tài khoản bị khóa dù token còn hạn"
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "User đã có JWT còn hạn nhưng sau đó bị Admin khóa (isActive = false)."
+    - "Tài khoản đã bị Admin chuyển sang trạng thái 'Bị khóa'."
   test_data:
-    - "Header Authorization: Bearer <JWT cũ còn hạn>."
+    - "Email và mật khẩu đúng của tài khoản đang bị khóa."
   steps:
     - step: 1
-      detail: "Gọi API được bảo vệ bằng JWT cũ sau khi tài khoản đã bị khóa."
-      expected: "JwtStrategy từ chối với HTTP 401 Unauthorized ngay lập tức dù token chưa hết hạn."
+      detail: "Mở trang /login, nhập đúng email và mật khẩu của tài khoản bị khóa rồi nhấn 'Đăng nhập'."
+      expected: "Hệ thống từ chối đăng nhập và hiển thị thông báo tài khoản đang bị khóa."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_005
   module: Auth
-  srs_ref: "F-21"
-  ac_ref: "AC-F21-01"
-  case_type: "negative"
-  description: "Người dùng còn cờ mustChangePassword = true bị chặn 403 PASSWORD_CHANGE_REQUIRED ở endpoint thường"
+  description: "Bắt buộc đổi mật khẩu ở lần đăng nhập đầu tiên bằng mật khẩu tạm"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
-  test_level: "unit"
-  automation: "auto"
-  spec_ref: "backend/src/shared/guards/jwt-auth.guard.spec.ts"
-  test_name: "chặn 403 PASSWORD_CHANGE_REQUIRED khi còn cờ đổi mật khẩu và endpoint không được phép"
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "User mới tạo có mustChangePassword = true và đã đăng nhập nhận JWT."
+    - "Tài khoản mới được Admin tạo (còn trạng thái phải đổi mật khẩu lần đầu)."
   test_data:
-    - "Gọi endpoint nghiệp vụ không gắn @AllowWhenMustChangePassword."
+    - "Mật khẩu tạm từ email."
+    - "Mật khẩu mới hợp lệ: >= 8 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt."
   steps:
     - step: 1
-      detail: "Gửi yêu cầu tới endpoint thường với JWT của tài khoản chưa đổi mật khẩu lần đầu."
-      expected: "Guard chặn và trả HTTP 403 với mã lỗi PASSWORD_CHANGE_REQUIRED."
+      detail: "Đăng nhập bằng mật khẩu tạm và thử mở trực tiếp trang chủ chức năng."
+      expected: "Hệ thống tự động chuyển về màn hình Đổi mật khẩu (/change-password), không cho vào chức năng khác."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập mật khẩu tạm, mật khẩu mới hợp lệ, xác nhận mật khẩu mới rồi nhấn 'Lưu / Đổi mật khẩu'."
+      expected: "Báo đổi mật khẩu thành công và chuyển vào trang chủ đúng vai trò."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_006
   module: Auth
-  srs_ref: "F-21"
-  ac_ref: "AC-F21-02"
-  case_type: "positive"
-  description: "Đổi mật khẩu thành công lưu hash argon2, xóa cờ mustChangePassword và cấp token mới"
+  description: "Báo lỗi khi đổi mật khẩu không đạt yêu cầu bảo mật hoặc trùng mật khẩu cũ"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
-  test_level: "unit"
-  automation: "auto"
-  spec_ref: "backend/src/modules/auth/application/use-cases/change-password.use-case.spec.ts"
-  test_name: "đổi thành công: lưu hash argon2 qua repository và cấp token mới"
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "User đã đăng nhập và biết mật khẩu hiện tại."
+    - "Người dùng đang mở màn hình Đổi mật khẩu (/change-password)."
   test_data:
-    - "Mật khẩu mới thỏa chính sách (>= 8 ký tự, chữ hoa, chữ thường, số, ký tự đặc biệt) khác mật khẩu cũ."
+    - "Mật khẩu yếu: 'Abcdef12' (thiếu ký tự đặc biệt) hoặc 'Ab1!' (dưới 8 ký tự)."
+    - "Mật khẩu mới trùng với mật khẩu hiện tại."
   steps:
     - step: 1
-      detail: "Gọi POST /api/v1/auth/change-password với mật khẩu hiện tại đúng và mật khẩu mới hợp lệ."
-      expected: "Lưu mật khẩu băm argon2, cập nhật mustChangePassword = false và cấp accessToken mới."
+      detail: "Nhập mật khẩu mới thiếu ký tự đặc biệt rồi nhấn xác nhận."
+      expected: "Hiển thị thông báo rõ yêu cầu chính sách mật khẩu, không cho lưu."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập mật khẩu mới giống hệt mật khẩu hiện tại rồi nhấn xác nhận."
+      expected: "Hiển thị thông báo mật khẩu mới không được trùng mật khẩu cũ."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_007
   module: Auth
-  srs_ref: "F-01, F-21"
-  ac_ref: "AC-F01-05"
-  case_type: "negative"
-  description: "Từ chối mật khẩu mới thiếu ký tự đặc biệt theo chính sách mật khẩu"
+  description: "Quên mật khẩu và đặt lại mật khẩu thành công bằng mã OTP 6 số gửi qua email"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
-  test_level: "unit"
-  automation: "auto"
-  spec_ref: "frontend/tests/unit/password-policy.test.ts"
-  test_name: "từ chối mật khẩu không có ký tự đặc biệt"
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Form đổi mật khẩu / đặt lại mật khẩu đang mở."
+    - "Tài khoản đang hoạt động và người dùng truy cập được hộp thư email đăng ký."
   test_data:
-    - "Mật khẩu thử: 'Abcdef12' (đủ 8 ký tự, có hoa/thường/số nhưng thiếu ký tự đặc biệt)."
+    - "Email tài khoản hợp lệ, mã OTP 6 số nhận từ email, mật khẩu mới hợp lệ."
   steps:
     - step: 1
-      detail: "Kiểm tra chính sách mật khẩu với chuỗi thiếu ký tự đặc biệt."
-      expected: "Validator từ chối và báo lỗi thiếu ký tự đặc biệt."
+      detail: "Tại trang /login nhấn 'Quên mật khẩu', nhập email rồi nhấn gửi yêu cầu."
+      expected: "Hiển thị thông báo đã gửi hướng dẫn/OTP và chuyển sang bước nhập OTP (có đếm ngược gửi lại)."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập mã OTP 6 số đúng cùng mật khẩu mới hợp lệ rồi nhấn 'Đặt lại mật khẩu'."
+      expected: "Báo đặt lại mật khẩu thành công; đăng nhập lại bằng mật khẩu mới vào được hệ thống."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_008
   module: Auth
-  srs_ref: "F-01, BR-14, SD_08"
-  ac_ref: "AC-F01-06"
-  case_type: "negative"
-  description: "Quên mật khẩu luôn trả thành công dù email không tồn tại (chống dò email)"
+  description: "Nhập sai mã OTP nhiều lần khi đặt lại mật khẩu bị từ chối và hủy mã"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
-  test_level: "unit"
-  automation: "auto"
-  spec_ref: "backend/src/modules/auth/application/use-cases/forgot-password.use-case.spec.ts"
-  test_name: "luôn trả success dù email không tồn tại (BR-14, SD_08)"
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Dịch vụ gửi mail và Redis OTP sẵn sàng."
+    - "Người dùng đã gửi yêu cầu Quên mật khẩu và đang ở màn hình nhập OTP (/reset-password)."
   test_data:
-    - "Email chưa đăng ký: 'khongtontai@example.edu.vn'."
+    - "Mã OTP sai: '000000' nhập liên tiếp 5 lần."
   steps:
     - step: 1
-      detail: "Gọi POST /api/v1/auth/forgot-password với email không tồn tại."
-      expected: "Hệ thống trả thông điệp thành công chung (200) nhưng không sinh OTP và không gửi email."
+      detail: "Nhập mã OTP sai rồi nhấn 'Đặt lại mật khẩu' lặp lại 5 lần."
+      expected: "Các lần sai báo lỗi OTP không đúng; tới lần thứ 5 mã OTP bị hủy, kể cả sau đó nhập lại OTP cũ cũng bị từ chối."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_009
   module: Auth
-  srs_ref: "F-01"
-  ac_ref: "AC-F01-06"
-  case_type: "boundary"
-  description: "Nhập sai OTP lần thứ 5 thì hủy OTP và từ chối đặt lại mật khẩu"
+  description: "Chặn truy cập trái phép khi chưa đăng nhập hoặc truy cập nhầm khu vực vai trò khác"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
-  test_level: "unit"
-  automation: "auto"
-  spec_ref: "backend/src/modules/auth/application/use-cases/reset-password.use-case.spec.ts"
-  test_name: "lần sai thứ 5: hủy OTP"
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Đã có OTP hợp lệ lưu hash trong Redis với 4 lần nhập sai trước đó."
+    - "Có tài khoản Sinh viên và tài khoản Giảng viên."
   test_data:
-    - "Mã OTP 6 chữ số không khớp ở lần thử thứ 5."
+    - "Đường dẫn thử: /admin/dashboard, /teacher/tasks/reviews."
   steps:
     - step: 1
-      detail: "Gọi POST /api/v1/auth/reset-password với mã OTP sai ở lần thử thứ 5."
-      expected: "Từ chối đặt lại mật khẩu và xóa/hủy mã OTP trong Redis."
+      detail: "Khi chưa đăng nhập, gõ trực tiếp địa chỉ /admin/dashboard trên trình duyệt."
+      expected: "Tự động chuyển về trang đăng nhập (/login)."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Đăng nhập bằng tài khoản Sinh viên, sau đó gõ trực tiếp /admin/dashboard hoặc /teacher/tasks/reviews."
+      expected: "Hiển thị màn hình báo không có quyền truy cập (403) hoặc chuyển về đúng khu vực của Sinh viên."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_010
   module: Auth
-  srs_ref: "F-01, F-04, BR-16"
-  ac_ref: "AC-F04-01"
-  case_type: "negative"
-  description: "Chặn chéo role: ADMIN và TEACHER không được phép bắt đầu phiên thi của STUDENT"
+  description: "Đăng xuất khỏi hệ thống và không thể quay lại trang nội bộ bằng nút Back"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
-  test_level: "integration"
-  automation: "auto"
-  spec_ref: "backend/test/integration/exam-round-auth-postgres.e2e-spec.ts"
-  test_name: "blocks ADMIN and TEACHER from starting a student session"
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "PostgreSQL test có tài khoản ADMIN, TEACHER và một kỳ thi đang OPEN."
+    - "Người dùng đang đăng nhập ở bất kỳ vai trò nào."
   test_data:
-    - "JWT hợp lệ của ADMIN và TEACHER gọi POST /api/v1/sessions."
+    - "Tài khoản đang đăng nhập."
   steps:
     - step: 1
-      detail: "Gửi POST /api/v1/sessions bằng JWT của ADMIN và TEACHER."
-      expected: "Hệ thống từ chối cả hai với HTTP 403 Forbidden."
+      detail: "Nhấn nút 'Đăng xuất' trên thanh điều hướng / sidebar."
+      expected: "Chuyển về trang /login và xóa phiên đăng nhập."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhấn nút Back của trình duyệt hoặc mở lại trang trước đó."
+      expected: "Không truy cập lại được dữ liệu nội bộ, yêu cầu đăng nhập lại."
       actual: ""
       result: "Not executed"
