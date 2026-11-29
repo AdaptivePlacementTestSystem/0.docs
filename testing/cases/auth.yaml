@@ -1,8 +1,5 @@
-# Nhóm Test Case Xác thực & Phân quyền (F-01, F-21, BR-14..BR-19)
-# Phụ trách: Phương & Đăng (làm chung, review chéo)
-
 - id: AUTH_001
-  module: Auth
+  module: "Auth"
   srs_ref: "F-01"
   ac_ref: "AC-F01-01"
   case_type: "positive"
@@ -24,13 +21,23 @@
     - "Email và mật khẩu đúng định dạng của tài khoản hợp lệ."
   steps:
     - step: 1
-      detail: "Gọi POST /api/v1/auth/login với email và mật khẩu đúng."
-      expected: "Trả HTTP 200 kèm accessToken hợp lệ và trạng thái mustChangePassword chính xác."
+      detail: "Mở trình duyệt và truy cập màn hình Đăng nhập (/login)."
+      expected: "Hiển thị biểu mẫu Đăng nhập gồm ô Email, ô Mật khẩu và nút 'Đăng nhập'."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập đúng Email và Mật khẩu của tài khoản đang hoạt động."
+      expected: "Hai ô nhập nhận đủ thông tin hợp lệ, nút 'Đăng nhập' sẵn sàng bấm."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Bấm nút 'Đăng nhập'."
+      expected: "Đăng nhập thành công và tự động chuyển vào trang chủ đúng vai trò (hoặc màn hình Đổi mật khẩu nếu là lần đăng nhập đầu tiên)."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_002
-  module: Auth
+  module: "Auth"
   srs_ref: "F-01, SRS Mục 15.3"
   ac_ref: "AC-F01-02"
   case_type: "negative"
@@ -52,13 +59,23 @@
     - "Cặp 1: email không tồn tại; Cặp 2: email tồn tại + mật khẩu sai."
   steps:
     - step: 1
-      detail: "Gửi 2 yêu cầu đăng nhập với email không tồn tại và với email đúng nhưng sai mật khẩu."
-      expected: "Cả hai trả cùng mã lỗi 401 với thông điệp đồng nhất, không tiết lộ email có tồn tại hay không."
+      detail: "Mở màn hình Đăng nhập (/login), nhập một email chưa tồn tại cùng mật khẩu bất kỳ rồi bấm 'Đăng nhập'."
+      expected: "Hiển thị thông báo lỗi 'Thông tin đăng nhập không chính xác.' và giữ nguyên ở màn hình Đăng nhập."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Xóa ô nhập, nhập một email có thật trong hệ thống nhưng cố tình nhập sai mật khẩu rồi bấm 'Đăng nhập'."
+      expected: "Hiển thị cùng một thông báo lỗi 'Thông tin đăng nhập không chính xác.'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "So sánh thông báo và hành vi ở bước 1 và bước 2."
+      expected: "Hai trường hợp hiển thị thông báo hoàn toàn giống nhau, không tiết lộ email nào có tồn tại trong hệ thống."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_003
-  module: Auth
+  module: "Auth"
   srs_ref: "F-01, SRS Mục 15.3"
   ac_ref: "AC-F01-03"
   case_type: "boundary"
@@ -80,13 +97,23 @@
     - "Cùng một cặp IP + email gửi liên tiếp yêu cầu sai mật khẩu chạm ngưỡng cấu hình."
   steps:
     - step: 1
-      detail: "Gửi liên tiếp các yêu cầu đăng nhập sai từ cùng IP + email cho tới khi chạm ngưỡng."
-      expected: "Lần chạm ngưỡng trả HTTP 429 kèm thời gian chờ thử lại; IP khác không bị ảnh hưởng."
+      detail: "Mở màn hình Đăng nhập (/login) và nhập đúng email tài khoản nhưng cố tình nhập sai mật khẩu lần 1."
+      expected: "Hiển thị thông báo sai thông tin đăng nhập, vẫn cho phép thử lại."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Tiếp tục bấm 'Đăng nhập' với mật khẩu sai liên tiếp cho đến khi chạm ngưỡng giới hạn (5 lần/phút)."
+      expected: "Ở lần vượt ngưỡng, màn hình hiển thị thông báo bị giới hạn thao tác kèm số giây phải chờ."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Mở trình duyệt ở thiết bị/IP khác và thử đăng nhập bằng tài khoản hợp lệ."
+      expected: "Người dùng ở IP khác vẫn đăng nhập bình thường, không bị khóa nhầm."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_004
-  module: Auth
+  module: "Auth"
   srs_ref: "F-01, BR-18"
   ac_ref: "AC-F01-04"
   case_type: "negative"
@@ -108,13 +135,23 @@
     - "Header Authorization: Bearer <JWT cũ còn hạn>."
   steps:
     - step: 1
-      detail: "Gọi API được bảo vệ bằng JWT cũ sau khi tài khoản đã bị khóa."
-      expected: "JwtStrategy từ chối với HTTP 401 Unauthorized ngay lập tức dù token chưa hết hạn."
+      detail: "Đăng nhập thành công bằng tài khoản sinh viên/giảng viên ở trình duyệt A để vào trang chủ."
+      expected: "Người dùng đang xem trang chủ bình thường."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Ở trình duyệt B (tài khoản Admin), mở 'Tài khoản', tìm người dùng trên và bấm 'Khóa' tài khoản."
+      expected: "Trạng thái tài khoản chuyển thành 'Đã khóa'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Quay lại trình duyệt A, bấm tải lại trang hoặc chuyển sang mục bất kỳ; sau đó thử đăng nhập lại."
+      expected: "Phiên cũ bị đăng xuất ngay lập tức về trang /login; khi thử đăng nhập lại thì bị từ chối và báo 'Tài khoản đã bị khóa'."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_005
-  module: Auth
+  module: "Auth"
   srs_ref: "F-21"
   ac_ref: "AC-F21-01"
   case_type: "negative"
@@ -136,13 +173,23 @@
     - "Gọi endpoint nghiệp vụ không gắn @AllowWhenMustChangePassword."
   steps:
     - step: 1
-      detail: "Gửi yêu cầu tới endpoint thường với JWT của tài khoản chưa đổi mật khẩu lần đầu."
-      expected: "Guard chặn và trả HTTP 403 với mã lỗi PASSWORD_CHANGE_REQUIRED."
+      detail: "Mở màn hình Đăng nhập (/login) và đăng nhập bằng tài khoản mới tạo (dùng mật khẩu tạm lần đầu)."
+      expected: "Đăng nhập thành công và hệ thống tự chuyển bắt buộc sang màn hình Đổi mật khẩu (/change-password), không có nút Hủy."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Thử gõ trực tiếp địa chỉ trang khác (ví dụ /student, /teacher hoặc /admin/dashboard) trên thanh địa chỉ trình duyệt."
+      expected: "Hệ thống chặn truy cập và điều hướng quay lại màn hình Đổi mật khẩu bắt buộc."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Quan sát thông báo trên màn hình."
+      expected: "Hiển thị nhắc nhở người dùng phải đổi mật khẩu tạm trước khi sử dụng hệ thống."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_006
-  module: Auth
+  module: "Auth"
   srs_ref: "F-21"
   ac_ref: "AC-F21-02"
   case_type: "positive"
@@ -164,13 +211,23 @@
     - "Mật khẩu mới thỏa chính sách (>= 8 ký tự, chữ hoa, chữ thường, số, ký tự đặc biệt) khác mật khẩu cũ."
   steps:
     - step: 1
-      detail: "Gọi POST /api/v1/auth/change-password với mật khẩu hiện tại đúng và mật khẩu mới hợp lệ."
-      expected: "Lưu mật khẩu băm argon2, cập nhật mustChangePassword = false và cấp accessToken mới."
+      detail: "Ở màn hình Đổi mật khẩu (hoặc bấm 'Đổi MK' trên menu), nhập đúng Mật khẩu hiện tại."
+      expected: "Ô Mật khẩu hiện tại nhận dữ liệu hợp lệ."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập Mật khẩu mới thỏa điều kiện (>= 8 ký tự, có chữ hoa, chữ thường, số, ký tự đặc biệt) và nhập khớp vào ô Nhập lại mật khẩu mới."
+      expected: "Không có cảnh báo lỗi ở các ô nhập."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Bấm nút 'Đổi mật khẩu'."
+      expected: "Hiển thị thông báo đổi mật khẩu thành công, gỡ bỏ yêu cầu đổi mật khẩu lần đầu và cho phép sử dụng bình thường với mật khẩu mới."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_007
-  module: Auth
+  module: "Auth"
   srs_ref: "F-01, F-21"
   ac_ref: "AC-F01-05"
   case_type: "negative"
@@ -192,13 +249,23 @@
     - "Mật khẩu thử: 'Abcdef12' (đủ 8 ký tự, có hoa/thường/số nhưng thiếu ký tự đặc biệt)."
   steps:
     - step: 1
-      detail: "Kiểm tra chính sách mật khẩu với chuỗi thiếu ký tự đặc biệt."
-      expected: "Validator từ chối và báo lỗi thiếu ký tự đặc biệt."
+      detail: "Mở màn hình Đổi mật khẩu (hoặc Đặt lại mật khẩu)."
+      expected: "Hiển thị các ô nhập Mật khẩu mới và Nhập lại mật khẩu mới."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập chuỗi 'Abcdef12' (đủ 8 ký tự, có chữ hoa, chữ thường, số nhưng thiếu ký tự đặc biệt) vào ô Mật khẩu mới."
+      expected: "Ô nhập hiển thị chuỗi vừa gõ."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Bấm nút xác nhận đổi/đặt lại mật khẩu."
+      expected: "Biểu mẫu chặn không gửi đi và hiển thị thông báo lỗi yêu cầu mật khẩu phải có ít nhất một ký tự đặc biệt."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_008
-  module: Auth
+  module: "Auth"
   srs_ref: "F-01, BR-14, SD_08"
   ac_ref: "AC-F01-06"
   case_type: "negative"
@@ -220,13 +287,23 @@
     - "Email chưa đăng ký: 'khongtontai@example.edu.vn'."
   steps:
     - step: 1
-      detail: "Gọi POST /api/v1/auth/forgot-password với email không tồn tại."
-      expected: "Hệ thống trả thông điệp thành công chung (200) nhưng không sinh OTP và không gửi email."
+      detail: "Ở màn hình Đăng nhập (/login), bấm vào liên kết 'Quên mật khẩu?'."
+      expected: "Chuyển sang màn hình Quên mật khẩu có ô nhập Email."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập một địa chỉ email chưa từng đăng ký ('khongtontai@example.edu.vn') và bấm 'Gửi mã OTP'."
+      expected: "Màn hình vẫn hiển thị thông báo thành công chung (nhắc kiểm tra hộp thư nếu email tồn tại) và chuyển sang bước nhập OTP."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra hộp thư của địa chỉ email trên."
+      expected: "Không có email OTP nào được gửi đi, đảm bảo không lộ thông tin email có tồn tại hay không."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_009
-  module: Auth
+  module: "Auth"
   srs_ref: "F-01"
   ac_ref: "AC-F01-06"
   case_type: "boundary"
@@ -248,13 +325,23 @@
     - "Mã OTP 6 chữ số không khớp ở lần thử thứ 5."
   steps:
     - step: 1
-      detail: "Gọi POST /api/v1/auth/reset-password với mã OTP sai ở lần thử thứ 5."
-      expected: "Từ chối đặt lại mật khẩu và xóa/hủy mã OTP trong Redis."
+      detail: "Mở màn hình Đặt lại mật khẩu sau khi đã yêu cầu gửi mã OTP hợp lệ về email."
+      expected: "Hiển thị ô nhập mã OTP 6 chữ số và ô nhập Mật khẩu mới."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập sai mã OTP 4 lần liên tiếp và bấm xác nhận ở mỗi lần."
+      expected: "Hệ thống báo mã OTP không đúng ở cả 4 lần nhưng vẫn cho phép nhập lại."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Nhập sai mã OTP lần thứ 5 rồi thử nhập lại mã OTP đúng ở lần thứ 6."
+      expected: "Ở lần sai thứ 5, hệ thống từ chối và hủy luôn mã OTP; lần thứ 6 dù nhập đúng mã cũ vẫn không còn hiệu lực, phải yêu cầu gửi mã mới."
       actual: ""
       result: "Not executed"
 
 - id: AUTH_010
-  module: Auth
+  module: "Auth"
   srs_ref: "F-01, F-04, BR-16"
   ac_ref: "AC-F04-01"
   case_type: "negative"
@@ -271,12 +358,17 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "PostgreSQL test có tài khoản ADMIN, TEACHER và một kỳ thi đang OPEN."
+    - "PostgreSQL test có tài khoản ADMIN, TEACHER và một kỳ thi đang Đang mở."
   test_data:
     - "JWT hợp lệ của ADMIN và TEACHER gọi POST /api/v1/sessions."
   steps:
     - step: 1
-      detail: "Gửi POST /api/v1/sessions bằng JWT của ADMIN và TEACHER."
-      expected: "Hệ thống từ chối cả hai với HTTP 403 Forbidden."
+      detail: "Đăng nhập bằng tài khoản ADMIN và thử truy cập đường dẫn làm bài thi của sinh viên."
+      expected: "Hệ thống không hiển thị giao diện thi và chuyển hướng / báo lỗi không có quyền truy cập (403)."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Đăng xuất, đăng nhập bằng tài khoản TEACHER và thử truy cập vào chức năng bắt đầu làm bài thi của sinh viên."
+      expected: "Hệ thống chặn quyền và không cho phép Giảng viên bắt đầu phiên thi của Sinh viên."
       actual: ""
       result: "Not executed"

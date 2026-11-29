@@ -1,13 +1,9 @@
-# Nhóm Test Case Quản trị viên — Dashboard, Tài khoản, Kỳ thi, Roster, AI + F-10, Import đề, Giao việc & C3
-# (F-10, F-18..F-20, F-22..F-25, F-28, F-29, Q1–Q8)
-# Phụ trách: Phương viết — Đăng review
-
 - id: ADM_001
-  module: Admin Dashboard
+  module: "Admin Dashboard"
   srs_ref: "F-29"
   ac_ref: "AC-F29-01"
   case_type: "positive"
-  description: "Dashboard tổng quan trả đủ 6 mức CEFR, 6 trạng thái câu, đếm SV distinct COMPLETED và lọc theo examRoundId"
+  description: "Dashboard tổng quan trả đủ 6 mức CEFR, 6 trạng thái câu, đếm SV distinct Hoàn thành và lọc theo examRoundId"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
@@ -20,22 +16,32 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "DB có các phiên thi COMPLETED, IN_PROGRESS và ABANDONED."
+    - "DB có các phiên thi Hoàn thành, Đang thi và Bỏ thi."
   test_data:
     - "Gọi GET /api/v1/reports/overview (có và không có examRoundId)."
   steps:
     - step: 1
-      detail: "Admin mở màn hình Tổng quan và lọc theo kỳ thi."
-      expected: "Đếm đúng SV distinct có phiên COMPLETED, hiển thị đủ 6 mức CEFR và 6 trạng thái câu."
+      detail: "Đăng nhập bằng tài khoản Admin và mở trang 'Tổng quan' (/admin/dashboard)."
+      expected: "Hiển thị 4 thẻ số liệu tổng quan, biểu đồ phân phối đủ 6 mức CEFR và biểu đồ 6 trạng thái câu hỏi."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Kiểm tra số liệu 'Sinh viên đã thi' so với danh sách sinh viên đã hoàn thành bài thi."
+      expected: "Đếm đúng số sinh viên hoàn thành (không đếm trùng nếu 1 sinh viên thi nhiều lần)."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Chọn 1 kỳ thi cụ thể ở ô lọc 'Kỳ thi' phía trên bên phải."
+      expected: "Số liệu sinh viên đã thi và biểu đồ phân phối CEFR cập nhật chính xác theo kỳ thi vừa chọn."
       actual: ""
       result: "Not executed"
 
 - id: ADM_002
-  module: Admin Dashboard
+  module: "Admin Dashboard"
   srs_ref: "F-29"
   ac_ref: "AC-F29-02"
   case_type: "boundary"
-  description: "Thống kê lô cần xử lý chỉ tính đúng 4 trạng thái READY_TO_ASSIGN, READY_TO_FINALIZE, FAILED, PARTIAL"
+  description: "Thống kê lô cần xử lý chỉ tính đúng 4 trạng thái Chờ giao việc, Chờ kiểm tra cuối, Thất bại, Hoàn tất một phần"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
@@ -48,18 +54,28 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "DB có lô ở đủ các trạng thái IN_REVIEW, READY_TO_ASSIGN, READY_TO_FINALIZE, FAILED, PARTIAL, DONE."
+    - "DB có lô ở đủ các trạng thái Đang duyệt, Chờ giao việc, Chờ kiểm tra cuối, Thất bại, Hoàn tất một phần, Hoàn tất."
   test_data:
     - "Gọi GetSystemOverviewUseCase."
   steps:
     - step: 1
-      detail: "Kiểm tra số đếm pendingBatches trong phản hồi tổng quan."
-      expected: "Chỉ tính các lô cần Admin hành động, không tính IN_REVIEW và DONE."
+      detail: "Đăng nhập bằng tài khoản Admin khi hệ thống đang có các lô ở nhiều trạng thái khác nhau (Chờ giao việc, Đang duyệt, Chờ chốt, Lỗi, Hoàn thành)."
+      expected: "Mở trang 'Tổng quan' (/admin/dashboard)."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Quan sát thẻ 'Lô câu hỏi cần xử lý' và dấu chấm vàng cạnh mục 'Lô câu hỏi' trên Sidebar."
+      expected: "Con số chỉ đếm đúng các lô cần Admin thao tác (Chờ giao việc, Chờ chốt, Lỗi, Một phần, Nhập một phần), không tính lô đang chờ GV duyệt hay đã hoàn thành."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Bấm vào liên kết 'Xem các lô câu hỏi →' trên thẻ đó."
+      expected: "Chuyển thẳng sang màn hình danh sách Lô câu hỏi để Admin xử lý."
       actual: ""
       result: "Not executed"
 
 - id: ADM_003
-  module: User Admin
+  module: "User Admin"
   srs_ref: "F-18, BR-05"
   ac_ref: "AC-F18-01"
   case_type: "positive"
@@ -81,13 +97,23 @@
     - "POST /api/v1/students với MSSV, họ tên, email chưa tồn tại."
   steps:
     - step: 1
-      detail: "Admin tạo tài khoản sinh viên mới qua form."
-      expected: "Lưu tài khoản role STUDENT, mustChangePassword = true, không trả passwordHash, gửi email MK tạm."
+      detail: "Đăng nhập tài khoản Admin, vào 'Tài khoản' → tab 'Sinh viên' và bấm nút 'Thêm sinh viên'."
+      expected: "Mở hộp thoại nhập thông tin sinh viên mới (Họ tên, MSSV, Email)."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập đầy đủ thông tin hợp lệ cho 1 sinh viên mới rồi bấm 'Lưu'."
+      expected: "Hộp thoại đóng lại, hiển thị thông báo tạo thành công và sinh viên mới xuất hiện trong bảng với trạng thái 'Chưa đổi mật khẩu'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra hộp thư của sinh viên vừa tạo và thử đăng nhập bằng mật khẩu tạm trong email."
+      expected: "Sinh viên nhận được email chứa mật khẩu tạm 12 ký tự và khi đăng nhập bị yêu cầu đổi mật khẩu lần đầu."
       actual: ""
       result: "Not executed"
 
 - id: ADM_004
-  module: User Admin
+  module: "User Admin"
   srs_ref: "F-18"
   ac_ref: "AC-F18-02"
   case_type: "negative"
@@ -109,13 +135,23 @@
     - "Payload tạo tài khoản có email trùng."
   steps:
     - step: 1
-      detail: "Gửi POST /api/v1/students với email đã tồn tại."
-      expected: "Trả HTTP 409 Conflict kèm trường email, không ghi DB và không gửi email."
+      detail: "Đăng nhập tài khoản Admin, vào 'Tài khoản' → bấm 'Thêm sinh viên'."
+      expected: "Mở biểu mẫu thêm sinh viên mới."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập Email trùng với một tài khoản đã có trong hệ thống (MSSV mới) rồi bấm 'Lưu'."
+      expected: "Không lưu vào danh sách; hiển thị lỗi đỏ 'Email đã tồn tại' ngay dưới ô Email và giữ nguyên hộp thoại để sửa."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Sửa lại Email mới nhưng nhập MSSV trùng với sinh viên đã có rồi bấm 'Lưu'."
+      expected: "Không lưu vào danh sách; hiển thị lỗi đỏ 'MSSV đã tồn tại' ngay dưới ô MSSV."
       actual: ""
       result: "Not executed"
 
 - id: ADM_005
-  module: User Admin
+  module: "User Admin"
   srs_ref: "F-22, BR-17, BR-19"
   ac_ref: "AC-F22-01"
   case_type: "negative"
@@ -137,13 +173,23 @@
     - "2 request đổi role ADMIN → TEACHER của nhau gửi đồng thời."
   steps:
     - step: 1
-      detail: "Gửi song song 2 lệnh thu hồi quyền Admin lẫn nhau."
-      expected: "Thao tác nguyên tử bảo đảm luôn còn ít nhất 1 Admin hoạt động, lệnh thứ hai bị chặn 409."
+      detail: "Đăng nhập tài khoản Admin và mở 'Tài khoản' → tab 'Giảng viên'."
+      expected: "Hiển thị danh sách giảng viên và tài khoản Admin."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Kiểm tra các nút 'Khóa' và 'Thu hồi Admin' ở dòng tài khoản của chính mình (hoặc khi chỉ còn duy nhất 1 Admin)."
+      expected: "Các nút tự khóa / tự thu hồi quyền Admin bị vô hiệu hóa (không cho bấm), đảm bảo không thể tự mất quyền quản trị."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Nếu có 2 Admin và cả 2 cùng bấm thu hồi quyền của nhau cùng lúc."
+      expected: "Hệ thống chặn lượt sau để luôn đảm bảo còn tối thiểu 1 tài khoản Admin đang hoạt động."
       actual: ""
       result: "Not executed"
 
 - id: ADM_006
-  module: User Admin
+  module: "User Admin"
   srs_ref: "F-22"
   ac_ref: "AC-F22-03"
   case_type: "negative"
@@ -165,13 +211,23 @@
     - "POST /api/v1/users/:adminId/resend-temporary-password."
   steps:
     - step: 1
-      detail: "Gọi API gửi lại mật khẩu tạm cho tài khoản Admin."
-      expected: "Trả HTTP 403 Forbidden và giữ nguyên mật khẩu hiện tại."
+      detail: "Đăng nhập tài khoản Admin và mở 'Tài khoản' → tab 'Giảng viên'."
+      expected: "Hiển thị danh sách tài khoản Giảng viên và Admin."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Quan sát nút 'Gửi lại mật khẩu tạm' ở dòng của một tài khoản mang nhãn 'Admin'."
+      expected: "Nút 'Gửi lại mật khẩu tạm' bị vô hiệu hóa đối với tài khoản Admin (có chú thích giải thích)."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra xác nhận tài khoản Admin đó không bị đổi mật khẩu và không nhận email mật khẩu tạm."
+      expected: "Mật khẩu cũ của Admin vẫn đăng nhập bình thường."
       actual: ""
       result: "Not executed"
 
 - id: ADM_007
-  module: User Import
+  module: "User Import"
   srs_ref: "F-23"
   ac_ref: "AC-F23-01"
   case_type: "positive"
@@ -193,13 +249,23 @@
     - "Multipart upload file .xlsx loại STUDENT."
   steps:
     - step: 1
-      detail: "Admin upload file vào lưới tạm import tài khoản."
-      expected: "Dòng hợp lệ vào lưới Redis có rowKey, email chữ thường; dòng lỗi không chặn dòng tốt; chưa ghi DB."
+      detail: "Đăng nhập tài khoản Admin, vào 'Tài khoản' → bấm nút 'Import' (/admin/users/import)."
+      expected: "Mở màn hình Import tài khoản với nút chọn tệp .xlsx và bảng tạm bên dưới."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Chọn tải lên 1 file .xlsx chứa hỗn hợp: dòng hợp lệ, dòng sai định dạng email/MSSV và dòng trùng tài khoản đã có."
+      expected: "Hệ thống nạp các dòng hợp lệ vào bảng tạm, đồng thời liệt kê rõ từng dòng bị lỗi và dòng trùng ngay trên màn hình."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Chưa bấm nút 'Lưu', mở tab mới sang màn hình danh sách 'Tài khoản' kiểm tra."
+      expected: "Chưa có tài khoản mới nào được tạo trong danh sách chính thức (chỉ ghi khi Admin bấm 'Lưu')."
       actual: ""
       result: "Not executed"
 
 - id: ADM_008
-  module: User Import
+  module: "User Import"
   srs_ref: "F-23"
   ac_ref: "AC-F23-02"
   case_type: "boundary"
@@ -221,13 +287,23 @@
     - "POST /api/v1/users/import/save khi không còn key Redis."
   steps:
     - step: 1
-      detail: "Gọi API Lưu lưới tạm đã hết TTL."
-      expected: "Trả HTTP 410 với mã IMPORT_GRID_EXPIRED."
+      detail: "Mở màn hình Import tài khoản (/admin/users/import) khi bảng tạm đang rỗng (0 dòng) và kiểm tra nút 'Lưu'."
+      expected: "Nút 'Lưu' bị vô hiệu hóa (hoặc báo lỗi không có dòng hợp lệ để lưu)."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Tải lên file .xlsx hợp lệ vào bảng tạm, chờ quá thời gian hết hạn bảng tạm (30 phút) rồi bấm nút 'Lưu'."
+      expected: "Hệ thống hiển thị thông báo bảng tạm đã hết hạn và hướng dẫn tải lại file .xlsx."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra danh sách tài khoản sau thao tác trên."
+      expected: "Không có tài khoản lỗi nào được tạo."
       actual: ""
       result: "Not executed"
 
 - id: ADM_009
-  module: User Import
+  module: "User Import"
   srs_ref: "F-23"
   ac_ref: "AC-F23-03"
   case_type: "boundary"
@@ -249,13 +325,23 @@
     - "Gửi tiếp POST /api/v1/users/import/save cho (admin1, STUDENT)."
   steps:
     - step: 1
-      detail: "Admin bấm Lưu lần 2 trong lúc tác vụ đầu chưa xong."
-      expected: "Trả HTTP 409, không sinh job trùng lặp."
+      detail: "Admin tải lên file .xlsx có nhiều dòng sinh viên hợp lệ vào màn hình Import tài khoản và bấm 'Lưu'."
+      expected: "Hệ thống bắt đầu tiến trình lưu nền và hiển thị thanh tiến độ đang xử lý."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Trong khi tiến trình đang chạy, mở thêm 1 tab khác vào đúng màn hình Import đó và bấm 'Lưu' lần nữa."
+      expected: "Hệ thống báo đang có phiên lưu khác đang chạy và chặn thao tác trùng lặp."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Chờ tiến trình đầu tiên hoàn tất và kiểm tra danh sách tài khoản."
+      expected: "Tài khoản được tạo đủ số lượng, không bị tạo trùng lặp."
       actual: ""
       result: "Not executed"
 
 - id: ADM_010
-  module: Exam Round
+  module: "Exam Round"
   srs_ref: "F-19"
   ac_ref: "AC-F19-01"
   case_type: "negative"
@@ -277,17 +363,27 @@
     - "closesAt <= opensAt hoặc durationMinutes > (closesAt - opensAt)."
   steps:
     - step: 1
-      detail: "Gửi POST /api/v1/exam-rounds với khung giờ hoặc thời lượng không hợp lệ."
-      expected: "Trả HTTP 400 Bad Request, không tạo bản ghi."
+      detail: "Đăng nhập tài khoản Admin, vào 'Kỳ thi' → bấm 'Tạo kỳ thi mới' (/admin/exam-rounds/new)."
+      expected: "Mở biểu mẫu cấu hình kỳ thi mới."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập thời gian Mở thi muộn hơn hoặc bằng thời gian Đóng thi rồi bấm 'Tạo kỳ thi'."
+      expected: "Hệ thống báo lỗi khung thời gian không hợp lệ và không tạo kỳ thi."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Sửa lại khung giờ mở–đóng hợp lệ nhưng nhập thời lượng làm bài lớn hơn tổng thời gian mở–đóng (hoặc < 5 / > 180 phút) rồi bấm 'Tạo kỳ thi'."
+      expected: "Hệ thống báo lỗi thời lượng không hợp lệ và giữ nguyên trên biểu mẫu."
       actual: ""
       result: "Not executed"
 
 - id: ADM_011
-  module: Exam Round
+  module: "Exam Round"
   srs_ref: "F-19, BR-08"
   ac_ref: "AC-F19-02"
   case_type: "negative"
-  description: "Chỉ cho công bố kỳ DRAFT khi có >= 1 thí sinh và opensAt ở tương lai; serialize công bố đồng thời"
+  description: "Chỉ cho công bố kỳ Bản nháp khi có >= 1 thí sinh và opensAt ở tương lai; serialize công bố đồng thời"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
@@ -300,22 +396,32 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "PostgreSQL test có kỳ DRAFT 0 SV và kỳ DRAFT đủ SV."
+    - "PostgreSQL test có kỳ Bản nháp 0 SV và kỳ Bản nháp đủ SV."
   test_data:
     - "POST /api/v1/exam-rounds/:id/publish."
   steps:
     - step: 1
-      detail: "Thử công bố kỳ 0 SV / opensAt quá khứ, sau đó thêm SV và công bố hợp lệ."
-      expected: "Từ chối khi thiếu điều kiện BR-08; chuyển sang SCHEDULED khi đủ điều kiện."
+      detail: "Admin tạo 1 kỳ thi mới (trạng thái Bản nháp) chưa thêm thí sinh nào và mở trang chi tiết kỳ thi."
+      expected: "Nút 'Công bố' bị vô hiệu hóa kèm nhắc nhở 'Hãy thêm ít nhất một thí sinh trước khi công bố'."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập danh sách ít nhất 1 thí sinh vào kỳ thi nhưng chỉnh thời gian Mở thi về quá khứ rồi bấm 'Công bố'."
+      expected: "Hệ thống từ chối công bố và yêu cầu thời gian mở thi phải ở tương lai."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Sửa thời gian Mở thi sang tương lai và bấm 'Công bố' → xác nhận hộp thoại."
+      expected: "Kỳ thi chuyển thành công sang trạng thái 'Đã lên lịch (Sắp mở)'."
       actual: ""
       result: "Not executed"
 
 - id: ADM_012
-  module: Exam Round
+  module: "Exam Round"
   srs_ref: "F-19"
   ac_ref: "AC-F19-03"
   case_type: "boundary"
-  description: "Chuyển trạng thái hiệu lực lazy: SCHEDULED → OPEN đúng opensAt, → CLOSED đúng closesAt"
+  description: "Chuyển trạng thái hiệu lực lazy: Đã lên lịch → Đang mở đúng opensAt, → Đã đóng đúng closesAt"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
@@ -328,18 +434,28 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Kỳ thi có status = SCHEDULED và mốc opensAt <= now < closesAt."
+    - "Kỳ thi có status = Đã lên lịch và mốc opensAt <= now < closesAt."
   test_data:
     - "Tính effectiveStatus tại các mốc trước opensAt, đúng opensAt và đúng closesAt."
   steps:
     - step: 1
-      detail: "Gọi hàm tính effectiveStatus qua các mốc thời gian."
-      expected: "Trả chính xác SCHEDULED → OPEN → CLOSED; kỳ đóng thủ công CLOSED không tự mở lại."
+      detail: "Admin công bố 1 kỳ thi với giờ Mở thi sau thời điểm hiện tại vài phút và mở xem danh sách Kỳ thi."
+      expected: "Kỳ thi hiển thị trạng thái 'Sắp mở' (chưa tới giờ mở)."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Chờ qua đúng mốc giờ Mở thi rồi tải lại trang (F5)."
+      expected: "Trạng thái kỳ thi tự động chuyển sang 'Đang mở' và sinh viên trong danh sách bắt đầu vào thi được."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Chờ qua đúng mốc giờ Đóng thi rồi tải lại trang (F5)."
+      expected: "Trạng thái kỳ thi tự động chuyển sang 'Đã đóng'."
       actual: ""
       result: "Not executed"
 
 - id: ADM_013
-  module: Exam Round
+  module: "Exam Round"
   srs_ref: "F-19"
   ac_ref: "AC-F19-04"
   case_type: "negative"
@@ -356,18 +472,28 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Kỳ thi ở trạng thái SCHEDULED, OPEN và CLOSED."
+    - "Kỳ thi ở trạng thái Đã lên lịch, Đang mở và Đã đóng."
   test_data:
     - "PATCH /api/v1/exam-rounds/:id thử sửa tên hoặc rút ngắn giờ đóng."
   steps:
     - step: 1
-      detail: "Gửi yêu cầu sửa trường bị khóa ở kỳ đã công bố/đang mở/đã đóng."
-      expected: "Chặn sửa tên/thời lượng sau công bố, chặn rút ngắn giờ đóng khi OPEN và chặn mọi sửa đổi khi CLOSED."
+      detail: "Admin mở chi tiết một kỳ thi đã công bố ('Sắp mở') và bấm 'Sửa kỳ thi'."
+      expected: "Các ô Tên kỳ thi và Thời lượng làm bài bị khóa không cho sửa."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Mở một kỳ thi đang ở trạng thái 'Đang mở', bấm 'Sửa kỳ thi' và thử rút ngắn giờ Đóng thi sớm hơn hiện tại rồi bấm 'Lưu'."
+      expected: "Hệ thống báo lỗi không cho phép rút ngắn giờ đóng khi kỳ thi đang mở."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Nhập giờ Đóng thi mới muộn hơn giờ đóng cũ rồi bấm 'Lưu'."
+      expected: "Cập nhật thành công thời gian đóng kỳ thi mới."
       actual: ""
       result: "Not executed"
 
 - id: ADM_014
-  module: Exam Round
+  module: "Exam Round"
   srs_ref: "F-19, BR-12"
   ac_ref: "AC-F19-05"
   case_type: "boundary"
@@ -384,18 +510,28 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Kỳ đang OPEN có 1 SV đang thi IN_PROGRESS và 1 SV khác gọi startSession."
+    - "Kỳ đang Đang mở có 1 SV đang thi Đang thi và 1 SV khác gọi startSession."
   test_data:
     - "Gọi đồng thời POST /exam-rounds/:id/close và POST /sessions."
   steps:
     - step: 1
-      detail: "Admin đóng kỳ thủ công song song với yêu cầu bắt đầu phiên mới."
-      expected: "Phiên đang chạy vẫn giữ nguyên expiresAt; không cho bắt đầu phiên mới sau khi đóng."
+      detail: "Khi 1 kỳ thi đang mở có Sinh viên 1 đang làm bài dở và Sinh viên 2 chưa bắt đầu thi, Admin vào chi tiết kỳ thi bấm 'Đóng kỳ' → xác nhận."
+      expected: "Kỳ thi chuyển ngay sang trạng thái 'Đã đóng'."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Trên trình duyệt của Sinh viên 1 (đang làm bài dở), tiếp tục chọn đáp án và nộp bài."
+      expected: "Sinh viên 1 vẫn được phép làm tiếp bình thường cho đến hết thời lượng cá nhân đã cấp."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Trên trình duyệt của Sinh viên 2 (chưa vào thi), mở trang chủ thử bấm bắt đầu kỳ thi đó."
+      expected: "Sinh viên 2 không thể bắt đầu phiên thi mới vì kỳ thi đã đóng."
       actual: ""
       result: "Not executed"
 
 - id: ADM_015
-  module: Exam Round Roster
+  module: "Exam Round Roster"
   srs_ref: "F-20"
   ac_ref: "AC-F20-01"
   case_type: "negative"
@@ -417,13 +553,23 @@
     - "File vượt giới hạn giải nén / sai đuôi / công thức trong tiêu đề."
   steps:
     - step: 1
-      detail: "Đưa file không hợp lệ qua parser roster."
-      expected: "Từ chối ngay với lỗi rõ ràng, không nạp vào lưới Redis."
+      detail: "Admin mở chi tiết kỳ thi → bấm 'Nhập danh sách thi' (/admin/exam-rounds/[id]/import)."
+      expected: "Hiển thị màn hình nhập danh sách thí sinh từ file .xlsx."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Thử chọn tải lên 1 file sai định dạng (ví dụ file .txt hoặc .csv đổi đuôi thành .xlsx)."
+      expected: "Hệ thống từ chối và hiện thông báo file không đúng định dạng Excel .xlsx."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Thử tải lên file .xlsx vượt quá 2 MB hoặc có hơn 1000 dòng thí sinh."
+      expected: "Hệ thống chặn tải lên và thông báo rõ giới hạn dung lượng / số dòng tối đa."
       actual: ""
       result: "Not executed"
 
 - id: ADM_016
-  module: Exam Round Roster
+  module: "Exam Round Roster"
   srs_ref: "F-20"
   ac_ref: "AC-F20-03"
   case_type: "boundary"
@@ -445,13 +591,23 @@
     - "POST /exam-rounds/:id/participants/import/save gọi lại với cùng operationId."
   steps:
     - step: 1
-      detail: "Giả lập lỗi cleanup Redis sau khi transaction DB đã commit, rồi retry cùng operationId."
-      expected: "Chỉ ghi participant 1 lần, ghi nhận RosterImportEvent và trả kết quả an toàn không nhân đôi."
+      detail: "Admin mở màn hình 'Nhập danh sách thi' của kỳ thi, tải file .xlsx hợp lệ vào lưới tạm."
+      expected: "Lưới tạm hiển thị danh sách sinh viên hợp lệ sẵn sàng lưu."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Bấm nút 'Lưu danh sách' và xác nhận."
+      expected: "Lưu thành công toàn bộ thí sinh vào kỳ thi và hiển thị số thí sinh đã thêm."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Giả lập bấm thử lại (retry) thao tác lưu trên cùng bản lưới tạm đó khi mạng chập chờn."
+      expected: "Hệ thống không tạo thí sinh trùng lặp trong kỳ thi và trả kết quả nhất quán."
       actual: ""
       result: "Not executed"
 
 - id: ADM_017
-  module: Exam Round Roster
+  module: "Exam Round Roster"
   srs_ref: "F-19, F-20"
   ac_ref: "AC-F20-04"
   case_type: "positive"
@@ -473,13 +629,23 @@
     - "Tài khoản Admin thật và file Excel roster hợp lệ."
   steps:
     - step: 1
-      detail: "Chạy kịch bản Playwright admin-exam-real.spec.ts."
-      expected: "Tạo kỳ, upload & lưu roster, công bố kỳ, theo dõi danh sách và sửa lịch thành công 100%."
+      detail: "Admin vào 'Kỳ thi' → tạo mới 1 kỳ thi (Bản nháp) với đầy đủ tên, lịch mở–đóng và thời lượng."
+      expected: "Tạo kỳ thi thành công và mở trang chi tiết kỳ thi."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Bấm 'Nhập danh sách thi', tải file Excel mẫu, upload danh sách sinh viên và bấm 'Lưu', sau đó bấm 'Công bố'."
+      expected: "Danh sách thí sinh được lưu đầy đủ và kỳ thi chuyển trạng thái 'Sắp mở'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Mở mục 'Theo dõi thí sinh' để tìm kiếm/lọc và bấm 'Sửa kỳ thi' điều chỉnh lịch hợp lệ."
+      expected: "Toàn bộ luồng quản lý kỳ thi từ đầu đến cuối hoạt động trơn tru, dữ liệu hiển thị chính xác."
       actual: ""
       result: "Not executed"
 
 - id: ADM_018
-  module: Item Generation
+  module: "Item Generation"
   srs_ref: "F-24"
   ac_ref: "AC-F24-01"
   case_type: "positive"
@@ -501,13 +667,23 @@
     - "POST /api/v1/admin/item-batches/generate với skill, cefrTarget, count, operationId."
   steps:
     - step: 1
-      detail: "Admin tạo lô câu hỏi AI mới."
-      expected: "Tạo ItemBatch trạng thái GENERATING và ItemBatchJob trong cùng transaction."
+      detail: "Admin mở 'Lô câu hỏi' → bấm 'Tạo lô AI' (/admin/item-batches/generate), điền tên lô, kỹ năng, CEFR, số câu rồi bấm 'Tạo lô'."
+      expected: "Nếu dịch vụ AI chưa cấu hình, hiển thị thông báo lỗi 503 rõ ràng; nếu đã cấu hình, tạo thành công lô ở trạng thái 'Đang sinh'."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nếu bấm đúp liên tiếp nút 'Tạo lô' trong lúc đang gửi yêu cầu."
+      expected: "Nút bấm chống gửi trùng và chỉ tạo duy nhất 1 lô câu hỏi (không sinh 2 lô giống nhau)."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Mở chi tiết lô vừa tạo để kiểm tra."
+      expected: "Hiển thị đúng thông tin cấu hình lô và trạng thái đang xử lý."
       actual: ""
       result: "Not executed"
 
 - id: ADM_019
-  module: AI Question Tagging
+  module: "AI Question Tagging"
   srs_ref: "F-10, F-24"
   ac_ref: "AC-F10-01"
   case_type: "positive"
@@ -524,18 +700,28 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Lô AI_GENERATED có batch.topicTag = null và >= 3 câu mẫu FINAL_APPROVED."
+    - "Lô AI_GENERATED có batch.topicTag = null và >= 3 câu mẫu Đã vào ngân hàng."
   test_data:
     - "AI trả JSON candidate kèm topicTag: 'past_simple'."
   steps:
     - step: 1
-      detail: "Chạy ProcessAiBatchUseCase cho lô không chỉ định topicTag."
-      expected: "Prompt gửi lên LLM yêu cầu trường topicTag; bản ghi Item tạo trong DB lưu topicTag = 'past_simple'."
+      detail: "Admin mở màn hình 'Tạo lô AI', chọn kỹ năng, mức CEFR, số câu và cố tình ĐỂ TRỐNG ô 'Chủ đề (không bắt buộc)'."
+      expected: "Biểu mẫu hợp lệ và cho phép bấm 'Tạo lô'."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Bấm 'Tạo lô' và chờ hệ thống hoàn tất quá trình sinh câu hỏi bằng AI."
+      expected: "Lô chuyển sang trạng thái 'Chờ giao việc'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Mở chi tiết từng câu hỏi trong lô để kiểm tra trường Chủ đề (topic tag)."
+      expected: "Mỗi câu hỏi đều đã được AI tự động gán nhãn chủ đề phù hợp (F-10) và có lời giải thích."
       actual: ""
       result: "Not executed"
 
 - id: ADM_020
-  module: AI Question Tagging
+  module: "AI Question Tagging"
   srs_ref: "F-10, F-24"
   ac_ref: "AC-F10-02"
   case_type: "boundary"
@@ -557,13 +743,18 @@
     - "AI trả candidate với topicTag khác ('other_topic')."
   steps:
     - step: 1
-      detail: "Chạy ProcessAiBatchUseCase cho lô đã có topicTag cố định."
-      expected: "Item lưu trong DB giữ đúng topicTag = 'conditionals'."
+      detail: "Admin mở màn hình 'Tạo lô AI', nhập cụ thể ô 'Chủ đề' (ví dụ 'grammar_preposition') rồi bấm 'Tạo lô'."
+      expected: "Lô câu hỏi được tạo và tiến hành sinh câu."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Chờ lô sinh xong và mở xem chi tiết các câu hỏi trong lô."
+      expected: "Tất cả câu hỏi trong lô đều mang đúng nhãn chủ đề 'grammar_preposition' mà Admin đã chỉ định."
       actual: ""
       result: "Not executed"
 
 - id: ADM_021
-  module: Item Generation
+  module: "Item Generation"
   srs_ref: "F-24, Quyết định 27/11"
   ac_ref: "AC-F24-02"
   case_type: "boundary"
@@ -585,13 +776,18 @@
     - "Nhiều lời gọi reserveAiCall chạy song song."
   steps:
     - step: 1
-      detail: "Gửi song song nhiều yêu cầu cấp lượt AI tại mốc 249/250."
-      expected: "Đúng 1 yêu cầu thành công (250/250), các yêu cầu còn lại bị chặn AI_BUDGET_EXCEEDED."
+      detail: "Admin tạo 1 lô AI lớn (hoặc thử lại kiểm tra nhiều lần trên cùng 1 lô) theo dõi số lượt gọi AI tích lũy của lô."
+      expected: "Hệ thống đếm tăng dần số lượt gọi AI trên trang chi tiết lô."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Khi lô chạm trần ngân sách 250 lượt gọi AI và có yêu cầu gọi thêm đồng thời."
+      expected: "Hệ thống tự động dừng cấp lượt vượt trần, không vượt quá 250 lượt/lô và báo trạng thái phù hợp."
       actual: ""
       result: "Not executed"
 
 - id: ADM_022
-  module: Item Generation
+  module: "Item Generation"
   srs_ref: "F-24"
   ac_ref: "AC-F24-03"
   case_type: "negative"
@@ -613,13 +809,18 @@
     - "Chạy CheckIndependentAnswerUseCase."
   steps:
     - step: 1
-      detail: "Kiểm tra prompt lượt 1 và kết quả gắn cờ."
-      expected: "Prompt lượt 1 không chứa đáp án/lời giải gốc; ghi cờ cảnh báo khi đáp án lệch."
+      detail: "Admin tạo lô AI và chờ hệ thống chạy qua bước kiểm tra tự động sau sinh (C1–C3 / kiểm đáp án độc lập G5)."
+      expected: "Quá trình kiểm tra hoàn tất và lô chuyển sang 'Chờ giao việc'."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Mở chi tiết lô xem các câu hỏi có gắn cờ cảnh báo mềm (soft flag)."
+      expected: "Những câu mà AI tự giải độc lập cho kết quả khác đáp án gốc đều được gắn cờ cảnh báo rõ ràng để GV A ưu tiên rà soát."
       actual: ""
       result: "Not executed"
 
 - id: ADM_023
-  module: Question Import
+  module: "Question Import"
   srs_ref: "F-25, Quyết định 27/11"
   ac_ref: "AC-F25-02"
   case_type: "boundary"
@@ -641,13 +842,23 @@
     - "Gọi API Lưu lưới import câu hỏi với 51 dòng."
   steps:
     - step: 1
-      detail: "Admin bấm Lưu danh sách 51 câu hỏi."
-      expected: "Tách thành 2 lô (50 câu + 1 câu) cùng 2 job kiểm tra trong 1 transaction và có thể khôi phục khi retry."
+      detail: "Admin mở 'Lô câu hỏi' → bấm 'Nhập Excel' và tải lên 1 file chứa hơn 50 câu hỏi hợp lệ (ví dụ 120 câu)."
+      expected: "Lưới tạm hiển thị đầy đủ 120 câu hợp lệ."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Bấm nút 'Lưu' để nhập toàn bộ lưới câu hỏi."
+      expected: "Hệ thống tự động tách thành 3 lô con liên tiếp (50 + 50 + 20 câu) thuộc cùng 1 đợt import."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Mở lại màn hình danh sách 'Lô câu hỏi' kiểm tra."
+      expected: "Hiển thị đủ 3 lô con với tổng 120 câu, không bị mất câu hoặc lỗi vượt kích thước lô."
       actual: ""
       result: "Not executed"
 
 - id: ADM_024
-  module: Batch Assignment
+  module: "Batch Assignment"
   srs_ref: "F-28, BR-23"
   ac_ref: "AC-F28-01"
   case_type: "negative"
@@ -664,22 +875,32 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Lô READY_TO_ASSIGN đã có sự thay đổi sau lần preview trước."
+    - "Lô Chờ giao việc đã có sự thay đổi sau lần preview trước."
   test_data:
     - "POST /assign với batchRevision cũ và ca chọn confirmer trùng reviewer."
   steps:
     - step: 1
-      detail: "Gửi yêu cầu giao việc với batchRevision cũ."
-      expected: "Từ chối với lỗi xung đột revision; không giao việc khi B nằm trong nhóm A."
+      detail: "Admin mở chi tiết 1 lô ở trạng thái 'Chờ giao việc' và mở khu vực Phân công duyệt."
+      expected: "Hiển thị danh sách chọn Giảng viên duyệt vòng 1 (GV A) và Giảng viên xác nhận vòng 2 (GV B)."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Chọn GV B trùng với một giảng viên đã chọn làm GV A rồi bấm 'Giao việc'."
+      expected: "Hệ thống chặn và báo lỗi GV B phải là người khác với GV A."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Nếu có 1 Admin khác vừa giao việc lô này ở tab khác trước đó, bấm 'Giao việc' ở tab cũ."
+      expected: "Hệ thống báo dữ liệu lô đã thay đổi (xung đột phiên bản) và yêu cầu tải lại thay vì ghi đè."
       actual: ""
       result: "Not executed"
 
 - id: ADM_025
-  module: Batch Assignment
+  module: "Batch Assignment"
   srs_ref: "F-28, BR-22"
   ac_ref: "AC-F28-02"
   case_type: "positive"
-  description: "Giao lại (reassign) chỉ đổi GV A cho câu DRAFT kèm lý do bắt buộc, giữ nguyên GV B và hạn"
+  description: "Giao lại (reassign) chỉ đổi GV A cho câu Chờ duyệt vòng 1 kèm lý do bắt buộc, giữ nguyên GV B và hạn"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
@@ -692,18 +913,28 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Lô đang IN_REVIEW có câu DRAFT cần đổi GV A."
+    - "Lô đang Đang duyệt có câu Chờ duyệt vòng 1 cần đổi GV A."
   test_data:
-    - "POST /reassign kèm reason hợp lệ và danh sách câu DRAFT."
+    - "POST /reassign kèm reason hợp lệ và danh sách câu Chờ duyệt vòng 1."
   steps:
     - step: 1
-      detail: "Admin giao lại các câu DRAFT sang GV A mới kèm lý do."
-      expected: "Đổi reviewerId cho câu DRAFT, giữ nguyên confirmerId cấp lô & hạn, ghi audit cho từng câu."
+      detail: "Admin mở 1 lô đang duyệt (có cả câu Nháp chưa duyệt và câu GV A1 đã duyệt) và chọn thao tác 'Giao lại GV A'."
+      expected: "Mở hộp thoại chọn GV A mới và ô nhập lý do bắt buộc."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Bỏ trống ô lý do rồi bấm xác nhận giao lại."
+      expected: "Hệ thống chặn và yêu cầu bắt buộc nhập lý do giao lại."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Nhập lý do hợp lệ, chọn GV A2 và bấm xác nhận."
+      expected: "Chỉ các câu còn ở trạng thái Nháp được chuyển sang GV A2; các câu GV A1 đã duyệt, GV B và hạn duyệt đều được giữ nguyên."
       actual: ""
       result: "Not executed"
 
 - id: ADM_026
-  module: Batch Assignment
+  module: "Batch Assignment"
   srs_ref: "F-28, BR-24"
   ac_ref: "AC-F28-04"
   case_type: "negative"
@@ -720,22 +951,32 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Lô đang trong vòng duyệt IN_REVIEW."
+    - "Lô đang trong vòng duyệt Đang duyệt."
   test_data:
     - "PATCH /deadlines với reason = '' hoặc reviewDueAt > confirmDueAt."
   steps:
     - step: 1
-      detail: "Gửi yêu cầu đổi hạn thiếu lý do."
-      expected: "Từ chối 400 Bad Request, không cập nhật hạn và không đặt lại cờ nhắc."
+      detail: "Admin mở 1 lô đang duyệt và chọn thao tác 'Đổi hạn duyệt'."
+      expected: "Mở hộp thoại chỉnh hạn vòng A, hạn vòng B và ô nhập lý do."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Để trống ô lý do (hoặc chỉ gõ khoảng trắng) rồi bấm lưu."
+      expected: "Hệ thống báo lỗi bắt buộc nhập lý do đổi hạn."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Nhập lý do hợp lệ nhưng chọn hạn vòng B sớm hơn hạn vòng A rồi bấm lưu; sau đó sửa hạn B >= hạn A và lưu lại."
+      expected: "Chặn khi hạn B < hạn A; lưu thành công khi hạn B >= hạn A và hiển thị lịch sử đổi hạn trong chi tiết lô."
       actual: ""
       result: "Not executed"
 
 - id: ADM_027
-  module: Batch Assignment
+  module: "Batch Assignment"
   srs_ref: "F-28, BR-29"
   ac_ref: "AC-F28-05"
   case_type: "boundary"
-  description: "Hủy câu tồn đọng (cancel-pending) ghi 1 sự kiện audit, bảo toàn câu đã duyệt và chuyển DONE khi hết câu mở"
+  description: "Hủy câu tồn đọng (cancel-pending) ghi 1 sự kiện audit, bảo toàn câu đã duyệt và chuyển Hoàn tất khi hết câu mở"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
@@ -748,22 +989,32 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Lô không rỗng có các câu tồn đọng DRAFT/FIRST_APPROVED."
+    - "Lô không rỗng có các câu tồn đọng Chờ duyệt vòng 1/FIRST_APPROVED."
   test_data:
     - "POST /cancel-pending kèm reason hợp lệ."
   steps:
     - step: 1
-      detail: "Admin hủy các câu tồn đọng của lô."
-      expected: "Ghi 1 sự kiện CANCEL_PENDING cấp lô, bảo toàn câu đã duyệt, và chuyển lô sang DONE nếu tất cả câu đã kết thúc."
+      detail: "Admin mở 1 lô đang duyệt (có cả câu đã duyệt và một số câu tồn đọng chưa làm) và bấm nút 'Hủy câu tồn đọng'."
+      expected: "Hiển thị hộp thoại xác nhận hủy các câu tồn đọng."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Xác nhận thực hiện hủy câu tồn đọng."
+      expected: "Các câu tồn đọng bị hủy; toàn bộ câu đã duyệt/xác nhận trước đó vẫn được giữ nguyên."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra trạng thái mới và nhật ký hoạt động của lô."
+      expected: "Lịch sử lô ghi nhận 1 sự kiện hủy tồn đọng; nếu mọi câu trong lô đã kết thúc thì lô chuyển sang 'Hoàn thành'."
       actual: ""
       result: "Not executed"
 
 - id: ADM_028
-  module: Batch Finalization
+  module: "Batch Finalization"
   srs_ref: "F-28, Q4"
   ac_ref: "AC-F28-06"
   case_type: "boundary"
-  description: "Import cuối: chỉ nhập câu đủ điều kiện sang FINAL_APPROVED, giữ PARTIALLY_IMPORTED khi còn cờ mềm và chặn khi C3 stale"
+  description: "Import cuối: chỉ nhập câu đủ điều kiện sang Đã vào ngân hàng, giữ Đã nhập một phần khi còn cờ mềm và chặn khi C3 stale"
   created_by: "Phương"
   reviewed_by: "Đăng"
   version: "1.0"
@@ -776,12 +1027,148 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Lô đã kiểm C3, có câu PASS và câu còn cờ mềm chưa quyết định."
+    - "Lô đã kiểm C3, có câu Đạt và câu còn cờ mềm chưa quyết định."
   test_data:
     - "POST /import trên lô có cờ mềm mở."
   steps:
     - step: 1
-      detail: "Admin thực hiện import lô khi còn cờ mềm chưa xử lý."
-      expected: "Câu sạch chuyển FINAL_APPROVED, lô chuyển PARTIALLY_IMPORTED cho đến khi xử lý hết cờ mềm; chặn nếu ngân hàng phát sinh câu trùng."
+      detail: "Admin mở 1 lô đã chạy kiểm tra cuối C3 (gồm cả câu sạch và câu còn cờ mềm chưa quyết định) và bấm 'Nhập vào ngân hàng'."
+      expected: "Các câu sạch được nhập vào ngân hàng ('Đã vào ngân hàng'), lô chuyển sang 'Nhập một phần' để chờ xử lý nốt câu có cờ mềm."
       actual: ""
       result: "Not executed"
+    - step: 2
+      detail: "Nếu trong lúc đó ngân hàng câu hỏi vừa có thêm câu trùng lặp khiến kết quả C3 bị cũ, Admin bấm 'Nhập vào ngân hàng' tiếp."
+      expected: "Hệ thống chặn nhập và yêu cầu chạy lại kiểm tra C3 trước khi nhập tiếp."
+      actual: ""
+      result: "Not executed"
+
+- id: ADM_029
+  module: "Item Bank"
+  srs_ref: "F-02, SRS Mục 9.2"
+  ac_ref: "AC-F02-01"
+  case_type: "positive"
+  description: "Admin mở màn hình Ngân hàng câu hỏi (/admin/item-bank) tải và lọc danh sách câu hỏi Đã vào ngân hàng theo hợp đồng { data, total }"
+  created_by: "Phương"
+  reviewed_by: "Đăng"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Phương"
+    date_tested: "2026-11-29"
+    status: "Fail"
+  prerequisites:
+    - "Đăng nhập tài khoản ADMIN trên staging (https://staging.adaptiveplacementtest.id.vn)."
+    - "Ngân hàng câu hỏi có sẵn câu hỏi Đã vào ngân hàng (591 câu)."
+  test_data:
+    - "Màn hình /admin/item-bank, bộ lọc mặc định Trạng thái = Đã vào ngân hàng."
+  steps:
+    - step: 1
+      detail: "Mở trang đăng nhập https://staging.adaptiveplacementtest.id.vn/login và đăng nhập bằng tài khoản ADMIN (admin@example.test)."
+      expected: "Đăng nhập thành công và điều hướng vào trang Tổng quan hệ thống (/admin/dashboard)."
+      actual: "Đăng nhập thành công, hiển thị Dashboard với 591 câu hỏi đã vào ngân hàng."
+      result: "Pass"
+    - step: 2
+      detail: "Trên thanh điều hướng bên trái, bấm chọn mục 'Ngân hàng câu hỏi'."
+      expected: "Mở màn hình Ngân hàng câu hỏi với bộ lọc mặc định ở trạng thái 'Đã vào ngân hàng' và bắt đầu tải danh sách câu hỏi."
+      actual: "Mở đúng trang /admin/item-bank, bộ lọc mặc định hiển thị 'Đã vào ngân hàng'."
+      result: "Pass"
+    - step: 3
+      detail: "Quan sát khu vực bảng danh sách câu hỏi sau khi tải dữ liệu."
+      expected: "Hiển thị bảng danh sách các câu hỏi Đã vào ngân hàng kèm nội dung, kỹ năng, mức CEFR, độ khó b và nút xem chi tiết."
+      actual: "Không hiển thị bảng câu hỏi; màn hình báo lỗi 'Dữ liệu ngân hàng câu hỏi không đúng định dạng.' (do admin-item-bank.tsx:97 kiểm tra !Array.isArray(q.data)). [Ref: BUG-04]"
+      result: "Fail"
+    - step: 4
+      detail: "Thử nhập từ khóa tìm kiếm và đổi bộ lọc Kỹ năng / CEFR / Trạng thái."
+      expected: "Danh sách câu hỏi được lọc tương ứng theo điều kiện đã chọn."
+      actual: "Không thể kiểm thử lọc danh sách do bước 3 bị chặn hiển thị bảng."
+      result: "Suspended"
+
+- id: ADM_030
+  module: "Question Import"
+  srs_ref: "F-29, SRS Mục 9b"
+  ac_ref: "AC-F29-01"
+  case_type: "positive"
+  description: "Admin tải file Excel mẫu (.xlsx) tại màn hình Nhập Excel lô câu hỏi (/admin/item-batches/import) để chuẩn bị dữ liệu import đúng cấu trúc cột"
+  created_by: "Phương"
+  reviewed_by: "Đăng"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Phương"
+    date_tested: "2026-11-29"
+    status: "Fail"
+  prerequisites:
+    - "Đăng nhập tài khoản ADMIN trên staging (https://staging.adaptiveplacementtest.id.vn)."
+  test_data:
+    - "Màn hình /admin/item-batches/import."
+  steps:
+    - step: 1
+      detail: "Đăng nhập tài khoản ADMIN trên staging và bấm chọn mục 'Lô câu hỏi' (/admin/item-batches) trên Sidebar."
+      expected: "Hiển thị danh sách lô câu hỏi và các nút thao tác (Thống kê AI loại, Nhập Excel, Tạo lô AI)."
+      actual: "Hiển thị đúng màn hình Lô câu hỏi và nút 'Nhập Excel'."
+      result: "Pass"
+    - step: 2
+      detail: "Bấm nút 'Nhập Excel' để mở màn hình Import ngân hàng câu hỏi (/admin/item-batches/import)."
+      expected: "Chuyển sang màn hình Nhập Excel lô câu hỏi với khu vực tải tệp .xlsx và nút 'Tải file mẫu (.xlsx)'."
+      actual: "Chuyển đúng sang trang /admin/item-batches/import nhưng chỉ có ô chọn tệp, KHÔNG có nút tải file mẫu (.xlsx) và Backend (item-generation) chưa có endpoint xuất file mẫu. [Ref: BUG-06]"
+      result: "Fail"
+    - step: 3
+      detail: "Bấm nút 'Tải file mẫu (.xlsx)' và mở file tải về bằng Excel."
+      expected: "Tải xuống file .xlsx hợp lệ có đầy đủ các cột tiêu đề chuẩn kèm 1–2 dòng ví dụ minh họa."
+      actual: "Không thể thực hiện do bước 2 thiếu nút tải mẫu và chức năng xuất mẫu."
+      result: "Suspended"
+    - step: 4
+      detail: "Tải ngược lại file mẫu vừa tải lên khung chọn tệp để kiểm tra."
+      expected: "Lưới tạm đọc thành công các dòng mẫu mà không báo lỗi sai tiêu đề cột."
+      actual: "Không thể thực hiện do bước 2–3 chưa có file mẫu."
+      result: "Suspended"
+
+- id: ADM_031
+  module: "AI Item Generation"
+  srs_ref: "F-10, F-26, SRS Mục 9b"
+  ac_ref: "AC-F26-01"
+  case_type: "positive"
+  description: "Admin tạo lô câu hỏi bằng AI (/admin/item-batches/generate) trên môi trường staging đã cấu hình khóa Gemini"
+  created_by: "Phương"
+  reviewed_by: "Đăng"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Phương"
+    date_tested: "2026-11-29"
+    status: "Fail"
+  prerequisites:
+    - "Đăng nhập tài khoản ADMIN trên staging (https://staging.adaptiveplacementtest.id.vn)."
+    - "Môi trường triển khai đã cấu hình GEMINI_API_KEY và GEMINI_MODEL."
+  test_data:
+    - "Tên lô: TEST, Kỹ năng: GRAMMAR (Ngữ pháp), CEFR: A2, Chủ đề: trống, Số câu: 5."
+  steps:
+    - step: 1
+      detail: "Đăng nhập tài khoản ADMIN, mở mục 'Lô câu hỏi' (/admin/item-batches) và bấm nút 'Tạo lô AI'."
+      expected: "Mở biểu mẫu 'Tạo lô câu hỏi bằng AI' (/admin/item-batches/generate) với các trường Tên lô, Kỹ năng, CEFR, Chủ đề, Số câu."
+      actual: "Hiển thị đúng biểu mẫu Tạo lô câu hỏi bằng AI."
+      result: "Pass"
+    - step: 2
+      detail: "Nhập Tên lô = 'TEST', chọn Kỹ năng = 'Ngữ pháp', chọn CEFR = 'A2', để trống ô Chủ đề, nhập Số câu = 5."
+      expected: "Biểu mẫu nhận đủ dữ liệu hợp lệ, không báo lỗi nhập liệu."
+      actual: "Nhập dữ liệu thành công, nút 'Tạo lô' sẵn sàng bấm."
+      result: "Pass"
+    - step: 3
+      detail: "Bấm nút 'Tạo lô' để bắt đầu sinh lô câu hỏi bằng AI."
+      expected: "Hệ thống thông báo tạo lô thành công, chuyển sang trạng thái 'Đang sinh câu hỏi' và điều hướng sang trang chi tiết lô."
+      actual: "Giao diện hiển thị thông báo lỗi đỏ 'Chưa cấu hình dịch vụ AI cho tạo câu hỏi' (Backend trả 503 do create-ai-batch.use-case.ts:48-59 đòi biến LITELLM_BASE_URL và LITELLM_MODEL chưa được truyền trong docker-compose.yml / .env). [Ref: BUG-09]"
+      result: "Fail"
+    - step: 4
+      detail: "Theo dõi tiến trình sinh câu hỏi và kiểm tra tự động C1–C3 trên trang chi tiết lô."
+      expected: "Lô sinh đủ 5 câu hỏi có chủ đề, giải thích và chuyển sang trạng thái 'Chờ giao việc'."
+      actual: "Không thể thực hiện do bước 3 bị báo lỗi chưa cấu hình dịch vụ AI."
+      result: "Suspended"

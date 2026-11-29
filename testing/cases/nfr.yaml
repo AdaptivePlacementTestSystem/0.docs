@@ -1,8 +1,5 @@
-# Nhóm Test Case Phi chức năng, Health Check & Pilot Smoke Test (SRS Mục 15.1–15.3)
-# Phụ trách: Phương & Đăng (làm chung, review chéo)
-
 - id: NFR_001
-  module: NFR Performance
+  module: "NFR Performance"
   srs_ref: "SRS Mục 15.1"
   ac_ref: "AC-F03-04"
   case_type: "boundary"
@@ -24,13 +21,23 @@
     - "Chạy script benchmark tối thiểu 100 lượt POST /sessions/:id/responses + lấy câu tiếp theo."
   steps:
     - step: 1
-      detail: "Chạy script đo p95 cho submit+next-item, computeEAP, Profile API và Item Bank query."
+      detail: "Khởi động Backend (production build), PostgreSQL và Redis với Item Bank >= 500 câu Đã vào ngân hàng."
+      expected: "Môi trường ổn định, /api/v1/health trả HTTP 200."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Chạy script benchmark gửi tối thiểu 100 lượt POST /api/v1/sessions/:id/responses kết hợp lấy câu tiếp theo và ghi lại thời gian phản hồi."
+      expected: "Toàn bộ 100 lượt thành công (HTTP 200/201), không lỗi timeout hoặc 5xx."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Tính các chỉ số p95 cho submit+next-item, computeEAP, Profile API và truy vấn Item Bank."
       expected: "submit+next-item p95 < 300ms, computeEAP < 50ms, Profile API p95 < 500ms, Item Bank query < 20ms."
       actual: ""
       result: "Not executed"
 
 - id: NFR_002
-  module: NFR Security
+  module: "NFR Security"
   srs_ref: "F-09, F-20, SRS Mục 15.3"
   ac_ref: "AC-F09-03"
   case_type: "negative"
@@ -52,13 +59,23 @@
     - "GET /api/v1/exam-rounds/:id/participants/export?format=csv (kèm kiểm tra ô bắt đầu bằng =, +, -, @)."
   steps:
     - step: 1
-      detail: "Xuất file CSV/XLSX danh sách dự thi có bộ lọc."
-      expected: "Trả đúng dữ liệu đã lọc và escape an toàn các ký tự công thức (=, +, -, @)."
+      detail: "Đăng nhập tài khoản Admin, mở chi tiết 1 kỳ thi có danh sách thí sinh (gồm cả dữ liệu chứa ký tự đặc biệt =, +, -, @) và chọn bộ lọc trạng thái."
+      expected: "Bảng thí sinh hiển thị đúng danh sách đã lọc."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Bấm nút 'Xuất CSV' và nút 'Xuất Excel' trên mục 'Theo dõi thí sinh'."
+      expected: "Trình duyệt tải về thành công 2 file báo cáo CSV và XLSX."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Mở 2 file vừa tải lên bằng Excel / trình soạn thảo văn bản để kiểm tra."
+      expected: "Dữ liệu khớp 100% danh sách đã lọc và các ô bắt đầu bằng =, +, -, @ đều được vô hiệu hóa an toàn, không tự chạy công thức Excel."
       actual: ""
       result: "Not executed"
 
 - id: NFR_003
-  module: Operations & Health
+  module: "Operations & Health"
   srs_ref: "TC2.6, SRS Mục XI"
   ac_ref: "AC-F29-01"
   case_type: "positive"
@@ -80,13 +97,23 @@
     - "GET /api/v1/health và GET /api/v1/health/ready."
   steps:
     - step: 1
-      detail: "Gọi endpoint kiểm tra sức khỏe hệ thống."
-      expected: "Trả HTTP 200 kèm trạng thái ready cho cả DB và Redis; trả 503 degraded khi dịch vụ phụ thuộc lỗi."
+      detail: "Gọi GET /api/v1/health để kiểm tra liveness của tiến trình NestJS."
+      expected: "Trả HTTP 200 với status = 'ok' kèm uptime và timestamp."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Gọi GET /api/v1/health/ready khi PostgreSQL và Redis đều phản hồi bình thường."
+      expected: "Trả HTTP 200 xác nhận cả PostgreSQL và Redis ở trạng thái ready/healthy."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Giả lập lỗi kết nối PostgreSQL hoặc Redis rồi gọi lại GET /api/v1/health/ready."
+      expected: "Trả HTTP 503 Service Unavailable báo trạng thái degraded cho thành phần lỗi."
       actual: ""
       result: "Not executed"
 
 - id: NFR_004
-  module: Pilot Smoke Test
+  module: "Pilot Smoke Test"
   srs_ref: "F-10, F-24, SRS Mục 9b.8 (Q-9)"
   ac_ref: "AC-F24-04"
   case_type: "positive"
@@ -108,7 +135,17 @@
     - "Tạo 1 lô pilot nhỏ (count = 3) và gửi 1 email mật khẩu tạm/OTP thật tới hộp thư kiểm thử."
   steps:
     - step: 1
-      detail: "Chạy sinh lô pilot 3 câu qua Gemini + kiểm C1/embedding và gửi 1 email thật qua Brevo."
-      expected: "Lô chuyển READY_TO_ASSIGN có đủ topicTag và lời giải; email đến đúng hộp thư không bị lỗi 5xx; lưu log không lộ key."
+      detail: "Đăng nhập tài khoản Admin trên môi trường staging (đã cấu hình Gemini API & SMTP thật)."
+      expected: "Mở màn hình 'Tạo lô AI' (/admin/item-batches/generate)."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Tạo 1 lô pilot nhỏ gồm 3 câu hỏi và chờ hệ thống sinh câu + kiểm tra tự động."
+      expected: "Sinh đủ 3 câu có chủ đề và lời giải thích, lô chuyển 'Chờ giao việc'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Vào 'Tài khoản' tạo 1 tài khoản kiểm thử (hoặc dùng Quên mật khẩu) để kích hoạt gửi email thật."
+      expected: "Hộp thư kiểm thử nhận được email đầy đủ nội dung mật khẩu tạm/OTP mà không gặp lỗi."
       actual: ""
       result: "Not executed"

@@ -11,6 +11,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -27,6 +28,17 @@ VALID_TEST_LEVELS = {"unit", "integration", "api", "e2e", "non-functional"}
 VALID_AUTOMATION = {"auto", "manual"}
 VALID_STATUSES = {"Not executed", "Pass", "Fail", "Suspended", "Crashed"}
 VALID_PREFIXES = ("0.docs/", "backend/", "frontend/")
+
+# Guard: ngăn mã trạng thái DB lọt vào mô tả / các bước kiểm thử (phải dùng nhãn tiếng Việt hiển thị trên UI)
+RAW_DB_STATUS_RE = re.compile(
+    r"(?<![A-Za-z0-9_=/\-])("
+    r"NOT_STARTED|IN_PROGRESS|COMPLETED|ABANDONED|"
+    r"DRAFT|SCHEDULED|OPEN|CLOSED|"
+    r"GENERATING|IMPORTING|CHECKING|READY_TO_ASSIGN|IN_REVIEW|"
+    r"READY_TO_FINALIZE|FINAL_CHECKED|PARTIALLY_IMPORTED|DONE|FAILED|PARTIAL|"
+    r"FIRST_APPROVED|SECOND_APPROVED|FINAL_APPROVED|REJECTED|AI_REJECTED"
+    r")(?![A-Za-z0-9_])"
+)
 
 REQUIRED_FIELDS = (
     "id",
@@ -189,6 +201,26 @@ def validate_cases(
                 if step.get("result") not in VALID_STATUSES:
                     errors.append(
                         f"{prefix} step #{idx} invalid result '{step.get('result')}'."
+                    )
+                for sf in ("detail", "expected"):
+                    m = RAW_DB_STATUS_RE.search(str(step.get(sf, "")))
+                    if m:
+                        errors.append(
+                            f"{prefix} step #{idx} '{sf}' contains raw DB status '{m.group(1)}' — use Vietnamese UI label instead."
+                        )
+
+        for fld in ("description",):
+            m = RAW_DB_STATUS_RE.search(str(tc.get(fld, "")))
+            if m:
+                errors.append(
+                    f"{prefix} '{fld}' contains raw DB status '{m.group(1)}' — use Vietnamese UI label instead."
+                )
+        for fld in ("prerequisites", "test_data"):
+            for item in tc.get(fld, []) or []:
+                m = RAW_DB_STATUS_RE.search(str(item))
+                if m:
+                    errors.append(
+                        f"{prefix} '{fld}' contains raw DB status '{m.group(1)}' — use Vietnamese UI label instead."
                     )
 
         spec_ref = str(tc.get("spec_ref", "")).strip()

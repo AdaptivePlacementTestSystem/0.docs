@@ -1,8 +1,5 @@
-# Nhóm Test Case Sinh viên & CAT Engine (F-03, F-04, F-05, F-06, F-08)
-# Phụ trách: Đăng viết — Phương review
-
 - id: STU_001
-  module: CAT Engine
+  module: "CAT Engine"
   srs_ref: "F-03, SRS Mục 4.3"
   ac_ref: "AC-F03-03"
   case_type: "positive"
@@ -24,13 +21,23 @@
     - "Chuỗi câu hỏi tăng độ khó với tất cả câu trả lời ĐÚNG."
   steps:
     - step: 1
-      detail: "Chạy computeEAP() với chuỗi phản hồi toàn đúng."
-      expected: "θ̂ tăng dương rõ rệt (> 0.5), nằm trong [-4, +4] và SE giảm dần."
+      detail: "Đăng nhập bằng tài khoản Sinh viên, mở kỳ thi đang mở và bấm 'Bắt đầu làm bài'."
+      expected: "Hiển thị câu hỏi đầu tiên trên màn hình làm bài thi CAT."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Chọn đáp án ĐÚNG liên tiếp cho các câu hỏi xuất hiện trên màn hình và bấm 'Câu tiếp theo' sau mỗi câu."
+      expected: "Độ khó các câu hỏi tiếp theo tăng dần lên tương ứng với chuỗi trả lời đúng."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Hoàn thành bài thi và xem màn hình Kết quả."
+      expected: "Năng lực ước lượng θ̂ tăng dương rõ rệt (> 0.5), nằm trong [-4, +4] và đạt mức CEFR cao tương ứng."
       actual: ""
       result: "Not executed"
 
 - id: STU_002
-  module: CAT Engine
+  module: "CAT Engine"
   srs_ref: "F-03, SRS Mục 4.3"
   ac_ref: "AC-F03-03"
   case_type: "negative"
@@ -52,13 +59,23 @@
     - "Chuỗi câu hỏi với tất cả câu trả lời SAI."
   steps:
     - step: 1
-      detail: "Chạy computeEAP() với chuỗi phản hồi toàn sai."
-      expected: "θ̂ giảm âm rõ rệt (< -0.5) và bị chặn gọn trong [-4, +4]."
+      detail: "Đăng nhập bằng tài khoản Sinh viên, mở kỳ thi đang mở và bấm 'Bắt đầu làm bài'."
+      expected: "Hiển thị câu hỏi đầu tiên trên màn hình thi."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Chọn đáp án SAI liên tiếp cho tất cả các câu hỏi xuất hiện và bấm nộp từng câu."
+      expected: "Độ khó các câu hỏi tiếp theo hạ dần xuống các câu dễ hơn."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Hoàn thành bài thi và xem màn hình Kết quả."
+      expected: "Năng lực ước lượng θ̂ giảm âm rõ rệt (< -0.5), nằm gọn trong [-4, +4] và xếp mức CEFR thấp tương ứng."
       actual: ""
       result: "Not executed"
 
 - id: STU_003
-  module: CAT Engine
+  module: "CAT Engine"
   srs_ref: "F-03, SRS Mục 4.3"
   ac_ref: "AC-F03-03"
   case_type: "boundary"
@@ -80,13 +97,23 @@
     - "Chuỗi câu hỏi quanh độ khó b = 0 trả lời xen kẽ đúng/sai."
   steps:
     - step: 1
-      detail: "Chạy computeEAP() với chuỗi phản hồi xen kẽ."
-      expected: "θ̂ hội tụ ổn định quanh 0 và SE giảm về dưới ngưỡng dừng."
+      detail: "Đăng nhập bằng tài khoản Sinh viên và bắt đầu một phiên thi CAT mới."
+      expected: "Màn hình làm bài hiển thị câu hỏi đầu tiên."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Trả lời xen kẽ 1 câu ĐÚNG, 1 câu SAI liên tiếp cho các câu hỏi có độ khó trung bình."
+      expected: "Độ khó các câu hỏi dao động ổn định quanh mức trung bình."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kết thúc bài thi và quan sát chỉ số năng lực trên màn hình Kết quả."
+      expected: "Chỉ số θ̂ hội tụ ổn định quanh mức 0 và sai số chuẩn SE giảm về dưới ngưỡng dừng."
       actual: ""
       result: "Not executed"
 
 - id: STU_004
-  module: CAT Engine
+  module: "CAT Engine"
   srs_ref: "F-03, SRS Mục 4.2"
   ac_ref: "AC-F03-01"
   case_type: "positive"
@@ -108,13 +135,23 @@
     - "lastSkillPicked = VOCABULARY và lastSkillPicked = GRAMMAR."
   steps:
     - step: 1
-      detail: "Gọi pickNextSkill() liên tiếp với kỹ năng trước đó."
-      expected: "Luân phiên chặt VOCABULARY → GRAMMAR → VOCABULARY."
+      detail: "Đăng nhập bằng tài khoản Sinh viên, bắt đầu phiên thi mới và quan sát nhãn kỹ năng của câu hỏi số 1."
+      expected: "Câu hỏi số 1 hiển thị kỹ năng Vocabulary hoặc Grammar."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Chọn đáp án và chuyển sang câu số 2, số 3, số 4."
+      expected: "Nhãn kỹ năng trên màn hình luân phiên chặt chẽ giữa Từ vựng (Vocabulary) và Ngữ pháp (Grammar) ở từng câu kế tiếp."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra lại danh sách câu ở màn hình Xem lại bài làm sau khi thi xong."
+      expected: "Toàn bộ bài thi tuân thủ đúng thứ tự xen kẽ 1 Vocabulary – 1 Grammar không bị lệch."
       actual: ""
       result: "Not executed"
 
 - id: STU_005
-  module: CAT Engine
+  module: "CAT Engine"
   srs_ref: "F-03, SRS Mục 4.5"
   ac_ref: "AC-F03-04"
   case_type: "boundary"
@@ -136,13 +173,23 @@
     - "Trạng thái phiên có SE = 0.34 (< 0.35)."
   steps:
     - step: 1
-      detail: "Gọi checkStoppingCriterion() khi SE < 0.35."
-      expected: "Trả shouldStop = true với lý do SE_CONVERGED."
+      detail: "Đăng nhập bằng tài khoản Sinh viên và bắt đầu làm bài thi CAT."
+      expected: "Phiên thi bắt đầu với thanh tiến độ số câu đã làm."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Trả lời lần lượt các câu hỏi cho tới khi hệ thống ước lượng đủ chính xác (SE < 0.35) trước khi chạm mốc 25 câu."
+      expected: "Ngay sau khi nộp câu đạt ngưỡng SE < 0.35, phiên thi tự động kết thúc mà không bắt làm tiếp đến câu 25."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Quan sát màn hình Kết quả vừa mở ra."
+      expected: "Hiển thị đầy đủ kết quả CEFR và chỉ số SE < 0.35."
       actual: ""
       result: "Not executed"
 
 - id: STU_006
-  module: CAT Engine
+  module: "CAT Engine"
   srs_ref: "F-03, SRS Mục 4.5"
   ac_ref: "AC-F03-05"
   case_type: "boundary"
@@ -164,13 +211,23 @@
     - "Ca A: itemCount = 8, θ = 1.8, ΔSE 3 câu = [0.008, 0.006, 0.005]; Ca B: itemCount = 8, θ = 1.8, ΔSE = [0.05, 0.03, 0.02]."
   steps:
     - step: 1
-      detail: "Kiểm tra checkStoppingCriterion() cho Ca A và Ca B."
-      expected: "Ca A trả shouldStop = true (OUTLIER_EARLY_STOP); Ca B trả shouldStop = false vì SE chưa hội tụ ΔSE < 0.01."
+      detail: "Sinh viên làm bài thi có năng lực vượt trội (hoặc rất yếu) từ câu 1 đến câu 7."
+      expected: "Dù điểm năng lực rất cao (> 1.5) hoặc rất thấp (< -2.5), hệ thống vẫn tiếp tục cho làm câu số 8 (chưa dừng sớm khi < 8 câu)."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Từ câu 8 trở đi, kiểm tra trường hợp sai số SE chưa ổn định (ΔSE >= 0.01)."
+      expected: "Bài thi tiếp tục hiển thị câu tiếp theo, chưa dừng sớm."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Tiếp tục làm khi SE đã ổn định (ΔSE < 0.01 trong 3 câu liên tiếp) ở mức θ > 1.5 hoặc θ < -2.5."
+      expected: "Bài thi tự động dừng sớm (Outlier Early Stop) và chuyển ngay sang màn hình Kết quả."
       actual: ""
       result: "Not executed"
 
 - id: STU_007
-  module: Test Session
+  module: "Test Session"
   srs_ref: "F-04"
   ac_ref: "AC-F04-02"
   case_type: "negative"
@@ -192,13 +249,18 @@
     - "JWT của sinh viên ngoài danh sách kỳ thi."
   steps:
     - step: 1
-      detail: "Gọi GET /api/v1/exam-rounds/:id/session/current với sinh viên không nằm trong roster."
-      expected: "Hệ thống ném ForbiddenException (HTTP 403)."
+      detail: "Đăng nhập bằng tài khoản Sinh viên KHÔNG nằm trong danh sách thí sinh của kỳ thi."
+      expected: "Chuyển vào trang chủ Sinh viên."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Quan sát danh sách kỳ thi trên trang chủ và thử mở trực tiếp đường dẫn vào kỳ thi đó."
+      expected: "Kỳ thi không hiển thị trong danh sách được phép thi; khi mở trực tiếp đường dẫn thì bị chặn và báo không có quyền tham gia."
       actual: ""
       result: "Not executed"
 
 - id: STU_008
-  module: Test Session
+  module: "Test Session"
   srs_ref: "F-04, SRS Mục 15.3"
   ac_ref: "AC-F04-02"
   case_type: "negative"
@@ -215,18 +277,28 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Sinh viên có phiên thi đang IN_PROGRESS."
+    - "Sinh viên có phiên thi đang Đang thi."
   test_data:
     - "Gọi GET /api/v1/sessions/:id/resume."
   steps:
     - step: 1
-      detail: "Kiểm tra payload JSON trả về của câu hỏi hiện tại."
-      expected: "Không chứa correctAnswer, explanation, irtB hay cefrTarget."
+      detail: "Đăng nhập bằng tài khoản Sinh viên, bắt đầu phiên thi và làm dở ở câu hỏi thứ 2."
+      expected: "Màn hình đang hiển thị câu hỏi số 2 với 4 lựa chọn A, B, C, D."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Bấm tải lại trang (F5) để hệ thống khôi phục phiên đang làm dở."
+      expected: "Màn hình khôi phục đúng câu hỏi số 2 và thời gian còn lại."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Mở Công cụ lập trình (DevTools → tab Network) kiểm tra nội dung dữ liệu câu hỏi trả về cho trình duyệt."
+      expected: "Dữ liệu hiển thị chỉ gồm đề bài và 4 phương án A–D; hoàn toàn không lộ đáp án đúng, lời giải thích hay độ khó câu hỏi."
       actual: ""
       result: "Not executed"
 
 - id: STU_009
-  module: Test Session
+  module: "Test Session"
   srs_ref: "F-04, SRS Mục 15.3"
   ac_ref: "AC-F04-03"
   case_type: "negative"
@@ -248,17 +320,27 @@
     - "JWT của Sinh viên A gọi POST /api/v1/sessions/:sessionBId/responses."
   steps:
     - step: 1
-      detail: "Sinh viên A gửi đáp án vào sessionId của Sinh viên B."
-      expected: "Hệ thống chặn và trả HTTP 403 Forbidden."
+      detail: "Sinh viên B đăng nhập, bắt đầu làm bài thi và sao chép đường dẫn phiên thi (/exams/... hoặc /results/...)."
+      expected: "Phiên thi của Sinh viên B đang tồn tại trong hệ thống."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Đăng xuất, đăng nhập bằng tài khoản Sinh viên A trên trình duyệt."
+      expected: "Sinh viên A vào trang chủ của mình."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Dán đường dẫn phiên thi / trang kết quả của Sinh viên B vào thanh địa chỉ để truy cập."
+      expected: "Hệ thống chặn truy cập (403) và không hiển thị đề thi hay kết quả của Sinh viên B."
       actual: ""
       result: "Not executed"
 
 - id: STU_010
-  module: Test Session
+  module: "Test Session"
   srs_ref: "F-04, SRS Mục 4.5"
   ac_ref: "AC-F04-04"
   case_type: "boundary"
-  description: "Quá hạn phiên thi khi đã làm >= 8 câu chuyển COMPLETED + TIMEOUT và tính kết quả"
+  description: "Quá hạn phiên thi khi đã làm >= 8 câu chuyển Hoàn thành + TIMEOUT và tính kết quả"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
@@ -271,22 +353,32 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Phiên IN_PROGRESS đã vượt expiresAt và có >= 8 phản hồi."
+    - "Phiên Đang thi đã vượt expiresAt và có >= 8 phản hồi."
   test_data:
     - "itemCount = 8, expiresAt < now."
   steps:
     - step: 1
-      detail: "Kích hoạt kiểm tra quá hạn phiên thi (Lazy Cleanup / SessionCleanupService)."
-      expected: "Cập nhật status = COMPLETED, stopReason = TIMEOUT và tạo LanguageProfile."
+      detail: "Sinh viên đăng nhập, bắt đầu phiên thi và trả lời được từ 8 câu trở lên."
+      expected: "Phiên thi ghi nhận >= 8 câu đã nộp."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Để đồng hồ đếm ngược trên màn hình chạy về 00:00 (hết thời gian làm bài)."
+      expected: "Màn hình tự động kết thúc phiên thi do hết giờ."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Quan sát màn hình Kết quả và trang Lịch sử thi."
+      expected: "Phiên thi được tính điểm bình thường, hiển thị trình độ CEFR và mang trạng thái 'Hoàn thành (Hết giờ)'."
       actual: ""
       result: "Not executed"
 
 - id: STU_011
-  module: Test Session
+  module: "Test Session"
   srs_ref: "F-04, SRS Mục 4.5"
   ac_ref: "AC-F04-04"
   case_type: "boundary"
-  description: "Quá hạn phiên thi khi mới làm < 8 câu chuyển ABANDONED + TIMEOUT và xóa cache"
+  description: "Quá hạn phiên thi khi mới làm < 8 câu chuyển Bỏ thi + TIMEOUT và xóa cache"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
@@ -299,18 +391,28 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Phiên IN_PROGRESS đã vượt expiresAt và mới có < 8 phản hồi."
+    - "Phiên Đang thi đã vượt expiresAt và mới có < 8 phản hồi."
   test_data:
     - "itemCount = 5, expiresAt < now."
   steps:
     - step: 1
-      detail: "Kích hoạt kiểm tra quá hạn phiên thi."
-      expected: "Cập nhật status = ABANDONED, stopReason = TIMEOUT và dọn cache Redis."
+      detail: "Sinh viên đăng nhập, bắt đầu phiên thi và chỉ mới trả lời 5 câu (< 8 câu tối thiểu)."
+      expected: "Phiên thi ghi nhận 5 câu đã làm."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Để đồng hồ đếm ngược chạy hết giờ (hoặc rời trang cho đến khi quá hạn phiên)."
+      expected: "Phiên thi tự động đóng do quá thời gian quy định."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Quay lại kiểm tra trang Lịch sử thi của sinh viên."
+      expected: "Phiên thi mang trạng thái 'Bỏ dở (Hết giờ)' và không tính trình độ CEFR do chưa đủ 8 câu tối thiểu."
       actual: ""
       result: "Not executed"
 
 - id: STU_012
-  module: Test Session
+  module: "Test Session"
   srs_ref: "F-04, SRS Mục VIII"
   ac_ref: "AC-F04-05"
   case_type: "boundary"
@@ -327,18 +429,28 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Sinh viên đang làm dở 3 câu trong phiên IN_PROGRESS."
+    - "Sinh viên đang làm dở 3 câu trong phiên Đang thi."
   test_data:
     - "Xóa khóa session trong Redis (FLUSHDB / DEL key) rồi gọi GET /resume hoặc POST /responses."
   steps:
     - step: 1
-      detail: "Xóa state phiên trong Redis và gửi tiếp câu trả lời kế tiếp."
-      expected: "Hệ thống tự tái dựng state (θ, SE, lastSkillPicked, danh sách câu đã làm) từ DB và trả câu hỏi tiếp theo không lỗi."
+      detail: "Sinh viên đăng nhập, bắt đầu phiên thi CAT và trả lời xong 3 câu hỏi đầu tiên."
+      expected: "Màn hình đang ở câu hỏi số 4."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Trong lúc hệ thống mất kết nối bộ nhớ tạm (khởi động lại/xóa cache Redis), sinh viên tải lại trang (F5)."
+      expected: "Hệ thống tự động khôi phục lại đúng tiến độ bài thi từ cơ sở dữ liệu mà không báo lỗi mất bài."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Sinh viên tiếp tục chọn đáp án cho câu hỏi số 4 và các câu tiếp theo đến hết bài."
+      expected: "Bài thi chạy liên tục, không lặp lại 3 câu đã làm và tính kết quả bình thường."
       actual: ""
       result: "Not executed"
 
 - id: STU_013
-  module: Language Profile
+  module: "Language Profile"
   srs_ref: "F-06, Q-D"
   ac_ref: "AC-F06-01"
   case_type: "positive"
@@ -360,13 +472,23 @@
     - "Danh sách phản hồi kèm đúng/sai và topicTag."
   steps:
     - step: 1
-      detail: "Gọi ComputeResultUseCase cho phiên đã đạt điều kiện dừng."
-      expected: "Sinh LanguageProfile với skillProfiles (số đúng/tổng theo kỹ năng) và errorPatterns chính xác."
+      detail: "Sinh viên hoàn thành trọn vẹn một phiên thi CAT gồm cả câu Từ vựng (Vocabulary) và Ngữ pháp (Grammar), trong đó có cả câu đúng và câu sai."
+      expected: "Bài thi kết thúc và chuyển sang màn hình Kết quả."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Quan sát mục phân tích theo kỹ năng trên màn hình Kết quả."
+      expected: "Hiển thị chính xác tỷ lệ và số câu đúng/tổng cho từng kỹ năng Vocabulary và Grammar."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Quan sát mục các chủ điểm cần cải thiện (lỗi sai phổ biến)."
+      expected: "Liệt kê đúng các chủ đề của những câu sinh viên đã trả lời sai trong bài thi."
       actual: ""
       result: "Not executed"
 
 - id: STU_014
-  module: Student Dashboard
+  module: "Student Dashboard"
   srs_ref: "F-08"
   ac_ref: "AC-F08-01"
   case_type: "positive"
@@ -388,13 +510,23 @@
     - "SessionResult mẫu mức B1 kèm θ, SE, ci95 và weakTopics."
   steps:
     - step: 1
-      detail: "Render màn ResultCard với dữ liệu kết quả phiên thi."
-      expected: "Hiển thị rõ huy hiệu CEFR, θ, SE, CI 95%, số câu đúng/tổng từng kỹ năng và gợi ý học."
+      detail: "Đăng nhập bằng tài khoản Sinh viên đã hoàn thành ít nhất 1 phiên thi CAT."
+      expected: "Vào trang chủ Sinh viên hoặc trang Lịch sử thi."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Bấm xem chi tiết kết quả của phiên thi vừa hoàn thành."
+      expected: "Mở màn hình Kết quả đánh giá năng lực."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra đầy đủ các thông tin hiển thị trên thẻ kết quả."
+      expected: "Hiển thị rõ huy hiệu trình độ CEFR, chỉ số năng lực θ, sai số chuẩn SE, khoảng tin cậy 95%, điểm từng kỹ năng và gợi ý cải thiện."
       actual: ""
       result: "Not executed"
 
 - id: STU_015
-  module: AI Explainer
+  module: "AI Explainer"
   srs_ref: "F-05"
   ac_ref: "AC-F05-01"
   case_type: "positive"
@@ -411,18 +543,28 @@
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Phiên thi đã COMPLETED và cho phép xem lại."
+    - "Phiên thi đã Hoàn thành và cho phép xem lại."
   test_data:
     - "Danh sách ReviewEntry kèm selectedAnswer, correctAnswer, explanation."
   steps:
     - step: 1
-      detail: "Mở màn ReviewView của phiên thi đã hoàn thành."
-      expected: "Hiển thị đầy đủ câu hỏi, đánh dấu 'Bạn đã chọn', 'Đáp án đúng' và phần giải thích AI."
+      detail: "Từ màn hình Kết quả bài thi đã hoàn thành, bấm nút 'Xem lại bài làm'."
+      expected: "Mở màn hình Xem lại bài làm liệt kê toàn bộ câu hỏi đã thi."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Kiểm tra cách đánh dấu đáp án ở một câu làm đúng và một câu làm sai."
+      expected: "Hiển thị rõ nhãn 'Bạn đã chọn' và 'Đáp án đúng' dễ phân biệt màu sắc."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Đọc phần lời giải thích bên dưới từng câu hỏi."
+      expected: "Hiển thị đầy đủ lời giải thích chi tiết giúp sinh viên hiểu vì sao đáp án đó đúng."
       actual: ""
       result: "Not executed"
 
 - id: STU_016
-  module: Language Profile
+  module: "Language Profile"
   srs_ref: "F-06"
   ac_ref: "AC-F06-02"
   case_type: "positive"
@@ -441,10 +583,20 @@
   prerequisites:
     - "Sinh viên đã tham gia nhiều phiên thi với các trạng thái khác nhau."
   test_data:
-    - "Danh sách lịch sử gồm phiên COMPLETED, TIMEOUT và ABANDONED."
+    - "Danh sách lịch sử gồm phiên Hoàn thành, TIMEOUT và Bỏ thi."
   steps:
     - step: 1
-      detail: "Mở trang Lịch sử thi của sinh viên."
-      expected: "Hiển thị bảng đầy đủ trạng thái Hoàn thành, Hết giờ, Bỏ dở sắp xếp mới nhất trước."
+      detail: "Đăng nhập bằng tài khoản Sinh viên đã có nhiều phiên thi ở các trạng thái khác nhau (Hoàn thành, Hết giờ, Bỏ dở)."
+      expected: "Vào trang chủ Sinh viên."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Bấm chọn mục 'Lịch sử thi' trên thanh điều hướng."
+      expected: "Mở trang bảng Lịch sử bài thi."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra danh sách các dòng hiển thị và thứ tự sắp xếp."
+      expected: "Hiển thị đầy đủ các phiên với nhãn trạng thái 'Hoàn thành', 'Hết giờ', 'Bỏ dở' rõ ràng và sắp xếp phiên mới nhất lên trên cùng."
       actual: ""
       result: "Not executed"
