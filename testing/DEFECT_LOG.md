@@ -1,7 +1,7 @@
 # Danh sách Defect & Báo cáo lỗi chi tiết (Rubric TC2.5 — Bảng 6.2)
 
 - **Nguồn Bug Tracker:** GitHub Issues `AdaptivePlacementTestSystem/0.docs` (label `type:defect`)
-- **Thời điểm tổng hợp:** 2026-11-29 22:52
+- **Thời điểm tổng hợp:** 2026-11-29 23:45
 
 ## 1. Tổng hợp trạng thái Defect
 
@@ -13,9 +13,9 @@
 
 | Defect ID | Issue | TestCase ID | Module | Summary | Severity | Priority | Reporter | Assigned To | Status | Fix PR / Commit | Regression Test Ref | Verified By & Date |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DEF-001 | [#1](https://github.com/AdaptivePlacementTestSystem/0.docs/issues) | ADM_029 | FE | Không tải được danh sách câu hỏi tại /admin/item-bank dù dữ liệu ngân hàng có sẵn 591 câu Đã vào ngân hàng. | Critical | High | Phuong | Phuong | Fixed | `frontend` nhánh `fix/staging-uat-ui` (`src/features/admin-item-batches/admin-item-bank.tsx`) | `frontend/tests/unit/admin-item-bank.test.tsx :: hiển thị dữ liệu và lọc tìm kiếm` (mock `{ data: [...], total: 1 }`) | Phương — 2026-11-29 (unit test pass 321/321, chờ re-test trên staging sau merge) |
-| DEF-002 | [#2](https://github.com/AdaptivePlacementTestSystem/0.docs/issues) | ADM_030 | BE | Màn hình Nhập Excel lô câu hỏi thiếu nút tải file mẫu rõ ràng và file mẫu xuất ra chỉ có dòng tiêu đề, không có dòng ví dụ hướng dẫn giá trị hợp lệ. | Major | High | Phuong | Phuong | Fixed | `backend` nhánh `fix/staging-uat-bugs` (`parse-question-spreadsheet.use-case.ts`) + `frontend` nhánh `fix/staging-uat-ui` (`import-batch.tsx`) | `backend/src/modules/item-generation/application/question-import.spec.ts :: tạo mẫu Excel đúng tiêu đề và chứa 2 dòng ví dụ hợp lệ` | Phương — 2026-11-29 (unit test BE 476/476 & FE 321/321 pass, chờ re-test trên staging) |
-| DEF-003 | [#3](https://github.com/AdaptivePlacementTestSystem/0.docs/issues) | ADM_031 | BE | Không tạo được lô câu hỏi bằng AI dù môi trường đã cấu hình `GEMINI_API_KEY` và `GEMINI_MODEL`. | Critical | High | Phuong | Phuong | Fixed | `backend` nhánh `fix/staging-uat-bugs` (`openai-compatible-url.ts`, `create-ai-batch.use-case.ts`, `process-ai-batch.use-case.ts`, `deploy/docker-compose.yml`) | `backend/src/modules/item-generation/application/create-ai-batch.use-case.spec.ts :: falls back to Gemini OpenAI-compatible gateway when only GEMINI_API_KEY is configured (BUG-09)` | Phương — 2026-11-29 (unit test BE 476/476 pass, chờ re-test trên staging) |
+| DEF-001 | [#1](https://github.com/AdaptivePlacementTestSystem/0.docs/issues) | ADM_025 | FE | Không tải được danh sách câu hỏi tại /admin/item-bank dù dữ liệu ngân hàng có sẵn 591 câu Đã vào ngân hàng. | Critical | High | Phuong | Phuong | Fixed | `frontend` nhánh `fix/staging-uat-ui` (`src/features/admin-item-batches/admin-item-bank.tsx`) | `frontend/tests/unit/admin-item-bank.test.tsx :: hiển thị dữ liệu và lọc tìm kiếm` (mock `{ data: [...], total: 1 }`) | Phương — 2026-11-29 (unit test pass 321/321, chờ re-test trên staging sau merge) |
+| DEF-002 | [#2](https://github.com/AdaptivePlacementTestSystem/0.docs/issues) | ADM_026 | BE | Màn hình Nhập Excel lô câu hỏi thiếu nút tải file mẫu rõ ràng và file mẫu xuất ra chỉ có dòng tiêu đề, không có dòng ví dụ hướng dẫn giá trị hợp lệ. | Major | High | Phuong | Phuong | Fixed | `backend` nhánh `fix/staging-uat-bugs` (`parse-question-spreadsheet.use-case.ts`) + `frontend` nhánh `fix/staging-uat-ui` (`import-batch.tsx`) | `backend/src/modules/item-generation/application/question-import.spec.ts :: tạo mẫu Excel đúng tiêu đề và chứa 2 dòng ví dụ hợp lệ` | Phương — 2026-11-29 (unit test BE 476/476 & FE 321/321 pass, chờ re-test trên staging) |
+| DEF-003 | [#3](https://github.com/AdaptivePlacementTestSystem/0.docs/issues) | ADM_027 | BE | Không tạo được lô câu hỏi bằng AI dù môi trường đã cấu hình `GEMINI_API_KEY` và `GEMINI_MODEL`. | Critical | High | Phuong | Phuong | Fixed | `backend` nhánh `fix/staging-uat-bugs` (`openai-compatible-url.ts`, `create-ai-batch.use-case.ts`, `process-ai-batch.use-case.ts`, `deploy/docker-compose.yml`) | `backend/src/modules/item-generation/application/create-ai-batch.use-case.spec.ts :: falls back to Gemini OpenAI-compatible gateway when only GEMINI_API_KEY is configured (BUG-09)` | Phương — 2026-11-29 (unit test BE 476/476 pass, chờ re-test trên staging) |
 
 ## 3. Phiếu báo cáo lỗi chi tiết (14 trường chuẩn Bảng 6.2)
 
@@ -23,7 +23,7 @@
 
 | Trường (Bảng 6.2) | Nội dung |
 |---|---|
-| **TestCase ID** | ADM_029 |
+| **TestCase ID** | ADM_025 |
 | **Name** | [BUG-04] Màn hình Ngân hàng câu hỏi (/admin/item-bank) luôn báo 'Dữ liệu ngân hàng câu hỏi không đúng định dạng' |
 | **Reporter** | Phuong |
 | **Submit Date** | 2026-11-29 |
@@ -60,7 +60,7 @@
 
 | Trường (Bảng 6.2) | Nội dung |
 |---|---|
-| **TestCase ID** | ADM_030 |
+| **TestCase ID** | ADM_026 |
 | **Name** | [BUG-06] Màn hình Nhập Excel lô câu hỏi (/admin/item-batches/import) thiếu nút tải file mẫu nổi bật và file mẫu chưa có dòng ví dụ |
 | **Reporter** | Phuong |
 | **Submit Date** | 2026-11-29 |
@@ -97,7 +97,7 @@
 
 | Trường (Bảng 6.2) | Nội dung |
 |---|---|
-| **TestCase ID** | ADM_031 |
+| **TestCase ID** | ADM_027 |
 | **Name** | [BUG-09] Bấm 'Tạo lô' AI (/admin/item-batches/generate) báo lỗi 503 'Chưa cấu hình dịch vụ AI cho tạo câu hỏi' dù đã cấu hình GEMINI_API_KEY |
 | **Reporter** | Phuong |
 | **Submit Date** | 2026-11-29 |
