@@ -1,0 +1,292 @@
+# Luồng 3: Giảng viên (Teacher)
+# Phụ trách: Đăng viết — Phương review
+
+- id: TCH_001
+  module: Teacher
+  description: "Xem báo cáo phân phối CEFR toàn lớp và lọc theo từng kỳ thi"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Giảng viên đã đăng nhập thành công."
+    - "Hệ thống có ít nhất 1 kỳ thi đã có sinh viên hoàn thành bài thi."
+  test_data:
+    - "Bộ lọc Kỳ thi: 'Tất cả' và chọn 1 kỳ thi cụ thể."
+  steps:
+    - step: 1
+      detail: "Mở trang Báo cáo lớp từ thanh điều hướng Giảng viên."
+      expected: "Hiển thị biểu đồ phân phối 6 mức CEFR, tổng số sinh viên đã thi và bảng các chủ đề hay sai của lớp."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Chọn lọc theo một kỳ thi cụ thể trên dropdown."
+      expected: "Số liệu phân phối CEFR và bảng lỗi phổ biến cập nhật đúng theo kỳ thi đã chọn."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_002
+  module: Teacher
+  description: "Xuất file CSV báo cáo kết quả lớp từ màn hình Báo cáo"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Giảng viên đang ở trang Báo cáo lớp có dữ liệu sinh viên đã thi."
+  test_data:
+    - "Nhấn nút 'Xuất CSV'."
+  steps:
+    - step: 1
+      detail: "Nhấn nút 'Xuất CSV' trên trang Báo cáo lớp."
+      expected: "Trình duyệt tải xuống file .csv mở được bằng Excel, hiển thị đúng danh sách sinh viên và mức CEFR không lỗi font."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_003
+  module: Teacher
+  description: "Tra cứu hồ sơ năng lực và lịch sử thi của sinh viên theo MSSV"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Giảng viên đã đăng nhập; tồn tại sinh viên đã hoàn thành bài thi."
+  test_data:
+    - "MSSV hợp lệ (ví dụ SV2026001) và 1 MSSV không tồn tại (ví dụ SV9999999)."
+  steps:
+    - step: 1
+      detail: "Mở trang Tra cứu sinh viên, nhập MSSV hợp lệ rồi nhấn tìm kiếm."
+      expected: "Hiển thị thông tin sinh viên, thẻ mức CEFR hiện tại, phân tích kỹ năng và bảng lịch sử các lần thi."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập MSSV không tồn tại rồi nhấn tìm kiếm."
+      expected: "Hiển thị thông báo không tìm thấy sinh viên, không bị lỗi trắng trang."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_004
+  module: Teacher
+  description: "Xem Hộp việc Giảng viên (vai A — Cần duyệt) chỉ hiển thị các lô và câu được phân công"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Admin đã giao một số câu hỏi trong lô cho Giảng viên A."
+  test_data:
+    - "Tài khoản Giảng viên A được phân công duyệt."
+  steps:
+    - step: 1
+      detail: "Mở mục Hộp việc → tab 'Duyệt câu hỏi (Vai A)' (/teacher/tasks/reviews)."
+      expected: "Hiển thị danh sách các lô được giao kèm số câu cần duyệt, hạn duyệt và không hiển thị câu hỏi của giảng viên khác."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_005
+  module: Teacher
+  description: "GV vai A mở chi tiết lô và duyệt thông qua một câu hỏi hợp lệ"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "GV vai A đang có ít nhất 1 câu ở trạng thái Chờ duyệt (DRAFT) trong lô được giao."
+  test_data:
+    - "Chọn 1 câu hỏi hợp lệ trong lô."
+  steps:
+    - step: 1
+      detail: "Nhấn vào lô trong Hộp việc vai A, xem nội dung câu hỏi, 4 phương án A–D, đáp án đúng và giải thích."
+      expected: "Hiển thị đầy đủ nội dung câu hỏi và các nút thao tác: Sửa, Duyệt, Từ chối."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhấn nút 'Duyệt'."
+      expected: "Câu hỏi chuyển sang trạng thái 'Đã duyệt vòng 1' và tự động xuất hiện ngay trong hộp việc của GV vai B."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_006
+  module: Teacher
+  description: "GV vai A chỉnh sửa nội dung / đáp án / giải thích câu hỏi đang chờ duyệt rồi lưu"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "GV vai A đang xem 1 câu ở trạng thái Chờ duyệt (DRAFT)."
+  test_data:
+    - "Chỉnh sửa nội dung câu hỏi và phần giải thích thành văn bản hợp lệ, không trùng câu khác."
+  steps:
+    - step: 1
+      detail: "Nhấn nút 'Sửa', thay đổi nội dung câu hỏi hoặc giải thích rồi nhấn 'Lưu'."
+      expected: "Thông báo lưu thành công, màn hình hiển thị nội dung mới đã chỉnh sửa và cho phép nhấn Duyệt."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_007
+  module: Teacher
+  description: "Chặn GV vai A lưu sửa khi để trống phương án / giải thích hoặc sửa trùng câu khác"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "GV vai A đang mở form chỉnh sửa 1 câu DRAFT."
+  test_data:
+    - "Trường hợp 1: Xóa trống 1 phương án hoặc phần giải thích."
+    - "Trường hợp 2: Sửa nội dung trùng hệt một câu khác trong lô."
+  steps:
+    - step: 1
+      detail: "Xóa trống 1 phương án rồi nhấn 'Lưu'."
+      expected: "Hiển thị thông báo lỗi dữ liệu không hợp lệ, không cho lưu."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập nội dung trùng hoàn toàn với câu hỏi khác rồi nhấn 'Lưu'."
+      expected: "Hệ thống cảnh báo câu hỏi bị trùng sau khi sửa và không lưu đè."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_008
+  module: Teacher
+  description: "GV vai A từ chối câu hỏi: bắt buộc nhập lý do và chuyển câu sang Đã loại"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "GV vai A đang xem 1 câu DRAFT được giao."
+  test_data:
+    - "Lần 1: Bỏ trống lý do (hoặc chỉ nhập khoảng trắng)."
+    - "Lần 2: Nhập lý do 'Câu hỏi mơ hồ, có hai đáp án đúng'."
+  steps:
+    - step: 1
+      detail: "Nhấn nút 'Từ chối', để trống ô nhận xét rồi nhấn xác nhận."
+      expected: "Hệ thống yêu cầu bắt buộc nhập lý do, không cho từ chối trống."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập lý do hợp lệ rồi nhấn xác nhận từ chối."
+      expected: "Câu hỏi chuyển sang trạng thái 'Đã loại' và lưu lại lý do từ chối."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_009
+  module: Teacher
+  description: "GV vai B xem Hộp việc xác nhận và xác nhận từng câu đã qua vòng 1"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Admin đã giao GV B cho lô; GV A đã duyệt ít nhất 1 câu trong lô."
+  test_data:
+    - "Tài khoản Giảng viên B."
+  steps:
+    - step: 1
+      detail: "Đăng nhập GV B, mở Hộp việc → tab 'Xác nhận câu hỏi (Vai B)' (/teacher/tasks/confirms) và mở lô."
+      expected: "Thấy ngay các câu đã được GV A duyệt (kể cả khi GV A còn câu khác chưa duyệt xong); không có nút Sửa nội dung."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Kiểm tra nội dung câu hỏi và nhấn nút 'Xác nhận'."
+      expected: "Câu chuyển sang trạng thái 'Đã xác nhận vòng 2'."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_010
+  module: Teacher
+  description: "GV vai B thực hiện 'Xác nhận tất cả' cho các câu đủ điều kiện trong lô"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Lô có nhiều câu đã được GV A duyệt đang chờ GV B xác nhận."
+  test_data:
+    - "Nhấn nút 'Xác nhận tất cả' trong màn hình chi tiết lô của GV B."
+  steps:
+    - step: 1
+      detail: "Nhấn nút 'Xác nhận tất cả' và xác nhận trên hộp thoại."
+      expected: "Toàn bộ câu đủ điều kiện chuyển sang 'Đã xác nhận vòng 2' cùng lúc; các câu chưa đủ điều kiện không bị ảnh hưởng."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_011
+  module: Teacher
+  description: "GV vai B loại bỏ một câu không đạt (bắt buộc nhập lý do, không trả ngược về GV A)"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "GV B đang xem 1 câu ở trạng thái Đã duyệt vòng 1."
+  test_data:
+    - "Lý do loại: 'Không đúng trình độ CEFR mục tiêu'."
+  steps:
+    - step: 1
+      detail: "Nhấn nút 'Loại bỏ', thử xác nhận khi chưa nhập lý do."
+      expected: "Báo lỗi bắt buộc nhập nhận xét/lý do."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập lý do hợp lệ rồi xác nhận loại bỏ."
+      expected: "Câu chuyển thẳng sang trạng thái 'Đã loại' kèm lý do, không trả ngược về GV A."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_012
+  module: Teacher
+  description: "Chặn Giảng viên truy cập trực tiếp lô/câu không thuộc phân công hoặc sau khi bị Admin đổi vai B"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Có 1 lô giao cho GV khác, hoặc 1 lô mà Admin vừa đổi GV B sang người khác."
+  test_data:
+    - "Đường dẫn chi tiết lô không thuộc phân công của GV đang đăng nhập."
+  steps:
+    - step: 1
+      detail: "Mở trực tiếp đường dẫn chi tiết lô không thuộc phân công (hoặc lô đã bị đổi GV B)."
+      expected: "Hệ thống hiển thị thông báo không có quyền truy cập và không hiển thị danh sách câu hỏi."
+      actual: ""
+      result: "Not executed"
