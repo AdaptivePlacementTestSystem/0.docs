@@ -176,7 +176,7 @@ Bản sao nóng của phiên đang thi để phản hồi nhanh và chống đua
 | `theta`, `standardError` | θ và SE hiện thời tính từ các trọng số đó |
 
 ### 2.5 `CATEngine` `<<service>>` — bộ máy thi thích ứng
-Không lưu trạng thái; mọi tham số (θ₀ = −0,5; ngưỡng SE 0,35; tối đa 25 câu; tối thiểu 8 câu trước Early Stop) lấy từ cấu hình.
+Không lưu trạng thái; mọi tham số (θ₀ = −0,5; ngưỡng SE 0,45; tối đa 25 câu; tối thiểu 8 câu trước Early Stop) lấy từ cấu hình.
 
 | Phương thức | Làm gì |
 |---|---|
@@ -211,14 +211,14 @@ Kết quả cuối của một phiên, là dữ liệu xuất cho EduZ (JSON Pro
 | Lớp | Thuộc tính |
 |---|---|
 | `SkillProfile` | `skill` (kỹ năng); `scorePercent` (% đúng); `cefrEstimate` (CEFR riêng kỹ năng); `itemsAdministered` (số câu đã ra); `correctCount` (số câu đúng) |
-| `TestMetadata` | `itemsAdministered` (số câu đã ra); `testDurationSeconds` (thời gian làm bài, giây); `algorithm = "EAP-41"` (thuật toán ước lượng, lưới 41 điểm); `stoppingReason` (vì sao dừng: đủ 25 câu, SE < 0,35, biên ngân hàng hoặc hết giờ). Gắn vào `LanguageProfile` để EduZ biết bài thi dừng vì lý do gì. Lưu ở cột JSON `test_metadata` |
+| `TestMetadata` | `itemsAdministered` (số câu đã ra); `testDurationSeconds` (thời gian làm bài, giây); `algorithm = "EAP-41"` (thuật toán ước lượng, lưới 41 điểm); `stoppingReason` (vì sao dừng: đủ 25 câu, SE < 0,45, biên ngân hàng hoặc hết giờ). Gắn vào `LanguageProfile` để EduZ biết bài thi dừng vì lý do gì. Lưu ở cột JSON `test_metadata` |
 | `ErrorPattern` | `topicTag` (chủ đề, vd. past_simple); `skill`; `itemsAttempted`; `correctCount`; `accuracyRate` (= đúng/đã làm); `/severity` (mức nghiêm trọng, **suy ra** từ `accuracyRate`) |
 
 ### 2.9 Enum miền thi
 | Enum | Giá trị | Ý nghĩa |
 |---|---|---|
 | `SessionStatus` | IN_PROGRESS, COMPLETED, ABANDONED | Đang thi / đã xong / bỏ dở (hết hạn khi < 8 câu) |
-| `StoppingReason` | MAX_ITEMS_REACHED, SE_THRESHOLD, ITEM_BANK_BOUNDARY, TIMEOUT | Đủ 25 câu / SE < 0,35 / kẹt ngoài vùng phủ ngân hàng (Outlier Early Stop) / hết giờ khi đã ≥ 8 câu |
+| `StoppingReason` | MAX_ITEMS_REACHED, SE_THRESHOLD, ITEM_BANK_BOUNDARY, TIMEOUT | Đủ 25 câu / SE < 0,45 / kẹt ngoài vùng phủ ngân hàng (Outlier Early Stop) / hết giờ khi đã ≥ 8 câu |
 | `SessionState` | WAITING_FOR_ANSWER, READY_FOR_NEXT | Trạng thái máy trạng thái trong Redis |
 | `CEFRConfidence` | HIGH, MEDIUM, LOW | Độ tin cậy kết quả |
 | `Skill` | VOCABULARY, GRAMMAR | Hai kỹ năng thuộc phạm vi TL |
@@ -446,7 +446,7 @@ Các quy tắc dưới đây lấy từ SRS v3.0, `CLAUDE.md` và kế hoạch s
 | `Teacher` | Chỉ làm GV A hoặc GV B khi Admin giao việc; Admin không làm GV A/B (danh sách chọn chỉ lấy role `TEACHER`). GV không import đề | #120 |
 | `ExamRound` | `durationMinutes` mặc định 45, hợp lệ 5–180; `opensAt` < `closesAt`; trạng thái chuyển **lazy** (tính khi truy cập): `DRAFT` → `SCHEDULED` → `OPEN` → `CLOSED` | SRS, DC-07…DC-10 |
 | `TestSession` | Thuộc sở hữu của `ExamRound` (Composition; DB dùng `Restrict`, không xóa kỳ đã có phiên). `expiresAt = min(startedAt + durationMinutes, closesAt)`, tính **một lần** lúc bắt đầu phiên. Hết hạn: từ 8 câu trở lên thì `COMPLETED` + `TIMEOUT`, ít hơn thì `ABANDONED`. Mỗi sinh viên chỉ có một phiên đang chạy (mã lỗi `SESSION_IN_PROGRESS`). Sinh viên phải nằm trong danh sách của kỳ thi | DC-20, #122 |
-| `CATEngine` | Không giữ trạng thái. Tham số **cấu hình, không hardcode**: θ₀ = −0,5; ngưỡng SE 0,35; tối đa 25 câu; tối thiểu 8 câu trước khi Early Stop có hiệu lực; lưới EAP 41 điểm trên [−4, +4] bước 0,2; prior N(0, 1). Thứ tự dừng: SE → đủ câu → Early Stop → hết hạn | CLAUDE.md, SRS 4.x |
+| `CATEngine` | Không giữ trạng thái. Tham số **cấu hình, không hardcode**: θ₀ = −0,5; ngưỡng SE 0,45; tối đa 25 câu; tối thiểu 8 câu trước khi Early Stop có hiệu lực; lưới EAP 41 điểm trên [−4, +4] bước 0,2; prior N(0, 1). Thứ tự dừng: SE → đủ câu → Early Stop → hết hạn | CLAUDE.md, SRS 4.x |
 | `Item` | Chỉ `FINAL_APPROVED` được CAT chọn, **lọc ở tầng Repository**. `irtA` cố định 1,0 (Rasch). `irtB` nằm trong [−4, +4]. Mọi câu thuộc đúng một `ItemBatch` (`batchId` bắt buộc). Câu `FINAL_APPROVED` cấm sửa. Vòng đời một chiều, không quay lại | SRS 6.x, #64, DC-34 |
 | `ItemBatch` | Trạng thái đi một chiều `GENERATING`/`IMPORTING` → `CHECKING` → `READY_TO_ASSIGN` → `IN_REVIEW` → `READY_TO_FINALIZE` (không còn `DRAFT`/`FIRST_APPROVED`) → `FINAL_CHECKED` → `PARTIALLY_IMPORTED` (sau khi import ≥ 1 câu và còn `SECOND_APPROVED`) / `DONE` (≥ 1 câu, mọi câu kết thúc); nhánh lỗi `FAILED` (gồm lô rỗng do lỗi sinh/import, lưu `failureReason`), `PARTIAL`. Lô seed là lô `IMPORTED`/`DONE` | KE_HOACH_SINH_VA_DUYET_DE_AI, quyết định 27–28/11 |
 | `FirstReviewDetail` / `SecondReviewDetail` | Mỗi vòng có hạn `dueAt` riêng. `originalSnapshot` ghi một lần, không sửa lại. Comment bắt buộc sau trim khi `REJECT` / `REMOVE`, tùy chọn khi `APPROVE` / `CONFIRM`. GV B không trả câu về A. Giao việc theo từng câu (không còn gói), 1 GV B chung tại `ItemBatch.confirmerId` | Họp GVHD 03/11/2026, quyết định 27/11 |

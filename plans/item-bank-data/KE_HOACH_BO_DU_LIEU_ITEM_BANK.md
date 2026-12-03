@@ -157,7 +157,7 @@ Mức độ: 🔴 chặn (phải xử lý trước khi dùng) · 🟡 có phươ
 | Thành phần | Có đổi? | Lý do |
 |---|---|---|
 | `pickNextSkill`, `selectNextItem`, `computeEAP`, `checkStoppingCriterion` | Không | Chỉ nhận `irt_b` từ `items`; nguồn của giá trị không thuộc engine. Lọc `APPROVED` vẫn ở Repository |
-| Tham số θ₀=−0.5, SE 0.35, 25 câu, 8 câu, biên [−2.5,+1.5] | Không | Cấu hình, không phụ thuộc nguồn dữ liệu. **Lưu ý:** biên b_min/b_max là *giả định về dải của bank*; sau khi neo CEFR phải kiểm tra bank thực tế có phủ dải này (P3.6) |
+| Tham số θ₀=−0.5, SE 0.45, 25 câu, 8 câu, biên [−2.5,+1.5] | Không | Cấu hình, không phụ thuộc nguồn dữ liệu. **Lưu ý:** biên b_min/b_max là *giả định về dải của bank*; sau khi neo CEFR phải kiểm tra bank thực tế có phủ dải này (P3.6) |
 | Phạm vi TL | Không | Không thêm F-ID; Quyết định #1 giữ nguyên (không Pre-test). Việc import ngân hàng tham chiếu vẫn là mở rộng nhỏ đã duyệt (#8/#9), chưa triển khai |
 | Dữ liệu (`items` + bảng nguồn) | **Có — thêm cột/bảng** | Xem D3–D5. Là thay đổi *cộng thêm*, nhẹ |
 | Tài liệu (SRS 6.1/6.2/6.4, diagram, đặc tả UC "Import Reference Item Bank") | Có — cần đồng bộ | Mục 7, phase P2 |

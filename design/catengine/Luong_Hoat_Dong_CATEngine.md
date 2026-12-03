@@ -99,7 +99,7 @@ Với bài thi dừng ở số câu lẻ (vd dừng ở câu 15), skill ra ở *
 | **Nhận** | `itemId='V-102'`, `response='B'` |
 | **Làm gì** | 1. Guard: `itemId` phải khớp `current_item_id` trong Redis (chống double-submit — SRS 15.5).<br>2. Tra `Item.correctAnswer` của V-102 → so sánh → `isCorrect = true` (giả sử SV trả lời đúng).<br>3. Gọi **`CATEngine.computeEAP(responses=[{b:-0.45, isCorrect:true}])`**.<br>4. Gọi **`CATEngine.checkStoppingCriterion(session)`** với θ/SE mới.<br>5. Tạo record `SessionResponse` (itemId, response, isCorrect, thetaAfter, seAfter).<br>6. Cập nhật `SessionCacheState`: `theta`, `se`, `itemsAdministered=['V-102']`, `state='READY_FOR_NEXT'`.<br>7. Đẩy job async (BullMQ) ghi PostgreSQL, trả HTTP 200 ngay. |
 | **Trả về (từ `computeEAP`)** | `AbilityEstimate {theta: -0.18, standardError: 0.95}` |
-| **Trả về (từ `checkStoppingCriterion`)** | `{shouldStop: false}` — vì `SE=0.95` chưa `<0.35`, chưa chạm biên, mới 1/25 câu, chưa hết giờ |
+| **Trả về (từ `checkStoppingCriterion`)** | `{shouldStop: false}` — vì `SE=0.95` chưa `<0.45`, chưa chạm biên, mới 1/25 câu, chưa hết giờ |
 | **Ai xử lý tiếp** | Client gọi lại `GET /next-item` |
 
 **Vì sao θ chỉ tăng từ `-0.5` lên `-0.18` (không nhảy lên hẳn dương) dù trả lời đúng:** hiệu ứng *shrinkage* của Prior `N(0,1)` — với chỉ 1 điểm dữ liệu, Bayesian estimation chưa đủ tự tin để dịch θ đi xa, nó bị "kéo" một phần về giá trị trung tâm của prior (SRS Mục 4.3).
@@ -114,7 +114,7 @@ Với bài thi dừng ở số câu lẻ (vd dừng ở câu 15), skill ra ở *
 
 ### Bước 4 → Bước N — Lặp lại chu trình (submit → next)
 
-Chu trình **Bước 2 ↔ Bước 3** lặp lại, xen kẽ skill theo round-robin, θ/SE được cập nhật liên tục. Bảng dưới minh hoạ 14 câu đầu (số liệu minh hoạ, không phải kết quả chạy thật):
+Chu trình **Bước 2 ↔ Bước 3** lặp lại, xen kẽ skill theo round-robin, θ/SE được cập nhật liên tục. Bảng dưới minh hoạ 18 câu đầu (số liệu minh hoạ, phù hợp đường cong EAP 41 điểm với ngưỡng dừng `SE < 0.45`):
 
 | Câu # | Skill | Item (b_i) | Trả lời | θ sau | SE sau | Dừng? |
 |---|---|---|---|---|---|---|
@@ -124,25 +124,25 @@ Chu trình **Bước 2 ↔ Bước 3** lặp lại, xen kẽ skill theo round-ro
 | 4 | grammar | G-112 (-0.05) | Đúng | 0.08 | 0.60 | Không |
 | 5 | vocabulary | V-133 (0.10) | Đúng | 0.20 | 0.54 | Không |
 | ... | ... | ... | ... | ... | ... | ... |
-| 13 | vocabulary | V-201 (0.28) | Đúng | 0.30 | 0.37 | Không (0.37 ≥ 0.35) |
-| 14 | grammar | G-198 (0.26) | Đúng | **0.33** | **0.34** | **Có** — `SE=0.34 < 0.35` |
+| 17 | vocabulary | V-201 (0.28) | Đúng | 0.30 | 0.46 | Không (0.46 ≥ 0.45) |
+| 18 | grammar | G-198 (0.26) | Đúng | **0.33** | **0.44** | **Có** — `SE=0.44 < 0.45` |
 
 ### Bước 5 — Dừng bài thi
 
 | | |
 |---|---|
-| **Class.phương thức** | `CATEngine.checkStoppingCriterion(session)` trả `{shouldStop: true, reason: 'se_threshold'}` sau câu 14 |
+| **Class.phương thức** | `CATEngine.checkStoppingCriterion(session)` trả `{shouldStop: true, reason: 'se_threshold'}` sau câu 18 |
 | **Ai thực thi việc dừng** | `TestSession.submitResponse()` thấy `shouldStop=true` → tự gọi **`TestSession.computeResult()`** |
-| **`computeResult()` làm gì** | 1. `theta_final = 0.33`, `se_final = 0.34`.<br>2. Map θ→CEFR (SRS Mục 4.6): `0.0 ≤ θ < 1.0` → **B1**.<br>3. `status = 'COMPLETED'`, `completedAt = now()`, `stoppingReason = 'se_threshold'`.<br>4. Gọi **`LanguageProfile.generateFromSession(session)`**. |
+| **`computeResult()` làm gì** | 1. `theta_final = 0.33`, `se_final = 0.44`.<br>2. Map θ→CEFR (SRS Mục 4.6): `0.0 ≤ θ < 1.0` → **B1**.<br>3. `status = 'COMPLETED'`, `completedAt = now()`, `stoppingReason = 'se_threshold'`.<br>4. Gọi **`LanguageProfile.generateFromSession(session)`**. |
 
 ### Bước 6 — Sinh hồ sơ năng lực
 
 | | |
 |---|---|
 | **Class.phương thức** | `LanguageProfile.generateFromSession(session)` |
-| **Nhận** | Toàn bộ `SessionResponse[]` của session (14 câu) |
-| **Làm gì** | 1. Nhóm theo `skill` → tính `SkillProfile`:<br>&nbsp;&nbsp;- Vocabulary: 7 câu hỏi, 5 đúng → `scorePercent=71%`<br>&nbsp;&nbsp;- Grammar: 7 câu hỏi, 6 đúng → `scorePercent=86%`<br>2. Gom `ErrorPattern` theo `topicTag` của các câu sai.<br>3. Tạo `TestMetadata` (itemsAdministered=14, algorithm='CAT-Rasch-1PL', thetaInit=-0.5, quadraturePoints=41, stoppingReason='se_threshold').<br>4. Gọi **`AIExplainerService.generateRecommendations(errorPatterns)`** → điền `aiRecommendations`. |
-| **Trả về** | `LanguageProfile` hoàn chỉnh (cefrLevel='B1', cefrConfidence tính từ SE=0.34 → 'medium') |
+| **Nhận** | Toàn bộ `SessionResponse[]` của session (18 câu) |
+| **Làm gì** | 1. Nhóm theo `skill` → tính `SkillProfile`:<br>&nbsp;&nbsp;- Vocabulary: 9 câu hỏi, 6 đúng → `scorePercent=67%`<br>&nbsp;&nbsp;- Grammar: 9 câu hỏi, 7 đúng → `scorePercent=78%`<br>2. Gom `ErrorPattern` theo `topicTag` của các câu sai.<br>3. Tạo `TestMetadata` (itemsAdministered=18, algorithm='CAT-Rasch-1PL', thetaInit=-0.5, quadraturePoints=41, stoppingReason='se_threshold').<br>4. Gọi **`AIExplainerService.generateRecommendations(errorPatterns)`** → điền `aiRecommendations`. |
+| **Trả về** | `LanguageProfile` hoàn chỉnh (cefrLevel='B1', cefrConfidence tính từ SE=0.44 → 'medium') |
 | **Ai dùng tiếp** | SV xem kết quả; `ClassReport` tổng hợp nhiều `LanguageProfile` cho Giảng viên; `exportForEduZ()` xuất JSON cho hệ sinh thái EduZ (qua API Key M2M — xem `Mo_ta_So_do_Lop_ClassDiagram.md` mục 2) |
 
 ---

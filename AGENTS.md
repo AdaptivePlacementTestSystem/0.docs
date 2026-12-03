@@ -29,7 +29,7 @@
 ## Bất biến nghiệp vụ cần đối chiếu
 
 - SRS mục IV là nguồn đối chiếu CAT: Rasch 1PL, EAP lưới đều 41 điểm từ -4 đến 4, prior N(0,1), chọn ngẫu nhiên trong Top-5 theo độ gần b–θ và chỉ dùng item `FINAL_APPROVED`. Đối chiếu chi tiết guard, cấu hình, thứ tự dừng và điều kiện biên với SRS cùng quyết định mới nhất; không lấy ví dụ minh họa làm số đo thực nghiệm.
-- Các tham số dự kiến gồm θ ban đầu -0,5, SE 0,35, tối đa 25 câu, tối thiểu 8 câu trước early stop; ngưỡng phải cấu hình. Thay đổi EAP/Rasch/stopping cần đối chiếu công thức với SRS và kiểm thử toàn đúng, toàn sai, xen kẽ, cùng các biên liên quan trước merge.
+- Các tham số dự kiến gồm θ ban đầu -0,5, SE 0,45, tối đa 25 câu, tối thiểu 8 câu trước early stop; ngưỡng phải cấu hình. Thay đổi EAP/Rasch/stopping cần đối chiếu công thức với SRS và kiểm thử toàn đúng, toàn sai, xen kẽ, cùng các biên liên quan trước merge.
 - SRS v3.0 mô tả PostgreSQL là nguồn dữ liệu bền vững, Redis hỗ trợ trạng thái/đồng thời; kiểm tra implementation thực tế và hành vi mất Redis trước khi khẳng định dual-write/recovery. AI gateway, calibration offline, lưới tạm và hàng đợi phải được kiểm tra ở mã liên quan, không suy ra chỉ từ sơ đồ.
 - Vòng đời câu hỏi và vai trò A/B/Admin, AI checks C1/C2/C3 và những câu hỏi chưa chốt: tra SRS mục 9b và `docs-repo/plans/KE_HOACH_SINH_VA_DUYET_DE_AI.md`; xác minh phiên bản quyết định trước khi đề xuất hay code.
 
