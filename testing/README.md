@@ -14,16 +14,16 @@ Thư mục này chứa bộ **Test Case thao tác người dùng** (YAML → `TL
 ├── DEFECT_LOG.md                 # Sản phẩm 5: Tổng hợp từ GitHub Issues + Phiếu Bảng 6.2
 ├── cases/                        # 4 file YAML thao tác người dùng (không chứa trường kỹ thuật code/API)
 │   ├── _schema.yaml              # Chuẩn cấu trúc khớp 100% mẫu Nhom20_TestCases.xlsx
-│   ├── auth.yaml                 # AUTH_001..010 (Phương & Đăng làm chung)
-│   ├── student.yaml              # STU_001..014  (Đăng viết — Phương review)
-│   ├── teacher.yaml              # TCH_001..012  (Đăng viết — Phương review)
-│   └── admin.yaml                # ADM_001..024  (Phương viết — Đăng review)
+│   ├── auth.yaml                 # AUTH_001..010 (10 TC — Phương & Đăng làm chung)
+│   ├── student.yaml              # STU_001..025  (25 TC — Đăng viết — Phương review)
+│   ├── teacher.yaml              # TCH_001..022  (22 TC — Đăng viết — Phương review)
+│   └── admin.yaml                # ADM_001..027  (27 TC — Phương viết — Đăng review)
 ├── scripts/
 │   ├── build_testcases_xlsx.py   # Validate 4 file YAML → sinh output/TLCN_TestCases.xlsx
 │   └── export_defect_log.py      # Kéo GitHub Issues (gh CLI / JSON) → DEFECT_LOG.md
 ├── evidence/                     # Log CI BE & FE, ảnh coverage/E2E, SHA commit
 └── output/
-    └── TLCN_TestCases.xlsx       # Sản phẩm 2: File Excel sinh tự động (Summary + 60 sheet TC 25×11)
+    └── TLCN_TestCases.xlsx       # Sản phẩm 2: File Excel sinh tự động (Summary + 84 sheet TC 25×11)
 ```
 
 ---

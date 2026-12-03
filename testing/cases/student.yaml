@@ -9,8 +9,8 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "frontend/tests/unit/student-home.test.tsx"
-  test_name: "hiển thị danh sách các kỳ thi của tôi (my-rounds) với đầy đủ thông tin"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -19,11 +19,21 @@
     - "Sinh viên đã đăng nhập thành công."
     - "Sinh viên được phân công vào các kỳ thi với các trạng thái khác nhau."
   test_data:
-    - "Tài khoản Sinh viên thuộc danh sách các kỳ thi ở trạng thái Đang mở, Chưa mở, Đã đóng, Đã thi và Đang làm dở."
+    - "Tài khoản Sinh viên thuộc danh sách các kỳ thi ở trạng thái 'Đang mở', 'Chưa mở', 'Đã đóng', 'Đã thi' và 'Đang làm dở'."
   steps:
     - step: 1
-      detail: "Mở trang chủ Sinh viên (/student/dashboard) tại 'Cổng thông tin sinh viên', mục 'Kỳ thi của tôi'."
-      expected: "Hiển thị danh sách các kỳ thi được phân công kèm tên kỳ, dòng mô tả 'CAT • Mô hình Rasch 1PL', khung giờ mở–đóng, thời lượng ('{durationMinutes} phút • Tối đa 25 câu') và nhãn trạng thái ('Đang mở', 'Chưa mở', 'Đã đóng', 'Đã thi', 'Đang làm dở')."
+      detail: "Đăng nhập bằng tài khoản Sinh viên và mở trang chủ /student/dashboard."
+      expected: "Hiển thị tiêu đề 'Cổng thông tin sinh viên' và khu vực 'Kỳ thi của tôi'."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Quan sát danh sách các kỳ thi được phân công."
+      expected: "Hiển thị đầy đủ các kỳ thi gồm tên kỳ, dòng mô tả 'CAT • Mô hình Rasch 1PL', khung giờ mở–đóng và thời lượng ('<số phút> phút • Tối đa 25 câu')."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra nhãn trạng thái trên từng thẻ kỳ thi."
+      expected: "Hiển thị đúng các nhãn trạng thái tương ứng ('Đang mở', 'Chưa mở', 'Đã đóng', 'Đã thi', 'Đang làm dở')."
       actual: ""
       result: "Not executed"
 
@@ -38,8 +48,8 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "frontend/tests/unit/exam-intro.test.tsx"
-  test_name: "hiển thị đầy đủ thông tin kỳ thi và 6 lưu ý quan trọng trước khi làm bài"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -50,11 +60,21 @@
     - "Kỳ thi 'Đang mở' mà sinh viên có trong danh sách."
   steps:
     - step: 1
-      detail: "Trên /student/dashboard, nhấn nút 'Bắt đầu bài thi' ở kỳ thi có nhãn 'Đang mở'."
-      expected: "Mở màn hình giới thiệu /student/exams/[roundId] hiển thị thời lượng làm bài, 'Tối đa 25 câu hỏi (Dừng khi SE < 0.45)' và đủ 6 mục 'Lưu ý quan trọng trước khi làm bài'."
+      detail: "Mở /student/dashboard với tài khoản có kỳ thi ở trạng thái 'Đang mở'."
+      expected: "Thẻ kỳ thi hiển thị nhãn 'Đang mở' và nút 'Bắt đầu bài thi' đang bật."
       actual: ""
       result: "Not executed"
     - step: 2
+      detail: "Nhấn nút 'Bắt đầu bài thi' trên thẻ kỳ thi đó."
+      expected: "Chuyển sang màn hình giới thiệu /student/exams/[roundId]."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra các thông tin và mục lưu ý trên màn hình giới thiệu."
+      expected: "Hiển thị đúng thời lượng làm bài, dòng 'Tối đa 25 câu hỏi (Dừng khi SE < 0.45)' và đủ 6 mục 'Lưu ý quan trọng trước khi làm bài'."
+      actual: ""
+      result: "Not executed"
+    - step: 4
       detail: "Nhấn nút 'Tôi đã hiểu, bắt đầu làm bài'."
       expected: "Chuyển sang giao diện làm bài /student/exams/[roundId]/take (ẩn thanh điều hướng), hiển thị 'Câu 1 (tối đa 25)', 4 phương án A–D, nhãn kỹ năng ('Từ vựng' hoặc 'Ngữ pháp') và đồng hồ đếm ngược."
       actual: ""
@@ -71,8 +91,8 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "backend/src/modules/exam-round/domain/effective-status.spec.ts"
-  test_name: "effectiveStatus (SRS 9b.5)"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -83,13 +103,23 @@
     - "Đường dẫn /student/exams/[roundId] của kỳ thi 'Chưa mở' và kỳ thi 'Đã đóng'."
   steps:
     - step: 1
-      detail: "Trên /student/dashboard, kiểm tra thẻ kỳ thi 'Chưa mở' và 'Đã đóng'."
-      expected: "Hiển thị nút bị vô hiệu hóa tương ứng là 'Chưa đến giờ' và 'Đã kết thúc'."
+      detail: "Trên /student/dashboard, quan sát thẻ kỳ thi ở trạng thái 'Chưa mở'."
+      expected: "Hiển thị nút bị vô hiệu hóa 'Chưa đến giờ'."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Mở trực tiếp đường dẫn /student/exams/[roundId] của kỳ thi 'Chưa mở' hoặc 'Đã đóng' rồi nhấn 'Tôi đã hiểu, bắt đầu làm bài'."
-      expected: "Hệ thống từ chối bắt đầu phiên thi và hiển thị thông báo lỗi 'Kỳ thi hiện không mở.'."
+      detail: "Mở trực tiếp /student/exams/[roundId] của kỳ 'Chưa mở' rồi nhấn 'Tôi đã hiểu, bắt đầu làm bài'."
+      expected: "Hệ thống từ chối bắt đầu phiên thi và hiển thị 'Kỳ thi hiện không mở.'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Quay lại /student/dashboard, quan sát thẻ kỳ thi ở trạng thái 'Đã đóng'."
+      expected: "Hiển thị nút bị vô hiệu hóa 'Đã kết thúc'."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Mở trực tiếp /student/exams/[roundId] của kỳ 'Đã đóng' rồi nhấn 'Tôi đã hiểu, bắt đầu làm bài'."
+      expected: "Hệ thống từ chối bắt đầu phiên thi và hiển thị 'Kỳ thi hiện không mở.'."
       actual: ""
       result: "Not executed"
 
@@ -104,8 +134,8 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "frontend/tests/unit/exam-runner.test.tsx"
-  test_name: "nút nộp đáp án bị vô hiệu khi chưa chọn, và bật lên khi đã chọn đáp án"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -116,13 +146,23 @@
     - "Chọn 1 phương án bằng chuột hoặc phím tắt A–D / 1–4."
   steps:
     - step: 1
-      detail: "Khi mới vào câu hỏi chưa chọn phương án nào, quan sát nút 'Nộp đáp án'."
-      expected: "Nút 'Nộp đáp án' bị vô hiệu hóa, không thể nộp khi chưa chọn đáp án."
+      detail: "Khi mới vào Câu 1 tại /student/exams/[roundId]/take và chưa chọn phương án nào, quan sát nút 'Nộp đáp án'."
+      expected: "Nút 'Nộp đáp án' bị vô hiệu hóa, không thể nộp."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Chọn 1 phương án (nhấp chuột hoặc bấm phím A–D / 1–4) rồi nhấn 'Nộp đáp án' (hoặc phím Enter)."
-      expected: "Nút được bật sáng; sau khi nộp, hệ thống chuyển sang câu tiếp theo, tăng số thứ tự câu và kỹ năng luân phiên giữa 'Từ vựng' và 'Ngữ pháp'."
+      detail: "Chọn 1 phương án (nhấp chuột hoặc nhấn phím tắt A–D / 1–4)."
+      expected: "Phương án được đánh dấu chọn và nút 'Nộp đáp án' bật sáng."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Nhấn nút 'Nộp đáp án' (hoặc phím Enter)."
+      expected: "Hệ thống ghi nhận và chuyển sang Câu 2, kỹ năng đổi luân phiên giữa 'Từ vựng' và 'Ngữ pháp'."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Tiếp tục chọn 1 phương án ở Câu 2 rồi nhấn 'Nộp đáp án'."
+      expected: "Chuyển sang Câu 3 và kỹ năng tiếp tục luân phiên giữa 'Từ vựng' và 'Ngữ pháp'."
       actual: ""
       result: "Not executed"
 
@@ -137,8 +177,8 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "frontend/tests/unit/exam-runner.test.tsx"
-  test_name: "gửi đáp án đúng định dạng khi bấm nộp bài"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -149,8 +189,18 @@
     - "Chọn 1 phương án và bấm nhanh liên tiếp 2–3 lần vào nút 'Nộp đáp án'."
   steps:
     - step: 1
-      detail: "Chọn 1 đáp án và bấm nhanh liên tiếp 2–3 lần vào nút 'Nộp đáp án'."
-      expected: "Nút chuyển sang trạng thái 'Đang ghi nhận...' và bị khóa tạm trong lúc gửi; chỉ ghi nhận 1 câu trả lời duy nhất và chuyển đúng sang câu kế tiếp (không nhảy cóc câu)."
+      detail: "Tại câu hiện tại ở /student/exams/[roundId]/take, chọn 1 phương án trả lời."
+      expected: "Nút 'Nộp đáp án' được bật sáng."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhấp nhanh liên tiếp 2–3 lần vào nút 'Nộp đáp án'."
+      expected: "Ngay sau lần bấm đầu tiên, nút chuyển sang 'Đang ghi nhận...' và bị khóa tạm, chặn các lần bấm trùng."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Chờ hệ thống hoàn tất tải câu tiếp theo."
+      expected: "Chỉ ghi nhận đúng 1 câu trả lời và số thứ tự câu tăng đúng 1 (không nhảy cóc câu)."
       actual: ""
       result: "Not executed"
 
@@ -165,25 +215,35 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "backend/src/modules/test-session/application/use-cases/resume-session.use-case.spec.ts"
-  test_name: "trả về câu hỏi hiện tại và trạng thái nếu phiên còn trong thời hạn"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Sinh viên đã nộp 3 câu và đang dừng ở câu số 4 tại /student/exams/[roundId]/take."
+    - "Sinh viên đã nộp 3 câu và đang dừng ở Câu 4 tại /student/exams/[roundId]/take."
   test_data:
     - "Thao tác nhấn F5 tải lại trình duyệt và quay về /student/dashboard."
   steps:
     - step: 1
-      detail: "Khi đang ở câu số 4 tại /student/exams/[roundId]/take, nhấn F5 tải lại trang."
-      expected: "Vẫn giữ nguyên câu số 4 đang làm, không mất tiến độ và đồng hồ tiếp tục đếm chính xác thời gian còn lại theo giờ máy chủ."
+      detail: "Khi đang dừng ở Câu 4 tại /student/exams/[roundId]/take, nhấn F5 tải lại trang."
+      expected: "Giữ nguyên Câu 4 đang làm, không mất tiến độ và đồng hồ tiếp tục đếm đúng thời gian còn lại theo giờ máy chủ."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Quay về trang chủ /student/dashboard rồi bấm tiếp tục làm bài."
-      expected: "Trang chủ hiển thị banner 'Bạn đang có một bài thi chưa hoàn thành!' với nút 'Tiếp tục bài thi' và thẻ kỳ thi nhãn 'Đang làm dở' với nút 'Tiếp tục làm bài'; bấm vào sẽ quay lại đúng câu số 4."
+      detail: "Quay về trang chủ /student/dashboard."
+      expected: "Hiển thị banner 'Bạn đang có một bài thi chưa hoàn thành!' kèm nút 'Tiếp tục bài thi' và thẻ kỳ thi nhãn 'Đang làm dở' kèm nút 'Tiếp tục làm bài'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Nhấn nút 'Tiếp tục bài thi' trên banner."
+      expected: "Điều hướng lại /student/exams/[roundId]/take tại đúng Câu 4 đang làm dở."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Quay lại /student/dashboard rồi nhấn nút 'Tiếp tục làm bài' trên thẻ kỳ thi nhãn 'Đang làm dở'."
+      expected: "Cũng điều hướng về đúng Câu 4 đang làm dở với đồng hồ tiếp tục đếm chính xác."
       actual: ""
       result: "Not executed"
 
@@ -192,14 +252,14 @@
   srs_ref: "F-03, SRS Mục 4.3, S04–S05"
   ac_ref: "AC-F03-03"
   case_type: "positive"
-  description: "Hoàn thành bài thi khi trả lời đúng liên tiếp — ước lượng năng lực tăng và xếp trình độ CEFR cao"
+  description: "Hoàn thành bài thi khi trả lời đúng liên tiếp — năng lực tăng và xếp trình độ CEFR cao"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "backend/src/modules/cat-engine/application/services/cat-engine.service.spec.ts"
-  test_name: "1. Toàn đúng: theta phải tăng dương rõ rệt"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -210,8 +270,18 @@
     - "Lần lượt chọn đáp án đúng cho từng câu hỏi đến khi hệ thống tự kết thúc."
   steps:
     - step: 1
-      detail: "Lần lượt chọn đáp án đúng và nộp từng câu tới khi hệ thống tự kết thúc bài thi."
-      expected: "Bài thi kết thúc trong tối đa 25 câu, chuyển sang /student/results/[sessionId] với mức CEFR cao (B1/B2/C1+)."
+      detail: "Bắt đầu một phiên thi mới trong kỳ 'Đang mở' tại /student/exams/[roundId]/take."
+      expected: "Hiển thị Câu 1 và đồng hồ đếm ngược."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Lần lượt chọn đáp án đúng và nhấn 'Nộp đáp án' cho từng câu cho đến khi hệ thống tự kết thúc bài thi."
+      expected: "Bài thi kết thúc trong tối đa 25 câu và tự chuyển sang /student/results/[sessionId]."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra mức xếp loại và điểm số trên trang Kết quả."
+      expected: "Hiển thị mức CEFR cao ('B1'/'B2'/'C1+') cùng điểm năng lực θ dương."
       actual: ""
       result: "Not executed"
 
@@ -220,14 +290,14 @@
   srs_ref: "F-03, SRS Mục 4.3, S04–S05"
   ac_ref: "AC-F03-03"
   case_type: "positive"
-  description: "Hoàn thành bài thi khi trả lời sai liên tiếp — ước lượng năng lực giảm và xếp trình độ CEFR thấp"
+  description: "Hoàn thành bài thi khi trả lời sai liên tiếp — năng lực giảm và xếp trình độ CEFR thấp"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "backend/src/modules/cat-engine/application/services/cat-engine.service.spec.ts"
-  test_name: "2. Toàn sai: theta phải giảm âm rõ rệt"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -238,8 +308,18 @@
     - "Lần lượt chọn đáp án sai cho từng câu hỏi đến khi hệ thống tự kết thúc."
   steps:
     - step: 1
-      detail: "Lần lượt chọn đáp án sai và nộp từng câu tới khi hệ thống tự kết thúc bài thi."
-      expected: "Bài thi kết thúc ổn định không lỗi, chuyển sang /student/results/[sessionId] với mức CEFR thấp (Pre-A1/A1)."
+      detail: "Bắt đầu một phiên thi mới trong kỳ 'Đang mở' tại /student/exams/[roundId]/take."
+      expected: "Hiển thị Câu 1 và đồng hồ đếm ngược."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Lần lượt chọn đáp án sai và nhấn 'Nộp đáp án' cho từng câu cho đến khi hệ thống tự kết thúc bài thi."
+      expected: "Bài thi kết thúc ổn định không lỗi và tự chuyển sang /student/results/[sessionId]."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra mức xếp loại và điểm số trên trang Kết quả."
+      expected: "Hiển thị mức CEFR thấp ('Pre-A1'/'A1') cùng điểm năng lực θ âm."
       actual: ""
       result: "Not executed"
 
@@ -254,8 +334,8 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "backend/src/modules/cat-engine/application/services/cat-engine.service.spec.ts"
-  test_name: "3. Xen kẽ đúng sai quanh b = 0: theta dao động quanh 0"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -266,8 +346,18 @@
     - "Nộp xen kẽ 1 câu đúng, 1 câu sai cho tới khi hệ thống tự kết thúc."
   steps:
     - step: 1
-      detail: "Lần lượt nộp xen kẽ 1 câu đúng, 1 câu sai tới khi hệ thống kết thúc bài thi."
-      expected: "Bài thi dừng khi đủ độ tin cậy (SE < 0.45) hoặc đạt tối đa 25 câu, hiển thị kết quả mức trung bình (A2/B1)."
+      detail: "Bắt đầu một phiên thi mới trong kỳ 'Đang mở' tại /student/exams/[roundId]/take."
+      expected: "Hiển thị Câu 1 và đồng hồ đếm ngược."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Lần lượt nộp xen kẽ 1 câu đúng, 1 câu sai cho đến khi hệ thống tự kết thúc bài thi."
+      expected: "Bài thi dừng khi đạt độ tin cậy (SE < 0.45) hoặc tối đa 25 câu và chuyển sang /student/results/[sessionId]."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra kết quả hiển thị trên trang Kết quả."
+      expected: "Hiển thị mức CEFR trung bình ('A2'/'B1') tương ứng kết quả làm bài xen kẽ."
       actual: ""
       result: "Not executed"
 
@@ -282,20 +372,35 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "backend/src/modules/test-session/application/services/session-cleanup.service.spec.ts"
-  test_name: "khi quá hạn và đã làm >= 8 câu (đủ boundaryMinItems): tính kết quả COMPLETED với TIMEOUT"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Kỳ thi có thời lượng ngắn; sinh viên đã nộp đủ 8 câu hỏi."
+    - "Kỳ thi có thời lượng ngắn đang ở trạng thái 'Đang mở'; sinh viên thuộc danh sách và chưa bắt đầu làm bài."
   test_data:
     - "Chờ đồng hồ đếm ngược về 00:00 sau khi đã trả lời đủ 8 câu."
   steps:
     - step: 1
-      detail: "Trả lời đủ 8 câu rồi chờ đồng hồ đếm ngược về 00:00 và kiểm tra trang Kết quả cùng /student/history."
-      expected: "Hệ thống tự kết thúc phiên thi, tính kết quả với lý do 'Hết thời gian làm bài', và trên /student/history hiển thị trạng thái 'Hết giờ (chấm điểm)'."
+      detail: "Bắt đầu làm bài trong kỳ thi có thời lượng ngắn (/student/exams/[roundId]/take)."
+      expected: "Hiển thị Câu 1 và đồng hồ đếm ngược."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Lần lượt chọn đáp án và nhấn 'Nộp đáp án' cho đủ 8 câu hỏi."
+      expected: "Hệ thống ghi nhận đủ 8 câu và chuyển sang Câu 9."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Không nộp thêm câu nào, chờ đồng hồ đếm ngược về 00:00."
+      expected: "Hệ thống tự kết thúc phiên thi, chuyển sang trang Kết quả hiển thị mức CEFR và lý do 'Hết thời gian làm bài'."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Mở trang 'Lịch sử bài thi' (/student/history)."
+      expected: "Phiên thi vừa kết thúc hiển thị trạng thái 'Hết giờ (chấm điểm)' kèm mức CEFR."
       actual: ""
       result: "Not executed"
 
@@ -310,20 +415,35 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "backend/src/modules/test-session/application/services/session-cleanup.service.spec.ts"
-  test_name: "khi quá hạn và đã làm < 8 câu: cập nhật ABANDONED với TIMEOUT và xóa cache"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Kỳ thi có thời lượng ngắn; sinh viên mới nộp 3 câu (< 8 câu)."
+    - "Kỳ thi có thời lượng ngắn đang ở trạng thái 'Đang mở'; sinh viên thuộc danh sách và chưa bắt đầu làm bài."
   test_data:
     - "Chờ đồng hồ đếm ngược về 00:00 khi mới làm 3 câu."
   steps:
     - step: 1
-      detail: "Mới trả lời 3 câu (< 8 câu) rồi chờ đồng hồ hết giờ và mở /student/history."
-      expected: "Hệ thống đánh dấu phiên là hủy do quá hạn (không sinh hồ sơ năng lực); trên /student/history hiển thị trạng thái 'Hết giờ (hủy)' (hoặc 'Bỏ dở') và không có nút xem kết quả."
+      detail: "Bắt đầu làm bài trong kỳ thi có thời lượng ngắn (/student/exams/[roundId]/take)."
+      expected: "Hiển thị Câu 1 và đồng hồ đếm ngược."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Lần lượt chọn đáp án và nhấn 'Nộp đáp án' cho 3 câu hỏi (< 8 câu)."
+      expected: "Hệ thống ghi nhận 3 câu và chuyển sang Câu 4."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Không nộp thêm câu nào, chờ đồng hồ đếm ngược về 00:00 (và hết thời gian ân hạn xử lý quá hạn nếu có)."
+      expected: "Phiên thi bị hủy do quá hạn, không sinh hồ sơ kết quả xếp lớp (màn kết quả báo phiên chưa hoàn thành)."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Mở trang 'Lịch sử bài thi' (/student/history)."
+      expected: "Phiên thi hiển thị trạng thái 'Hết giờ (hủy)' (hoặc 'Bỏ dở') và không có nút 'Xem chi tiết'."
       actual: ""
       result: "Not executed"
 
@@ -332,14 +452,14 @@
   srs_ref: "F-06, F-08, Q-D, UCSV04, S05"
   ac_ref: "AC-F08-01"
   case_type: "positive"
-  description: "Trang Kết quả hiển thị đúng chỉ số Rasch, phân tích kỹ năng dạng X/Y câu (Phương án 1) và gợi ý lộ trình AI"
+  description: "Trang Kết quả hiển thị đầy đủ chỉ số đánh giá, phân tích kỹ năng dạng X/Y câu và gợi ý lộ trình học từ AI"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "frontend/tests/unit/result-card.test.tsx"
-  test_name: "tuân thủ Phương án 1 (Q-D): hiển thị số câu đúng/tổng số câu theo kỹ năng, không có thanh % hay badge CEFR riêng"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -350,8 +470,18 @@
     - "Trang Kết quả /student/results/[sessionId] của bài thi đã hoàn thành."
   steps:
     - step: 1
-      detail: "Mở và kiểm tra toàn bộ thông tin trên trang Kết quả (/student/results/[sessionId])."
-      expected: "Hiển thị huy hiệu CEFR, 'Độ tin cậy', 'Điểm năng lực θ', 'Sai số chuẩn SE', 'Khoảng tin cậy 95%', 'Lý do kết thúc bài thi:', 2 dòng kỹ năng 'Từ vựng (Vocabulary):' và 'Ngữ pháp (Grammar):' dạng X/Y câu (không hiển thị thanh % hay CEFR riêng từng kỹ năng), mục 'Chủ Đề Cần Cải Thiện' và 'Gợi Ý Lộ Trình Cải Thiện Từ AI'."
+      detail: "Mở trang Kết quả /student/results/[sessionId] của bài thi đã hoàn thành."
+      expected: "Trang Kết quả tải đầy đủ, không báo lỗi."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Kiểm tra khối chỉ số tổng quan năng lực."
+      expected: "Hiển thị huy hiệu CEFR, 'Độ tin cậy', 'Điểm năng lực θ', 'Sai số chuẩn SE', 'Khoảng tin cậy 95%' và 'Lý do kết thúc bài thi:'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra khối phân tích kỹ năng, chủ đề yếu và lộ trình học."
+      expected: "Hiển thị 2 dòng 'Từ vựng (Vocabulary):' và 'Ngữ pháp (Grammar):' dạng X/Y câu (không hiển thị thanh % hay huy hiệu CEFR riêng từng kỹ năng), kèm mục 'Chủ Đề Cần Cải Thiện' và 'Gợi Ý Lộ Trình Cải Thiện Từ AI'."
       actual: ""
       result: "Not executed"
 
@@ -366,8 +496,8 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "frontend/tests/unit/review-view.test.tsx"
-  test_name: "hiển thị danh sách câu hỏi, đánh dấu 'Bạn đã chọn' và 'Đáp án đúng', cùng giải thích AI"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -378,47 +508,71 @@
     - "Nút 'Xem giải thích chi tiết đáp án' và các tab lọc trên /student/results/[sessionId]/review."
   steps:
     - step: 1
-      detail: "Trên trang Kết quả, nhấn nút 'Xem giải thích chi tiết đáp án' (hoặc mở /student/results/[sessionId]/review)."
-      expected: "Hiển thị danh sách câu đã làm kèm đánh dấu 'Bạn đã chọn', 'Đáp án đúng' và phần 'Giải thích chi tiết từ AI' (hoặc 'Câu này chưa có giải thích chi tiết từ hệ thống.' nếu câu chưa có giải thích)."
+      detail: "Trên trang Kết quả /student/results/[sessionId], nhấn nút 'Xem giải thích chi tiết đáp án'."
+      expected: "Mở /student/results/[sessionId]/review hiển thị danh sách câu đã làm kèm đánh dấu 'Bạn đã chọn', 'Đáp án đúng' và 'Giải thích chi tiết từ AI' (hoặc 'Câu này chưa có giải thích chi tiết từ hệ thống.' nếu câu chưa có giải thích)."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Lần lượt bấm các tab lọc 'Tất cả', 'Chỉ câu sai', 'Từ vựng', 'Ngữ pháp'."
-      expected: "Danh sách lọc và hiển thị chính xác các câu hỏi tương ứng với từng tab đã chọn."
+      detail: "Nhấn tab lọc 'Chỉ câu sai (N)'."
+      expected: "Chỉ hiển thị các câu sinh viên đã trả lời sai."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Nhấn tab lọc 'Từ vựng (N)'."
+      expected: "Chỉ hiển thị các câu thuộc kỹ năng Từ vựng."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Nhấn tab lọc 'Ngữ pháp (N)'."
+      expected: "Chỉ hiển thị các câu thuộc kỹ năng Ngữ pháp."
+      actual: ""
+      result: "Not executed"
+    - step: 5
+      detail: "Nhấn tab lọc 'Tất cả (N)'."
+      expected: "Khôi phục hiển thị toàn bộ các câu đã làm."
       actual: ""
       result: "Not executed"
 
 - id: STU_014
   module: "Student"
-  srs_ref: "F-02, F-06, UCSV06, S07"
-  ac_ref: "AC-F02-02"
-  case_type: "negative"
-  description: "Xem trang Lịch sử bài thi của bản thân và chặn truy cập trái phép kết quả của sinh viên khác (IDOR)"
+  srs_ref: "F-06, UCSV06, S07 & S05 & S04"
+  ac_ref: "AC-F06-01"
+  case_type: "positive"
+  description: "Xem trang Lịch sử bài thi của bản thân và điều hướng mở lại Kết quả hoặc tiếp tục bài đang làm dở"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "backend/src/modules/test-session/presentation/session-idor.spec.ts"
-  test_name: "quăng ForbiddenException (403) khi Sinh viên A cố xem kết quả của Sinh viên B"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Sinh viên A đã có lịch sử thi và đang đăng nhập."
-    - "Có mã phiên thi của Sinh viên B."
+    - "Sinh viên đã đăng nhập và có lịch sử thi gồm phiên đã hoàn thành, đang làm dở và phiên bị hủy."
   test_data:
-    - "Trang /student/history và đường dẫn /student/results/[sessionId] hoặc /student/results/[sessionId]/review của Sinh viên B."
+    - "Trang /student/history cùng các đường dẫn /student/results/[sessionId] và /student/exams/[roundId]/take."
   steps:
     - step: 1
-      detail: "Mở trang /student/history."
-      expected: "Hiển thị bảng 'Lịch sử bài thi' theo thứ tự mới nhất kèm trạng thái ('Hoàn thành', 'Hết giờ (chấm điểm)', 'Đang làm dở', 'Hết giờ (hủy)', 'Bỏ dở') và mức CEFR."
+      detail: "Mở trang 'Lịch sử bài thi' (/student/history)."
+      expected: "Hiển thị 2 chỉ số tổng quan ('Tổng số đợt thi:', 'Cấp độ hiện tại:') và bảng lịch sử sắp xếp mới nhất trước với đúng nhãn trạng thái ('Hoàn thành', 'Hết giờ (chấm điểm)', 'Đang làm dở', 'Hết giờ (hủy)', 'Bỏ dở') cùng mức CEFR."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Dán trực tiếp đường dẫn /student/results/[sessionId] hoặc /student/results/[sessionId]/review của Sinh viên B khi đang đăng nhập Sinh viên A."
-      expected: "Hệ thống chặn truy cập và hiển thị thông báo 'Bạn không có quyền thực hiện thao tác này.'."
+      detail: "Tại một dòng có trạng thái 'Hoàn thành' hoặc 'Hết giờ (chấm điểm)', nhấn nút 'Xem chi tiết'."
+      expected: "Mở trang Kết quả /student/results/[sessionId] của đúng phiên thi đó."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Quay lại /student/history, tại một dòng có trạng thái 'Đang làm dở', nhấn nút 'Tiếp tục'."
+      expected: "Điều hướng vào màn hình làm bài /student/exams/[roundId]/take tại đúng câu đang làm dở."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Kiểm tra dòng có trạng thái 'Hết giờ (hủy)' hoặc 'Bỏ dở'."
+      expected: "Không hiển thị nút 'Xem chi tiết' (hiển thị '—' trên máy tính hoặc 'Không có kết quả' trên di động)."
       actual: ""
       result: "Not executed"
 
@@ -433,8 +587,8 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "frontend/tests/unit/result-card.test.tsx"
-  test_name: "hiển thị cảnh báo hiệu ứng biên nếu boundaryEffect = true"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -442,45 +596,64 @@
   prerequisites:
     - "Sinh viên đang làm bài thi trong kỳ 'Đang mở' với ngân hàng câu hỏi có giới hạn độ khó."
   test_data:
-    - "Trả lời đúng hết toàn bộ câu khó nhất hoặc sai hết toàn bộ câu dễ nhất qua >= 8 câu."
+    - "Trả lời đúng hết toàn bộ câu khó nhất hoặc sai hết toàn bộ câu dễ nhất qua 8 câu trở lên."
   steps:
     - step: 1
-      detail: "Nộp đáp án đúng hết toàn bộ câu khó nhất (hoặc sai hết toàn bộ câu dễ nhất) từ câu số 1 cho tới khi bài thi dừng sau >= 8 câu."
-      expected: "Bài thi dừng sớm từ câu >= 8; trên trang Kết quả hiển thị cảnh báo 'Lưu ý kết quả vùng biên' và lý do kết thúc 'Năng lực nằm ở rìa thang đo của ngân hàng câu hỏi'."
+      detail: "Bắt đầu bài thi mới trong kỳ 'Đang mở' và liên tiếp nộp đáp án đúng toàn bộ các câu khó nhất (hoặc sai toàn bộ các câu dễ nhất)."
+      expected: "Hệ thống tiếp nhận các câu trả lời và tự điều chỉnh độ khó tới biên của ngân hàng câu hỏi."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Quan sát thời điểm hệ thống dừng bài thi."
+      expected: "Bài thi tự động dừng sớm từ câu ≥ 8 và chuyển sang /student/results/[sessionId]."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra khung cảnh báo và lý do dừng trên trang Kết quả."
+      expected: "Hiển thị cảnh báo 'Lưu ý kết quả vùng biên' và lý do kết thúc 'Năng lực nằm ở rìa thang đo của ngân hàng câu hỏi'."
       actual: ""
       result: "Not executed"
 
 - id: STU_016
   module: "Student"
-  srs_ref: "F-04, UCSV02, O4, S02–S03"
+  srs_ref: "F-04, UCSV02, S02–S03"
   ac_ref: "AC-F04-01"
   case_type: "negative"
-  description: "Chặn bắt đầu khi không thuộc kỳ hoặc đã thi xong, và chặn hủy bài cũ để làm lại khi đang có phiên dở"
+  description: "Chặn sinh viên bắt đầu làm bài khi không thuộc danh sách kỳ thi hoặc đã hoàn thành kỳ thi trước đó"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "frontend/tests/unit/exam-intro.test.tsx"
-  test_name: "chặn hiển thị nút disable 'Hủy bài cũ và bắt đầu lại' (O4) khi đang có phiên dở"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Có 1 kỳ thi mà sinh viên không thuộc danh sách hoặc đã hoàn thành."
-    - "Có 1 kỳ thi mà sinh viên đang có phiên thi ở trạng thái 'Đang làm dở'."
+    - "Có 1 kỳ thi mà sinh viên không thuộc danh sách và 1 kỳ thi mà sinh viên đã hoàn thành."
   test_data:
-    - "Đường dẫn /student/exams/[roundId] của các kỳ thi tương ứng."
+    - "Đường dẫn /student/exams/[roundId] của kỳ thi không thuộc danh sách và kỳ thi đã hoàn thành."
   steps:
     - step: 1
-      detail: "Mở đường dẫn /student/exams/[roundId] của kỳ thi mà sinh viên không thuộc danh sách hoặc đã hoàn thành trước đó rồi bấm 'Tôi đã hiểu, bắt đầu làm bài'."
-      expected: "Hệ thống từ chối bắt đầu phiên và hiển thị thông báo lỗi tương ứng ('Bạn đã hoàn thành bài thi của kỳ này.' hoặc thông báo không thuộc danh sách kỳ thi)."
+      detail: "Mở trực tiếp đường dẫn /student/exams/[roundId] của kỳ thi mà sinh viên không có trong danh sách thí sinh."
+      expected: "Màn hình giới thiệu hiển thị nút 'Tôi đã hiểu, bắt đầu làm bài'."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Mở /student/exams/[roundId] khi sinh viên đang có một phiên thi làm dở."
-      expected: "Hiển thị thẻ cảnh báo 'Bạn đang có một bài thi dở dang' kèm nút 'Tiếp tục bài thi', tuyệt đối không có nút hủy bài cũ để làm lại."
+      detail: "Nhấn nút 'Tôi đã hiểu, bắt đầu làm bài'."
+      expected: "Hệ thống từ chối bắt đầu phiên và hiển thị thông báo 'Bạn không thuộc danh sách thi của kỳ này.'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Mở trực tiếp đường dẫn /student/exams/[roundId] của kỳ thi mà sinh viên đã hoàn thành trước đó."
+      expected: "Màn hình giới thiệu hiển thị nút 'Tôi đã hiểu, bắt đầu làm bài'."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Nhấn nút 'Tôi đã hiểu, bắt đầu làm bài'."
+      expected: "Hệ thống từ chối bắt đầu phiên và hiển thị thông báo 'Bạn đã hoàn thành bài thi của kỳ này.'."
       actual: ""
       result: "Not executed"
 
@@ -495,42 +668,52 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "backend/test/integration/exam-round-postgres.e2e-spec.ts"
-  test_name: "close keeps an active session unchanged and blocks starts even when requests race"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Sinh viên A đang làm bài giữa chừng trong kỳ 'Đang mở'."
-    - "Sinh viên B thuộc danh sách kỳ thi nhưng chưa bắt đầu làm bài."
+    - "Kỳ thi đang ở trạng thái 'Đang mở'; Sinh viên A và Sinh viên B đều thuộc danh sách kỳ thi và chưa bắt đầu làm bài."
+    - "Có tài khoản Quản trị viên có quyền đóng kỳ thi."
   test_data:
     - "Thao tác đóng kỳ thi thủ công từ tài khoản Quản trị viên."
   steps:
     - step: 1
-      detail: "Trong khi Sinh viên A đang làm bài ở /student/exams/[roundId]/take, Quản trị viên bấm đóng kỳ thi đó thủ công."
-      expected: "Kỳ thi chuyển sang trạng thái 'Đã đóng', phiên đang làm dở của Sinh viên A không bị ngắt hay hủy ngang."
+      detail: "Đăng nhập Sinh viên A, bắt đầu làm bài trong kỳ 'Đang mở' và nộp 2 câu hỏi."
+      expected: "Phiên thi của Sinh viên A đang hoạt động tại /student/exams/[roundId]/take."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Sinh viên A tiếp tục nộp các câu trả lời còn lại đến khi kết thúc (hoặc hết giờ đã cấp), đồng thời Sinh viên B truy cập kỳ thi để bắt đầu làm bài."
-      expected: "Sinh viên A vẫn làm bài và nhận kết quả bình thường; Sinh viên B bị chặn bắt đầu với thông báo 'Kỳ thi hiện không mở.'."
+      detail: "Đăng nhập tài khoản Quản trị viên (trên phiên trình duyệt khác), mở kỳ thi đó và bấm đóng kỳ thi thủ công."
+      expected: "Kỳ thi chuyển sang trạng thái 'Đã đóng'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Quay lại trình duyệt Sinh viên A, tiếp tục nộp các câu còn lại cho đến khi kết thúc bài thi."
+      expected: "Phiên đang làm dở của Sinh viên A không bị ngắt và vẫn nhận kết quả xếp lớp bình thường."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Đăng nhập tài khoản Sinh viên B (thuộc danh sách nhưng chưa thi), mở /student/exams/[roundId] và nhấn 'Tôi đã hiểu, bắt đầu làm bài'."
+      expected: "Hệ thống chặn bắt đầu và hiển thị thông báo 'Kỳ thi hiện không mở.'."
       actual: ""
       result: "Not executed"
 
 - id: STU_018
   module: "Student"
-  srs_ref: "F-04, UCSV03, UCSV07, S04"
+  srs_ref: "F-04, UCSV03, S04"
   ac_ref: "AC-F04-06"
   case_type: "negative"
-  description: "Xử lý mất kết nối mạng tạm thời giữ nguyên đáp án đã chọn và khôi phục tiến độ từ cơ sở dữ liệu khi mất bộ nhớ đệm"
+  description: "Xử lý mất kết nối mạng tạm thời khi đang làm bài: hiển thị cảnh báo, khóa nộp và giữ nguyên đáp án đã chọn"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "frontend/tests/unit/lib.test.ts"
-  test_name: "đồng hồ đếm ngược theo giờ server"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -538,16 +721,26 @@
   prerequisites:
     - "Sinh viên đang làm bài tại /student/exams/[roundId]/take và đã trả lời ít nhất 2 câu."
   test_data:
-    - "Ngắt mạng tạm thời trên trình duyệt và xóa khóa phiên trên Redis."
+    - "Ngắt và bật lại kết nối mạng trên trình duyệt."
   steps:
     - step: 1
-      detail: "Khi đang ở /student/exams/[roundId]/take và đã chọn một phương án, ngắt mạng tạm thời trên trình duyệt rồi bật mạng trở lại."
-      expected: "Hiển thị banner 'Mất kết nối mạng. Đáp án của bạn được giữ tạm thời và sẽ gửi lại khi có mạng.', nút 'Nộp đáp án' tạm khóa; khi có mạng trở lại vẫn giữ nguyên đáp án đã chọn để bấm nộp tiếp."
+      detail: "Tại giao diện làm bài /student/exams/[roundId]/take, chọn 1 phương án trả lời."
+      expected: "Phương án được chọn và nút 'Nộp đáp án' bật sáng."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Xóa bộ nhớ đệm phiên trên Redis rồi tải lại trang (F5)."
-      expected: "Hệ thống tự khôi phục trạng thái và danh sách câu đã trả lời từ cơ sở dữ liệu, hiển thị đúng câu chưa làm tiếp theo mà không trùng câu đã nộp."
+      detail: "Ngắt kết nối mạng trên trình duyệt (chuyển sang chế độ ngoại tuyến)."
+      expected: "Hiển thị banner 'Mất kết nối mạng. Đáp án của bạn được giữ tạm thời và sẽ gửi lại khi có mạng.' và nút 'Nộp đáp án' bị khóa tạm."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Bật lại kết nối mạng trên trình duyệt."
+      expected: "Banner cảnh báo mất mạng biến mất, phương án đã chọn vẫn được giữ nguyên và nút 'Nộp đáp án' bật sáng trở lại."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Nhấn nút 'Nộp đáp án'."
+      expected: "Hệ thống ghi nhận đáp án thành công và chuyển sang câu kế tiếp bình thường."
       actual: ""
       result: "Not executed"
 
@@ -556,31 +749,36 @@
   srs_ref: "F-05, K6, UCSV05, S06"
   ac_ref: "AC-F05-02"
   case_type: "negative"
-  description: "Chặn xem lại đáp án đối với phiên chưa hoàn thành (quy tắc K6) hoặc khi tính năng xem lại bị tắt"
+  description: "Chặn xem lại đáp án đối với phiên thi đang làm dở hoặc bị hủy chưa hoàn thành"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "frontend/tests/unit/review-view.test.tsx"
-  test_name: "hiển thị thông báo khi tính năng xem lại bị khóa (REVIEW_DISABLED)"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
     status: "Not executed"
   prerequisites:
-    - "Sinh viên có 1 phiên thi đang làm dở hoặc bị hủy, và 1 phiên thi đã hoàn thành."
+    - "Sinh viên có 1 phiên thi đang làm dở và 1 phiên thi bị hủy, cả hai đều chưa hoàn thành."
   test_data:
-    - "Đường dẫn /student/results/[sessionId]/review và cấu hình tắt tính năng xem lại bài."
+    - "Đường dẫn /student/results/[sessionId]/review của các phiên chưa hoàn thành."
   steps:
     - step: 1
-      detail: "Mở /student/results/[sessionId]/review của một phiên thi đang làm dở hoặc bị hủy (chưa hoàn thành)."
-      expected: "Hệ thống chặn xem đáp án theo quy tắc K6, không hiển thị nội dung câu hỏi hay đáp án."
+      detail: "Mở trực tiếp đường dẫn /student/results/[sessionId]/review của một phiên thi ở trạng thái 'Đang làm dở'."
+      expected: "Hệ thống chặn xem và hiển thị thông báo 'Chỉ có thể xem lại bài thi sau khi đã hoàn thành', không lộ câu hỏi hay đáp án."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Khi hệ thống tắt cấu hình cho phép xem lại bài, mở trang xem lại đáp án /student/results/[sessionId]/review của phiên đã hoàn thành."
-      expected: "Hiển thị thông báo 'Xem lại đáp án đang tạm đóng' và không lộ đáp án hay giải thích."
+      detail: "Mở trực tiếp đường dẫn /student/results/[sessionId]/review của một phiên thi ở trạng thái 'Hết giờ (hủy)' hoặc 'Bỏ dở'."
+      expected: "Hệ thống tiếp tục chặn xem, không hiển thị đáp án hay giải thích."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Mở /student/history kiểm tra các dòng phiên chưa hoàn thành nói trên."
+      expected: "Không có nút xem lại đáp án cho các phiên chưa hoàn thành."
       actual: ""
       result: "Not executed"
 
@@ -595,8 +793,8 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "frontend/tests/unit/history-view.test.tsx"
-  test_name: "hiển thị thông báo rỗng khi sinh viên chưa có bài thi nào"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -607,13 +805,23 @@
     - "Trang /student/dashboard và /student/history."
   steps:
     - step: 1
-      detail: "Đăng nhập bằng tài khoản Sinh viên chưa được xếp vào kỳ thi nào và mở /student/dashboard."
-      expected: "Hiển thị trạng thái rỗng 'Bạn chưa được phân công vào đợt thi nào.'."
+      detail: "Đăng nhập bằng tài khoản Sinh viên mới chưa được phân công vào kỳ thi nào và chưa từng thi."
+      expected: "Đăng nhập thành công vào khu vực Sinh viên."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Mở /student/history với tài khoản chưa từng làm bài thi nào."
-      expected: "Hiển thị thông báo 'Bạn chưa hoàn thành bài thi nào.' kèm nút 'Bắt đầu bài thi' dẫn về trang chủ."
+      detail: "Mở trang chủ /student/dashboard."
+      expected: "Hiển thị trạng thái rỗng 'Bạn chưa được phân công vào đợt thi nào.'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Mở trang Lịch sử bài thi /student/history."
+      expected: "Hiển thị thông báo 'Bạn chưa hoàn thành bài thi nào.' kèm nút 'Bắt đầu bài thi'."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Nhấn nút 'Bắt đầu bài thi' trên trang Lịch sử."
+      expected: "Chuyển hướng trở về trang chủ /student/dashboard."
       actual: ""
       result: "Not executed"
 
@@ -622,14 +830,14 @@
   srs_ref: "F-04, SRS Mục 4.3, S04"
   ac_ref: "AC-F04-02"
   case_type: "negative"
-  description: "Chế độ tập trung ẩn điều hướng và không làm lộ đáp án đúng, tham số IRT hay điểm θ trong lúc đang thi"
+  description: "Chế độ tập trung phòng thi ẩn thanh điều hướng, nút đăng xuất và không hiển thị đáp án đúng hay điểm năng lực khi đang làm bài"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "backend/src/modules/test-session/presentation/resume-security.spec.ts"
-  test_name: "does not disclose the answer or IRT parameters of the current item"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -637,11 +845,21 @@
   prerequisites:
     - "Sinh viên đang làm bài thi tại /student/exams/[roundId]/take."
   test_data:
-    - "Công cụ DevTools Network khi tải câu hỏi, nộp đáp án và nhấn F5 khôi phục phiên."
+    - "Giao diện làm bài với thanh điều hướng, nút 'Đăng xuất' và các câu hỏi A–D."
   steps:
     - step: 1
-      detail: "Trong lúc đang làm bài ở /student/exams/[roundId]/take và sau khi nhấn F5 khôi phục, quan sát giao diện và kiểm tra dữ liệu phản hồi mạng của câu hỏi hiện tại và lúc nộp đáp án."
-      expected: "Thanh điều hướng và nút đăng xuất bị ẩn (chế độ tập trung); phản hồi mạng và giao diện không lộ đáp án đúng, độ khó câu hỏi, điểm năng lực θ hay sai số SE trước khi bài thi hoàn thành."
+      detail: "Bắt đầu làm bài tại /student/exams/[roundId]/take và kiểm tra phần đầu trang."
+      expected: "Thanh điều hướng chính và nút 'Đăng xuất' bị ẩn hoàn toàn (chế độ tập trung)."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Quan sát màn hình câu hỏi khi chọn phương án và sau khi nộp 1 câu."
+      expected: "Giao diện chỉ hiển thị nội dung câu hỏi, 4 phương án A–D, nhãn kỹ năng và đồng hồ; không hiển thị đáp án đúng, độ khó câu hỏi, điểm năng lực θ hay sai số SE trước khi hoàn thành."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Nhấn F5 tải lại trang trong lúc vẫn đang làm bài."
+      expected: "Chế độ tập trung vẫn được giữ nguyên (ẩn điều hướng/đăng xuất) và giao diện tiếp tục không lộ đáp án hay chỉ số năng lực."
       actual: ""
       result: "Not executed"
 
@@ -656,8 +874,8 @@
   version: "1.0"
   test_level: "e2e"
   automation: "manual"
-  spec_ref: "backend/src/modules/test-session/presentation/session-permissions.spec.ts"
-  test_name: "chỉ STUDENT được bắt đầu và thao tác phiên"
+  spec_ref: ""
+  test_name: ""
   qa_log:
     tester: ""
     date_tested: ""
@@ -668,12 +886,137 @@
     - "Các đường dẫn /teacher/items, /admin/dashboard, /student/dashboard và /student/exams/[roundId]/take."
   steps:
     - step: 1
-      detail: "Đăng nhập bằng tài khoản Sinh viên, gõ trực tiếp /teacher/items hoặc /admin/dashboard."
+      detail: "Đăng nhập bằng tài khoản Sinh viên và gõ trực tiếp đường dẫn /teacher/items."
       expected: "Hệ thống chuyển về trang /403 hiển thị 'Không có quyền truy cập'."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Đăng nhập bằng tài khoản Giảng viên hoặc Quản trị viên, thử truy cập /student/dashboard hoặc /student/exams/[roundId]/take."
-      expected: "Hệ thống tự động chuyển về khu vực đúng vai trò của mình, không cho bắt đầu hoặc làm bài thi thay Sinh viên."
+      detail: "Vẫn bằng tài khoản Sinh viên, gõ trực tiếp đường dẫn /admin/dashboard."
+      expected: "Hệ thống chuyển về trang /403 hiển thị 'Không có quyền truy cập'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Đăng nhập bằng tài khoản Giảng viên và gõ trực tiếp /student/dashboard."
+      expected: "Hệ thống chặn vào khu vực Sinh viên, chuyển về khu vực đúng vai trò (hoặc /403)."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Đăng nhập bằng tài khoản Quản trị viên và gõ trực tiếp /student/exams/[roundId]/take."
+      expected: "Hệ thống chặn truy cập, không cho bắt đầu hoặc làm bài thi thay Sinh viên."
+      actual: ""
+      result: "Not executed"
+
+- id: STU_023
+  module: "Student"
+  srs_ref: "F-02, F-06, UCSV06, S05–S06"
+  ac_ref: "AC-F02-02"
+  case_type: "negative"
+  description: "Chặn sinh viên xem trái phép trang Kết quả và trang Xem lại đáp án bài thi của sinh viên khác"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Tồn tại tài khoản Sinh viên A và mã phiên bài thi đã hoàn thành của Sinh viên B."
+  test_data:
+    - "Đường dẫn /student/results/[sessionId] và /student/results/[sessionId]/review thuộc bài thi của Sinh viên B."
+  steps:
+    - step: 1
+      detail: "Đăng nhập bằng tài khoản Sinh viên A (có sẵn mã phiên bài thi đã hoàn thành của Sinh viên B)."
+      expected: "Đăng nhập thành công vào khu vực Sinh viên A."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Dán trực tiếp đường dẫn /student/results/[sessionId] thuộc bài thi của Sinh viên B lên thanh địa chỉ."
+      expected: "Hệ thống chặn truy cập và hiển thị thông báo 'Bạn không có quyền thực hiện thao tác này.'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Dán trực tiếp đường dẫn /student/results/[sessionId]/review thuộc bài thi của Sinh viên B lên thanh địa chỉ."
+      expected: "Hệ thống chặn truy cập và không hiển thị câu hỏi, đáp án hay giải thích của Sinh viên B."
+      actual: ""
+      result: "Not executed"
+
+- id: STU_024
+  module: "Student"
+  srs_ref: "F-04, UCSV02, O4, S03"
+  ac_ref: "AC-F04-01"
+  case_type: "negative"
+  description: "Chặn hủy bài cũ để làm lại khi sinh viên đang có phiên thi làm dở trên màn hình giới thiệu kỳ thi"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Sinh viên đang có một phiên thi ở trạng thái 'Đang làm dở' trong kỳ thi."
+  test_data:
+    - "Đường dẫn /student/exams/[roundId] của kỳ thi mà sinh viên đang làm dở."
+  steps:
+    - step: 1
+      detail: "Khi sinh viên đang có phiên 'Đang làm dở' trong kỳ thi, mở trực tiếp /student/exams/[roundId] rồi nhấn 'Tôi đã hiểu, bắt đầu làm bài'."
+      expected: "Hiển thị thông báo 'Bạn đang có một bài thi dở dang trong hệ thống.' và thẻ cảnh báo 'Bạn đang có một bài thi dở dang'."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Kiểm tra các nút hành động trên thẻ cảnh báo."
+      expected: "Chỉ có nút 'Tiếp tục bài thi', tuyệt đối không có nút hủy bài cũ để làm lại."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Nhấn nút 'Tiếp tục bài thi'."
+      expected: "Điều hướng thẳng về giao diện làm bài /student/exams/[roundId]/take tại đúng câu đang làm dở."
+      actual: ""
+      result: "Not executed"
+
+- id: STU_025
+  module: "Student"
+  srs_ref: "F-05, UCSV05, S05–S06"
+  ac_ref: "AC-F05-02"
+  case_type: "negative"
+  description: "Chặn xem lại đáp án của bài thi đã hoàn thành khi hệ thống tắt cấu hình cho phép xem lại"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Hệ thống đang tắt cấu hình cho phép xem lại đáp án."
+    - "Sinh viên có 1 bài thi đã hoàn thành."
+  test_data:
+    - "Trang Kết quả /student/results/[sessionId] và đường dẫn /student/results/[sessionId]/review của bài thi đã hoàn thành."
+  steps:
+    - step: 1
+      detail: "Khi hệ thống tắt cấu hình cho phép xem lại đáp án, đăng nhập Sinh viên và mở trang Kết quả /student/results/[sessionId] của bài thi đã hoàn thành."
+      expected: "Trang Kết quả vẫn hiển thị bình thường."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Mở trực tiếp đường dẫn /student/results/[sessionId]/review (hoặc bấm nút xem lại nếu còn hiển thị)."
+      expected: "Hiển thị thông báo 'Xem lại đáp án đang tạm đóng'."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Kiểm tra nội dung màn hình sau khi nhận thông báo."
+      expected: "Không hiển thị danh sách câu hỏi, đáp án đúng hay giải thích AI."
       actual: ""
       result: "Not executed"
