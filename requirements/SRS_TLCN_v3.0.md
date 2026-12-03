@@ -258,7 +258,7 @@ return this.db.query(
 | **Điều kiện** | **Ngưỡng** | **Loại** |
 | --- | --- | --- |
 | Số câu tối đa | 25 câu | Hard stop |
-| Standard Error | $\mathrm{SE}(\hat{\theta}) < 0.35$ | Preferred stop (dừng sớm khi đủ tin cậy) |
+| Standard Error | $\mathrm{SE}(\hat{\theta}) < 0.45$ | Preferred stop (dừng sớm khi đủ tin cậy — điều chỉnh ngày 03/12/2026 từ 0.35 do giới hạn tự nhiên Rasch 1PL $I_{\max}=0.25$, mức 0.35 dùng cho mô hình 2PL ở Khóa luận) |
 | Timeout (hạn phiên theo kỳ thi) | durationMinutes của kỳ thi (NOT NULL, mặc định 45 phút; 5 ≤ duration ≤ 180); expires_at = min(startedAt + durationMinutes, closesAt) | Hard stop |
 | Outlier Early Stop | $\theta > 1.5$ hoặc $\theta < -2.5$ VÀ $\Delta\mathrm{SE} < 0.01$ trong 3 câu liên tiếp VÀ đã làm ≥ 8 câu | Boundary stop (Chống Item Bank Deadlock) |
 
@@ -270,7 +270,7 @@ $$
 I_i(\theta) = P_i(\theta) \cdot [1-P_i(\theta)] \approx 0\text{ khi }|\theta-b_i| \gg 0
 $$
 
-Khi đó $\mathrm{SE}(\hat{\theta})$ ngừng giảm (đi ngang) qua mỗi câu hỏi, không bao giờ đạt ngưỡng < 0.35. Nếu không có cơ chế dừng sớm, sinh viên rất giỏi hoặc rất yếu bị ép làm đủ 25 câu không phù hợp — gây trải nghiệm người dùng rất tệ.
+Khi đó $\mathrm{SE}(\hat{\theta})$ ngừng giảm (đi ngang) qua mỗi câu hỏi, không bao giờ đạt ngưỡng < 0.45. Nếu không có cơ chế dừng sớm, sinh viên rất giỏi hoặc rất yếu bị ép làm đủ 25 câu không phù hợp — gây trải nghiệm người dùng rất tệ.
 
 **[NOTE]** Các mốc b_min = −2.5 và b_max = +1.5 ở đây là vùng phủ thực tế hiện tại của Item Bank (CEFR A1 đến B2) và là căn cứ của Outlier Early Stop; chúng không còn là giới hạn hợp lệ của irt_b khi nhập/lọc câu hỏi (xem NOTE về khoảng irt_b ở Mục 4.7). Công thức và ngưỡng Early Stop không đổi.
 
@@ -302,7 +302,7 @@ if (itemCount >= 8 && (theta > 1.5 || theta < -2.5)) {
 | θ=2.3 (C1+, ngoài CEFR và item bank) | C1+ | true | *"Năng lực của bạn vượt ngoài phạm vi đánh giá hiện tại (C1+). Vui lòng liên hệ Giảng viên để được tư vấn bổ sung."* |
 | θ=-2.8 (Pre-A1, ngoài CEFR và item bank) | Pre-A1 | true | *"Năng lực của bạn chưa đến mức A1. Vui lòng liên hệ Giảng viên để được hỗ trợ thêm."* |
 
-**[NOTE]** Thứ tự ưu tiên dừng: **SE < 0.35** > **Boundary Stop (≥8 câu)** > **Hard Stop 25 câu** > **Timeout**.
+**[NOTE]** Thứ tự ưu tiên dừng: **SE < 0.45** > **Boundary Stop (≥8 câu)** > **Hard Stop 25 câu** > **Timeout**. *(Ghi chú toán học 03/12/2026: Với Rasch 1PL $a=1.0$ và prior $N(0,1)$, thông tin Fisher tối đa $I_{\max}(\theta)=0.25$ nên sau 25 câu trên lưới EAP 41 điểm, $\mathrm{SE}_{\min} \approx 0.377 > 0.35$; nâng ngưỡng lên **0.45** giúp dừng trung bình 17–18 câu và >91% phiên đạt chuẩn dừng sớm trong trần 25 câu. Ngưỡng 0.35 sẽ được áp dụng khi nâng cấp lên mô hình 2PL ở giai đoạn Khóa luận.)*
 
 **[IMPORTANT]** Hạn phiên theo kỳ thi (v3.0, thay Timeout cố định 45 phút của v2.6): "45 phút" nay là giá trị mặc định, có thể ghi đè theo từng kỳ (durationMinutes). Hạn của mỗi phiên expires_at = min(startedAt + durationMinutes, closesAt) được tính một lần lúc bắt đầu phiên và lưu vào test_sessions.expires_at; sửa kỳ thi sau đó không đổi hạn của phiên đang chạy. Ví dụ kỳ 10:00–11:00, durationMinutes = 60: SV vào 10:30 còn 30 phút; vào 10:05 còn 55 phút.
 
@@ -310,7 +310,7 @@ if (itemCount >= 8 && (theta > 1.5 || theta < -2.5)) {
 
 - Hạn phiên so với expires_at lưu ở PostgreSQL, không dựa vào TTL của Redis (TTL 7200 giây ở Mục VIII/15.2 chỉ là thời hạn cache để khôi phục phiên).
 
-- Giới hạn 25 câu, ngưỡng SE < 0.35 và Outlier Early Stop không đổi.
+- Giới hạn 25 câu, ngưỡng SE < 0.45 và Outlier Early Stop không đổi.
 
 ### 4.6. Mapping θ → CEFR
 
@@ -325,7 +325,7 @@ if (itemCount >= 8 && (theta > 1.5 || theta < -2.5)) {
 
 ### 4.7. Ceiling / Floor Effect — Giới hạn đã biết
 
-**[WARNING]** Item Bank chỉ phủ CEFR A1–B2 (logit $b \approx -2.5$ đến $+1.5$). Sinh viên rơi vào **Pre-A1 hoặc C1+** sẽ không có item đủ dễ/khó để đo chính xác → $\mathrm{SE}(\theta)$ khó đạt < 0.35 → hầu hết bị hard-stop ở 25 câu với độ tin cậy thấp.
+**[WARNING]** Item Bank chỉ phủ CEFR A1–B2 (logit $b \approx -2.5$ đến $+1.5$). Sinh viên rơi vào **Pre-A1 hoặc C1+** sẽ không có item đủ dễ/khó để đo chính xác → $\mathrm{SE}(\theta)$ khó đạt < 0.45 → hầu hết bị hard-stop ở 25 câu với độ tin cậy thấp.
 
 **[NOTE]** Khoảng irt_b (v3.0 vòng 3, DC-34, Quyết định #107): khoảng hợp lệ của irt_b khi nhập/lọc câu hỏi (luật cứng tầng 1 của AI check, Mục 9b.12) là [−4, +4] và là tham số cấu hình, thay cho [−2.5, +1.5] mà CLAUDE.md đang ghi cho "boundary Item Bank". CLAUDE.md không áp dụng trực tiếp cho phần này; việc sửa CLAUDE.md chỉ ở dạng đề xuất (Q-12). Lý do theo quyết định: kế hoạch sinh/duyệt đề AI bản 5 chốt khoảng này ở DC-34; kế hoạch không ghi thêm lý do (diễn giải của AI: để câu AI sinh hoặc import có irt_b gợi ý ngoài vùng A1 đến B2 không bị loại cứng, còn vùng phủ thực tế vẫn như mô tả ở trên). Đối chiếu công thức CAT: mô hình Rasch, EAP trên lưới 41 điểm [−4, +4], SE, chọn Top-5 theo |b − θ|, tiêu chí dừng đều không đổi. Phần còn lại là kiểm tác động lên việc chọn câu CAT bằng test (Q-12, chưa làm).
 

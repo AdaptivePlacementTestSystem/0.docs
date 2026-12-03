@@ -51,7 +51,7 @@
   steps:
     - step: 1
       detail: "Trên /student/dashboard, nhấn nút 'Bắt đầu bài thi' ở kỳ thi có nhãn 'Đang mở'."
-      expected: "Mở màn hình giới thiệu /student/exams/[roundId] hiển thị thời lượng làm bài, 'Tối đa 25 câu hỏi (Dừng khi SE < 0.35)' và đủ 6 mục 'Lưu ý quan trọng trước khi làm bài'."
+      expected: "Mở màn hình giới thiệu /student/exams/[roundId] hiển thị thời lượng làm bài, 'Tối đa 25 câu hỏi (Dừng khi SE < 0.45)' và đủ 6 mục 'Lưu ý quan trọng trước khi làm bài'."
       actual: ""
       result: "Not executed"
     - step: 2
@@ -267,7 +267,7 @@
   steps:
     - step: 1
       detail: "Lần lượt nộp xen kẽ 1 câu đúng, 1 câu sai tới khi hệ thống kết thúc bài thi."
-      expected: "Bài thi dừng khi đủ độ tin cậy (SE < 0.35) hoặc đạt tối đa 25 câu, hiển thị kết quả mức trung bình (A2/B1)."
+      expected: "Bài thi dừng khi đủ độ tin cậy (SE < 0.45) hoặc đạt tối đa 25 câu, hiển thị kết quả mức trung bình (A2/B1)."
       actual: ""
       result: "Not executed"
 

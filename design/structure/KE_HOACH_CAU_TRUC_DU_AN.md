@@ -78,7 +78,7 @@ adaptive-placement-test/
 │   │   │   ├── app.module.ts
 │   │   │   ├── config/
 │   │   │   │   ├── configuration.ts            # Đọc .env -> ConfigService
-│   │   │   │   ├── cat.config.ts               # Tham số CAT: theta0 (-0.5), SE (<0.35), 41 điểm EAP
+│   │   │   │   ├── cat.config.ts               # Tham số CAT: theta0 (-0.5), SE (<0.45), 41 điểm EAP
 │   │   │   │   └── validation.schema.ts        # Joi/Zod validate môi trường
 │   │   │   ├── shared/                         # Cross-cutting concerns dùng chung
 │   │   │   │   ├── guards/
@@ -248,7 +248,7 @@ adaptive-placement-test/
 │   │   │   │   │   │       ├── pick-next-skill.use-case.ts
 │   │   │   │   │   │       ├── select-next-item.use-case.ts       # Randomized Top-5 (status=FINAL_APPROVED)
 │   │   │   │   │   │       ├── compute-eap.use-case.ts            # Lưới đều 41 điểm [-4, +4], bước 0.2
-│   │   │   │   │   │       └── check-stopping-criterion.use-case.ts # Max 25, SE<0.35, Timeout, Outlier Stop
+│   │   │   │   │   │       └── check-stopping-criterion.use-case.ts # Max 25, SE<0.45, Timeout, Outlier Stop
 │   │   │   │   │   └── cat-engine.module.ts
 │   │   │   │   │
 │   │   │   │   ├── test-session/               # UCSV02, UCSV03, UCSV07 — Điều phối phiên thi
