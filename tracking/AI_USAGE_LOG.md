@@ -222,3 +222,5 @@
 - [ ] Đối chiếu công thức/thuật toán AI sinh với tài liệu chính thức (paper Rasch/EAP, RFC, docs thư viện) trước khi chấp nhận.
 - [ ] Kiểm tra license của bất kỳ đoạn code mẫu nào AI gợi ý copy gần nguyên văn.
 - [ ] Không đưa dữ liệu nhạy cảm (mật khẩu, API key, dữ liệu SV thật) vào prompt.
+
+| 2026-12-03 | Phương | Antigravity (Gemini 4 Neon) | `testing/cases/auth.yaml`, `testing/cases/admin.yaml`, `testing/README.md`, `testing/output/TLCN_TestCases.xlsx` | Chuẩn hóa hoàn thiện bộ Test Case hộp đen Auth (12 TC) và Admin (34 TC): tách bước nguyên tử 3–5 bước/TC, đúng chuỗi UI thật, bổ sung luồng thiếu và tái sinh Excel | Viết lại `auth.yaml` (12 TC), `admin.yaml` (34 TC), cập nhật `testing/README.md` (93 TC) và sinh `TLCN_TestCases.xlsx` (0 lỗi validate) | Phương & Đăng cần review chéo và chạy thực tế trên giao diện (93/93 TC giữ `Not executed`) | Nhánh `feat/auth-admin-testcases` (chưa commit) |
