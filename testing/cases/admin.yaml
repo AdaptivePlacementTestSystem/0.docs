@@ -1099,8 +1099,8 @@
     - "GV A hiện tại: GV A1; GV A thay thế: GV A2; Lý do giao lại: 'GV A1 bận công tác đột xuất'."
   steps:
     - step: 1
-      detail: "Tại trang chi tiết lô đang duyệt (/admin/item-batches/[batchId]), mở khu vực 'Giao lại câu chưa duyệt'."
-      expected: "Hiển thị các trường 'GV A hiện tại', 'GV A thay thế', 'Lý do giao lại' và nút xác nhận giao lại câu chưa duyệt."
+      detail: "Tại trang chi tiết lô đang duyệt (/admin/item-batches/[batchId]), nhấn nút 'Giao lại câu chưa duyệt'."
+      expected: "Mở hộp thoại (popup) 'Giao lại câu chưa duyệt' hiển thị các trường 'GV A hiện tại', 'GV A thay thế', 'Lý do giao lại' và nút xác nhận giao lại."
       actual: ""
       result: "Not executed"
     - step: 2
@@ -1143,8 +1143,8 @@
     - "GV B mới: GV B2; Lý do đổi B: 'GV B1 nghỉ phép'."
   steps:
     - step: 1
-      detail: "Tại trang chi tiết lô đang duyệt, mở khu vực 'Đổi giảng viên xác nhận B' và quan sát ghi chú."
-      expected: "Hiển thị ghi chú 'Giảng viên B mới phải khác mọi giảng viên A trong lô', danh sách 'GV B mới', ô 'Lý do đổi B' và nút 'Đổi giảng viên B'."
+      detail: "Tại trang chi tiết lô đang duyệt, nhấn nút 'Đổi giảng viên xác nhận B' và quan sát hộp thoại."
+      expected: "Mở hộp thoại (popup) 'Đổi giảng viên xác nhận B' hiển thị ghi chú 'Giảng viên B mới phải khác mọi giảng viên A trong lô', danh sách 'GV B mới', ô 'Lý do đổi B' và nút 'Đổi giảng viên B'."
       actual: ""
       result: "Not executed"
     - step: 2
@@ -1186,8 +1186,8 @@
     - "Hạn vòng A mới ở tương lai, Hạn vòng B mới sau Hạn vòng A và Lý do đổi hạn: 'Gia hạn thêm 2 ngày do lịch thi giữa kỳ'."
   steps:
     - step: 1
-      detail: "Tại trang chi tiết lô đang duyệt, mở khu vực 'Điều chỉnh hạn chung'."
-      expected: "Hiển thị mô tả 'Hạn mới áp dụng cho công việc chưa xử lý của từng vòng.', ô 'Hạn vòng A', 'Hạn vòng B', 'Lý do đổi hạn' và nút 'Lưu hạn'."
+      detail: "Tại trang chi tiết lô đang duyệt, nhấn nút 'Điều chỉnh hạn chung'."
+      expected: "Mở hộp thoại (popup) 'Điều chỉnh hạn chung' hiển thị mô tả 'Hạn mới áp dụng cho công việc chưa xử lý của từng vòng.', ô 'Hạn vòng A', 'Hạn vòng B', 'Lý do đổi hạn' và nút 'Lưu hạn'."
       actual: ""
       result: "Not executed"
     - step: 2
@@ -1229,8 +1229,8 @@
     - "Lý do hủy: 'Quá hạn duyệt, hủy câu tồn đọng để tiến hành kiểm tra cuối'."
   steps:
     - step: 1
-      detail: "Tại trang chi tiết lô đang duyệt, tìm khối 'Hủy các câu còn chờ duyệt'."
-      expected: "Hiển thị dòng giải thích 'Chỉ các câu chưa hoàn tất vòng A hoặc B được chuyển sang đã loại', ô 'Lý do hủy' và nút 'Hủy câu chờ duyệt'."
+      detail: "Tại trang chi tiết lô đang duyệt, nhấn nút 'Hủy câu chờ duyệt'."
+      expected: "Mở hộp thoại (popup) 'Hủy các câu còn chờ duyệt' hiển thị dòng giải thích 'Chỉ các câu chưa hoàn tất vòng A hoặc B được chuyển sang đã loại', ô 'Lý do hủy' và nút 'Hủy câu chờ duyệt'."
       actual: ""
       result: "Not executed"
     - step: 2
@@ -1272,8 +1272,8 @@
     - "Thao tác 'Kiểm tra cuối', 'Chấp nhận cờ', 'Loại câu' (có lý do loại) và 'Import vào ngân hàng'."
   steps:
     - step: 1
-      detail: "Mở chi tiết lô 'Chờ kiểm tra cuối' (/admin/item-batches/[batchId] hoặc /final-check) và nhấn nút 'Kiểm tra cuối'."
-      expected: "Hệ thống chạy kiểm tra cuối và chuyển lô sang trạng thái 'Đã kiểm tra cuối'; hiển thị câu sạch và các câu có cờ cảnh báo mềm (kèm mã câu nghi trùng nếu có)."
+      detail: "Mở chi tiết lô 'Chờ kiểm tra cuối' (/admin/item-batches/[batchId] hoặc /final-check), nhấn nút 'Kiểm tra cuối' rồi mở 'Xem chi tiết' trên câu sạch và câu có cờ."
+      expected: "Hệ thống chuyển lô sang trạng thái 'Đã kiểm tra cuối'; kết quả kiểm tra hiển thị bằng tiếng Việt dễ hiểu không lặp dòng (như 'Kiểm tra sau sinh AI: AI đã kiểm tra đáp án độc lập (đạt)', 'Nghi trùng nội dung với câu hỏi khác', 'Nghi trùng ngữ nghĩa với câu hỏi khác', 'AI nghi ngờ đáp án hoặc lời giải chưa khớp'), không hiển thị mã kỹ thuật tiếng Anh thô."
       actual: ""
       result: "Not executed"
     - step: 2
