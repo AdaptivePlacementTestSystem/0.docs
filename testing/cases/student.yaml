@@ -601,17 +601,17 @@
     - step: 1
       detail: "Bắt đầu bài thi mới trong kỳ 'Đang mở' và liên tiếp nộp đáp án đúng toàn bộ các câu khó nhất (hoặc sai toàn bộ các câu dễ nhất)."
       expected: "Hệ thống tiếp nhận các câu trả lời và tự điều chỉnh độ khó tới biên của ngân hàng câu hỏi."
-      actual: "Trả lời đúng liên tiếp 8 câu trong kỳ [QA] CAT Vùng biên (DB: 8 responses, θ=+2.1057, SE=0.6505); hệ thống điều chỉnh độ khó tới biên ngân hàng câu hỏi."
+      actual: "Sau sửa Issue #26 (commit 05bd5a4): trả lời đúng liên tiếp trong kỳ [QA] CAT Vùng biên (ngân hàng đề giới hạn b <= 1.5); tại câu 8 (θ=+1.9819, SE=0.6539, dSE1=0.0215, dSE2=0.0241 >= 0.01) hệ thống KHÔNG dừng sớm mà tiếp tục đo."
       result: "Pass"
     - step: 2
       detail: "Quan sát thời điểm hệ thống dừng bài thi."
       expected: "Bài thi tự động dừng sớm từ câu ≥ 8 và chuyển sang /student/results/[sessionId]."
-      actual: "Bài thi tự dừng sớm sau 8 câu (>= 8) với stoppingReason ITEM_BANK_BOUNDARY và chuyển sang /student/results/238e63f5-ed2b-49c9-9673-e4ba05aa699e."
+      actual: "Bài thi tự động dừng sớm tại câu 14 (>= 8) đúng lúc SE đi ngang 3 câu liên tiếp (dSE1=0.0088 < 0.01, dSE2=0.0080 < 0.01; θ=+2.4717, SE=0.5791) với stoppingReason ITEM_BANK_BOUNDARY và chuyển sang /student/results/c6fcbba0-8fd4-447c-84b4-09c363d66d63."
       result: "Pass"
     - step: 3
       detail: "Kiểm tra khung cảnh báo và lý do dừng trên trang Kết quả."
       expected: "Hiển thị cảnh báo 'Lưu ý kết quả vùng biên' và lý do kết thúc 'Năng lực nằm ở rìa thang đo của ngân hàng câu hỏi'."
-      actual: "Trang Kết quả (CEFR C1+) hiển thị khung cảnh báo \"Lưu ý kết quả vùng biên\" và lý do kết thúc \"Năng lực nằm ở rìa thang đo của ngân hàng câu hỏi\"."
+      actual: "Trang Kết quả (CEFR C1+, boundaryEffect=true) hiển thị khung cảnh báo \"Lưu ý kết quả vùng biên\" và lý do kết thúc \"Năng lực nằm ở rìa thang đo của ngân hàng câu hỏi\" (ảnh STU_015_issue26_boundary_pass.png)."
       result: "Pass"
 
 - id: STU_016

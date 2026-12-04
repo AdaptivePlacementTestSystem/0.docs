@@ -1,13 +1,13 @@
 # Danh sách Defect & Báo cáo lỗi chi tiết (Rubric TC2.5 — Bảng 6.2)
 
 - **Nguồn Bug Tracker:** GitHub Issues `AdaptivePlacementTestSystem/0.docs` (label `type:defect`)
-- **Thời điểm tổng hợp:** 2026-12-04 15:36
+- **Thời điểm tổng hợp:** 2026-12-04 16:45
 
 ## 1. Tổng hợp trạng thái Defect
 
 | Tổng số Defect | Open | In Progress | Fixed (chờ verify) | Verified (đã đóng) | Blocker / Critical còn mở |
 |---:|---:|---:|---:|---:|---:|
-| **8** | 0 | 0 | 8 | 0 | **0** |
+| **9** | 0 | 0 | 9 | 0 | **0** |
 
 ## 2. Bảng theo dõi Defect (Bug Tracker Summary)
 
@@ -21,6 +21,7 @@
 | DEF-023 | [#23](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/23) | STU_016 | BE | Khi Sinh viên mở trực tiếp /student/exams/[roundId] của kỳ thi không thuộc danh sách thí sinh, Backend ném ForbiddenException thiếu mã lỗi NOT_IN_ROUND khiến giao diện chỉ hiện thông báo chung "Bạn không có quyền thực hiện thao tác này.". | Minor | Medium | dangpham258 | Chưa gán | Fixed | `backend` nhánh `fix/uat-student-teacher-bugs` (`e5fe8bf`) | `backend/src/modules/exam-round/application/use-cases/get-exam-round-detail.use-case.spec.ts :: chặn 403 NOT_IN_ROUND nếu sinh viên không thuộc danh sách kỳ thi (Issue #23)` | Đăng — 2026-12-04 (unit test BE 511/511 pass + re-test trình duyệt `STU_016` trả 403 `NOT_IN_ROUND` và hiển thị đúng `"Bạn không thuộc danh sách thi của kỳ này."`, chờ Phương review/merge PR vào `develop`) |
 | DEF-024 | [#24](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/24) | STU_002 | FE | Sau khi đồng bộ ngưỡng dừng CAT Rasch 1PL sang SE < 0.45 (PR #18 trên .docs), giao diện Frontend ở màn giới thiệu bài thi S03 và trang Kết quả S05 vẫn ghi cứng "SE < 0.35". | Minor | Medium | dangpham258 | Chưa gán | Fixed | `frontend` nhánh `fix/uat-student-teacher-ui` (`f6fd787`) | `frontend/tests/unit/exam-intro.test.tsx :: hiển thị ngưỡng dừng SE < 0.45 nhất quán (Issue #24) & frontend/tests/unit/result-card.test.tsx :: hiển thị ngưỡng SE < 0.45 và enum MAX_ITEMS_REACHED/ITEM_BANK_BOUNDARY (Issue #24)` | Đăng — 2026-12-04 (unit test FE 326/326 pass + re-test trình duyệt S03 & S05 đạt 100%, chờ Phương review/merge PR vào `develop`) |
 | DEF-025 | [#25](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/25) | STU_013 | FE | Khi nhấn nút "Xem giải thích chi tiết đáp án" trên trang Kết quả /student/results/[sessionId], giao diện mở Dialog tại chỗ giữ nguyên URL thay vì điều hướng sang trang /student/results/[sessionId]/review theo chuẩn tuyến Q6. | Minor | Medium | dangpham258 | Chưa gán | Fixed | `frontend` nhánh `fix/uat-student-teacher-ui` (`f6fd787`) | `frontend/tests/unit/result-view.test.tsx :: render nút 'Xem giải thích chi tiết đáp án' là Link điều hướng sang /student/results/[sessionId]/review thay vì mở Dialog (Issue #25)` | Đăng — 2026-12-04 (unit test FE 326/326 pass + re-test trình duyệt `STU_013` chuyển đúng sang `/student/results/[sessionId]/review` kèm đủ 4 tab lọc và fallback, chờ Phương review/merge PR vào `develop`) |
+| DEF-026 | [#26](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/26) | STU_015 | BE | Nhánh Outlier Early Stop trong CheckStoppingCriterionUseCase dừng ngay tại câu thứ 8 khi θ > 1.5 hoặc θ < -2.5 mà không kiểm tra điều kiện hội tụ ΔSE < 0.01 trong 3 câu liên tiếp theo SRS Mục 4.5, đồng thời cấu hình mặc định CAT_SE_THRESHOLD trong mã nguồn vẫn là 0.35 thay vì 0.45 theo DC-46. | Major | High | dangpham258 | Chưa gán | Fixed | `backend` nhánh `fix/uat-student-teacher-bugs` (`05bd5a4`) | `backend/src/modules/cat-engine/application/services/cat-engine.service.spec.ts :: checkStoppingCriterion (SRS Mục 4.5, DC-46) & fallback mặc định` (19 tests) + `backend/src/modules/test-session/application/use-cases/submit-response.use-case.spec.ts :: truyền seHistory và kiểm tra dừng sớm Outlier Early Stop` (3 tests) | Đăng — 2026-12-04 (unit test BE 520/520 pass, typecheck/build/lint/prettier pass + re-test trình duyệt Chrome `STU_015`: câu 8 `θ=+1.9819, SE=0.6539, dSE1=0.0215, dSE2=0.0241 >= 0.01` chưa dừng; câu 14 `θ=+2.4717, SE=0.5791, dSE1=0.0088 < 0.01, dSE2=0.0080 < 0.01` dừng `ITEM_BANK_BOUNDARY`, CEFR `C1+`, hiện đủ cảnh báo vùng biên; chờ Phương review/merge PR vào `develop`) |
 
 ## 3. Phiếu báo cáo lỗi chi tiết (14 trường chuẩn Bảng 6.2)
 
@@ -325,5 +326,49 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 **Actual Result:** URL giữ nguyên /student/results/[sessionId] và hiển thị hộp thoại Dialog tại chỗ (tuy 4 tab lọc bên trong hoạt động đúng).
 
 **Notes:** Phát hiện trong đợt UAT Student & Teacher ngày 2026-12-04 trên rontend/develop (ce40c9f). Liên quan SRS F-05, Q6, UCSV05.
+
+---
+
+### DEF-026 — [DEFECT][STU_015] CheckStoppingCriterionUseCase thiếu điều kiện ΔSE < 0.01 trong 3 câu liên tiếp cho Outlier Early Stop (và mặc định CAT_SE_THRESHOLD vẫn là 0.35)
+
+| Trường (Bảng 6.2) | Nội dung |
+|---|---|
+| **TestCase ID** | STU_015 |
+| **Name** | [DEFECT][STU_015] CheckStoppingCriterionUseCase thiếu điều kiện ΔSE < 0.01 trong 3 câu liên tiếp cho Outlier Early Stop (và mặc định CAT_SE_THRESHOLD vẫn là 0.35) |
+| **Reporter** | dangpham258 |
+| **Submit Date** | 2026-12-04 |
+| **Summary** | Nhánh Outlier Early Stop trong CheckStoppingCriterionUseCase dừng ngay tại câu thứ 8 khi θ > 1.5 hoặc θ < -2.5 mà không kiểm tra điều kiện hội tụ ΔSE < 0.01 trong 3 câu liên tiếp theo SRS Mục 4.5, đồng thời cấu hình mặc định CAT_SE_THRESHOLD trong mã nguồn vẫn là 0.35 thay vì 0.45 theo DC-46. |
+| **URL** | POST /api/v1/sessions/:id/responses (CheckStoppingCriterionUseCase / SubmitResponseUseCase) |
+| **Screenshot** | Audit trực tiếp mã nguồn `backend/src/modules/cat-engine/application/use-cases/check-stopping-criterion.use-case.ts` (dòng 5–66) và `backend/src/modules/test-session/application/use-cases/submit-response.use-case.ts` (dòng 94–99) ngày 2026-12-04; ảnh re-test sau fix: `D:\DaiHoc\TLCN\KiemThu\evidence\20261204\retest\STU_015_issue26_boundary_pass.png` và `STU_015_issue26_retest_pass.png`. |
+| **Platform** | API (Backend) |
+| **Operating System** | Windows 11 |
+| **Browser** | N/A |
+| **Severity** | Major |
+| **Assigned to** | Chưa gán |
+| **Priority** | High |
+| **Status** | **Fixed** |
+| **Fix PR / Commit** | `backend` nhánh `fix/uat-student-teacher-bugs` (`05bd5a4`) |
+| **Regression Test Ref** | `backend/src/modules/cat-engine/application/services/cat-engine.service.spec.ts :: checkStoppingCriterion (SRS Mục 4.5, DC-46) & fallback mặc định` (19 tests) + `backend/src/modules/test-session/application/use-cases/submit-response.use-case.spec.ts :: truyền seHistory và kiểm tra dừng sớm Outlier Early Stop` (3 tests) |
+| **CI Run Link** | Đã push `origin/fix/uat-student-teacher-bugs` (`05bd5a4`), local lint/typecheck/build/prettier/test (520/520) pass 100% |
+
+**Description:** Đối chiếu `0.docs/requirements/SRS_TLCN_v3.0.md` Mục 4.5 (dòng 263, 281–292) và `0.docs/decisions/20261203_QUYET_DINH_CHOT_NGUONG_SE_045.md` (`DC-46` Mục 3 điểm 3) với mã nguồn `backend`:
+
+1. `CheckStoppingParams` trong `backend/src/modules/cat-engine/application/use-cases/check-stopping-criterion.use-case.ts` (dòng 5–11) chỉ nhận `{ itemCount, standardError, currentTheta, expiresAt }`, chưa có lịch sử sai số chuẩn `seHistory`, và `SubmitResponseUseCase` (dòng 94–99) chưa truyền chuỗi `seAfter` của các câu đã trả lời.
+2. Nhánh Outlier Early Stop (dòng 57–66) chỉ kiểm tra `itemCount >= 8 && (currentTheta < -2.5 || currentTheta > 1.5)`, bỏ qua hoàn toàn điều kiện `Math.abs(SE[k] - SE[k-1]) < 0.01 && Math.abs(SE[k-1] - SE[k-2]) < 0.01` trong 3 câu liên tiếp. Hệ quả là thí sinh có năng lực vượt mốc +1.5 hoặc -2.5 bị dừng ngay ở câu thứ 8 kể cả khi SE vẫn đang giảm đáng kể.
+3. Giá trị fallback mặc định của `CAT_SE_THRESHOLD` trong `check-stopping-criterion.use-case.ts`, `src/config/configuration.ts`, `src/config/validation.schema.ts`, `.env.example` và `deploy/docker-compose.yml` vẫn là `0.35` thay vì `0.45` theo `DC-46`.
+
+**Steps to Reproduce:**
+1. Bắt đầu một phiên thi CAT (`POST /api/v1/sessions`) hoặc gọi trực tiếp `CheckStoppingCriterionUseCase.execute(...)`.
+2. Trả lời đúng liên tiếp 8 câu hỏi có độ khó cao sao cho `theta > 1.5` tại câu 8 trong khi `SE` vẫn đang giảm mạnh qua 3 câu gần nhất (ví dụ `SE = [..., 0.72, 0.68, 0.65]`, `dSE1 = 0.03 >= 0.01`, `dSE2 = 0.04 >= 0.01`).
+3. Quan sát kết quả `shouldStop` và `stoppingReason` trả về.
+
+**Expected Result:**
+- Khi `itemCount >= 8` và `theta > 1.5` hoặc `theta < -2.5`, hệ thống chỉ dừng với lý do `ITEM_BANK_BOUNDARY` khi đồng thời thỏa `|SE[k] - SE[k-1]| < 0.01` VÀ `|SE[k-1] - SE[k-2]| < 0.01` (SE đi ngang trong 3 câu liên tiếp).
+- Nếu `ΔSE >= 0.01` (SE vẫn đang giảm đáng kể), phiên thi phải tiếp tục để đo chính xác hơn thay vì dừng sớm ở câu 8.
+- Giá trị mặc định `CAT_SE_THRESHOLD` trong cấu hình backend và `.env.example` là `0.45` (đồng bộ `DC-46`).
+
+**Actual Result:** Hệ thống trả `shouldStop: true, reason: "ITEM_BANK_BOUNDARY"` ngay tại câu thứ 8 ngay cả khi `SE` vẫn đang giảm mạnh (`ΔSE >= 0.01`), vì không kiểm tra `seHistory`. Ngoài ra khi không đặt biến môi trường `CAT_SE_THRESHOLD`, backend fallback về `0.35`.
+
+**Notes:** Phát hiện khi rà soát đối chiếu mã nguồn `backend` (`develop` `d86c7d9` / `fix/uat-student-teacher-bugs` `e5fe8bf`) với `SRS_TLCN_v3.0.md` Mục 4.5 và `DC-46` (`20261203_QUYET_DINH_CHOT_NGUONG_SE_045.md`).
 
 ---
