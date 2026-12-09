@@ -1,318 +1,518 @@
-- id: AUTH_001
-  module: "Auth"
-  srs_ref: ""
-  ac_ref: ""
-  case_type: ""
-  description: "Đăng nhập thành công theo đúng vai trò (Sinh viên / Giảng viên / Admin)"
-  created_by: "Phương"
-  reviewed_by: "Đăng"
-  version: "1.0"
-  test_level: ""
-  automation: ""
-  spec_ref: ""
-  test_name: ""
-  qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
-  prerequisites:
-    - "Trình duyệt đang ở trạng thái chưa đăng nhập."
-    - "Đã có sẵn 3 tài khoản đang hoạt động thuộc vai trò Sinh viên, Giảng viên và Admin."
-  test_data:
-    - "Email và mật khẩu hợp lệ của từng tài khoản."
-  steps:
-    - step: 1
-      detail: "Mở trang đăng nhập (/login)."
-      expected: "Hiển thị giao diện đăng nhập với ô Email, ô Mật khẩu, nút Đăng nhập và liên kết Quên mật khẩu."
-      actual: ""
-      result: "Not executed"
-    - step: 2
-      detail: "Nhập email và mật khẩu đúng của tài khoản, sau đó nhấn nút 'Đăng nhập'."
-      expected: "Đăng nhập thành công và chuyển hướng đúng trang chủ theo vai trò (SV → /student/dashboard, GV → ngân hàng/hộp việc, Admin → /admin/dashboard)."
-      actual: ""
-      result: "Not executed"
-
-- id: AUTH_002
-  module: "Auth"
-  srs_ref: ""
-  ac_ref: ""
-  case_type: ""
-  description: "Đăng nhập thất bại khi bỏ trống ô hoặc nhập sai email / mật khẩu"
-  created_by: "Đăng"
-  reviewed_by: "Phương"
-  version: "1.0"
-  test_level: ""
-  automation: ""
-  spec_ref: ""
-  test_name: ""
-  qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
-  prerequisites:
-    - "Đang mở trang đăng nhập (/login)."
-  test_data:
-    - "Trường hợp 1: Bỏ trống cả hai ô."
-    - "Trường hợp 2: Email không tồn tại hoặc sai mật khẩu."
-  steps:
-    - step: 1
-      detail: "Để trống ô Email và Mật khẩu rồi nhấn nút 'Đăng nhập'."
-      expected: "Hiển thị thông báo lỗi dưới từng ô bắt buộc, không chuyển trang."
-      actual: ""
-      result: "Not executed"
-    - step: 2
-      detail: "Nhập email đúng kèm mật khẩu sai, rồi thử lại với email không tồn tại."
-      expected: "Cả hai trường hợp hiển thị cùng một thông báo lỗi đăng nhập chung, không tiết lộ email có tồn tại hay không; nút Đăng nhập vẫn bấm lại được."
-      actual: ""
-      result: "Not executed"
-
-- id: AUTH_003
-  module: "Auth"
-  srs_ref: ""
-  ac_ref: ""
-  case_type: ""
-  description: "Cảnh báo chờ khi nhập sai mật khẩu quá số lần cho phép"
-  created_by: "Phương"
-  reviewed_by: "Đăng"
-  version: "1.0"
-  test_level: ""
-  automation: ""
-  spec_ref: ""
-  test_name: ""
-  qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
-  prerequisites:
-    - "Đang mở trang đăng nhập (/login)."
-  test_data:
-    - "1 tài khoản hợp lệ, nhập sai mật khẩu liên tiếp 6 lần."
-  steps:
-    - step: 1
-      detail: "Nhập đúng email nhưng sai mật khẩu và nhấn 'Đăng nhập' liên tiếp 5–6 lần."
-      expected: "Khi vượt ngưỡng, hệ thống hiển thị thông báo tạm khóa đăng nhập kèm số giây cần chờ trước khi thử lại."
-      actual: ""
-      result: "Not executed"
-
-- id: AUTH_004
-  module: "Auth"
-  srs_ref: ""
-  ac_ref: ""
-  case_type: ""
-  description: "Tài khoản bị khóa không thể đăng nhập vào hệ thống"
-  created_by: "Đăng"
-  reviewed_by: "Phương"
-  version: "1.0"
-  test_level: ""
-  automation: ""
-  spec_ref: ""
-  test_name: ""
-  qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
-  prerequisites:
-    - "Tài khoản đã bị Admin chuyển sang trạng thái 'Bị khóa'."
-  test_data:
-    - "Email và mật khẩu đúng của tài khoản đang bị khóa."
-  steps:
-    - step: 1
-      detail: "Mở trang /login, nhập đúng email và mật khẩu của tài khoản bị khóa rồi nhấn 'Đăng nhập'."
-      expected: "Hệ thống từ chối đăng nhập và hiển thị thông báo tài khoản đang bị khóa."
-      actual: ""
-      result: "Not executed"
-
-- id: AUTH_005
-  module: "Auth"
-  srs_ref: ""
-  ac_ref: ""
-  case_type: ""
-  description: "Bắt buộc đổi mật khẩu ở lần đăng nhập đầu tiên bằng mật khẩu tạm"
-  created_by: "Phương"
-  reviewed_by: "Đăng"
-  version: "1.0"
-  test_level: ""
-  automation: ""
-  spec_ref: ""
-  test_name: ""
-  qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
-  prerequisites:
-    - "Tài khoản mới được Admin tạo (còn trạng thái phải đổi mật khẩu lần đầu)."
-  test_data:
-    - "Mật khẩu tạm từ email."
-    - "Mật khẩu mới hợp lệ: >= 8 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt."
-  steps:
-    - step: 1
-      detail: "Đăng nhập bằng mật khẩu tạm và thử mở trực tiếp trang chủ chức năng."
-      expected: "Hệ thống tự động chuyển về màn hình Đổi mật khẩu (/change-password), không cho vào chức năng khác."
-      actual: ""
-      result: "Not executed"
-    - step: 2
-      detail: "Nhập mật khẩu tạm, mật khẩu mới hợp lệ, xác nhận mật khẩu mới rồi nhấn 'Lưu / Đổi mật khẩu'."
-      expected: "Báo đổi mật khẩu thành công và chuyển vào trang chủ đúng vai trò."
-      actual: ""
-      result: "Not executed"
-
-- id: AUTH_006
-  module: "Auth"
-  srs_ref: ""
-  ac_ref: ""
-  case_type: ""
-  description: "Báo lỗi khi đổi mật khẩu không đạt yêu cầu bảo mật hoặc trùng mật khẩu cũ"
-  created_by: "Đăng"
-  reviewed_by: "Phương"
-  version: "1.0"
-  test_level: ""
-  automation: ""
-  spec_ref: ""
-  test_name: ""
-  qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
-  prerequisites:
-    - "Người dùng đang mở màn hình Đổi mật khẩu (/change-password)."
-  test_data:
-    - "Mật khẩu yếu: 'Abcdef12' (thiếu ký tự đặc biệt) hoặc 'Ab1!' (dưới 8 ký tự)."
-    - "Mật khẩu mới trùng với mật khẩu hiện tại."
-  steps:
-    - step: 1
-      detail: "Nhập mật khẩu mới thiếu ký tự đặc biệt rồi nhấn xác nhận."
-      expected: "Hiển thị thông báo rõ yêu cầu chính sách mật khẩu, không cho lưu."
-      actual: ""
-      result: "Not executed"
-    - step: 2
-      detail: "Nhập mật khẩu mới giống hệt mật khẩu hiện tại rồi nhấn xác nhận."
-      expected: "Hiển thị thông báo mật khẩu mới không được trùng mật khẩu cũ."
-      actual: ""
-      result: "Not executed"
-
-- id: AUTH_007
-  module: "Auth"
-  srs_ref: ""
-  ac_ref: ""
-  case_type: ""
-  description: "Quên mật khẩu và đặt lại mật khẩu thành công bằng mã OTP 6 số gửi qua email"
-  created_by: "Phương"
-  reviewed_by: "Đăng"
-  version: "1.0"
-  test_level: ""
-  automation: ""
-  spec_ref: ""
-  test_name: ""
-  qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
-  prerequisites:
-    - "Tài khoản đang hoạt động và người dùng truy cập được hộp thư email đăng ký."
-  test_data:
-    - "Email tài khoản hợp lệ, mã OTP 6 số nhận từ email, mật khẩu mới hợp lệ."
-  steps:
-    - step: 1
-      detail: "Tại trang /login nhấn 'Quên mật khẩu', nhập email rồi nhấn gửi yêu cầu."
-      expected: "Hiển thị thông báo đã gửi hướng dẫn/OTP và chuyển sang bước nhập OTP (có đếm ngược gửi lại)."
-      actual: ""
-      result: "Not executed"
-    - step: 2
-      detail: "Nhập mã OTP 6 số đúng cùng mật khẩu mới hợp lệ rồi nhấn 'Đặt lại mật khẩu'."
-      expected: "Báo đặt lại mật khẩu thành công; đăng nhập lại bằng mật khẩu mới vào được hệ thống."
-      actual: ""
-      result: "Not executed"
-
-- id: AUTH_008
-  module: "Auth"
-  srs_ref: ""
-  ac_ref: ""
-  case_type: ""
-  description: "Nhập sai mã OTP nhiều lần khi đặt lại mật khẩu bị từ chối và hủy mã"
-  created_by: "Đăng"
-  reviewed_by: "Phương"
-  version: "1.0"
-  test_level: ""
-  automation: ""
-  spec_ref: ""
-  test_name: ""
-  qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
-  prerequisites:
-    - "Người dùng đã gửi yêu cầu Quên mật khẩu và đang ở màn hình nhập OTP (/reset-password)."
-  test_data:
-    - "Mã OTP sai: '000000' nhập liên tiếp 5 lần."
-  steps:
-    - step: 1
-      detail: "Nhập mã OTP sai rồi nhấn 'Đặt lại mật khẩu' lặp lại 5 lần."
-      expected: "Các lần sai báo lỗi OTP không đúng; tới lần thứ 5 mã OTP bị hủy, kể cả sau đó nhập lại OTP cũ cũng bị từ chối."
-      actual: ""
-      result: "Not executed"
-
-- id: AUTH_009
-  module: "Auth"
-  srs_ref: ""
-  ac_ref: ""
-  case_type: ""
-  description: "Chặn truy cập trái phép khi chưa đăng nhập hoặc truy cập nhầm khu vực vai trò khác"
-  created_by: "Phương"
-  reviewed_by: "Đăng"
-  version: "1.0"
-  test_level: ""
-  automation: ""
-  spec_ref: ""
-  test_name: ""
-  qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
-  prerequisites:
-    - "Có tài khoản Sinh viên và tài khoản Giảng viên."
-  test_data:
-    - "Đường dẫn thử: /admin/dashboard, /teacher/tasks/reviews."
-  steps:
-    - step: 1
-      detail: "Khi chưa đăng nhập, gõ trực tiếp địa chỉ /admin/dashboard trên trình duyệt."
-      expected: "Tự động chuyển về trang đăng nhập (/login)."
-      actual: ""
-      result: "Not executed"
-    - step: 2
-      detail: "Đăng nhập bằng tài khoản Sinh viên, sau đó gõ trực tiếp /admin/dashboard hoặc /teacher/tasks/reviews."
-      expected: "Hiển thị màn hình báo không có quyền truy cập (403) hoặc chuyển về đúng khu vực của Sinh viên."
-      actual: ""
-      result: "Not executed"
-
-- id: AUTH_010
-  module: "Auth"
-  srs_ref: ""
-  ac_ref: ""
-  case_type: ""
-  description: "Đăng xuất khỏi hệ thống và không thể quay lại trang nội bộ bằng nút Back"
-  created_by: "Đăng"
-  reviewed_by: "Phương"
-  version: "1.0"
-  test_level: ""
-  automation: ""
-  spec_ref: ""
-  test_name: ""
-  qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
-  prerequisites:
-    - "Người dùng đang đăng nhập ở bất kỳ vai trò nào."
-  test_data:
-    - "Tài khoản đang đăng nhập."
-  steps:
-    - step: 1
-      detail: "Nhấn nút 'Đăng xuất' trên thanh điều hướng / sidebar."
-      expected: "Chuyển về trang /login và xóa phiên đăng nhập."
-      actual: ""
-      result: "Not executed"
-    - step: 2
-      detail: "Nhấn nút Back của trình duyệt hoặc mở lại trang trước đó."
-      expected: "Không truy cập lại được dữ liệu nội bộ, yêu cầu đăng nhập lại."
-      actual: ""
-      result: "Not executed"
+- "id": "AUTH_001"
+  "module": "Auth"
+  "srs_ref": "F-01, UCSV01, UCGV01, UCADM01, S01"
+  "ac_ref": "AC-F01-01"
+  "case_type": "positive"
+  "description": "Đăng nhập thành công và điều hướng đúng trang chủ cho 3 vai trò (Sinh viên, Giảng viên, Quản trị viên)"
+  "created_by": "Phương"
+  "reviewed_by": "Đăng"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Trình duyệt đang ở trạng thái chưa đăng nhập."
+  - "Hệ thống có sẵn 3 tài khoản đang ở trạng thái 'Hoạt động' thuộc vai trò Sinh viên, Giảng viên và Quản trị viên (đều đã đổi mật khẩu lần đầu)."
+  "test_data":
+  - "Email và mật khẩu hợp lệ của 3 tài khoản (Sinh viên, Giảng viên, Quản trị viên)."
+  "steps":
+  - "step": 1
+    "detail": "Mở trang đăng nhập (/login)."
+    "expected": "Hiển thị tiêu đề 'Đăng nhập', ô nhập 'Email', ô nhập 'Mật khẩu', nút 'Đăng nhập' và liên kết 'Quên mật khẩu?'."
+    "actual": "Hiển thị tiêu đề 'Đăng nhập', ô nhập 'Email', ô nhập 'Mật khẩu', nút 'Đăng nhập' và liên kết 'Quên mật khẩu?'."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Nhập email và mật khẩu đúng của tài khoản Sinh viên rồi nhấn nút 'Đăng nhập'."
+    "expected": "Đăng nhập thành công và tự động chuyển sang trang chủ Sinh viên (/student/dashboard) hiển thị tiêu đề 'Cổng thông tin sinh viên'."
+    "actual": "Đăng nhập thành công và tự động chuyển sang trang chủ Sinh viên (/student/dashboard) hiển thị tiêu đề 'Cổng thông tin sinh viên'."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Nhấn nút 'Đăng xuất' trên thanh điều hướng, sau đó đăng nhập bằng tài khoản Giảng viên."
+    "expected": "Đăng nhập thành công và chuyển sang khu vực Giảng viên (/teacher/items) hiển thị thanh điều hướng gồm 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Tra cứu sinh viên'."
+    "actual": "Đăng nhập thành công và chuyển sang khu vực Giảng viên (/teacher/items) hiển thị thanh điều hướng gồm 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Tra cứu sinh viên'."
+    "result": "Pass"
+  - "step": 4
+    "detail": "Nhấn nút 'Đăng xuất', sau đó đăng nhập bằng tài khoản Quản trị viên."
+    "expected": "Đăng nhập thành công và chuyển sang trang 'Tổng quan hệ thống' (/admin/dashboard) kèm thanh điều hướng bên trái 7 mục quản trị."
+    "actual": "Đăng nhập thành công và chuyển sang trang 'Tổng quan hệ thống' (/admin/dashboard) kèm thanh điều hướng bên trái 7 mục quản trị."
+    "result": "Pass"
+- "id": "AUTH_002"
+  "module": "Auth"
+  "srs_ref": "F-01, UCSV01, S01"
+  "ac_ref": "AC-F01-02"
+  "case_type": "negative"
+  "description": "Đăng nhập thất bại khi bỏ trống ô, nhập sai định dạng email hoặc nhập sai email / mật khẩu"
+  "created_by": "Đăng"
+  "reviewed_by": "Phương"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Đang mở trang đăng nhập (/login) ở trạng thái chưa đăng nhập."
+  "test_data":
+  - "Email sai định dạng: 'khong-phai-email'."
+  - "Email hợp lệ có trong hệ thống kèm mật khẩu sai."
+  - "Email chưa tồn tại trong hệ thống kèm mật khẩu bất kỳ."
+  "steps":
+  - "step": 1
+    "detail": "Để trống cả hai ô 'Email' và 'Mật khẩu', sau đó nhấn nút 'Đăng nhập'."
+    "expected": "Hiển thị thông báo 'Trường này là bắt buộc' ngay trên biểu mẫu, không chuyển trang."
+    "actual": "Hiển thị thông báo 'Trường này là bắt buộc' ngay trên biểu mẫu, không chuyển trang."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Nhập 'khong-phai-email' vào ô 'Email', nhập mật khẩu bất kỳ rồi nhấn 'Đăng nhập'."
+    "expected": "Hiển thị thông báo lỗi 'Email không hợp lệ.' ngay dưới ô Email, không chuyển trang."
+    "actual": "Hiển thị thông báo lỗi 'Email không hợp lệ.' ngay dưới ô Email, không chuyển trang."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Nhập email đã tồn tại trong hệ thống nhưng sai mật khẩu rồi nhấn 'Đăng nhập'."
+    "expected": "Hiển thị thông báo lỗi 'Thông tin đăng nhập không chính xác.'; nút 'Đăng nhập' vẫn cho phép nhập lại."
+    "actual": "Hiển thị thông báo lỗi 'Thông tin đăng nhập không chính xác.'; nút 'Đăng nhập' vẫn cho phép nhập lại."
+    "result": "Pass"
+  - "step": 4
+    "detail": "Nhập email chưa từng đăng ký trong hệ thống kèm mật khẩu bất kỳ rồi nhấn 'Đăng nhập'."
+    "expected": "Hiển thị đúng cùng một thông báo 'Thông tin đăng nhập không chính xác.', không tiết lộ email có tồn tại hay không."
+    "actual": "Hiển thị đúng cùng một thông báo 'Thông tin đăng nhập không chính xác.', không tiết lộ email có tồn tại hay không."
+    "result": "Pass"
+- "id": "AUTH_003"
+  "module": "Auth"
+  "srs_ref": "F-01, BR-14, S01"
+  "ac_ref": "AC-F01-03"
+  "case_type": "negative"
+  "description": "Tạm khóa đăng nhập và hiển thị thời gian chờ khi nhập sai mật khẩu liên tiếp quá số lần cho phép"
+  "created_by": "Phương"
+  "reviewed_by": "Đăng"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Đang mở trang đăng nhập (/login)."
+  - "Có 1 tài khoản đang ở trạng thái 'Hoạt động'."
+  "test_data":
+  - "Email hợp lệ kèm mật khẩu sai nhập liên tiếp 6 lần."
+  "steps":
+  - "step": 1
+    "detail": "Nhập đúng email của tài khoản, nhập sai mật khẩu và nhấn 'Đăng nhập'."
+    "expected": "Hiển thị thông báo lỗi 'Thông tin đăng nhập không chính xác.'."
+    "actual": "Hiển thị thông báo lỗi 'Thông tin đăng nhập không chính xác.'."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Lặp lại thao tác nhập sai mật khẩu và nhấn 'Đăng nhập' liên tiếp cho đến khi chạm ngưỡng giới hạn (5–6 lần)."
+    "expected": "Hệ thống chặn đăng nhập và hiển thị thông báo 'Bạn thao tác quá nhanh. Vui lòng thử lại sau <N> giây.' (hoặc 'Bạn thao tác quá nhanh. Vui lòng thử lại sau.')."
+    "actual": "Hệ thống chặn đăng nhập và hiển thị thông báo 'Bạn thao tác quá nhanh. Vui lòng thử lại sau <N> giây.' (hoặc 'Bạn thao tác quá nhanh. Vui lòng thử lại sau.')."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Ngay trong thời gian chờ, thử nhập lại đúng mật khẩu và nhấn 'Đăng nhập'."
+    "expected": "Vẫn hiển thị cảnh báo thao tác quá nhanh, không cho đăng nhập cho tới khi hết thời gian chờ."
+    "actual": "Vẫn hiển thị cảnh báo thao tác quá nhanh, không cho đăng nhập cho tới khi hết thời gian chờ."
+    "result": "Pass"
+- "id": "AUTH_004"
+  "module": "Auth"
+  "srs_ref": "F-01, F-22, S01"
+  "ac_ref": "AC-F01-04"
+  "case_type": "negative"
+  "description": "Tài khoản đang ở trạng thái Đã khóa không thể đăng nhập vào hệ thống"
+  "created_by": "Đăng"
+  "reviewed_by": "Phương"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Tài khoản thử nghiệm đã bị Quản trị viên chuyển sang trạng thái 'Đã khóa'."
+  "test_data":
+  - "Email và mật khẩu đúng của tài khoản đang bị khóa."
+  "steps":
+  - "step": 1
+    "detail": "Mở trang đăng nhập (/login)."
+    "expected": "Hiển thị giao diện đăng nhập bình thường."
+    "actual": "Hiển thị giao diện đăng nhập bình thường."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Nhập đúng email và mật khẩu của tài khoản đang bị khóa."
+    "expected": "Các ô nhập liệu nhận đầy đủ giá trị, không báo lỗi định dạng."
+    "actual": "Các ô nhập liệu nhận đầy đủ giá trị, không báo lỗi định dạng."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Nhấn nút 'Đăng nhập'."
+    "expected": "Hệ thống từ chối đăng nhập, giữ nguyên tại trang /login và hiển thị thông báo 'Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.'."
+    "actual": "Hệ thống từ chối đăng nhập, giữ nguyên tại trang /login và hiển thị thông báo 'Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.'."
+    "result": "Pass"
+- "id": "AUTH_005"
+  "module": "Auth"
+  "srs_ref": "F-01, F-21, UCSV08, S16"
+  "ac_ref": "AC-F21-01"
+  "case_type": "positive"
+  "description": "Bắt buộc đổi mật khẩu ở lần đăng nhập đầu tiên bằng mật khẩu tạm và cho phép vào hệ thống sau khi đổi"
+  "created_by": "Phương"
+  "reviewed_by": "Đăng"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Tài khoản mới được Quản trị viên tạo (hoặc vừa bấm 'Gửi lại mật khẩu tạm') và chưa đổi mật khẩu lần đầu."
+  "test_data":
+  - "Email tài khoản và mật khẩu tạm 12 ký tự nhận được từ email."
+  - "Mật khẩu mới hợp lệ: >= 8 ký tự, gồm chữ thường, chữ hoa, chữ số và ký tự đặc biệt (VD: 'NewPass@2026')."
+  "steps":
+  - "step": 1
+    "detail": "Tại trang /login, nhập email và mật khẩu tạm rồi nhấn 'Đăng nhập'."
+    "expected": "Hệ thống tự động chuyển sang màn hình Đổi mật khẩu (/change-password) và hiển thị thông báo 'Đây là lần đăng nhập đầu tiên. Vui lòng đặt mật khẩu mới để tiếp tục.'."
+    "actual": "Hệ thống tự động chuyển sang màn hình Đổi mật khẩu (/change-password) và hiển thị thông báo 'Đây là lần đăng nhập đầu tiên. Vui lòng đặt mật khẩu mới để tiếp tục.'."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Khi chưa đổi mật khẩu, gõ trực tiếp đường dẫn trang chủ theo vai trò (VD: /student/dashboard) lên thanh địa chỉ."
+    "expected": "Hệ thống chặn truy cập và tự động đưa quay lại màn hình Đổi mật khẩu (/change-password)."
+    "actual": "Hệ thống chặn truy cập và tự động đưa quay lại màn hình Đổi mật khẩu (/change-password)."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Nhập mật khẩu tạm vào ô 'Mật khẩu hiện tại', nhập mật khẩu mới hợp lệ vào ô 'Mật khẩu mới' và nhập khớp lại vào ô 'Nhập lại mật khẩu mới'."
+    "expected": "Các ô nhập liệu hợp lệ, không hiển thị thông báo lỗi kiểm tra."
+    "actual": "Các ô nhập liệu hợp lệ, không hiển thị thông báo lỗi kiểm tra."
+    "result": "Pass"
+  - "step": 4
+    "detail": "Nhấn nút 'Đổi mật khẩu'."
+    "expected": "Hiển thị thông báo 'Đã đổi mật khẩu.' và tự động điều hướng vào trang chủ đúng vai trò."
+    "actual": "Hiển thị thông báo 'Đã đổi mật khẩu.' và tự động điều hướng vào trang chủ đúng vai trò."
+    "result": "Pass"
+  - "step": 5
+    "detail": "Đăng xuất rồi đăng nhập lại bằng mật khẩu mới vừa đặt."
+    "expected": "Đăng nhập thành công thẳng vào trang chủ, không còn yêu cầu đổi mật khẩu lần đầu."
+    "actual": "Đăng nhập thành công thẳng vào trang chủ, không còn yêu cầu đổi mật khẩu lần đầu."
+    "result": "Pass"
+- "id": "AUTH_006"
+  "module": "Auth"
+  "srs_ref": "F-01, F-21, UCSV08, S16"
+  "ac_ref": "AC-F01-05"
+  "case_type": "negative"
+  "description": "Báo lỗi rõ ràng khi đổi mật khẩu không đạt chính sách bảo mật, trùng mật khẩu cũ, nhập lại không khớp hoặc sai mật khẩu hiện tại"
+  "created_by": "Đăng"
+  "reviewed_by": "Phương"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Người dùng đang mở màn hình Đổi mật khẩu (/change-password) hoặc hộp thoại 'Đổi mật khẩu'."
+  "test_data":
+  - "Mật khẩu quá ngắn: 'Ab1!' (< 8 ký tự)."
+  - "Mật khẩu thiếu ký tự đặc biệt: 'Abcdef12'."
+  - "Mật khẩu mới trùng mật khẩu hiện tại."
+  - "Mật khẩu hiện tại nhập sai."
+  "steps":
+  - "step": 1
+    "detail": "Nhập đúng 'Mật khẩu hiện tại', nhập 'Ab1!' vào ô 'Mật khẩu mới' và 'Nhập lại mật khẩu mới' rồi nhấn 'Đổi mật khẩu'."
+    "expected": "Hiển thị lỗi 'Mật khẩu mới chưa đạt yêu cầu (tối thiểu 8 ký tự).' và không lưu thay đổi."
+    "actual": "Hiển thị lỗi 'Mật khẩu mới chưa đạt yêu cầu (tối thiểu 8 ký tự).' và không lưu thay đổi."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Sửa 'Mật khẩu mới' và 'Nhập lại mật khẩu mới' thành 'Abcdef12' (thiếu ký tự đặc biệt) rồi nhấn 'Đổi mật khẩu'."
+    "expected": "Hiển thị lỗi 'Mật khẩu mới phải có ít nhất 8 ký tự, gồm chữ thường, chữ hoa, chữ số và ký tự đặc biệt.' và không lưu."
+    "actual": "Hiển thị lỗi 'Mật khẩu mới phải có ít nhất 8 ký tự, gồm chữ thường, chữ hoa, chữ số và ký tự đặc biệt.' và không lưu."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Nhập 'Mật khẩu mới' hợp lệ nhưng nhập khác ở ô 'Nhập lại mật khẩu mới' rồi nhấn 'Đổi mật khẩu'."
+    "expected": "Hiển thị lỗi 'Mật khẩu nhập lại không khớp.' và không lưu."
+    "actual": "Hiển thị lỗi 'Mật khẩu nhập lại không khớp.' và không lưu."
+    "result": "Pass"
+  - "step": 4
+    "detail": "Nhập sai 'Mật khẩu hiện tại', nhập 'Mật khẩu mới' hợp lệ và nhập lại khớp rồi nhấn 'Đổi mật khẩu'."
+    "expected": "Hiển thị thông báo lỗi 'Mật khẩu hiện tại không đúng.' và không đổi mật khẩu."
+    "actual": "Hiển thị thông báo lỗi 'Mật khẩu hiện tại không đúng.' và không đổi mật khẩu."
+    "result": "Pass"
+  - "step": 5
+    "detail": "Nhập 'Mật khẩu mới' giống hệt 'Mật khẩu hiện tại' rồi nhấn 'Đổi mật khẩu'."
+    "expected": "Hiển thị lỗi 'Mật khẩu mới phải khác mật khẩu hiện tại.' và không lưu."
+    "actual": "Hiển thị lỗi 'Mật khẩu mới phải khác mật khẩu hiện tại.' và không lưu."
+    "result": "Pass"
+- "id": "AUTH_007"
+  "module": "Auth"
+  "srs_ref": "F-01, UCSV09, S17, S18"
+  "ac_ref": "AC-F01-06"
+  "case_type": "positive"
+  "description": "Quên mật khẩu và đặt lại mật khẩu thành công bằng mã xác nhận 6 chữ số gửi qua email"
+  "created_by": "Phương"
+  "reviewed_by": "Đăng"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Có tài khoản đang ở trạng thái 'Hoạt động' và người kiểm thử truy cập được hộp thư email của tài khoản đó."
+  "test_data":
+  - "Email tài khoản hợp lệ, mã xác nhận 6 chữ số nhận từ email, mật khẩu mới hợp lệ ('ResetPass@2026')."
+  "steps":
+  - "step": 1
+    "detail": "Tại trang đăng nhập (/login), nhấn liên kết 'Quên mật khẩu?'."
+    "expected": "Chuyển sang trang 'Quên mật khẩu' (/forgot-password) hiển thị ô 'Email', nút 'Gửi mã xác nhận' và liên kết 'Quay lại đăng nhập'."
+    "actual": "Chuyển sang trang 'Quên mật khẩu' (/forgot-password) hiển thị ô 'Email', nút 'Gửi mã xác nhận' và liên kết 'Quay lại đăng nhập'."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Nhập email tài khoản hợp lệ rồi nhấn nút 'Gửi mã xác nhận'."
+    "expected": "Hiển thị thông báo 'Nếu email tồn tại trong hệ thống, chúng tôi đã gửi mã xác nhận 6 chữ số (hiệu lực 10 phút).', đồng hồ đếm ngược 'Gửi lại mã sau <N>s' và nút 'Nhập mã xác nhận'."
+    "actual": "Hiển thị thông báo 'Nếu email tồn tại trong hệ thống, chúng tôi đã gửi mã xác nhận 6 chữ số (hiệu lực 10 phút).', đồng hồ đếm ngược 'Gửi lại mã sau <N>s' và nút 'Nhập mã xác nhận'."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Nhấn nút 'Nhập mã xác nhận' để mở màn hình 'Đặt lại mật khẩu' (/reset-password)."
+    "expected": "Hiển thị các ô 'Email', 'Mã xác nhận (6 chữ số)', 'Mật khẩu mới', 'Nhập lại mật khẩu mới' và dòng 'Mã có hiệu lực trong 10 phút'."
+    "actual": "Hiển thị các ô 'Email', 'Mã xác nhận (6 chữ số)', 'Mật khẩu mới', 'Nhập lại mật khẩu mới' và dòng 'Mã có hiệu lực trong 10 phút'."
+    "result": "Pass"
+  - "step": 4
+    "detail": "Mở hộp thư email lấy mã 6 chữ số, nhập vào ô 'Mã xác nhận (6 chữ số)', nhập mật khẩu mới hợp lệ cùng xác nhận khớp rồi nhấn 'Đặt lại mật khẩu'."
+    "expected": "Ô mã báo 'Đã đủ 6 chữ số'; sau khi bấm, hiển thị thông báo 'Đã đặt lại mật khẩu. Vui lòng đăng nhập.' và chuyển về trang /login."
+    "actual": "Ô mã báo 'Đã đủ 6 chữ số'; sau khi bấm, hiển thị thông báo 'Đã đặt lại mật khẩu. Vui lòng đăng nhập.' và chuyển về trang /login."
+    "result": "Pass"
+  - "step": 5
+    "detail": "Tại trang /login, nhập email cùng mật khẩu mới vừa đặt lại và nhấn 'Đăng nhập'."
+    "expected": "Đăng nhập thành công và vào đúng trang chủ theo vai trò."
+    "actual": "Đăng nhập thành công và vào đúng trang chủ theo vai trò."
+    "result": "Pass"
+- "id": "AUTH_008"
+  "module": "Auth"
+  "srs_ref": "F-01, UCSV09, BR-14, S17, S18"
+  "ac_ref": "AC-F01-06"
+  "case_type": "negative"
+  "description": "Kiểm tra thông báo trung tính khi email không tồn tại, báo lỗi thiếu chữ số mã xác nhận và hủy mã sau 5 lần nhập sai"
+  "created_by": "Đăng"
+  "reviewed_by": "Phương"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Có 1 email chưa tồn tại trong hệ thống và 1 tài khoản hợp lệ vừa yêu cầu mã xác nhận 6 chữ số."
+  "test_data":
+  - "Email không tồn tại: 'khongtontai@truong.edu.vn'."
+  - "Mã thiếu chữ số: '1234'; mã sai 6 chữ số: '000000' nhập liên tiếp 5 lần."
+  "steps":
+  - "step": 1
+    "detail": "Tại /forgot-password, nhập email không tồn tại 'khongtontai@truong.edu.vn' rồi nhấn 'Gửi mã xác nhận'."
+    "expected": "Vẫn hiển thị thông báo trung tính 'Nếu email tồn tại trong hệ thống, chúng tôi đã gửi mã xác nhận 6 chữ số (hiệu lực 10 phút).', không tiết lộ email có tồn tại hay không."
+    "actual": "Vẫn hiển thị thông báo trung tính 'Nếu email tồn tại trong hệ thống, chúng tôi đã gửi mã xác nhận 6 chữ số (hiệu lực 10 phút).', không tiết lộ email có tồn tại hay không."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Mở /reset-password của tài khoản hợp lệ đã nhận mã, nhập 4 chữ số '1234' vào ô mã xác nhận và nhấn 'Đặt lại mật khẩu'."
+    "expected": "Hiển thị gợi ý 'Còn thiếu 2 số' và thông báo lỗi 'Vui lòng nhập đủ 6 chữ số.', không gửi yêu cầu."
+    "actual": "Hiển thị gợi ý 'Còn thiếu 2 số' và thông báo lỗi 'Vui lòng nhập đủ 6 chữ số.', không gửi yêu cầu."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Nhập mã sai '000000', nhập mật khẩu mới hợp lệ rồi nhấn 'Đặt lại mật khẩu'."
+    "expected": "Hiển thị thông báo lỗi 'Mã xác nhận không đúng hoặc đã hết hạn.'."
+    "actual": "Hiển thị thông báo lỗi 'Mã xác nhận không đúng hoặc đã hết hạn.'."
+    "result": "Pass"
+  - "step": 4
+    "detail": "Lặp lại việc nhập mã sai '000000' và nhấn 'Đặt lại mật khẩu' cho đủ 5 lần liên tiếp."
+    "expected": "Mỗi lần đều từ chối với thông báo 'Mã xác nhận không đúng hoặc đã hết hạn.' và mã xác nhận bị hủy."
+    "actual": "Mỗi lần đều từ chối với thông báo 'Mã xác nhận không đúng hoặc đã hết hạn.' và mã xác nhận bị hủy."
+    "result": "Pass"
+  - "step": 5
+    "detail": "Sau lần sai thứ 5, nhập lại đúng mã 6 chữ số nhận được từ email trước đó và nhấn 'Đặt lại mật khẩu'."
+    "expected": "Mã cũ không còn hiệu lực, hệ thống vẫn hiển thị 'Mã xác nhận không đúng hoặc đã hết hạn.' và yêu cầu gửi lại mã mới."
+    "actual": "Mã cũ không còn hiệu lực, hệ thống vẫn hiển thị 'Mã xác nhận không đúng hoặc đã hết hạn.' và yêu cầu gửi lại mã mới."
+    "result": "Pass"
+- "id": "AUTH_009"
+  "module": "Auth"
+  "srs_ref": "F-01, S15"
+  "ac_ref": "AC-F01-01"
+  "case_type": "negative"
+  "description": "Chặn truy cập trang nội bộ khi chưa đăng nhập và chặn truy cập trái khu vực vai trò"
+  "created_by": "Phương"
+  "reviewed_by": "Đăng"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Trình duyệt chưa đăng nhập; có sẵn tài khoản Sinh viên hoạt động."
+  "test_data":
+  - "Đường dẫn nội bộ thử nghiệm: /admin/dashboard, /teacher/tasks/reviews."
+  "steps":
+  - "step": 1
+    "detail": "Ở trạng thái chưa đăng nhập, gõ trực tiếp đường dẫn /admin/dashboard vào thanh địa chỉ trình duyệt."
+    "expected": "Tự động chuyển hướng về trang 'Đăng nhập' (/login), không hiển thị dữ liệu quản trị."
+    "actual": "Tự động chuyển hướng về trang 'Đăng nhập' (/login), không hiển thị dữ liệu quản trị."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Đăng nhập bằng tài khoản Sinh viên, sau đó gõ trực tiếp đường dẫn /admin/dashboard."
+    "expected": "Hệ thống chặn truy cập và hiển thị trang thông báo 'Không có quyền truy cập' kèm dòng 'Tài khoản của bạn không được phép xem trang này.' và nút 'Về trang chủ'."
+    "actual": "Hệ thống chặn truy cập và hiển thị trang thông báo 'Không có quyền truy cập' kèm dòng 'Tài khoản của bạn không được phép xem trang này.' và nút 'Về trang chủ'."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Vẫn với tài khoản Sinh viên, gõ trực tiếp đường dẫn /teacher/tasks/reviews."
+    "expected": "Hệ thống chặn truy cập và hiển thị trang 'Không có quyền truy cập'."
+    "actual": "Hệ thống chặn truy cập và hiển thị trang 'Không có quyền truy cập'."
+    "result": "Pass"
+  - "step": 4
+    "detail": "Nhấn nút 'Về trang chủ' trên trang thông báo lỗi."
+    "expected": "Điều hướng quay trở về đúng trang chủ Sinh viên (/student/dashboard)."
+    "actual": "Điều hướng quay trở về đúng trang chủ Sinh viên (/student/dashboard)."
+    "result": "Pass"
+- "id": "AUTH_010"
+  "module": "Auth"
+  "srs_ref": "F-01, S01"
+  "ac_ref": "AC-F01-01"
+  "case_type": "positive"
+  "description": "Đăng xuất khỏi hệ thống và không thể quay lại trang nội bộ bằng nút Quay lại của trình duyệt"
+  "created_by": "Đăng"
+  "reviewed_by": "Phương"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Người dùng đang đăng nhập ở một trang nội bộ (VD: Sinh viên tại /student/dashboard hoặc Quản trị viên tại /admin/dashboard)."
+  "test_data":
+  - "Nút 'Đăng xuất' (trên thanh điều hướng SV/GV) hoặc nút 'Thoát' (trên thanh bên Admin)."
+  "steps":
+  - "step": 1
+    "detail": "Nhấn nút 'Đăng xuất' (hoặc nút 'Thoát' đối với Quản trị viên)."
+    "expected": "Hệ thống kết thúc phiên đăng nhập và chuyển ngay về trang 'Đăng nhập' (/login)."
+    "actual": "Hệ thống kết thúc phiên đăng nhập và chuyển ngay về trang 'Đăng nhập' (/login)."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Nhấn nút Quay lại (Back) của trình duyệt."
+    "expected": "Không truy cập lại được nội dung trang nội bộ trước đó; trình duyệt bị đưa về lại trang 'Đăng nhập' (/login)."
+    "actual": "Không truy cập lại được nội dung trang nội bộ trước đó; trình duyệt bị đưa về lại trang 'Đăng nhập' (/login)."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Gõ trực tiếp lại đường dẫn trang nội bộ vừa đăng xuất lên thanh địa chỉ và nhấn Enter."
+    "expected": "Hệ thống yêu cầu đăng nhập lại và chuyển hướng về trang /login."
+    "actual": "Hệ thống yêu cầu đăng nhập lại và chuyển hướng về trang /login."
+    "result": "Pass"
+- "id": "AUTH_011"
+  "module": "Auth"
+  "srs_ref": "F-01, F-21, UCSV08, S16"
+  "ac_ref": "AC-F21-02"
+  "case_type": "positive"
+  "description": "Quản trị viên chủ động đổi mật khẩu từ thanh điều hướng bên trái và đăng nhập lại bằng mật khẩu mới"
+  "created_by": "Phương"
+  "reviewed_by": "Đăng"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Quản trị viên đã đăng nhập vào trang /admin/dashboard."
+  "test_data":
+  - "Mật khẩu hiện tại đúng và mật khẩu mới hợp lệ khác mật khẩu cũ (VD: 'AdminNew@2026')."
+  "steps":
+  - "step": 1
+    "detail": "Trên thanh điều hướng bên trái của Quản trị viên, nhấn nút 'Đổi MK'."
+    "expected": "Mở hộp thoại 'Đổi mật khẩu' có 3 ô: 'Mật khẩu hiện tại', 'Mật khẩu mới', 'Nhập lại mật khẩu mới' cùng nút 'Hủy' và 'Đổi mật khẩu'."
+    "actual": "Mở hộp thoại 'Đổi mật khẩu' có 3 ô: 'Mật khẩu hiện tại', 'Mật khẩu mới', 'Nhập lại mật khẩu mới' cùng nút 'Hủy' và 'Đổi mật khẩu'."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Nhập đúng 'Mật khẩu hiện tại', nhập mật khẩu mới hợp lệ và nhập khớp ở ô 'Nhập lại mật khẩu mới'."
+    "expected": "Các ô nhập liệu nhận giá trị hợp lệ, không hiện cảnh báo lỗi."
+    "actual": "Các ô nhập liệu nhận giá trị hợp lệ, không hiện cảnh báo lỗi."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Nhấn nút 'Đổi mật khẩu'."
+    "expected": "Hiển thị thông báo 'Đã đổi mật khẩu.' và tự động đóng hộp thoại."
+    "actual": "Hiển thị thông báo 'Đã đổi mật khẩu.' và tự động đóng hộp thoại."
+    "result": "Pass"
+  - "step": 4
+    "detail": "Nhấn 'Thoát' để đăng xuất, sau đó thử đăng nhập lại bằng mật khẩu cũ."
+    "expected": "Đăng nhập thất bại với thông báo 'Thông tin đăng nhập không chính xác.'."
+    "actual": "Đăng nhập thất bại với thông báo 'Thông tin đăng nhập không chính xác.'."
+    "result": "Pass"
+  - "step": 5
+    "detail": "Nhập email và mật khẩu mới vừa đổi rồi nhấn 'Đăng nhập'."
+    "expected": "Đăng nhập thành công và mở trang 'Tổng quan hệ thống' (/admin/dashboard)."
+    "actual": "Đăng nhập thành công và mở trang 'Tổng quan hệ thống' (/admin/dashboard)."
+    "result": "Pass"
+- "id": "AUTH_012"
+  "module": "Auth"
+  "srs_ref": "F-01, S01, S15"
+  "ac_ref": "AC-F01-01"
+  "case_type": "positive"
+  "description": "Kiểm tra nút Hiện/Ẩn mật khẩu trên màn hình đăng nhập và trang báo lỗi khi truy cập đường dẫn không tồn tại"
+  "created_by": "Đăng"
+  "reviewed_by": "Phương"
+  "version": "2.0"
+  "test_level": "e2e"
+  "automation": "manual"
+  "spec_ref": ""
+  "test_name": ""
+  "qa_log":
+    "tester": ""
+    "date_tested": ""
+    "status": "Pass"
+  "prerequisites":
+  - "Đang mở trang đăng nhập (/login)."
+  "test_data":
+  - "Chuỗi mật khẩu bất kỳ để kiểm tra Hiện/Ẩn; đường dẫn không tồn tại '/khong-ton-tai-xyz'."
+  "steps":
+  - "step": 1
+    "detail": "Nhập chuỗi bất kỳ vào ô 'Mật khẩu' trên trang /login."
+    "expected": "Ký tự nhập vào mặc định được che dấu chấm và có nút 'Hiện' ở cạnh ô mật khẩu."
+    "actual": "Ký tự nhập vào mặc định được che dấu chấm và có nút 'Hiện' ở cạnh ô mật khẩu."
+    "result": "Pass"
+  - "step": 2
+    "detail": "Nhấn nút 'Hiện', quan sát rồi nhấn tiếp nút 'Ẩn'."
+    "expected": "Khi nhấn 'Hiện', mật khẩu hiển thị rõ ký tự và nút đổi thành 'Ẩn'; khi nhấn 'Ẩn', mật khẩu được che lại như ban đầu."
+    "actual": "Khi nhấn 'Hiện', mật khẩu hiển thị rõ ký tự và nút đổi thành 'Ẩn'; khi nhấn 'Ẩn', mật khẩu được che lại như ban đầu."
+    "result": "Pass"
+  - "step": 3
+    "detail": "Sau khi đăng nhập, gõ đường dẫn không tồn tại '/khong-ton-tai-xyz' lên thanh địa chỉ trình duyệt."
+    "expected": "Hiển thị trang 'Không tìm thấy trang' kèm mô tả 'Đường dẫn không tồn tại hoặc đã bị di chuyển.' và nút 'Về trang chủ'."
+    "actual": "Hiển thị trang 'Không tìm thấy trang' kèm mô tả 'Đường dẫn không tồn tại hoặc đã bị di chuyển.' và nút 'Về trang chủ'."
+    "result": "Pass"

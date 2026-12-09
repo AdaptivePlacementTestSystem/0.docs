@@ -118,5 +118,75 @@
         "body": "### Resolution & Regression\n- **Fix PR / Commit:** `backend` nhánh `fix/staging-uat-bugs` (`openai-compatible-url.ts`, `create-ai-batch.use-case.ts`, `process-ai-batch.use-case.ts`, `deploy/docker-compose.yml`)\n- **Root Cause:** `CreateAiBatchUseCase` và `ProcessAiBatchUseCase` chỉ đọc `LITELLM_BASE_URL` & `LITELLM_MODEL` mà không fallback sang Gemini OpenAI-compatible endpoint khi môi trường chỉ cấu hình `GEMINI_API_KEY` + `GEMINI_MODEL`.\n- **Regression Test Ref:** `backend/src/modules/item-generation/application/create-ai-batch.use-case.spec.ts :: falls back to Gemini OpenAI-compatible gateway when only GEMINI_API_KEY is configured (BUG-09)`\n- **Verified By & Date:** Phương — 2026-11-29 (unit test BE 476/476 pass, chờ re-test trên staging)\n- **CI Run Link:** Chờ push PR vào `develop`"
       }
     ]
+  },
+  {
+    "number": 4,
+    "title": "[ADM-UAT] Kỳ thi ở trạng thái Bản nháp (/admin/exam-rounds/[roundId]) chưa hỗ trợ thêm lẻ từng sinh viên trực tiếp trên giao diện",
+    "state": "OPEN",
+    "author": {
+      "login": "Phuong"
+    },
+    "assignees": [
+      {
+        "login": "Phuong"
+      }
+    ],
+    "labels": [
+      {
+        "name": "type:defect"
+      },
+      {
+        "name": "severity:major"
+      },
+      {
+        "name": "priority:medium"
+      },
+      {
+        "name": "module:fe"
+      },
+      {
+        "name": "status:open"
+      }
+    ],
+    "createdAt": "2026-12-05T16:55:00+07:00",
+    "closedAt": null,
+    "url": "https://github.com/AdaptivePlacementTestSystem/0.docs/issues",
+    "body": "### TestCase ID\n\nADM_035\n\n### Summary\n\nTrang chi tiết kỳ thi ở trạng thái Bản nháp không có nút/giao diện thêm lẻ từng sinh viên, buộc Quản trị viên phải thao tác qua luồng Import file Excel.\n\n### URL / Endpoint\n\nhttps://staging.adaptiveplacementtest.id.vn/admin/exam-rounds/[roundId]\n\n### Platform\n\nWeb (Next.js App Router + NestJS API)\n\n### Operating System\n\nWindows 11\n\n### Browser\n\nGoogle Chrome\n\n### Severity\n\nMajor\n\n### Priority\n\nMedium\n\n### Description\n\nKhi Quản trị viên mở trang chi tiết một kỳ thi đang ở trạng thái Bản nháp (`ExamRoundDetailView`), thanh nút thao tác chỉ có 'Sửa kỳ thi', 'Nhập danh sách thi', 'Công bố' và 'Hủy kỳ'. Không có nút hay hộp thoại cho phép bổ sung lẻ từng sinh viên theo MSSV trực tiếp trên màn hình chi tiết kỳ thi.\n\n### Steps to Reproduce\n\n1. Đăng nhập tài khoản Quản trị viên.\n2. Mở mục 'Kỳ thi' (/admin/exam-rounds) và chọn một kỳ thi đang ở trạng thái 'Bản nháp'.\n3. Quan sát thanh nút thao tác ở đầu trang và khu vực 'Theo dõi thí sinh' để tìm nút thêm lẻ từng sinh viên.\n\n### Expected Result\n\nHiển thị nút thêm lẻ từng sinh viên (ví dụ 'Thêm thí sinh' / 'Thêm sinh viên') bên cạnh nút 'Nhập danh sách thi' để Quản trị viên bổ sung trực tiếp một sinh viên mà không cần tạo file Excel.\n\n### Actual Result\n\nChỉ hiển thị các nút 'Sửa kỳ thi', 'Nhập danh sách thi', 'Công bố', 'Hủy kỳ'; không có nút hay giao diện thêm lẻ từng sinh viên, chỉ hỗ trợ thêm qua luồng Import file Excel.\n\n### Screenshot / Log\n\nKết quả kiểm thử UAT Admin (`TLCN_TestCases.xlsx`, sheet `ADM_035`, ngày 2026-12-05)\n\n### Notes\n\nPhát hiện khi kiểm thử UI thủ công phân hệ Admin (F-20, UCADM16, S22).",
+    "comments": []
+  },
+  {
+    "number": 5,
+    "title": "[ADM-UAT] Chi tiết lô câu hỏi (/admin/item-batches/[batchId]) hiển thị mã kỹ thuật tiếng Anh thô (C1: DUPLICATE_NEAR_SUSPECT, C1: INDEPENDENT_ANSWER_CHECKED) và bị lặp nhiều dòng",
+    "state": "OPEN",
+    "author": {
+      "login": "Phuong"
+    },
+    "assignees": [
+      {
+        "login": "Phuong"
+      }
+    ],
+    "labels": [
+      {
+        "name": "type:defect"
+      },
+      {
+        "name": "severity:minor"
+      },
+      {
+        "name": "priority:medium"
+      },
+      {
+        "name": "module:fe"
+      },
+      {
+        "name": "status:open"
+      }
+    ],
+    "createdAt": "2026-12-06T16:30:00+07:00",
+    "closedAt": null,
+    "url": "https://github.com/AdaptivePlacementTestSystem/0.docs/issues",
+    "body": "### TestCase ID\n\nADM_029\n\n### Summary\n\nKhi mở 'Xem chi tiết' câu hỏi trong trang chi tiết lô, kết quả kiểm tra hiển thị mã kỹ thuật tiếng Anh thô và bị lặp nhiều dòng giống nhau.\n\n### URL / Endpoint\n\nhttps://staging.adaptiveplacementtest.id.vn/admin/item-batches/[batchId]\n\n### Platform\n\nWeb (Next.js App Router + NestJS API)\n\n### Operating System\n\nWindows 11\n\n### Browser\n\nGoogle Chrome\n\n### Severity\n\nMinor\n\n### Priority\n\nMedium\n\n### Description\n\nTrên môi trường kiểm thử, component `batch-detail.tsx` hiển thị trực tiếp mảng `item.checkResults` gồm mã kỹ thuật tiếng Anh (`C1: DUPLICATE_NEAR_SUSPECT`, `C1: INDEPENDENT_ANSWER_CHECKED`) kèm UUID câu nghi trùng và lặp lại nhiều dòng giống hệt nhau thay vì Việt hóa và khử lặp.\n\n### Steps to Reproduce\n\n1. Đăng nhập tài khoản Quản trị viên.\n2. Mở mục 'Lô câu hỏi' (/admin/item-batches) và vào trang chi tiết 1 lô câu hỏi đã qua bước kiểm tra tự động (C1/C3).\n3. Nhấn 'Xem chi tiết' trên câu hỏi có kết quả kiểm tra và quan sát danh sách kết quả kiểm tra hiển thị bên dưới.\n\n### Expected Result\n\nKết quả kiểm tra hiển thị bằng tiếng Việt dễ hiểu, không lặp dòng (VD: 'Kiểm tra sau sinh AI: AI đã kiểm tra đáp án độc lập (đạt)', 'Nghi trùng nội dung với câu hỏi khác', 'Nghi trùng ngữ nghĩa với câu hỏi khác', 'AI nghi ngờ đáp án hoặc lời giải chưa khớp'), không hiển thị mã kỹ thuật tiếng Anh thô.\n\n### Actual Result\n\nHiển thị mã kỹ thuật tiếng Anh thô và bị lặp nhiều dòng giống nhau:\n- `C1: DUPLICATE_NEAR_SUSPECT · câu nghi trùng a0728b96-9e09-458b-9ebc-a9bc691171bd`\n- `C1: INDEPENDENT_ANSWER_CHECKED`\n(lặp lại nhiều lần trên cùng một câu hỏi).\n\n### Screenshot / Log\n\nKết quả kiểm thử UAT Admin (`TLCN_TestCases.xlsx`, sheet `ADM_029`, Bước 1 = Fail, ngày 2026-12-06)\n\n### Notes\n\nPhát hiện khi kiểm thử UI thủ công phân hệ Admin (F-28, UCADM14, S32). Lưu ý: nhánh local FE `fix/admin-batch-popups-and-check-labels` (`b14d918`) đã bổ sung `formatCheckResults()` nhưng chưa merge/deploy lên staging.",
+    "comments": []
   }
 ]
