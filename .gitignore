@@ -13,15 +13,9 @@ secrets.*
 # Rubric gốc: giữ bản local, chỉ trỏ đường dẫn trong README
 Rubric_Do_An_Mon_Hoc_CNPM_sinhvien.docx
 
-# --- Log thật và file làm việc: CHỈ LƯU MÁY, không đưa lên repo (Quyết định #37) ---
-# Repo chỉ giữ mẫu (_template.md, *_TEMPLATE.md) và hướng dẫn. Log thật nộp riêng khi hội đồng cần.
-tracking/DECISIONS_LOG.md
-tracking/COMMITMENT_BASELINE.md
-tracking/TRACKING.md
-tracking/weekly-log/*
-!tracking/weekly-log/_template.md
-tracking/feature-plans/*
-!tracking/feature-plans/_template.md
+# --- Thư mục làm việc cục bộ: CHỈ LƯU MÁY, không đưa lên repo ---
+# (Đã gỡ bỏ Quyết định #37 cho tracking/DECISIONS_LOG.md, COMMITMENT_BASELINE.md,
+# TRACKING.md, weekly-log/*, feature-plans/* ngày 2026-12-09 để đồng bộ 1 nguồn sự thật trên 0.docs)
 work/
 workspace-setup/
 
