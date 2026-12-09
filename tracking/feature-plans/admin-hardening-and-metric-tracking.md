@@ -38,7 +38,7 @@
 | **DG-02** | **Module `ai-explainer` (`GeminiFlashProvider` stub):** (A) Nối qua `llm-gateway` (`LiteLlmClient`) gọi LLM thật, hay (B) Gỡ bỏ/vô hiệu hóa luồng sinh giải thích lẻ vì toàn bộ giải thích đã đi qua `item-generation`? | `W2.2` | ✅ Đã chốt (02/12) | Chọn (A): Nối qua `LiteLlmClient` (`llm-gateway`) + thêm unit test, ghi `DECISIONS_LOG.md`. |
 | **DG-03** | **Audit log nâng/thu hồi quyền Admin (`UCADM09`):** Tạo bảng mới `admin_role_audit_events` hay bảng `audit_logs` dùng chung? | `W2.3` | ✅ Đã chốt (02/12) | Hoãn sang Khóa luận, ghi `DECISIONS_LOG.md` (không sửa schema TL). |
 | **DG-04** | **Model AI & Embedding mặc định:** Chốt model chat hợp lệ (`gemini-2.5-flash` / `gemini-2.0-flash` thay `gemini-3.8-flash`) và model embedding cho T3 (Q-9), cùng ngưỡng T2/T3 chính thức (Q-7/Q-10). | `W1.2`, `W1.3`, `W2.4` | ✅ Đã chốt (02/12) | Chốt `gemini-2.5-flash` + `gemini-embedding-001`, T2 `0.65/0.85`, T3 `0.90`, ghi `DECISIONS_LOG.md`. |
-| **DG-05** | **Hàng đợi chạy nền (BullMQ vs In-process / DB worker):** Giữ cơ chế hiện tại và cập nhật lại SRS/tài liệu cam kết, hay cài thêm `bullmq` cho `mail` và `item-generation`? | `W6.2` | ⬜ Chờ chốt | — |
+| **DG-05** | **Hàng đợi chạy nền (BullMQ vs In-process / DB worker):** Giữ cơ chế hiện tại và cập nhật lại SRS/tài liệu cam kết, hay cài thêm `bullmq` cho `mail` và `item-generation`? | `W6.2` | ✅ Phương đã chốt (09/12, chờ Đăng đồng thuận) | Bỏ `BullMQ` khỏi Tiểu luận (chuyển Khóa luận), cập nhật SRS/Cam kết khớp thực tế (`InProcessMailQueue` + `ItemBatchJobStore`), ghi `DECISIONS_LOG.md`. |
 
 ---
 
