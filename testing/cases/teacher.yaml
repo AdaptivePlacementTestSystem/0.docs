@@ -1009,7 +1009,7 @@
   srs_ref: "F-08, F-09, UCGV07, UCGV08, S12, S14"
   ac_ref: "AC-F09-02"
   case_type: "positive"
-  description: "Xuất file CSV báo cáo phân phối CEFR và hồ sơ sinh viên hiển thị nhãn mức Pre-A1 chuẩn, đồng thời khóa nút gửi tư vấn khi sinh viên chưa có email"
+  description: "Xuất file CSV báo cáo phân phối mức CEFR và hồ sơ từng sinh viên hiển thị nhãn Pre-A1 chuẩn, đồng thời vẫn hiển thị bảng lịch sử thi khi sinh viên chưa có bài hoàn thành"
   created_by: "Đăng"
   reviewed_by: "Phương"
   version: "1.0"
@@ -1023,17 +1023,17 @@
     status: "Not executed"
   prerequisites:
     - "Giảng viên đã đăng nhập; hệ thống có ít nhất 1 sinh viên đạt mức Pre-A1."
-    - "Hệ thống có 1 hồ sơ sinh viên chưa có địa chỉ email (hoặc email trống)."
+    - "Hệ thống có 1 sinh viên mới chỉ có phiên thi bỏ dở (chưa có bài thi hoàn thành hay hồ sơ CEFR mới nhất)."
   test_data:
-    - "Các tùy chọn xuất CSV trên /teacher/reports ('Phân phối CEFR' và 'Hồ sơ sinh viên') và trang hồ sơ chi tiết /teacher/students/[studentId] của sinh viên chưa có email."
+    - "Các tùy chọn xuất CSV trên /teacher/reports ('Phân phối mức CEFR' và 'Hồ sơ từng sinh viên') và trang hồ sơ chi tiết /teacher/students/[studentId] của sinh viên đạt Pre-A1 và sinh viên chỉ có phiên bỏ dở."
   steps:
     - step: 1
-      detail: "Mở trang 'Báo cáo & Thống kê' (/teacher/reports) và xuất file CSV 'Phân phối CEFR'."
+      detail: "Mở trang 'Báo cáo & Thống kê' (/teacher/reports), mở menu 'Xuất CSV' và chọn 'Phân phối mức CEFR'."
       expected: "File CSV tải về mở được với tiếng Việt không lỗi font; cột mức độ hiển thị đúng nhãn chuẩn 'Pre-A1' (không hiển thị mã thô 'PRE_A1')."
       actual: ""
       result: "Not executed"
     - step: 2
-      detail: "Xuất tiếp file CSV 'Hồ sơ sinh viên' và mở tệp tải về."
+      detail: "Mở lại menu 'Xuất CSV' trên /teacher/reports, chọn tiếp 'Hồ sơ từng sinh viên' và mở tệp tải về."
       expected: "Dữ liệu sinh viên đạt mức dưới A1 hiển thị cột mức CEFR là 'Pre-A1' (không hiển thị 'PRE_A1')."
       actual: ""
       result: "Not executed"
@@ -1043,7 +1043,7 @@
       actual: ""
       result: "Not executed"
     - step: 4
-      detail: "Mở hồ sơ chi tiết của sinh viên chưa có địa chỉ email và quan sát nút 'Gửi tư vấn học thuật'."
-      expected: "Nút 'Gửi tư vấn học thuật' bị khóa (disabled), không cho bấm mở liên kết gửi mail rỗng."
+      detail: "Mở trang hồ sơ chi tiết (/teacher/students/[studentId]) của sinh viên mới chỉ có phiên thi bỏ dở (chưa có hồ sơ CEFR hoàn thành nào) và quan sát khu vực lịch sử thi."
+      expected: "Phần kết quả gần nhất hiển thị thông báo chưa có hồ sơ hoàn thành, nhưng bảng lịch sử các phiên thi CAT vẫn hiển thị đầy đủ (không bị ẩn mất bảng) với trạng thái 'Đã bỏ dở'."
       actual: ""
       result: "Not executed"

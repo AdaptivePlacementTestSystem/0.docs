@@ -1049,7 +1049,7 @@
       result: "Not executed"
     - step: 2
       detail: "Chọn đáp án và nộp liên tiếp dưới 8 câu hỏi (VD: 3 câu), sau đó dừng thao tác và chờ đồng hồ đếm ngược về 00:00."
-      expected: "Đã ghi nhận dưới 8 câu trả lời; không thể nộp thêm câu khi đồng hồ kết thúc."
+      expected: "Đã ghi nhận dưới 8 câu trả lời; không thể nộp thêm câu khi đồng hồ chạm 00:00 (trong khoảng ân hạn 60 giây chờ chốt phiên, thẻ kỳ thi trên Trang chủ hiển thị nút khóa 'Hết giờ · Đang cập nhật kết quả')."
       actual: ""
       result: "Not executed"
     - step: 3
@@ -1058,8 +1058,8 @@
       actual: ""
       result: "Not executed"
     - step: 4
-      detail: "Mở trang 'Lịch sử bài thi' (/student/history) và kiểm tra trạng thái kỳ thi trên Trang chủ."
-      expected: "Phiên vừa kết thúc hiển thị nhãn 'Bỏ dở', không tạo hồ sơ năng lực hay mức CEFR; nếu kỳ thi vẫn còn mở, sinh viên có thể bắt đầu lượt thi mới."
+      detail: "Chờ qua khoảng thời gian ân hạn 60 giây (~1 phút sau khi hết giờ), tải lại trang 'Lịch sử bài thi' (/student/history) và Trang chủ (/student/dashboard) để kiểm tra trạng thái cuối cùng."
+      expected: "Trên /student/history, phiên vừa kết thúc hiển thị nhãn 'Hết giờ (hủy)', không tạo hồ sơ năng lực hay mức CEFR; trên /student/dashboard không còn banner tiếp tục làm bài dở (chỉ hiện trong 60 giây ân hạn với nút khóa 'Hết giờ · Đang cập nhật kết quả') và nếu kỳ thi vẫn còn mở, sinh viên có thể bắt đầu lượt thi mới."
       actual: ""
       result: "Not executed"
 
@@ -1130,13 +1130,13 @@
     - "Tài khoản Sinh viên A (chỉ có phiên bỏ dở) và Sinh viên B (có bài làm đúng toàn bộ câu hỏi)."
   steps:
     - step: 1
-      detail: "Đăng nhập Sinh viên A (chưa có bài hoàn thành nào, chỉ có phiên 'Bỏ dở') và mở trang 'Lịch sử bài thi' (/student/history)."
-      expected: "Bảng lịch sử vẫn hiển thị đầy đủ dòng phiên 'Bỏ dở' (không bị ẩn mất bảng) cùng nhãn trạng thái 'Bỏ dở'."
+      detail: "Đăng nhập Sinh viên A (chưa có bài hoàn thành nào, chỉ có phiên bỏ dở) và mở trang 'Lịch sử bài thi' (/student/history)."
+      expected: "Bảng lịch sử vẫn hiển thị đầy đủ dòng phiên bỏ dở (không bị ẩn mất bảng) cùng nhãn trạng thái 'Bỏ dở' hoặc 'Hết giờ (hủy)'."
       actual: ""
       result: "Not executed"
     - step: 2
       detail: "Đăng nhập Sinh viên B và quan sát danh sách kỳ thi trên Trang chủ (/student/dashboard)."
-      expected: "Kỳ thi đã kết thúc thời gian mở hiển thị nhãn đã đóng và không cho bắt đầu làm bài; kỳ thi đã thi xong hiển thị nút 'Xem kết quả' thay vì nút làm bài."
+      expected: "Kỳ thi đã kết thúc thời gian mở hiển thị nhãn 'Đã đóng' và nút khóa 'Đã kết thúc' (không cho bắt đầu làm bài); kỳ thi đã thi xong hiển thị nút 'Chi tiết' thay vì nút làm bài."
       actual: ""
       result: "Not executed"
     - step: 3

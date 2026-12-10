@@ -70,9 +70,9 @@ Tài liệu này đối chiếu **4 nhóm giải pháp hiện có** trên thực
 
 ### 2.5. Giải pháp đề xuất: Adaptive Placement Test System (CAT–Rasch 1PL + Duyệt đề 2 vòng có AI + Language Profile EduZ)
 
-- **Kiến trúc cốt lõi:** Microservice độc lập (NestJS Clean Architecture + Next.js + PostgreSQL + Redis), phục vụ mô hình đơn trường (`DC-19`), đóng vai trò node chẩn đoán đầu tiên (`DIAGNOSE`) trong hệ sinh thái **EduZ**.
+- **Kiến trúc cốt lõi:** Microservice độc lập (NestJS Clean Architecture + Next.js + PostgreSQL + Redis, công bố HTTPS cho môi trường Staging gọn nhẹ qua Cloudflare Tunnel `cloudflared`), phục vụ mô hình đơn trường (`DC-19`), đóng vai trò node chẩn đoán đầu tiên (`DIAGNOSE`) trong hệ sinh thái **EduZ**.
 - **Động cơ thi thích ứng CAT–Rasch 1PL:**
-  - Mô hình Rasch 1PL $P(\theta, b_i) = \frac{e^{(\theta - b_i)}}{1 + e^{(\theta - b_i)}}$, khởi tạo $\theta_0 = -0.5$ (giữa dải A2, phù hợp phân phối sinh viên Cao đẳng đầu vào).
+  - Mô hình Rasch 1PL $P(\theta, b_i) = \frac{e^{(\theta - b_i)}}{1 + e^{(\theta - b_i)}}$ với độ khó câu hỏi hiệu chuẩn trong dải `irt_b ∈ [-4, +4]` (`DC-34`), khởi tạo $\theta_0 = -0.5$ (giữa dải A2, phù hợp phân phối sinh viên Cao đẳng đầu vào).
   - Ước lượng năng lực theo thời gian thực bằng phương pháp Bayes **EAP** trên **lưới đều 41 điểm** $\theta_k \in [-4, +4]$, bước $0.2$, phân phối tiên nghiệm chuẩn $\mathcal{N}(0, 1)$ (`DC-26`, tích phân số kiểu hình thang chạy in-process TypeScript `< 50 ms`).
   - Chọn câu hỏi theo chiến lược **Randomized Top-5 $b$-matching** lọc trên các câu `FINAL_APPROVED` theo vòng luân phiên kỹ năng (Vocabulary / Grammar), giảm xác suất lộ đề cùng câu đầu từ 100% xuống 20%.
   - Cơ chế dừng đa tầng ưu tiên: $\mathrm{SE}(\hat{\theta}) < 0.45$ (`DC-46`), **Outlier Early Stop** ($\theta > 1.5$ hoặc $\theta < -2.5$ kèm $\Delta\mathrm{SE} < 0.01$ trong 3 câu liên tiếp sau $\ge 8$ câu), trần tối đa **25 câu**, và hạn phiên theo kỳ thi (`expires_at = min(startedAt + durationMinutes, closesAt)`).
