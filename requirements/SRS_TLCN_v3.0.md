@@ -20,6 +20,8 @@
 
 **[NOTE]** Changelog v3.0 vòng 3 (14/10/2026, DC-27 đến DC-45, Quyết định #110 đến #113): (1) luồng câu hỏi mới: Admin tạo lô bằng AI hoặc tự import file (lưới tạm) ⇒ AI check ⇒ Admin xem kết quả và Giao việc ⇒ GV vai A sửa/duyệt/từ chối ⇒ A gửi một gói cho GV vai B ⇒ B xác nhận hoặc loại từng câu ⇒ Admin Kiểm tra (C3) ⇒ Admin Import ⇒ FINAL_APPROVED; (2) trạng thái Item mới DRAFT → FIRST_APPROVED → SECOND_APPROVED → FINAL_APPROVED, thêm AI_REJECTED, bỏ trạng thái chờ duyệt cũ và đổi tên trạng thái đã duyệt cũ thành FINAL_APPROVED (CAT chỉ chọn FINAL_APPROVED); ItemSource được lược bỏ hoàn toàn khỏi Item (nguồn gốc xác định qua Lô ItemBatch); (3) GV không import, không có form thêm từng câu, Admin không sửa nội dung câu; (4) giải thích AI được sinh cùng lúc với câu hỏi (không sinh lazy), lưu bảng explanations; (5) khoảng irt_b hợp lệ [−4, +4] (cấu hình) khác CLAUDE.md; (6) phạm vi tăng: ai-question-generator (F-11) kéo từ Khóa luận vào Tiểu luận (F-23 đến F-28). Các đề xuất mặc định của kế hoạch sinh/duyệt đề AI bản 5 (Q-1 chọn O2, Q-3, Q-4, Q-5, Q-6) được coi là đã chấp nhận; Q-7 đến Q-10 (ngưỡng, bản quyền, mô hình embedding, pg_trgm) còn chờ chốt. Mọi tên bảng, endpoint, mã UC, màn hình và ngưỡng của phần này là đề xuất. Chi tiết: Mục IXb (9b.9 đến 9b.18) và Phụ lục A.
 
+**[NOTE]** **Changelog 09/12/2026 (C-2/`DG-05`, C-4):** Đồng thuận 2 chiều Phương & Đăng chốt 3 đồng bộ thiết kế–hiện thực: (1) chuẩn hóa ngưỡng phân loại `cefr_confidence` theo `ConfigService` (`HIGH`: $\mathrm{SE} < 0.45$, `MEDIUM`: $0.45 \le \mathrm{SE} < 0.60$, `LOW`: $\mathrm{SE} \ge 0.60$, cấu hình qua `CAT_SE_THRESHOLD` và `CAT_SE_MEDIUM_THRESHOLD`; cờ `boundary_effect` tính độc lập theo `CAT_OUTLIER_THETA_MIN/MAX`) và khôi phục đồng bộ trạng thái CAT (`lastSkillPicked`, `thetaInit`, `priorSD`, `itemsAdministered`) khi Redis cache miss; (2) `DG-05` bỏ `BullMQ` khỏi phạm vi Tiểu luận — dùng `InProcessMailQueue` (retry SMTP), hàng đợi PostgreSQL `item_batch_jobs` có lease, outbox `review_notice_outbox`, polling nhắc hạn 08:00 GMT+7 và Dual-Write đồng bộ PostgreSQL + Redis cache (giữ `BullMQ` cho Khóa luận `[KL]`); (3) hạ tầng Staging triển khai HTTPS qua **Cloudflare Tunnel (`cloudflared`)** thay cho Nginx cục bộ (Nginx giữ làm kiến trúc tham chiếu Production/Khóa luận).
+
 **[NOTE — lịch sử, đã được Q1–Q8 cập nhật]** Họp GVHD 03/11/2026 bỏ gói duyệt và chuyển sang giao việc theo câu; khi đó mô hình còn đặt cả reviewer_id và confirmer_id trên items. Quyết định Q1–Q8 thay thế vị trí GV B: mô hình chuẩn dùng `item_batches.confirmer_id`, còn `items.reviewer_id` là GV A. Bản schema backend hiện vẫn giữ cột confirmer legacy để tương thích dữ liệu; không suy ra cột đã được xóa ở môi trường triển khai. Chi tiết lịch sử: `20261103_QUYET_DINH_THAY_DOI_THIET_KE_CLASS_DIAGRAM.md`.
 
 ---
@@ -80,10 +82,10 @@ Module này là **node đầu tiên** trong vòng lặp học tập. Không có 
 │                           EduZ Ecosystem                                   │
 │  [ Learning Path Engine ]  [ Teacher Dashboard ]  [ Other Modules ]       │
 └───────────────┬──────────────────────┬─────────────────────────────────────┘
-                │  REST Pull           │  Webhook / BullMQ Push  (Khóa luận)
+                │  REST Pull           │  Webhook / BullMQ Push [KL]
                 ▼                      ▼
 ┌────────────────────────────────────────────────────────────────────────────┐
-│                         Nginx API Gateway                                  │
+│      Cloudflare Tunnel (Staging) / Nginx API Gateway (Prod [KL])           │
 └──────────┬───────────────────────────────────────────────────────┬─────────┘
            │                                                       │
     ┌──────▼──────┐                                  ┌────────────▼──────────────┐
@@ -94,9 +96,9 @@ Module này là **node đầu tiên** trong vòng lặp học tập. Không có 
                                                             │
               ┌─────────────────────────────────────────────┼──────────────────┐
               │                          │                   │                  │
-       ┌──────▼──────┐  Async   ┌────────▼──────┐   ┌───────▼──────┐  ┌───────▼──────┐
+       ┌──────▼──────┐Sync [TL] ┌────────▼──────┐   ┌───────▼──────┐  ┌───────▼──────┐
        │ PostgreSQL  │◄─────────┤     Redis     │   │ AI Services  │  │  py-irt /    │
-       │ (Source of  │ (BullMQ) │ (State Machine│   │ Gemini Flash │  │  catR API    │
+       │ (Source of  │BullMQ[KL]│ (State Machine│   │ Gemini Flash │  │  catR API    │
        │ Truth)      │          │  & L1 Cache)  │   │ (Explainer)  │  │  (Calibrate) │
        └─────────────┘          └───────────────┘   └──────────────┘  └──────────────┘
 ```
@@ -109,7 +111,7 @@ src/modules/
 ├── user-import/           # (v3.0) Import tài khoản SV/GV theo lưới tạm, tham số kind (UCADM08)
 ├── user-admin/            # (v3.0) Tạo từng tài khoản SV/GV, quản lý tài khoản SV/GV, nâng/thu hồi Admin, RolesGuard (UCADM09) [tên module: đề xuất]
 ├── exam-round/            # (v3.0) Kỳ thi, danh sách thi, import danh sách thi theo lưới tạm (UCADM15-17)
-├── mail/                  # (v3.0) MailPort + SmtpMailAdapter (SMTP) + BullMQ processor gửi email
+├── mail/                  # (v3.0) MailPort + SmtpMailAdapter (SMTP) + InProcessMailQueue (retry in-process; BullMQ [KL])
 ├── item-bank/             # CRUD câu hỏi + IRT params
 ├── item-generation/       # (v3.0 vòng 3, đề xuất) Lô câu hỏi: AI sinh + import file; ItemCheckService (C1/C2/C3), ItemDuplicateChecker; giao việc từng câu cho A/B, hạn và nhắc (UCADM11-14, UCGV14-15)
 ├── llm-gateway/           # (v3.0 vòng 3, đề xuất) Cổng gọi LLM dùng chung: dự phòng nhà cung cấp, cache theo hash prompt, ghi mô hình/token
@@ -121,13 +123,13 @@ src/modules/
 └── reporting/             # Dashboard báo cáo GV/Admin (lọc theo kỳ thi)
 ```
 
-**[NOTE]** Thay đổi kiến trúc v3.0: (1) bỏ Adapter Pattern cho đăng nhập ngoài — gói Tiểu luận chỉ có JwtAuthProvider (email + mật khẩu), việc tích hợp đăng nhập của EduZ thuộc Khóa luận; (2) Redis dùng thêm cho lưới tạm import (TTL ~30 phút) và bản băm OTP quên mật khẩu (TTL 10 phút); (3) BullMQ dùng cho hàng đợi gửi email có retry (MailPort); (4) máy chủ SMTP là hệ thống ngoài (nhà cung cấp chưa chọn — chờ chốt Q-5); (5) hệ thống đơn trường nên không còn lớp phạm vi theo trường (AccessScope/resolveScope); phân quyền chỉ theo role bằng RolesGuard dùng chung. Sơ đồ ASCII phía trên chưa vẽ SMTP; sơ đồ thành phần/triển khai chính thức để bổ sung sau. Vòng 3 (14/10/2026): thêm module item-generation và llm-gateway (đề xuất), BullMQ dùng thêm cho sinh/kiểm lô câu hỏi và nhắc hạn; phần ai-question-generator chuyển từ Khóa luận vào Tiểu luận.
+**[NOTE]** Thay đổi kiến trúc v3.0: (1) bỏ Adapter Pattern cho đăng nhập ngoài — gói Tiểu luận chỉ có JwtAuthProvider (email + mật khẩu), việc tích hợp đăng nhập của EduZ thuộc Khóa luận; (2) Redis dùng thêm cho lưới tạm import (TTL ~30 phút) và bản băm OTP quên mật khẩu (TTL 10 phút); (3) Theo quyết định `DG-05` (09/12/2026), Tiểu luận dùng `InProcessMailQueue` (hàng đợi gửi email trong tiến trình có retry qua `MailPort`), hàng đợi PostgreSQL `item_batch_jobs` (có lease) cho sinh/kiểm lô câu hỏi, outbox `review_notice_outbox` cho thông báo đổi B và quét định kỳ nhắc hạn 08:00 GMT+7; `BullMQ` được chuyển sang phạm vi Khóa luận `[KL]`; (4) máy chủ SMTP là hệ thống ngoài (Brevo / Gmail SMTP); (5) hệ thống đơn trường nên không còn lớp phạm vi theo trường (AccessScope/resolveScope); phân quyền chỉ theo role bằng RolesGuard dùng chung; (6) Staging triển khai HTTPS qua Cloudflare Tunnel (`cloudflared`), Nginx giữ làm kiến trúc tham chiếu Production/Khóa luận. Sơ đồ ASCII phía trên chưa vẽ SMTP; sơ đồ thành phần/triển khai chính thức xem `design/component-deployment/`.
 
 ### Thành phần mới v3.0 vòng 3 — sinh và duyệt câu hỏi (đề xuất)
 
 | **Thành phần** | **Vai trò** | **Ghi chú** |
 | --- | --- | --- |
-| ItemGenerationService | Điều phối lô: nhận yêu cầu (skill, CEFR, topic, N), chạy nền qua BullMQ các bước G1 đến G7, tạo lô, ghi tên/phiên bản mô hình và token mỗi lời gọi | UCADM11, UCADM12 |
+| ItemGenerationService | Điều phối lô: nhận yêu cầu (skill, CEFR, topic, N), chạy nền qua hàng đợi PostgreSQL `item_batch_jobs` (có lease; BullMQ [KL]) các bước G1 đến G7, tạo lô, ghi tên/phiên bản mô hình và token mỗi lời gọi | UCADM11, UCADM12 |
 | ItemCheckService (3 checkpoint) | Một dịch vụ, ba điểm kiểm: C1 sau khi AI sinh, C2 khi import file, C3 trước FINAL_APPROVED; tầng rẻ (luật cứng, băm, pg_trgm) chạy trước, embedding và AI chỉ chạy cho câu còn sống; kết quả gắn content_hash và được tái sử dụng | Mục 9b.12 |
 | ItemDuplicateChecker (+ DuplicateStrategy) | Lọc trùng ba tầng dùng chung mọi điểm kiểm: T1 băm chuẩn hóa, T2 pg_trgm, T3 embedding (cosine tính trong ứng dụng); mỗi tầng là một strategy | DC-30, DC-35 |
 | ReviewDistributionService | Chia đều câu DRAFT cho nhóm A theo thứ tự (skill, cefrTarget, createdAt, id), chia vòng tròn; giao lại A chỉ DRAFT, thay B riêng có audit | Mục 9b.13 |
@@ -336,6 +338,16 @@ if (itemCount >= 8 && (theta > 1.5 || theta < -2.5)) {
 - Hiển thị cho SV: *"Hệ thống đánh giá bạn thuộc nhóm [Pre-A1/C1+] — kết quả ở vùng biên có thể kém chính xác hơn. Vui lòng liên hệ Giảng viên."*
 
 **Giá trị và nhãn CEFR (chốt 14/11/2026):** mã trong cơ sở dữ liệu, API và mã nguồn dùng đúng tên enum `CEFRLevel` (`PRE_A1`, `A1`, `A2`, `B1`, `B2`, `C1_PLUS`); nhãn hiển thị lấy từ một bảng ánh xạ duy nhất `CEFR_LABELS` (`PRE_A1` → "Pre-A1", `C1_PLUS` → "C1+", các mức còn lại giữ nguyên).
+
+**Phân loại độ tin cậy `cefr_confidence` (`CEFRConfidence`, đồng thuận 09/12/2026 — C-4):**
+
+| **Mức (`CEFRConfidence`)** | **Điều kiện $\mathrm{SE}(\hat{\theta})$** | **Ghi chú cấu hình** |
+| --- | --- | --- |
+| `HIGH` (`"high"`) | $\mathrm{SE} < \text{seThreshold}$ (mặc định `0.45`) | Đọc `CAT_SE_THRESHOLD = 0.45` từ `ConfigService` (cờ `boundary_effect` tính độc lập từ `CAT_OUTLIER_THETA_MIN = -2.5` và `CAT_OUTLIER_THETA_MAX = 1.5`) |
+| `MEDIUM` (`"medium"`) | $\text{seThreshold} \le \mathrm{SE} < \text{seMediumThreshold}$ (mặc định `0.60`, tức `[0.45, 0.60)`) | Đọc `CAT_SE_MEDIUM_THRESHOLD = 0.60` từ `ConfigService` (giữ độ rộng dải `0.15` tương xứng sau `DC-46`) |
+| `LOW` (`"low"`) | $\mathrm{SE} \ge \text{seMediumThreshold}$ (`0.60`) | Phiên thiếu `seAfter`/`seFinal` fallback về `priorSD = Math.sqrt(priorVariance)` (`1.0`, cùng `thetaInit = -0.5`), tránh báo khống độ tin cậy |
+
+**[NOTE]** **Khôi phục trạng thái khi Redis cache miss (C-4):** Khi cache Redis không có hoặc hết hạn, `ResumeSessionUseCase`, `GetCurrentRoundSessionUseCase`, `TestSessionController.getNextItem` và `SubmitResponseUseCase` khôi phục đồng bộ `theta`, `se`, `lastSkillPicked`, `thetaInit`, `priorSD = Math.sqrt(priorVariance)` (mặc định `1.0`, `thetaInit = -0.5` fallback) và `itemsAdministered` từ PostgreSQL (`session_responses`); đồng thời đồng bộ `thetaInit` & `priorSD` tại các điểm fallback `TIMEOUT`/`GetSessionResult`.
 
 **Hướng mở rộng (KL):** Bổ sung item Pre-A1 (b < −2.5) và B2+ (b > +1.5).
 
@@ -660,7 +672,7 @@ Trong ngữ cảnh CAT, "huấn luyện mô hình" (Training) chính là quá tr
 }
 ```
 
-**[NOTE]** v3.0: JSON Profile v1 không còn trường định danh trường/tenant do hệ thống đơn trường (xem Mục XVI). Nếu EduZ cần phân biệt nhiều trường thì đó là phạm vi Khóa luận.
+**[NOTE]** v3.0: JSON Profile v1 không còn trường định danh trường/tenant do hệ thống đơn trường (xem Mục XVI). Nếu EduZ cần phân biệt nhiều trường thì đó là phạm vi Khóa luận. Giá trị `cefr_confidence` (`"high"` | `"medium"` | `"low"`) được xác định theo `CAT_SE_THRESHOLD` (`0.45`) và `CAT_SE_MEDIUM_THRESHOLD` (`0.60`) tại Mục 4.6.
 
 ---
 
@@ -787,10 +799,10 @@ import:accounts:{adminId}:{kind} →  lưới tạm import tài khoản, kind = 
 import:roster:{adminId}:{roundId} →  lưới tạm import danh sách thi của một kỳ (tên khóa: đề xuất)
 pwreset:otp:{email}              →  { otpHash, attempts }  TTL 10 phút (tên khóa: đề xuất)
 import:items:{adminId}          →  lưới tạm import đề (TTL ~30 phút; chỉ khi bấm Lưu mới tạo item_batches + items; tên khóa: đề xuất)
-bull:{mail|item-generation|item-check}  →  hàng đợi BullMQ (gửi email, sinh lô, kiểm lô; tên hàng đợi: đề xuất)
+bull:{mail|item-generation|item-check}  →  [KL] hàng đợi BullMQ (chỉ áp dụng giai đoạn Khóa luận; Tiểu luận dùng `InProcessMailQueue` cho SMTP retry, bảng PostgreSQL `item_batch_jobs` có lease cho sinh/kiểm lô, `review_notice_outbox` cho thông báo đổi B và polling 08:00 GMT+7 — chốt `DG-05` 09/12/2026)
 ```
 
-Lưới tạm và OTP chỉ nằm trong Redis, không có bảng PostgreSQL tương ứng (không thêm bảng import_batches hay bảng token). Hết TTL ⇒ lỗi IMPORT_GRID_EXPIRED (410) hoặc INVALID_RESET_OTP (400). Vòng 3: lưới tạm import đề cũng chỉ nằm trong Redis; bảng item_batches (Mục 6.2b) là bảng của lô câu hỏi và chỉ được tạo khi bấm Lưu, không phải nơi lưu lưới. Hết TTL lưới import đề ⇒ IMPORT_GRID_EXPIRED (410). Nhắc hạn duyệt theo quyết định Q1–Q8 không dùng hàng đợi BullMQ: dịch vụ hiện hành quét định kỳ mỗi phút và gửi khi tới mốc 08:00 giờ Việt Nam ngày trước hạn; đây là mô tả mã trong workspace, chưa xác nhận hành vi ở production.
+Lưới tạm và OTP chỉ nằm trong Redis, không có bảng PostgreSQL tương ứng (không thêm bảng import_batches hay bảng token). Hết TTL ⇒ lỗi IMPORT_GRID_EXPIRED (410) hoặc INVALID_RESET_OTP (400). Vòng 3: lưới tạm import đề cũng chỉ nằm trong Redis; bảng item_batches (Mục 6.2b) là bảng của lô câu hỏi và chỉ được tạo khi bấm Lưu, không phải nơi lưu lưới. Hết TTL lưới import đề ⇒ IMPORT_GRID_EXPIRED (410). Sinh/kiểm lô AI dùng hàng đợi PostgreSQL `item_batch_jobs` (có lease), thông báo đổi B dùng `review_notice_outbox`, gửi email mật khẩu tạm dùng `InProcessMailQueue` (SMTP retry), và nhắc hạn duyệt quét định kỳ mỗi phút tới mốc 08:00 giờ Việt Nam ngày trước hạn; không dùng BullMQ trong phạm vi Tiểu luận (`DG-05`).
 
 ---
 
@@ -815,7 +827,7 @@ Lưới tạm và OTP chỉ nằm trong Redis, không có bảng PostgreSQL tư�
 | F-20 | Import danh sách sinh viên thi | Admin tải file .xlsx MSSV vào lưới tạm của kỳ; bấm Lưu mới ghi (UCADM16) | P0 (đề xuất) |
 | F-21 | Đổi / Quên mật khẩu | POST change-password; mustChangePassword; quên mật khẩu bằng OTP 6 số qua email (UCSV08, UCSV09) | P0 (đề xuất) |
 | F-22 | Quản lý tài khoản SV & GV | Admin tạo từng tài khoản SV/GV, xem/sửa/khóa/mở khóa, gửi lại mật khẩu tạm; nâng/thu hồi quyền Admin (UCADM09) | P1 (đề xuất) |
-| F-23 | Tạo lô câu hỏi bằng AI | Admin nhập skill, CEFR, topic (tùy chọn), N; chạy nền BullMQ: lấy câu mẫu few-shot, sinh dư kèm giải thích trong cùng lời gọi, AI check C1, bù phần thiếu; qua LLM Gateway, có trần chi phí mỗi lô (UCADM11; DC-27, DC-31, DC-45) | P0 (đề xuất) |
+| F-23 | Tạo lô câu hỏi bằng AI | Admin nhập skill, CEFR, topic (tùy chọn), N; chạy nền qua hàng đợi PostgreSQL `item_batch_jobs` có lease (BullMQ [KL]): lấy câu mẫu few-shot, sinh dư kèm giải thích trong cùng lời gọi, AI check C1, bù phần thiếu; qua LLM Gateway, có trần chi phí mỗi lô (UCADM11; DC-27, DC-31, DC-45) | P0 (đề xuất) |
 | F-24 | Import đề từ file (lưới tạm) | Chỉ Admin; tải một hoặc nhiều file .xlsx vào lưới tạm, dòng lỗi/trùng bị loại kèm popup, bấm Lưu mới tạo lô source IMPORTED; AI check C2; dòng thiếu giải thích được AI sinh bổ sung (UCADM12; DC-22, DC-28, DC-32) | P0 (đề xuất) |
 | F-25 | Giao việc, hạn và nhắc | Admin giao từng câu cho GV A (`reviewerId`) và chọn **một GV B chung ở `ItemBatch.confirmerId`**; A khác B; mỗi vòng có hạn riêng tính từ thời điểm giao; nhắc lúc 08:00 ngày trước hạn; đổi hạn ghi audit cấp batch `UPDATE_DUE_DATE`; câu bị loại không giao lại | P0 |
 | F-26 | GV vai A: duyệt câu được giao | Hộp việc chỉ chứa câu giao cho mình; chỉ sửa khi câu còn `DRAFT`; Duyệt (`FIRST_APPROVED`) hoặc Từ chối (`REJECTED`, comment bắt buộc); B thấy ngay câu được A duyệt; không còn bước Gửi gói | P0 |
@@ -853,7 +865,7 @@ Lưới tạm và OTP chỉ nằm trong Redis, không có bảng PostgreSQL tư�
 
 - Import tài khoản và import danh sách thi đều theo cơ chế "lưới tạm": cộng dồn nhiều file, dòng lỗi bị loại kèm popup, bấm Lưu mới ghi cơ sở dữ liệu (DC-22).
 
-- Mật khẩu tạm sinh khi Lưu và gửi qua email bằng MailPort + SMTP, qua hàng đợi BullMQ có retry (DC-03). Quên mật khẩu bằng OTP 6 số (DC-21). Khóa tài khoản bằng users.is_active (DC-23).
+- Mật khẩu tạm sinh khi Lưu và gửi qua email bằng MailPort + SMTP qua `InProcessMailQueue` có retry trong tiến trình (DC-03; BullMQ chuyển sang phạm vi Khóa luận `[KL]` theo `DG-05`). Quên mật khẩu bằng OTP 6 số (DC-21). Khóa tài khoản bằng users.is_active (DC-23).
 
 - Ngoài phạm vi Tiểu luận: đa trường, đăng nhập qua hệ thống ngoài của EduZ (Khóa luận).
 
@@ -882,9 +894,9 @@ STUDENT chỉ truy cập dữ liệu của chính mình và là role duy nhất 
 
 **L0 — Nâng/thu hồi Admin (UCADM09):** Admin mở quản lý tài khoản GV, chọn GV, bấm Nâng lên Admin hoặc Thu hồi ⇒ PATCH /api/v1/users/:id/role ⇒ BE đổi role TEACHER ↔ ADMIN và ghi nhật ký kiểm toán.
 
-**L1 — Admin import tài khoản SV/GV (UCADM08, DC-24):** Admin chọn loại tài khoản (SV hoặc GV) và tải file .xlsx ⇒ POST /users/import/upload?kind=STUDENT|TEACHER ⇒ BE kiểm định dạng/giới hạn, đọc từng dòng, kiểm BR-03 ⇒ gộp vào lưới tạm trong Redis (khóa theo adminId + kind) ⇒ trả {grid[], rejected[{row, code, reason}], added, ignoredDuplicates} ⇒ FE hiện lưới và popup các dòng bị loại (trùng DB ⇒ "tài khoản đã tồn tại") ⇒ Admin tải thêm file hoặc xóa dòng ⇒ bấm Lưu ⇒ POST /users/import/save ⇒ BE trả ngay 202 {total} và chạy nền (băm 1000 tài khoản mất ~50 giây, vượt thời gian chờ của một request): kiểm trùng lại, sinh mật khẩu tạm, băm argon2 song song, tạo tài khoản trong MỘT transaction (tất cả hoặc không có gì; role = STUDENT hoặc TEACHER theo kind), xóa lưới, rồi xếp hàng email vào hàng đợi gửi thư (cổng IMailQueue, chạy trong tiến trình; thay được bằng BullMQ). FE theo dõi bằng GET /users/import/save-status ⇒ {status, total, processed, created, queued}. Trùng phát sinh lúc Lưu ⇒ job FAILED (CONFLICT, kèm dòng trùng), không tạo tài khoản nào và giữ lưới. Hết TTL ⇒ 410 IMPORT_GRID_EXPIRED.
+**L1 — Admin import tài khoản SV/GV (UCADM08, DC-24):** Admin chọn loại tài khoản (SV hoặc GV) và tải file .xlsx ⇒ POST /users/import/upload?kind=STUDENT|TEACHER ⇒ BE kiểm định dạng/giới hạn, đọc từng dòng, kiểm BR-03 ⇒ gộp vào lưới tạm trong Redis (khóa theo adminId + kind) ⇒ trả {grid[], rejected[{row, code, reason}], added, ignoredDuplicates} ⇒ FE hiện lưới và popup các dòng bị loại (trùng DB ⇒ "tài khoản đã tồn tại") ⇒ Admin tải thêm file hoặc xóa dòng ⇒ bấm Lưu ⇒ POST /users/import/save ⇒ BE trả ngay 202 {total} và chạy nền (băm 1000 tài khoản mất ~50 giây, vượt thời gian chờ của một request): kiểm trùng lại, sinh mật khẩu tạm, băm argon2 song song, tạo tài khoản trong MỘT transaction (tất cả hoặc không có gì; role = STUDENT hoặc TEACHER theo kind), xóa lưới, rồi xếp hàng email vào hàng đợi gửi thư (cổng `IMailQueue` / `InProcessMailQueue`, chạy trong tiến trình; BullMQ [KL] — `DG-05`). FE theo dõi bằng GET /users/import/save-status ⇒ {status, total, processed, created, queued}. Trùng phát sinh lúc Lưu ⇒ job FAILED (CONFLICT, kèm dòng trùng), không tạo tài khoản nào và giữ lưới. Hết TTL ⇒ 410 IMPORT_GRID_EXPIRED.
 
-**L1b — Admin tạo từng tài khoản (gộp vào UCADM09, đề xuất):** Admin mở form tạo tài khoản, chọn SV hoặc GV, nhập SV: MSSV, họ tên, email; GV: Mã GV (teacherCode), họ tên, email ⇒ POST /students hoặc POST /teachers ⇒ BE kiểm trùng email/MSSV/teacherCode (trùng ⇒ 409, báo lỗi) ⇒ tạo tài khoản role STUDENT/TEACHER, sinh mật khẩu tạm 12 ký tự, băm argon2, mustChangePassword = true ⇒ đẩy job email vào BullMQ sau khi lưu ⇒ trả tài khoản vừa tạo (không kèm mật khẩu).
+**L1b — Admin tạo từng tài khoản (gộp vào UCADM09, đề xuất):** Admin mở form tạo tài khoản, chọn SV hoặc GV, nhập SV: MSSV, họ tên, email; GV: Mã GV (teacherCode), họ tên, email ⇒ POST /students hoặc POST /teachers ⇒ BE kiểm trùng email/MSSV/teacherCode (trùng ⇒ 409, báo lỗi) ⇒ tạo tài khoản role STUDENT/TEACHER, sinh mật khẩu tạm 12 ký tự, băm argon2, mustChangePassword = true ⇒ đẩy job email vào `InProcessMailQueue` (BullMQ [KL]) sau khi lưu ⇒ trả tài khoản vừa tạo (không kèm mật khẩu).
 
 **L2 — Đăng nhập lần đầu:** SV nhập email + mật khẩu tạm ⇒ POST /auth/login trả token kèm mustChangePassword = true ⇒ FE chuyển đến màn đổi mật khẩu ⇒ guard chặn mọi route khác (403 PASSWORD_CHANGE_REQUIRED) ⇒ POST /auth/change-password ⇒ cờ về false. Đăng nhập sai mật khẩu luôn trả 401 (INVALID_CREDENTIALS), kể cả khi email không tồn tại; chỉ khi mật khẩu đúng mà tài khoản bị khóa mới trả 403 (ACCOUNT_LOCKED), để người nhập bừa không dò được tài khoản nào đang bị khóa.
 
@@ -952,7 +964,7 @@ Không quay lui trạng thái. Hàm effectiveStatus(round, now) là nguồn duy 
 | BR-17 | Admin quản lý tài khoản giảng viên: tạo, sửa, khóa/mở khóa; nâng TEACHER → ADMIN và thu hồi ADMIN → TEACHER. Danh sách giảng viên (`GET /teachers`) gồm cả tài khoản Admin và trả thêm `role` để giao diện hiện huy hiệu Admin và cho thu hồi quyền. Admin không tự thu hồi quyền của chính mình và không tự khóa chính mình; không khóa được tài khoản Admin khác (thu hồi quyền trước rồi mới khóa); chỉ đổi role giữa TEACHER và ADMIN, không áp dụng cho sinh viên (chốt 14/11/2026). |
 | BR-18 | Nâng/thu hồi Admin: không thu hồi nếu đó là Admin cuối cùng (đã chốt 28/11); token cũ của người bị đổi quyền mất hiệu lực quyền cũ ngay vì `JwtStrategy` tra tài khoản (role, isActive) từ CSDL ở mỗi request. Giữ quyết định #136 hoãn bảng `audit_logs` DB sang Khóa luận; thao tác quản trị ghi log có cấu trúc Pino (cấm ghi mật khẩu/OTP). |
 | BR-19 | Quản lý tài khoản (SV và GV): khóa tài khoản ⇒ không đăng nhập được và mọi request đang có token bị trả 401; phiên IN_PROGRESS không xử lý riêng, quá `expires_at` thì áp dụng K5, mở khóa khi phiên còn hạn thì làm tiếp được; Admin không tự khóa chính mình và không khóa tài khoản Admin; "Gửi lại mật khẩu tạm" áp dụng cho SV và GV kể cả khi đã đổi mật khẩu (mật khẩu mới thay thế, token cũ mất hiệu lực), không áp dụng cho Admin; không xóa cứng tài khoản đã có phiên/hồ sơ (chỉ khóa). Gửi lại mật khẩu tạm ⇒ sinh mật khẩu mới, mustChangePassword = true. |
-| BR-20 | Tạo từng tài khoản (UCADM09, đề xuất): SV nhập MSSV, họ tên, email; GV nhập Mã GV, họ tên, email; trùng email/MSSV/Mã GV ⇒ từ chối và báo lỗi (HTTP 409; mã lỗi cụ thể chờ chốt). Sinh mật khẩu tạm 12 ký tự, argon2, mustChangePassword = true, gửi email qua MailPort/BullMQ sau khi lưu — giống import. Import không cập nhật tài khoản có sẵn. |
+| BR-20 | Tạo từng tài khoản (UCADM09, đề xuất): SV nhập MSSV, họ tên, email; GV nhập Mã GV, họ tên, email; trùng email/MSSV/Mã GV ⇒ từ chối và báo lỗi (HTTP 409; mã lỗi cụ thể chờ chốt). Sinh mật khẩu tạm 12 ký tự, argon2, mustChangePassword = true, gửi email qua MailPort/`InProcessMailQueue` (BullMQ [KL]) sau khi lưu — giống import. Import không cập nhật tài khoản có sẵn. |
 | BR-21 | Câu hỏi chỉ vào ngân hàng qua lô (AI sinh hoặc Admin import file). Không có form thêm từng câu; GV không import; Admin không sửa nội dung câu (DC-28, DC-29, DC-32). |
 | BR-22 | Admin giao câu DRAFT của lô READY_TO_ASSIGN cho A và một B chung tại ItemBatch.confirmerId; B khác mọi A trong lô. Giao lại A chỉ đổi A của câu DRAFT, có reason; thay B là thao tác riêng có reason và audit cấp lô. |
 | BR-23 | Preview phía backend sắp DRAFT theo (skill, cefrTarget, createdAt, id), chia vòng tròn liên tục theo reviewerIds có thứ tự; Admin được chỉnh A. Preview trả batchRevision; assign kiểm revision và phủ 1-1 DRAFT trong transaction. B khác mọi A; trùng trả 409 CONFIRMER_IN_REVIEW_GROUP. |
@@ -1320,8 +1332,8 @@ Hợp đồng route `item-generation` phía Admin đã đối chiếu theo nhán
 | AI | Gemini trực tiếp qua endpoint tương thích OpenAI (không có LiteLLM dự phòng ở chế độ thử) | Sinh câu hỏi + giải thích cùng lúc (Item Generation), Explainer, G5 hai lượt độc lập; trạng thái pilot / chưa kiểm chứng runtime (`DECISIONS_LOG:207–215`) |
 | IRT (runtime) | TypeScript tự implement (Phương án A) | EAP trên lưới đều 41 điểm θ ∈ [−4, +4], bước 0.2 (tích phân số kiểu hình thang) |
 | IRT (calibration) | py-irt hoặc catR | Chạy offline, expose REST endpoint |
-| Infra | Docker + Docker Compose + Nginx | |
-| Async | PostgreSQL Queue (`item_batch_jobs` có lease) + Outbox (`review_notice_outbox`) + BullMQ | TL: sinh/kiểm lô dùng `item_batch_jobs`; thông báo đổi B dùng `review_notice_outbox`; nhắc hạn duyệt quét 08:00 GMT+7; chuyển mail mật khẩu tạm sang BullMQ thuộc hạng mục riêng; KL: push Profile sang EduZ |
+| Infra | Docker + Docker Compose + Cloudflare Tunnel (`cloudflared`, Staging) / Nginx (Prod [KL]) | Staging triển khai HTTPS qua Cloudflare Tunnel; Nginx giữ làm kiến trúc tham chiếu Production/Khóa luận |
+| Async | PostgreSQL Queue (`item_batch_jobs` có lease) + Outbox (`review_notice_outbox`) + `InProcessMailQueue` (TL) / BullMQ [KL] | TL (`DG-05`): sinh/kiểm lô dùng `item_batch_jobs`; gửi email SMTP retry dùng `InProcessMailQueue`; thông báo đổi B dùng `review_notice_outbox`; nhắc hạn duyệt quét 08:00 GMT+7; ghi phản hồi thi theo Dual-Write đồng bộ PostgreSQL + Redis cache. BullMQ (async write & push Profile EduZ) thuộc phạm vi [KL] |
 | Embedding (T3) | `gemini-embedding-001@768` (mặc định pilot) | Trạng thái pilot / chưa kiểm chứng runtime; vector lưu item_embeddings (Float[]), cosine tính trong ứng dụng |
 | Lọc trùng T2 | PostgreSQL pg_trgm (GIN) | Đã có migration `20261126120400_enable_pg_trgm`; kiểm chứng `migrate deploy` Wave 0C |
 
@@ -1380,7 +1392,7 @@ Hợp đồng route `item-generation` phía Admin đã đối chiếu theo nhán
 | R1 | Item Bank Cold-Start | 🔴 Cao | Bootstrap từ Tuần 1; tìm & đối chiếu nguồn câu hỏi độ khó chuẩn từ Tuần 1-2 (không cần tuyển SV Pre-test) |
 | R2 | Nguồn câu hỏi độ khó chuẩn không đủ/không khớp | 🟡 TB | Fallback: gán b_i theo CEFR anchor cho item thiếu dữ liệu độ khó (Mục 6.1); GV Ngoại ngữ review kỹ item fallback trước khi import thành FINAL_APPROVED |
 | R3 | EAP bug trong TypeScript | 🟡 TB | Unit test riêng với case biết trước; MLE fallback với guard condition (clip [-4,4], ≥1 đúng+1 sai) |
-| R4 | Redis/BullMQ job loss | 🟡 TB | Bật Redis AOF persistence + job retry 3 lần; Near-zero loss, không phải 0% tuyệt đối |
+| R4 | Mất trạng thái Redis / hàng đợi nền (BullMQ [KL]) | 🟡 TB | TL: Dual-Write đồng bộ PostgreSQL + Redis cache (reconstruct từ DB nếu Redis miss), `InProcessMailQueue` retry SMTP và `item_batch_jobs` lease trên PostgreSQL; KL: bật Redis AOF persistence + BullMQ job retry 3 lần |
 | R5 | Item Exposure (lộ đề) | 🟡 TB | Randomized Top-5 giảm exposure từ 100% → ~60-70% (Mục 4.4); KL: Sympson-Hetter cap cứng ≤ 30% |
 | R6 | Scope creep | 🔴 Cao | TL = Vocab+Grammar CAT; KL mới mở rộng. Vòng 3 đã kéo sinh/duyệt đề AI vào TL — xem R15 |
 | R7 | SV biên (Pre-A1/C1+) | 🟡 TB | Outlier Early Stop (Mục 4.5) + boundary_effect flag |
@@ -1413,7 +1425,7 @@ Hợp đồng route `item-generation` phía Admin đã đối chiếu theo nhán
 | Đổi/Quên mật khẩu (OTP) + mustChangePassword — F-21 | Must-have (v3.0) | Tiểu luận |
 | Quản lý tài khoản SV/GV, nâng/thu hồi Admin — F-22 | Recommended (v3.0) | Tiểu luận nếu đủ thời gian |
 | Sinh đề AI, import đề, AI check C1/C2/C3, giao việc, duyệt hai vòng A/B, kiểm tra và import cuối — F-23 đến F-28 (gồm T3 embedding và G5) | Must-have (v3.0 vòng 3, đề xuất) | Tiểu luận (kéo từ Khóa luận; cần cập nhật COMMITMENT_BASELINE) |
-| BullMQ Async Write | Recommended (phức tạp hơn) | Tiểu luận nếu đủ thời gian, KL nếu không |
+| BullMQ Async Write (và BullMQ mail/job queue) | Spec [KL] (chốt `DG-05` 09/12/2026) | Khóa luận (TL dùng Dual-Write đồng bộ PostgreSQL + Redis, `InProcessMailQueue`, `item_batch_jobs`, `review_notice_outbox`) |
 | RBAC chi tiết (M2M, EduZ Service Account) | Spec | Khóa luận |
 | Sympson-Hetter Exposure Control | Spec | Khóa luận |
 | Multi-tenant thực sự (đa trường) | Spec | Khóa luận (v3.0: Tiểu luận chỉ đơn trường — DC-19) |
@@ -1433,7 +1445,7 @@ Hợp đồng route `item-generation` phía Admin đã đối chiếu theo nhán
 | API latency — Submit response + lấy câu tiếp | < 300ms p95 | 1 user |
 | API latency — EAP computation | < 50ms | In-process TypeScript |
 | API latency — Lấy kết quả Profile | < 500ms p95 | Bao gồm AI recommendation |
-| Throughput | 100 concurrent users | Nginx + 2 NestJS instances (mục tiêu production; **staging chạy 1 instance** vì server 2 GB RAM dùng chung, #123) |
+| Throughput | 100 concurrent users | Nginx + 2 NestJS instances (mục tiêu production/KL; **staging chạy 1 instance sau Cloudflare Tunnel (`cloudflared`)** vì server 2 GB RAM dùng chung, #123) |
 | Item Bank query | < 20ms | Nhờ Partial Index (status='FINAL_APPROVED') |
 
 ### 15.2. Độ tin cậy (Reliability)
@@ -1441,11 +1453,11 @@ Hợp đồng route `item-generation` phía Admin đã đối chiếu theo nhán
 | **Chỉ số** | **Ngưỡng** | **Điều kiện** |
 | --- | --- | --- |
 | Uptime | ≥ 99% trong giờ thi |  |
-| Data durability | Near-zero loss (không phải 0% tuyệt đối) | Yêu cầu: Redis AOF bật (appendfsync everysec) + BullMQ job retry 3 lần khi worker fail |
+| Data durability | TL: Không mất phản hồi đã commit PostgreSQL (Sync Dual-Write); KL: Near-zero loss | TL (`DG-05`): ghi PostgreSQL đồng bộ + cập nhật Redis state cache, `item_batch_jobs` lease & `review_notice_outbox` trên PostgreSQL, `InProcessMailQueue` retry SMTP. KL (BullMQ Async): Redis AOF (`appendfsync everysec`) + job retry 3 lần |
 | Session recovery | Khôi phục được phiên thi bị gián đoạn trong ≤ 7200s | Reconstruct từ PostgreSQL |
 | Redis TTL | 7200s (2 giờ) |  |
 
-**[NOTE]** **Tại sao không phải 0% tuyệt đối:** Kiến trúc BullMQ Async (thêm vào v2.3) trả HTTP 200 trước khi ghi PostgreSQL xong. Nếu Redis crash trong khoảng thời gian từ khi trả 200 đến khi job được worker pop và ghi DB, response đó sẽ mất. Với **Redis AOF persistence** (`appendfsync everysec`), window mất dữ liệu tối đa là ~1 giây — chấp nhận được cho Tiểu luận, và đây là trade-off đã biết trước giữa **latency** và **durability**. 0% tuyệt đối chỉ đạt được với 2-phase commit hoặc ghi đồng bộ (sync), đổi lại latency cao hơn.
+**[NOTE]** **TL vs KL về độ bền dữ liệu (C-2/`DG-05`):** Trong phạm vi Tiểu luận, hệ thống sử dụng **Dual-Write đồng bộ** (ghi `session_responses` vào PostgreSQL trước/cùng cập nhật Redis state cache, sau đó mới trả HTTP 200), nên không có cửa sổ mất dữ liệu do hàng đợi bất đồng bộ; nếu Redis miss, phiên thi được reconstruct đầy đủ từ PostgreSQL. Kiến trúc **BullMQ Async Write** [KL] (trả HTTP 200 trước khi worker ghi PostgreSQL) thuộc phạm vi Khóa luận với trade-off near-zero loss (~1s theo Redis AOF `appendfsync everysec`) để đổi lấy latency thấp hơn ở tải cao.
 
 ### 15.3. Bảo mật (Security)
 
@@ -1457,7 +1469,7 @@ Hợp đồng route `item-generation` phía Admin đã đối chiếu theo nhán
 | Rate limit | Đăng nhập: 5 lần/phút theo (IP + email) và 100 lần đăng nhập sai/10 phút theo IP (chỉ đếm lần thất bại, để không chặn nhầm phòng thi tập trung dùng chung IP); quên mật khẩu: 3 lần/giờ theo email; đặt lại mật khẩu: 20 lần/phút theo IP (mã RATE_LIMITED, 429); ngưỡng cấu hình qua env, chưa đo trên tải thật; backend cấu hình trust proxy theo số tầng reverse proxy (Quyết định #134, #135) |
 | Upload import | Import tài khoản, danh sách thi và đề: chỉ .xlsx, tối đa 2 MB và 1000 dòng; chỉ đọc giá trị, bỏ công thức; xuất CSV vô hiệu hóa ô bắt đầu bằng = + - @ (chống CSV injection) |
 | Gọi LLM và khóa API | Khóa API chỉ ở backend; mọi lời gọi đi qua LLM Gateway; trần lời gọi/token mỗi lô; ghi tên và phiên bản mô hình thật (TC2.3); câu chưa FINAL_APPROVED và đáp án đúng không trả về SV; mã lý do AI_REJECTED chỉ Admin xem (đề xuất) |
-| HTTPS | TLS 1.2+ qua Nginx |
+| HTTPS | TLS 1.2+ qua Cloudflare Tunnel (`cloudflared`) trên Staging; Nginx reverse proxy cho Production/Khóa luận [KL] |
 | RBAC | Xem Mục 15.4 |
 | Item protection | Câu hỏi + đáp án đúng không bao giờ trả về client trước khi nộp bài |
 
@@ -1510,9 +1522,9 @@ Tại mỗi phiên thi trong Redis, duy trì trạng thái:
 
 - Nếu hợp lệ: Đổi state thành READY_FOR_NEXT, sau đó ghi response xuống DB.
 
-- **Nếu BullMQ đã implement:** Đẩy job vào queue (async), trả HTTP 200 ngay lập tức.
+- **Phạm vi Tiểu luận (hiện hành, `DG-05`):** Ghi PostgreSQL đồng bộ trực tiếp (Dual-Write cùng cập nhật Redis state cache), rồi mới trả HTTP 200. State Machine vẫn hoạt động độc lập và đúng.
 
-- **Nếu chưa có BullMQ (fallback cho TL):** Ghi PostgreSQL đồng bộ trực tiếp, rồi mới trả HTTP 200. State Machine vẫn hoạt động độc lập và đúng — chỉ khác nhau về latency.
+- **Phạm vi Khóa luận [KL] (BullMQ Async Write):** Đẩy job vào hàng đợi BullMQ (async), trả HTTP 200 ngay lập tức.
 
 **Kịch bản Recovery khi Redis mất (State Machine phải được nối với Session Reconstruct):**
 
@@ -1587,6 +1599,7 @@ Hiện tại (TL): 1 trường duy nhất. Muốn đa trường ⇒ Khóa luận
 | v3.0 (vòng 5) | 14/11/2026 | Nhóm (soạn có hỗ trợ AI — cần thành viên rà soát) | Admin Dashboard và quản lý tài khoản (Quyết định #136): thêm F-29 và mục 9b.19 (API `GET /reports/overview`, định nghĩa chỉ số); gộp thao tác khóa/mở khóa/gửi lại mật khẩu thành `/users/:id/...`; BR-05 bỏ "trạng thái chưa gửi" theo #120; BR-17/19 cấm Admin tự khóa mình, BR-19 làm rõ phiên đang làm, BR-18 ghi cơ chế tra DB mỗi request; ghi giá trị enum và nhãn hiển thị CEFR (mục 4.6). |
 | v3.0 (cập nhật Q1–Q8) | 27/11/2026 | Nhóm, với hỗ trợ AI; Phương đã xác nhận là người thực hiện | Cập nhật mô hình chuẩn: GV B chung cấp ItemBatch, B không trùng GV A; bỏ package khỏi luồng hiện hành nhưng giữ lịch sử; bổ sung `POST /api/v1/sessions`; cập nhật quyền session STUDENT, hạn/nhắc 08:00 ngày trước hạn, audit đổi hạn có reason, giao lại A chỉ cho DRAFT, import một phần và trạng thái PARTIALLY_IMPORTED. Backend/frontend đang có thay đổi chưa commit; route hiện hành có phần chưa khớp thiết kế đích, chưa xác nhận production. Chi tiết và các điểm còn mở xem Q1–Q8/feature plan. |
 | v3.0 (chốt nhóm 28/11) | 28/11/2026 | Đăng & Phương (tài liệu chốt `20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md`) | Đồng bộ 2 gói bàn giao của Phương: chốt `BR-08` (chỉ công bố khi `opensAt` tương lai, sau công bố chỉ sửa giờ) và `BR-12`/`Q-2` (đóng kỳ giữ phiên chạy tới `expires_at`); giữ `#136` hoãn `audit_logs` DB (`BR-18`) và `#120` (`BR-05`); cập nhật route thực tế `item-generation` (`/item-batches/generate`, `/item-batches/import/*`, `rejected-stats`, `retry-*`, `refresh-status`, `participants/import/template`); chuẩn hóa `ReviewAction` 12 giá trị (thêm `REASSIGN_CONFIRMER`, bỏ `EDIT`); bổ sung `item_batch_jobs`, `review_notice_outbox`, `ItemBatch.failure_reason`, `Item.generated_from_ref_ids`; ghi nhận AI pilot Gemini trực tiếp OpenAI-compatible + `gemini-embedding-001@768` + 50 câu/250 lượt (**chưa kiểm chứng runtime**). |
+| v3.0 (đồng thuận 09/12) | 09/12/2026 | Phương & Đăng (đồng thuận 2 chiều `C-1` → `C-5`, `DECISIONS_LOG.md`) | Chuẩn hóa ngưỡng `cefr_confidence` theo `ConfigService` (`HIGH`: $\mathrm{SE} < 0.45$, `MEDIUM`: $0.45 \le \mathrm{SE} < 0.60$, `LOW`: $\mathrm{SE} \ge 0.60$) và khôi phục đồng bộ `lastSkillPicked`/`thetaInit`/`priorSD`/`itemsAdministered` khi Redis miss (`C-4`); chốt `DG-05` bỏ `BullMQ` khỏi phạm vi TL (dùng `InProcessMailQueue`, `item_batch_jobs`, `review_notice_outbox`, polling 08:00, Dual-Write đồng bộ; giữ `BullMQ` cho `[KL]`); cập nhật Staging HTTPS ingress qua Cloudflare Tunnel (`cloudflared`). |
 
 *SRS v2.5 — 10/09/2026 | Bản nhận xét GVHD được tích hợp đầy đủ. Changelog v2.4: (1) Viết đầy đủ thuật toán Randomized Top-5 tại Mục 4.4 kèm bảng ước lượng exposure rate; (2) Viết đầy đủ Outlier Early Stop tại Mục 4.5 kèm pseudocode phát hiện deadlock; (3) Sửa NFR 15.2: "near-zero loss" thay vì "0% tuyệt đối", giải thích rõ điều kiện Redis AOF; (4) Bổ sung State Machine Recovery sau reconstruct từ PostgreSQL tại Mục 15.5; (5) Điều chỉnh Risk R5 về 🟡 TB (Randomized Top-5 giảm nhưng không triệt tiêu exposure); (6) Thêm R11 (SRS spec vượt trước implementation); (7) Bảng phân tầng Must-Have TL vs Spec KL.*
 
