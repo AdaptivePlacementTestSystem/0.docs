@@ -917,3 +917,133 @@
       expected: "Mở giao diện thẩm định chỉ đọc vai B (/teacher/tasks/confirms/[batchId]) có nút \"Xác nhận câu hỏi\" và không có ô chỉnh sửa nội dung."
       actual: "Nhấn 'Thẩm định danh sách câu' trên Lô Dual 2: mở /teacher/tasks/confirms/e2000000-0000-4000-8000-00000000000a giao diện thẩm định chỉ đọc (0 ô chỉnh sửa) với nút 'Xác nhận câu hỏi'."
       result: "Pass"
+- id: TCH_023
+  module: "Teacher"
+  srs_ref: "F-02, F-08, F-09, UCGV07, UCGV08, S12, S13"
+  ac_ref: "AC-F08-02"
+  case_type: "negative"
+  description: "Tra cứu sinh viên theo MSSV không tồn tại trả thông báo đồng nhất chống dò MSSV và báo cáo lớp không đếm trùng sinh viên đã thi nhiều kỳ"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Giảng viên đã đăng nhập; hệ thống có ít nhất 1 sinh viên đã hoàn thành bài thi ở từ 2 kỳ thi khác nhau trở lên."
+  test_data:
+    - "Chuỗi MSSV không tồn tại (VD: 'KHONGTONTAI999') và chuỗi sai định dạng (VD: '@@@'); màn hình Báo cáo (/teacher/reports) chế độ 'Tất cả kỳ thi'."
+  steps:
+    - step: 1
+      detail: "Mở trang 'Tra cứu sinh viên' (/teacher/students), nhập MSSV không tồn tại 'KHONGTONTAI999' và nhấn 'Tìm'."
+      expected: "Giao diện hiển thị thông báo không tìm thấy sinh viên đồng nhất."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Nhập chuỗi MSSV sai định dạng '@@@' (hoặc mở trực tiếp đường dẫn hồ sơ bằng mã không tồn tại) rồi nhấn 'Tìm'."
+      expected: "Hệ thống vẫn trả về cùng một thông báo không tìm thấy đồng nhất, không làm rò rỉ thông tin phân biệt định dạng hay cho phép dò MSSV."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Chuyển sang trang 'Báo cáo & Thống kê' (/teacher/reports) với bộ lọc 'Tất cả kỳ thi'."
+      expected: "Tổng số sinh viên và biểu đồ phân phối CEFR chỉ tính mỗi sinh viên đúng 1 lần theo hồ sơ kết quả mới nhất, không cộng dồn trùng lặp khi một sinh viên thi qua nhiều kỳ."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Mở bộ lọc chọn riêng từng kỳ thi mà sinh viên đó đã hoàn thành và kiểm tra lại số liệu."
+      expected: "Số liệu thống kê khớp đúng với số sinh viên duy nhất đã hoàn thành trong từng kỳ được chọn."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_024
+  module: "Teacher"
+  srs_ref: "F-26, BR-27, UCGV04, S11"
+  ac_ref: "AC-F26-02"
+  case_type: "boundary"
+  description: "Kiểm tra trùng gần khi Giảng viên vai A chỉnh sửa câu hỏi: chặn lưu khi trùng cao, gắn cờ cảnh báo khi nghi trùng trung bình và tự xóa cờ khi sửa hết trùng"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Giảng viên vai A đã đăng nhập và được giao lô câu hỏi có câu đang ở trạng thái chờ duyệt vòng 1."
+    - "Trong ngân hàng câu hỏi đã có sẵn một câu mẫu để đối chiếu mức độ tương đồng nội dung."
+  test_data:
+    - "Bản sửa gần như trùng hoàn toàn với câu đã có (mức trùng cao); bản sửa tương đồng một phần (mức nghi trùng trung bình); bản sửa hoàn toàn mới không trùng."
+  steps:
+    - step: 1
+      detail: "Mở chi tiết lô cần duyệt tại /teacher/tasks/reviews/[batchId], chọn 1 câu đang chờ duyệt và sửa nội dung gần như trùng hoàn toàn với một câu đã tồn tại (chỉ khác vài từ nối hoặc dấu câu), rồi nhấn 'Lưu sửa'."
+      expected: "Hệ thống từ chối lưu và hiển thị thông báo lỗi nội dung sau khi sửa bị trùng với câu đã có."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Sửa lại câu hỏi sao cho độ giống với câu đã có chỉ ở mức nghi trùng trung bình (giữ cấu trúc tương đồng, thay đổi ngữ cảnh) rồi nhấn 'Lưu sửa'."
+      expected: "Hệ thống cho phép lưu thay đổi thành công và hiển thị huy hiệu/cờ cảnh báo mềm nghi trùng nội dung ngay trên thẻ câu hỏi."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Tiếp tục chỉnh sửa câu hỏi đó thành một nội dung hoàn toàn khác biệt, không còn tương đồng với câu đã có, rồi nhấn 'Lưu sửa'."
+      expected: "Hệ thống lưu thành công và tự động xóa cờ cảnh báo mềm nghi trùng khỏi thẻ câu hỏi."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Nhấn nút 'Duyệt câu hỏi' sau khi câu hỏi đã hết cờ cảnh báo trùng."
+      expected: "Câu hỏi được chuyển sang trạng thái đã duyệt vòng 1 mà không còn cảnh báo nghi trùng."
+      actual: ""
+      result: "Not executed"
+
+- id: TCH_025
+  module: "Teacher"
+  srs_ref: "F-08, F-09, UCGV07, UCGV08, S12, S14"
+  ac_ref: "AC-F09-02"
+  case_type: "positive"
+  description: "Xuất file CSV báo cáo phân phối CEFR và hồ sơ sinh viên hiển thị nhãn mức Pre-A1 chuẩn, đồng thời khóa nút gửi tư vấn khi sinh viên chưa có email"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: ""
+    date_tested: ""
+    status: "Not executed"
+  prerequisites:
+    - "Giảng viên đã đăng nhập; hệ thống có ít nhất 1 sinh viên đạt mức Pre-A1."
+    - "Hệ thống có 1 hồ sơ sinh viên chưa có địa chỉ email (hoặc email trống)."
+  test_data:
+    - "Các tùy chọn xuất CSV trên /teacher/reports ('Phân phối CEFR' và 'Hồ sơ sinh viên') và trang hồ sơ chi tiết /teacher/students/[studentId] của sinh viên chưa có email."
+  steps:
+    - step: 1
+      detail: "Mở trang 'Báo cáo & Thống kê' (/teacher/reports) và xuất file CSV 'Phân phối CEFR'."
+      expected: "File CSV tải về mở được với tiếng Việt không lỗi font; cột mức độ hiển thị đúng nhãn chuẩn 'Pre-A1' (không hiển thị mã thô 'PRE_A1')."
+      actual: ""
+      result: "Not executed"
+    - step: 2
+      detail: "Xuất tiếp file CSV 'Hồ sơ sinh viên' và mở tệp tải về."
+      expected: "Dữ liệu sinh viên đạt mức dưới A1 hiển thị cột mức CEFR là 'Pre-A1' (không hiển thị 'PRE_A1')."
+      actual: ""
+      result: "Not executed"
+    - step: 3
+      detail: "Mở hồ sơ chi tiết (/teacher/students/[studentId]) của sinh viên đạt mức dưới A1 và kiểm tra nhãn CEFR hiển thị trên giao diện."
+      expected: "Giao diện hiển thị thống nhất nhãn 'Pre-A1' (không hiện mã thô 'PRE_A1')."
+      actual: ""
+      result: "Not executed"
+    - step: 4
+      detail: "Mở hồ sơ chi tiết của sinh viên chưa có địa chỉ email và quan sát nút 'Gửi tư vấn học thuật'."
+      expected: "Nút 'Gửi tư vấn học thuật' bị khóa (disabled), không cho bấm mở liên kết gửi mail rỗng."
+      actual: ""
+      result: "Not executed"
