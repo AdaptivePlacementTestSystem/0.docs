@@ -5,7 +5,7 @@
 - Mã hạng mục nội bộ: `T-W3-02`, `T-W3-04`, `T-W3-05` (BE + FE Student/Teacher)
 - Phạm vi: ☑ Tiểu luận (TL) ☐ Đặc tả Khóa luận (KL) — đối chiếu bảng "Must-Have TL vs Spec KL", SRS Mục XIV
 - Ngày tạo kế hoạch: 2026-12-10
-- Người phụ trách: **Đăng** (toàn bộ phạm vi dưới đây, cả BE và FE Student/Teacher). Các hạng mục **Admin** và câu hỏi **`Q-04`** không thuộc Wave 3 — giữ nguyên chờ **Phương** chốt.
+- Người phụ trách: **Đăng** (toàn bộ phạm vi dưới đây, cả BE và FE Student/Teacher), gồm cả phần dọn biến thừa theo `Q-04` sau khi Phương đồng thuận (`2026-12-10`). Các hạng mục **Admin** vẫn giữ nguyên chờ **Phương** chốt.
 - Tuần thực hiện (link): `tracking/weekly-log/Tuan-13.md` (chưa tạo — bắt buộc bổ sung mục "Thay đổi thiết kế & lý do" khi chốt báo cáo tuần 13)
 
 > File này được tạo **trước khi code** theo `tracking/PROMPT_TEMPLATE_FEATURE.md`. Wave 3 dùng **Cách A**: mỗi repo checkout một nhánh độc lập trực tiếp từ `develop`, **không** xếp lên các nhánh `fix/` của Wave 2 (`fix/uat-student-teacher-bugs`, `fix/staging-uat-*`) để tránh xung đột merge và để Đăng chủ động thứ tự merge.
@@ -24,7 +24,7 @@
 
 | Hạng mục | F-ID | SRS / Quy tắc | Quyết định | Backend (đường dẫn tương đối repo `backend/`) | Frontend (đường dẫn tương đối repo `frontend/`) | Test |
 |---|---|---|---|---|---|---|
-| `T-W3-02` — EduZ JSON Schema v1 | F-07, P1-7 | SRS VII, SRS 4.6, SRS 6.2 | `Q-05` (PA-A), `Q-05b/c/d` | `src/modules/language-profile/application/use-cases/export-for-eduz.use-case.ts`, `.../presentation/profile-response.dto.ts`, `src/shared/utils/cefr-display.util.ts` (mới), `src/config/configuration.ts`, `prisma/migrations/*_backfill_eduz_profile_v1` | `openapi.json`, `src/lib/api/schema.d.ts` (chỉ đồng bộ type; không UI mới) | `export-for-eduz.use-case.spec.ts`, `cefr-display.util.spec.ts`, `export-csv.use-case.spec.ts` |
+| `T-W3-02` — EduZ JSON Schema v1 | F-07, P1-7 | SRS VII, SRS 4.6, SRS 6.2 | `Q-05` (PA-A), `Q-05b/c/d` | `src/modules/language-profile/application/use-cases/export-for-eduz.use-case.ts`, `.../application/mappers/eduz-profile.mapper.ts` (mới), `.../presentation/profile-response.dto.ts`, `src/shared/utils/cefr-label.util.ts` (mới), `src/config/configuration.ts`, `src/modules/test-session/application/use-cases/compute-result.use-case.ts` (làm giàu `test_metadata`) | `openapi.json`, `src/lib/api/schema.d.ts` (chỉ đồng bộ type; không UI mới) | `export-for-eduz.use-case.spec.ts`, `cefr-label.util.spec.ts`, `export-csv.use-case.spec.ts`, `compute-result.use-case.spec.ts` |
 | `T-W3-04` — Quyền hồ sơ + reporting | F-07, F-09 | SRS 15.4, SRS 9 (UCGV07/08), QĐ #32 | `Q-06a`, `Q-06b` | `.../language-profile/presentation/guards/profile-access.guard.ts`, `.../domain/policies/profile-access.policy.ts`, `src/modules/reporting/**` (3 use case + controller + module) | `src/features/reports/reports-view.tsx`, `src/features/reports/student-profile-view.tsx` | `profile-access.guard.spec.ts`, `generate-class-report.use-case.spec.ts`, `get-class-error-patterns.use-case.spec.ts`, `export-csv.use-case.spec.ts`, `reporting.controller.spec.ts` |
 | `T-W3-04` — Guard đầu vào | F-07, F-09 | SRS X (API contract) | `Q-06e` (hoãn `TestSessionController`) | `exam-round.controller.ts` (`:id/session/current`), `item-bank.controller.ts` (`:id`, `limit`), `teacher-review.controller.ts` (`:batchId`, `:id`) | — | `item-bank.controller.spec.ts`, `reporting.controller.spec.ts`, e2e `exam-round` |
 | `T-W3-05` BE — T2 sau khi sửa | F-26 | SRS IXb, BR-27, R20, `DG-04` | `Q-06c` | `item-bank/.../review/edit-item.use-case.ts`, `item-bank/.../review/review-item.use-case.ts`, `item-bank/domain/duplicate-detector.ts` (mới), `item-generation/domain/text-similarity.ts` (tái dùng) | — (chỉ nhận `flags` qua `ReviewItemDetailDto`) | `teacher-review.spec.ts`, `duplicate-detector.spec.ts` |
@@ -36,17 +36,17 @@
 
 **Trong phạm vi Wave 3 (Đăng chốt, Cách A — độc lập Wave 2):**
 
-1. `T-W3-02` — `ExportForEduZUseCase` + `EduZProfileResponseDto` khớp **SRS VII JSON Schema v1**; formatter CEFR dùng chung; backfill bản ghi cũ; regenerate OpenAPI (BE) và sync `openapi.json` + `schema.d.ts` (FE).
+1. `T-W3-02` — `ExportForEduZUseCase` + `EduZProfileResponseDto` khớp **SRS VII JSON Schema v1**; formatter CEFR dùng chung; chuẩn hoá bản ghi cũ bằng **map ở read-path** (`EduZProfileMapper`) + làm giàu `test_metadata` tại `ComputeResultUseCase` (không migration phá huỷ JSONB); regenerate OpenAPI (BE) và sync `openapi.json` + `schema.d.ts` (FE).
 2. `T-W3-04` — `ProfileAccessGuard` theo QĐ #32 + giới hạn `studentCode === 'me'`; reporting "1 hồ sơ mới nhất mỗi SV" đồng nhất 3 use case (Phân phối, Thống kê điểm yếu, Xuất CSV `distribution` + `profiles`); xoá `GetErrorPatternsUseCase` (dead code); tách `ListReportExamRoundsUseCase`; guard `ParseUUIDPipe` + cap `limit` 1..100.
 3. `T-W3-05` BE — kiểm tra trùng gần T2 khi `EditItemUseCase` và `ReviewItemUseCase(APPROVE)`; lưu `ItemCheckResult` mức `SOFT`.
 4. `T-W3-05` FE — Student UX (empty state, chặn bắt đầu thi sai điều kiện, bỏ fallback bịa); Teacher UX (hồ sơ không có `latest`, chặn "Gửi tư vấn" khi thiếu email, bỏ ghi chú/lộ trình bịa, đủ 6 mức CEFR, loại `AI_REJECTED` khỏi bộ lọc GV); dọn mã nội bộ khỏi i18n.
 
 **Ngoài phạm vi (giữ nguyên, chờ Phương):**
 
-- Toàn bộ hạng mục **Admin-only** đang chờ Phương (màn quản trị, thống kê AI, import/export Admin) và câu hỏi **`Q-04`**. Không sửa file Admin-only để tránh hai người chồng nhánh.
+- Toàn bộ hạng mục **Admin-only** đang chờ Phương (màn quản trị, thống kê AI, import/export Admin). Không sửa file Admin-only để tránh hai người chồng nhánh. **`Q-04` không còn nằm ở đây:** Phương & Đăng đã đồng thuận PA-A ngày `2026-12-10` (cắt sang `[KL]` + dọn `JWT_REFRESH_EXPIRES_IN`).
 - **Không** sửa `TestSessionController` (Wave 2 `fix/` đang chạm) — xem `Q-06e`.
 - **Không** đổi công thức CAT/EAP, ngưỡng dừng, `outlierThetaMax` hay `CEFRConfidence` (`C-3`, `C-4` đã chốt).
-- **Không** tạo bảng/cột DB mới; chỉ backfill dữ liệu JSONB (data-only migration).
+- **Không** tạo bảng/cột DB mới và **không** chạy migration phá huỷ JSONB; dữ liệu cũ được chuẩn hoá ngay ở read-path.
 - **Không** đụng `backend` / `frontend` từ repo `0.docs` (kế hoạch này chỉ ghi tài liệu).
 
 ---
@@ -62,7 +62,7 @@
 | `EduZProfileMapper` (`language-profile/application/mappers/eduz-profile.mapper.ts`) | Mapper thuần (không inject) | Chuyển `LanguageProfile` (domain entity) → payload v1: dựng `ability_estimate`, `skill_profiles` (object key `vocabulary`/`grammar`), `error_patterns` snake_case, `test_metadata`, `$schema`. Không gọi DB, không ném HTTP exception. |
 | `EduZProfileResponseDto` (sửa) | DTO/Swagger | Khớp **đúng** payload v1, gồm `$schema` (map `schema` khi serialize), `ability_estimate`, `cefr_level`, `cefr_confidence`, `boundary_effect`, `skill_profiles` (object), `test_metadata`. |
 | `ExportForEduZUseCase` (sửa) | Use Case | Nạp profile qua `PrismaLanguageProfileRepository`, gọi mapper, chỉ còn trách nhiệm orchestration + lỗi 404. |
-| `formatCefrLabel(level)` (`src/shared/utils/cefr-display.util.ts`) | Hàm/value helper | `PRE_A1 → 'Pre-A1'`, `C1_PLUS → 'C1+'`, còn lại giữ nguyên. Dùng chung cho EduZ (`cefr_level`) và CSV (`CEFRLevel`). |
+| `formatCefrLabel(level)` (`src/shared/utils/cefr-label.util.ts`) | Hàm/value helper | `PRE_A1 → 'Pre-A1'`, `C1_PLUS → 'C1+'`, còn lại giữ nguyên. Dùng chung cho EduZ (`cefr_level`) và CSV (`CEFRLevel`). |
 | `EDUZ_ITEM_BANK_VERSION` (`configuration.ts`) | Config | `item_bank_version` lấy từ config, mặc định `'1.0.0'`, env `EDUZ_ITEM_BANK_VERSION`. |
 
 **Quy tắc dữ liệu đã chốt:**
@@ -72,7 +72,8 @@
 - `error_patterns` **snake_case**: `topic_tag`, `skill` (lowercase), `items_attempted`, `correct_count`, `accuracy_rate`, `severity`.
 - `test_metadata`: `items_administered`, `test_duration_seconds` (từ `completedAt - startedAt` của phiên), `algorithm: 'CAT-Rasch-1PL'`, `theta_init`, `quadrature_points` (41), `prior: 'N(0,1)'`, `item_bank_version` (config), `stopping_reason`.
 - `boundary_effect`, `cefr_confidence` ở **cấp cao nhất** (không còn bọc trong `overall`).
-- **Backfill:** data-only migration cập nhật `language_profiles.schema_version = 'v1'` và chuẩn hoá JSONB legacy (`skills` mảng → `skill_profiles` object, thêm `cefr_estimate: null`, thêm `item_bank_version`). Read-path vẫn có fallback phòng thủ để bản ghi chưa kịp backfill không làm sập endpoint.
+- **Bản ghi cũ (legacy) — map ở read-path, KHÔNG migration phá huỷ:** `EduZProfileMapper.mapSkillProfiles()` chấp nhận cả JSONB legacy dạng mảng `[{ skill, itemsAdministered, correctCount, accuracyRate }]` lẫn object map, rồi luôn xuất `skill_profiles` dạng **object key lowercase** + `cefr_estimate: null`. Bản ghi thiếu `test_duration_seconds`/`stopping_reason` được bù bằng dữ liệu phiên thi (`startedAt`, `completedAt`, `stoppingReason`) do `PrismaLanguageProfileRepository` nạp kèm, và `ComputeResultUseCase` làm giàu `test_metadata` (`theta_init`, `quadrature_points`, `prior`, `item_bank_version`) ngay khi tạo hồ sơ mới. **Lý do:** không đổi hình dạng cột `skillProfiles` trong DB, nên `get-session-result.use-case.ts` và mọi consumer nội bộ đang đọc dạng mảng vẫn chạy nguyên vẹn; tránh migration một chiều khó rollback trên dữ liệu thật.
+- **Deep Audit đã xác nhận:** không có file migration backfill nào trong nhánh; toàn bộ tương thích ngược nằm ở mapper + repository + `ComputeResultUseCase` (xem Mục 7).
 
 **Pattern & lý do:** **Mapper (DTO Assembler)** tách khỏi Use Case để hợp đồng tích hợp bên ngoài (EduZ) thay đổi độc lập với luồng nội bộ; **Open/Closed** — thêm version v2 cho KL chỉ cần thêm mapper mới + chọn theo `schemaVersion`, không sửa use case; **DIP** — config lấy qua `ConfigService`, không hardcode `'1.0.0'` trong code.
 
@@ -90,7 +91,7 @@
 | `ExportCsvUseCase` (sửa) | Use Case | Áp cùng query cho **cả** `type=distribution` và `type=profiles`; nhãn CEFR qua `formatCefrLabel`. |
 | `ListReportExamRoundsUseCase` (mới) | Use Case | Thay `this.prisma.examRound.findMany()` trong `ReportingController`; controller không còn inject `PrismaService`. |
 | `GetErrorPatternsUseCase` | **Xoá** | Dead code (không còn route/handler nào gọi; trùng chức năng `GetClassErrorPatternsUseCase`). |
-| `ExamRoundIdPipe` / `ParseUUIDPipe` | Nest pipe | Validate `examRoundId` (query) và các `:id`/`:batchId`; UUID sai → `400`.
+| `ExamRoundIdPipe` / `ParseUUIDPipe` | Nest pipe | Validate `examRoundId` (query) và các `:id`/`:batchId`; UUID sai → `400`. |
 
 **Guard đầu vào (đúng danh sách, tránh chồng Wave 2):**
 
@@ -110,8 +111,8 @@
 | `ItemDuplicateDetector` (`item-bank/domain/item-duplicate-detector.interface.ts`) | Interface (Port) | `findNearest(content, excludeItemId): Promise<{ id, score } \| null>` — Domain chỉ biết hợp đồng. |
 | `PgTrgmDuplicateDetector` | Adapter (Postgres) | `SELECT id, similarity(content, $1) AS score ... ORDER BY score DESC LIMIT 1` (tái dùng đúng mẫu `check-near-duplicates.use-case.ts`). |
 | `InMemoryTrigramDuplicateDetector` | Adapter fallback | Dùng `trigramSimilarity()` khi extension `pg_trgm` không khả dụng (R20). |
-| `ItemCheckRecorder` (`item-bank/application/services/item-check-recorder.ts`) | Service | Ghi `ItemCheckResult` (`checkpoint: 'T2'`, `level: 'SOFT'`, `reasonCodes: ['DUPLICATE_NEAR_SUSPECT']`, `suspectedDuplicateId`) và trả `flags` đã refresh. |
-| `EditItemUseCase` (sửa) | Use Case | Sau T1 (`contentFingerprint`): chạy T2. `score >= 0.85` → `422 DUPLICATE_AFTER_EDIT`; `0.65 <= score < 0.85` → cho lưu, ghi `ItemCheckResult` SOFT, trả `flags` mới trong response. |
+| `ItemCheckRecorder` (`item-bank/application/services/item-check-recorder.ts`) | Service | Ghi `ItemCheckResult` (`checkpoint: 'C1' \| 'C2'` theo enum Prisma `CheckPoint` — **không** dùng nhãn `'T2'`, `level: 'SOFT'`, `reasonCodes: ['DUPLICATE_NEAR_SUSPECT']`, `suspectedDuplicateId`) và trả `flags` đã refresh. |
+| `EditItemUseCase` (sửa) | Use Case | Sau T1 (`contentFingerprint`): chạy T2. `score >= 0.85` → `422 DUPLICATE_AFTER_EDIT`; `0.65 <= score < 0.85` → cho lưu, ghi `ItemCheckResult` SOFT, trả `flags` mới trong response. **Trước khi ghi** phải `deleteMany` các bản ghi SOFT `DUPLICATE_NEAR_SUSPECT` cũ của item, để khi GV A sửa lại xuống dưới `0.65` thì cờ cảnh báo cũ biến mất thay vì tích luỹ. |
 | `ReviewItemUseCase` (sửa, nhánh `APPROVE`) | Use Case | Chạy lại T1 + T2 trước khi duyệt. `>= 0.85` → `422 DUPLICATE_AFTER_EDIT`; `0.65..<0.85` → vẫn cho GV A duyệt, giữ `flags` SOFT. |
 
 **Ngưỡng:** đọc bằng `readT2Thresholds()` (`T2_SOFT_THRESHOLD` / `T2_HARD_THRESHOLD`), mặc định `0.65` / `0.85` (`DG-04`). **Không** hardcode trong use case.
@@ -139,20 +140,20 @@
 - **T3 semantic duplicate:** thêm `SemanticDuplicateDetector` cài `ItemDuplicateDetector`; use case không đổi (ngưỡng T3 `0.90`, chỉ SOFT — `DG-04`).
 - **`distinct: ['studentId']` của Prisma** sinh `DISTINCT ON` — đúng Postgres nhưng **không** portable sang DB khác; đã ghi nhận, chấp nhận vì SRS chốt PostgreSQL.
 - **Nợ kỹ thuật có chủ đích:** `TestSessionController` chưa có `ParseUUIDPipe` (chờ Wave 2 merge) — ghi vào mục nợ đồng bộ, không để rơi.
-- **Rủi ro backfill:** migration data-only có thể chạy trên dữ liệu chưa chuẩn; phòng bằng `WHERE` theo `schema_version` cũ + idempotent + read-path fallback.
+- **Rủi ro tương thích ngược:** mapper phải chịu được **hai** hình dạng JSONB (`skills[]` legacy và `skillProfiles` object) và bản ghi thiếu `testMetadata`; phòng bằng `mapSkillProfiles()`/`mapErrorPatterns()` lọc phần tử không hợp lệ, fallback từ phiên thi cho `test_duration_seconds`/`stopping_reason`, và spec cho hồ sơ legacy.
 
 ---
 
 ## 3. Câu hỏi cần chốt & Quyết định
 
-> Bảng dưới ghi lại **đầy đủ phương án đã cân nhắc** (kể cả phương án bị loại) để trả lời hội đồng (TC2.1/TC5). Các câu hỏi còn mở của Wave 3 (Admin, `Q-04`) **không** nằm trong bảng này vì chưa được chốt.
+> Bảng dưới ghi lại **đầy đủ phương án đã cân nhắc** (kể cả phương án bị loại) để trả lời hội đồng (TC2.1/TC5). Riêng `Q-04` đã được **Phương & Đăng đồng thuận PA-A ngày `2026-12-10`** nên được ghi ở `DECISIONS_LOG.md` + Mục 7 của file này thay vì bảng phương án Student/Teacher; các hạng mục **Admin** vẫn chưa chốt nên chưa đưa vào bảng.
 
 | # | Câu hỏi | Phương án đã đưa ra & đánh đổi (trade-off) | Quyết định | Lý do chọn | Ngày chốt | Đã nhắc ở báo cáo tuần nào |
 |---|---|---|---|---|---|---|
-| Q-05 | Hình dạng JSON trả cho EduZ: giữ `overall{}` + `skills[]` hiện tại, hay chuyển sang SRS VII v1? | **(PA-A)** Theo đúng SRS VII v1: `$schema`, `ability_estimate`, `cefr_level`/`cefr_confidence`/`boundary_effect` ở cấp cao nhất, `skill_profiles` là object, `test_metadata`. Phải viết mapper + backfill + regenerate OpenAPI. **(PA-B)** Giữ payload hiện tại, chỉ thêm `$schema`. Rẻ hơn nhưng sai hợp đồng SRS, EduZ phải chuyển đổi. | **PA-A** | SRS VII là hợp đồng tích hợp M2M đã công bố; giữ payload cũ sẽ khiến F-07 không đạt nghiệm thu và phải sửa hai lần. | 2026-12-10 | `Tuan-13` (sẽ ghi) |
+| Q-05 | Hình dạng JSON trả cho EduZ: giữ `overall{}` + `skills[]` hiện tại, hay chuyển sang SRS VII v1? | **(PA-A)** Theo đúng SRS VII v1: `$schema`, `ability_estimate`, `cefr_level`/`cefr_confidence`/`boundary_effect` ở cấp cao nhất, `skill_profiles` là object, `test_metadata`. Phải viết mapper read-path + regenerate OpenAPI (không cần migration DB). **(PA-B)** Giữ payload hiện tại, chỉ thêm `$schema`. Rẻ hơn nhưng sai hợp đồng SRS, EduZ phải chuyển đổi. | **PA-A** | SRS VII là hợp đồng tích hợp M2M đã công bố; giữ payload cũ sẽ khiến F-07 không đạt nghiệm thu và phải sửa hai lần. | 2026-12-10 | `Tuan-13` (sẽ ghi) |
 | Q-05b | `skill_profiles.<skill>.cefr_estimate` lấy gì khi hệ thống chỉ có **một** $\theta$ (Rasch 1PL)? | (a) `null` — trung thực với mô hình đơn chiều và `Q-D`. (b) Suy từ `score_percent` sang CEFR — lấp chỗ trống nhưng **bịa** ngưỡng không có trong SRS. (c) Bỏ hẳn field — lệch schema v1. | **(a) `null`** | Rasch 1PL không có $\theta$ theo kỹ năng; suy CEFR từ % đúng là ngụy biện đo lường, vi phạm TC1 (trung thực số liệu). | 2026-12-10 | `Tuan-13` |
 | Q-05c | `test_metadata.item_bank_version` lấy từ đâu? | (a) Config, mặc định `'1.0.0'`. (b) Hardcode trong mapper. (c) Bỏ field. | **(a) Config** | Khi ngân hàng câu hỏi đổi phiên bản, chỉ cần đổi env; không sửa code, không lệch giữa các môi trường. | 2026-12-10 | `Tuan-13` |
-| Q-05d | Bản ghi `language_profiles` cũ (JSONB `skills[]`, `schemaVersion` cũ) xử lý thế nào? | (a) Migration data-only idempotent + fallback phòng thủ khi đọc. (b) Chỉ map lúc đọc (lazy), DB vẫn bẩn. (c) Bỏ qua, để EduZ tự chịu. | **(a)** | Dữ liệu phải đúng tại nguồn; lazy-mapping khiến mọi consumer (báo cáo, CSV) phải biết 2 định dạng. | 2026-12-10 | `Tuan-13` |
+| Q-05d | Bản ghi `language_profiles` cũ (JSONB `skills[]`, `schemaVersion` cũ) xử lý thế nào? | (a) Map ở **read-path** trong `EduZProfileMapper` (+ bù `test_metadata`/`stopping_reason` từ phiên thi), giữ nguyên cột `skillProfiles` trong DB. (b) Migration data-only đổi hẳn JSONB `skills[]` → object + đổi `schemaVersion`. (c) Chỉ map lazy trong use case, DB vẫn bẩn và consumer khác vẫn phải biết 2 định dạng. | **(a) — chốt lại sau Deep Audit** | Deep Audit phát hiện PA (b) là migration phá huỷ một chiều, làm `get-session-result.use-case.ts` (đọc mảng) vỡ nếu rollback. PA (a) cho payload v1 đúng SRS mà không đổi hình dạng dữ liệu, rollback chỉ cần revert code. | 2026-12-10 (điều chỉnh) | `Tuan-13` |
 | Q-06a | Báo cáo đang đếm **mọi** hồ sơ, nên 1 SV thi 3 lần bị tính 3 suất trong Phân phối CEFR / Thống kê điểm yếu / CSV. Chọn cách nào? | (a) `orderBy: { completedAt: 'desc' }, distinct: ['studentId']` — 1 hồ sơ mới nhất/SV, áp **đồng nhất** cho `distribution` + `error-patterns` + CSV (`distribution` và `profiles`), cả system-wide lẫn khi lọc `examRoundId`. (b) Cửa sổ thời gian (chỉ N ngày gần nhất) — không đúng nghiệp vụ "năng lực hiện tại". (c) Giữ tất cả — số liệu sai lệch. | **(a)** | Khớp cách `GetSystemOverviewUseCase` đã làm (nguồn tham chiếu nội bộ); "năng lực hiện tại" của SV là hồ sơ mới nhất, không phải tổng số lần thi. | 2026-12-10 | `Tuan-13` |
 | Q-06b | `ProfileAccessGuard`: SV xem MSSV của SV khác trả `403` hay `404`? `'me'` có cho GV/Admin dùng? | (a) Theo **QĐ #32**: `404` cho cả "không tồn tại" và "không có quyền"; `'me'` **chỉ** `STUDENT`, role khác `403`. (b) `403` cho SV khác (theo diễn giải cũ 15.4) — cho phép dò MSSV tồn tại. (c) Cho mọi role dùng `'me'` — GV không có `studentCode` nên vô nghĩa. | **(a)** | #32 đã chốt để chống dò MSSV tuần tự; `'me'` là định danh tự thân của SV, không phải đường tắt cho GV. | 2026-12-10 | `Tuan-13` |
 | Q-06c | Sau khi GV A sửa, mức nào thì **chặn** và mức nào chỉ **cảnh báo**? | (a) `>= 0.85` chặn `422 DUPLICATE_AFTER_EDIT`; `0.65 .. < 0.85` cho lưu + ghi `ItemCheckResult` `SOFT` (`DUPLICATE_NEAR_SUSPECT`), vẫn cho GV A duyệt. (b) Chặn cả `>= 0.65` — quá tay, câu gần giống hợp lệ bị loại. (c) Chỉ cảnh báo, không chặn — trái BR-27. | **(a)** | Đúng `BR-27` + `R20` (mềm giữa hai ngưỡng, cứng ở ngưỡng cao) và `DG-04` (`0.65/0.85`). | 2026-12-10 | `Tuan-13` |
@@ -192,6 +193,8 @@ test_metadata: { items_administered, test_duration_seconds, algorithm, theta_ini
 - `EditItemUseCase`: T1 (hash + nguyên văn) chạy **trước** T2; T2 chỉ chạy khi T1 không trùng.
 - `>= 0.85` → `UnprocessableEntityException({ code: DUPLICATE_AFTER_EDIT })`, **không** ghi DB.
 - `0.65..<0.85` → lưu item + `ItemCheckResult` (`SOFT`), response `flags` chứa `{ level: 'SOFT', reasonCodes: ['DUPLICATE_NEAR_SUSPECT'], suspectedDuplicateId }`.
+- `ItemCheckResult.checkpoint` lấy từ enum Prisma `CheckPoint` với giá trị **`C1`** hoặc **`C2`** (không có `'T2'`); T1/T2 chỉ là tên luật nghiệp vụ, không phải giá trị cột.
+- Trước khi tạo cờ SOFT mới, `EditItemUseCase` `deleteMany` các bản ghi SOFT `DUPLICATE_NEAR_SUSPECT` cũ của item để cờ tự xoá khi câu được sửa xuống dưới `0.65` và không tích luỹ qua nhiều lần sửa.
 - `ReviewItemUseCase(APPROVE)`: chạy lại T1 + T2 trên nội dung **hiện tại** của item; SOFT **không** chặn duyệt.
 - Loại trừ khỏi tập so sánh: chính item, `REJECTED`, `AI_REJECTED` (khớp hành vi T1 hiện có).
 
@@ -206,8 +209,8 @@ test_metadata: { items_administered, test_duration_seconds, algorithm, theta_ini
 | Nhóm | Spec | Case chính |
 |---|---|---|
 | EduZ v1 | `export-for-eduz.use-case.spec.ts` (mở rộng) | Đủ 10 field cấp cao nhất; `$schema` đúng URL; `cefr_level` `PRE_A1 → 'Pre-A1'`, `C1_PLUS → 'C1+'`; `cefr_confidence` lowercase; `skill_profiles.cefr_estimate === null`; `score_percent = Math.round(0.685 * 100) = 69`; `test_duration_seconds` từ `completedAt - startedAt`; `item_bank_version` từ config (mặc định `'1.0.0'`, override env); `error_patterns` snake_case; profile không tồn tại → 404. |
-| Backfill | `prisma` migration test/e2e | Bản ghi legacy (`skills[]`) sau migration đọc ra payload v1 hợp lệ; chạy migration 2 lần không lỗi (idempotent). |
-| CEFR formatter | `cefr-display.util.spec.ts` (mới) | 6 mức + giá trị lạ (giữ nguyên, không ném lỗi). |
+| Bản ghi legacy | `export-for-eduz.use-case.spec.ts` | Hồ sơ legacy (`skills[]`, thiếu `testMetadata`) vẫn xuất payload v1 hợp lệ: `skill_profiles` là object, `cefr_estimate === null`, `test_duration_seconds`/`stopping_reason` bù từ phiên thi; mapper không ném lỗi với phần tử rác. **Không** cần test migration vì nhánh không tạo migration. |
+| CEFR formatter | `cefr-label.util.spec.ts` (mới) | 6 mức + giá trị lạ (giữ nguyên, không ném lỗi). |
 | Profile access | `profile-access.guard.spec.ts` (mở rộng) | `'me'` + `STUDENT` → OK; `'me'` + `TEACHER`/`ADMIN` → 403; MSSV không tồn tại → 404; `STUDENT` xem SV khác → **404** (không 403); GV xem SV → OK; thiếu `user` → 403. |
 | Reporting | `generate-class-report.use-case.spec.ts`, `get-class-error-patterns.use-case.spec.ts`, `export-csv.use-case.spec.ts` | Prisma nhận đúng `{ orderBy: { completedAt: 'desc' }, distinct: ['studentId'] }`; system-wide **và** có `examRoundId`; CSV `distribution` và `profiles` cùng tập SV; nhãn CEFR qua formatter; `examRoundId` không tồn tại → 404. |
 | Reporting controller | `reporting.controller.spec.ts` | Không còn `PrismaService`/`GetErrorPatternsUseCase`; `exam-rounds` gọi `ListReportExamRoundsUseCase`; `examRoundId` sai UUID → 400. |
@@ -236,20 +239,22 @@ test_metadata: { items_administered, test_duration_seconds, algorithm, theta_ini
 
 ## 5. Kế hoạch commit nguyên tử
 
-Nhánh đề xuất (Cách A, checkout từ `develop`, **không** push/PR trong đợt này):
-`0.docs` → `docs/wave3-student-teacher-and-eduz-plan`; `backend` → `feat/wave3-eduz-profile-reporting`; `frontend` → `feat/wave3-student-teacher-ux`.
+Nhánh thực tế (Cách A, checkout từ `develop`, **chưa** push/PR trong đợt này):
+`0.docs` → `docs/wave3-student-teacher-and-eduz-plan`; `backend` → `feat/w3-eduz-student-teacher-p1` (từ `develop@70a86c7`); `frontend` → `fix/w3-student-teacher-ui-i18n` (từ `develop@ff5f312`).
 
-### 5.1. Backend — 5 commit
+> Kế hoạch dưới đây giữ nguyên để đối chiếu; số commit thực tế nhiều hơn (BE 7, FE 5) vì phát sinh `e69b36d` (vá phát hiện Deep Audit) và `893d3f5` (sync OpenAPI sạch). Danh sách SHA thực tế nằm ở **Mục 7**.
+
+### 5.1. Backend — 5 commit (kế hoạch)
 
 | # | Commit | Nội dung | Phụ thuộc | Kiểm chứng |
 |---|---|---|---|---|
-| BE-1 | `feat(language-profile): align EduZ JSON v1 schema and shared CEFR formatter` | `EduZProfileMapper`, `ExportForEduZUseCase`, `EduZProfileResponseDto`, `cefr-display.util.ts`, config `EDUZ_ITEM_BANK_VERSION`, migration backfill data-only, test | — | `npm run typecheck`, `npm run lint`, `npx vitest run language-profile` |
+| BE-1 | `feat(language-profile): align EduZ JSON v1 schema and shared CEFR formatter` | `EduZProfileMapper`, `ExportForEduZUseCase`, `EduZProfileResponseDto`, `cefr-label.util.ts`, config `EDUZ_ITEM_BANK_VERSION`, map legacy ở read-path + làm giàu `test_metadata` tại `ComputeResultUseCase`, test | — | `npm run typecheck`, `npm run lint`, `npx vitest run language-profile` |
 | BE-2 | `feat(language-profile): enforce profile access decisions (#32, 'me' for STUDENT)` | `ProfileAccessGuard`, `ProfileAccessPolicy`, test | — | `npx vitest run profile-access` |
 | BE-3 | `fix(reporting): use latest profile per student and extract report rounds use case` | `LatestProfileQuery`, 3 use case, `ListReportExamRoundsUseCase`, xoá `GetErrorPatternsUseCase`, UUID validate `examRoundId`, CSV dùng `formatCefrLabel`, test | BE-1 (formatter) | `npx vitest run reporting` |
 | BE-4 | `fix(api): validate UUID params and cap item list limit` | `ParseUUIDPipe` cho `exam-round :id/session/current`, `ItemBankController :id` + `limit 1..100`, `TeacherReviewController :batchId/:id`, test | — | `npx vitest run item-bank exam-round` |
 | BE-5 | `feat(item-bank): T2 near-duplicate check on edit and approve` | `ItemDuplicateDetector` + 2 adapter, `ItemCheckRecorder`, `EditItemUseCase`, `ReviewItemUseCase`, test | BE-4 (spec ổn định) | `npx vitest run teacher-review duplicate-detector`; sau cùng `npm run build` + regenerate `backend/openapi.json` |
 
-### 5.2. Frontend — 4 commit
+### 5.2. Frontend — 4 commit (kế hoạch)
 
 | # | Commit | Nội dung | Phụ thuộc | Kiểm chứng |
 |---|---|---|---|---|
@@ -269,13 +274,68 @@ Nhánh đề xuất (Cách A, checkout từ `develop`, **không** push/PR trong 
 - `TestSessionController` chưa có `ParseUUIDPipe` (chờ Wave 2 merge) — cần bổ sung ngay sau khi Wave 2 vào `develop`.
 - `docs-repo/tracking/` là bản sao; sau khi merge cần chép lại `feature-plans/wave3-student-teacher-and-eduz.md` + mục Wave 3 của `DECISIONS_LOG.md`.
 - Nếu payload EduZ v1 đổi lần nữa, phải cập nhật đồng thời SRS VII (Markdown + DOCX) và `openapi.json` cả hai repo.
+- **SRS `.docx` chưa đồng bộ** nội dung EduZ v1 (`skill_profiles` object, `test_metadata` mới, `cefr_level` viết hoa `Pre-A1`/`C1+`) — để Wave 4 (`T-W4-01`) xử lý cùng lúc với các mục `.docx` khác, tránh sửa bản Final hai lần.
 - Definition of Done của đợt: cập nhật `tracking/AI_USAGE_LOG.md` và mục "Thay đổi thiết kế & lý do" của `Tuan-13`.
 
-**Trạng thái:**
+---
+
+## 7. Kết quả thực thi & kiểm chứng (2026-12-10)
+
+> Số liệu dưới đây lấy từ lần chạy cuối trên máy Đăng ở 2 nhánh độc lập. **Chưa push, chưa mở PR, chưa có người thứ hai review diff** — vì vậy mọi mục "đã xong" ở đây chỉ mang nghĩa *đã code + đã tự kiểm chứng*, không phải đã nghiệm thu.
+
+### 7.1. Backend — `feat/w3-eduz-student-teacher-p1` (7 commit, base `develop@70a86c7`)
+
+| # | Commit | Nội dung |
+|---|---|---|
+| 1 | `1f44633` | `feat(language-profile): align EduZ export to SRS Schema v1` — `EduZProfileMapper`, `cefr-label.util.ts`, config `EDUZ_ITEM_BANK_VERSION`, DTO v1 |
+| 2 | `7ea01d5` | `fix(language-profile): enforce Decision #32 and me-for-STUDENT guard` |
+| 3 | `2b9d64e` | `fix(reporting): dedupe latest profile and format PRE_A1 CSV` — `LatestProfileQuery`, `ListReportExamRoundsUseCase`, xoá `GetErrorPatternsUseCase` |
+| 4 | `5c9e1f6` | `fix(validation): add UUID pipes and cap item list limit` |
+| 5 | `b739165` | `feat(item-bank): T2 near-duplicate check on teacher edit and approve` |
+| 6 | `e69b36d` | `fix(wave3): resolve OpenAPI extra model, env config, and T2 flag cleanup` — vá phát hiện Deep Audit (OpenAPI thừa model, `test_metadata` enrichment, `deleteMany` cờ SOFT cũ) |
+| 7 | `1d8dbd4` | `chore(auth): remove unused JWT_REFRESH_EXPIRES_IN config (Q-04 [KL])` — dọn biến thừa theo đồng thuận `Q-04` (Phương & Đăng, `2026-12-10`) + bổ sung `configuration.spec.ts` |
+
+**Kiểm chứng đã chạy:** `format:check` PASS · `lint` **0 error** (7 warning tồn tại từ trước, không phát sinh mới) · `typecheck` PASS · `build` PASS · **116 file / 710 test PASS** · OpenAPI regenerate: **0 `$ref` treo**, 85 schema.
+
+### 7.2. Frontend — `fix/w3-student-teacher-ui-i18n` (5 commit, base `develop@ff5f312`)
+
+| # | Commit | Nội dung |
+|---|---|---|
+| 1 | `7ca5cf6` | `chore(api): sync OpenAPI spec and schema types from Wave 3 BE` |
+| 2 | `2014814` | `fix(exam,result): remove fake fallbacks, guard start, fix wrong tab` |
+| 3 | `1627eb6` | `fix(reports,items): fix history gate, remove fake copy, align CEFR` |
+| 4 | `c8b79e5` | `fix(i18n): clean internal codes and legacy copy in Teacher UI` |
+| 5 | `893d3f5` | `fix(wave3): sync clean BE OpenAPI and resolve audit edge cases` — đồng bộ lại `openapi.json` byte-identical với BE `b9312c1`, xử lý ca biên Deep Audit, giữ `cefr_estimate: string \| null` |
+
+**Kiểm chứng đã chạy:** `format:check` PASS · `lint` **0 error** (2 warning font ở layout tồn tại từ trước) · `typecheck` PASS · `build` PASS · **51 file / 362 test PASS** · `openapi.json` **byte-identical** với bản BE `b9312c1`.
+
+### 7.3. Deep Audit (Neon) & các mục đã vá
+
+Deep Audit đối chiếu diff BE/FE với SRS VII + `schema.prisma` và phát hiện 3 điểm, đều đã vá trong `e69b36d`/`893d3f5`:
+
+1. **`skill_profiles` & dữ liệu legacy:** không dùng migration phá huỷ; chuyển sang map read-path ở `EduZProfileMapper` + bù `test_duration_seconds`/`stopping_reason` từ phiên thi, giữ `get-session-result.use-case.ts` đọc mảng nguyên vẹn.
+2. **`ItemCheckResult.checkpoint`:** dùng `'C1' | 'C2'` theo enum `CheckPoint`, không dùng nhãn `'T2'`; thêm `deleteMany` cờ SOFT cũ trước khi ghi cờ mới để cờ tự xoá khi sửa xuống dưới `0.65`.
+3. **OpenAPI:** loại model thừa và đồng bộ lại spec FE byte-identical; `cefr_estimate` giữ `string | null`.
+
+### 7.4. Việc còn lại (chưa làm)
+
+- **Push 2 nhánh + mở PR** vào `develop` để Phương review chéo (đợt này chưa push theo yêu cầu).
+- **Review diff bởi người thứ hai:** chưa có; mọi số test ở trên là tự chạy, chưa được ai xác nhận độc lập.
+- **Chạy thử UI/API cục bộ** trên dữ liệu thật (Docker + seed) trước khi tạo PR.
+- **Đồng bộ SRS `.docx`** (Wave 4 — `T-W4-01`).
+- **`Tuan-13.md`** mục "Thay đổi thiết kế & lý do" chưa viết.
+
+---
+
+## 8. Trạng thái
 
 - [x] Đang lên kế hoạch (Mục 1–2 đã điền, câu hỏi mở của phần Student/Teacher/EduZ đã được Đăng chốt ngày 2026-12-10)
-- [ ] Đang code
-- [ ] Test pass
-- [ ] Đã merge — commit/PR:
-- [ ] Đã cập nhật `tracking/AI_USAGE_LOG.md`
+- [x] Đang code — BE 7 commit + FE 5 commit (Mục 7.1, 7.2)
+- [x] Test pass (tự chạy): BE 710/710, FE 362/362; `format:check`/`lint`/`typecheck`/`build` PASS
+- [x] Deep Audit (Neon) + vá xong 3 phát hiện (Mục 7.3)
+- [x] `Q-04` đồng thuận Phương & Đăng — dọn `JWT_REFRESH_EXPIRES_IN` (`backend@1d8dbd4`)
+- [ ] Push + mở PR cho Phương review chéo
+- [ ] Review diff / chạy thử UI-API bởi người thứ hai
+- [x] Đã ghi `tracking/AI_USAGE_LOG.md` (dòng phiên `2026-12-10`)
+- [ ] Đồng bộ SRS `.docx` cho EduZ v1 (Wave 4 — `T-W4-01`)
 - [ ] Đã nhắc trong `tracking/weekly-log/Tuan-13.md` (bắt buộc — Mục 3 có 10 quyết định)
