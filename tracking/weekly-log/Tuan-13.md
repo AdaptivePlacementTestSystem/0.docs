@@ -91,9 +91,10 @@
 | `requirements/20261016_MoHinhHoaYeuCau.docx` | **UCADM15, UCADM16, UCADM17** | Bổ sung luồng thêm lẻ thí sinh theo `studentCode` (`POST /exam-rounds/:id/participants`, modal `"Thêm thí sinh"` trên S22 ở kỳ chưa `CLOSED`) và ghi nhận bảng `roster_import_events` khi lưu lưới danh sách thi. | `DEF-028`, `BUG-18` | ☐ Chờ xác nhận |
 
 ## Nợ đồng bộ tài liệu (ảnh sơ đồ & hồ sơ còn lại)
+- **Audit sau `develop` (`11/12`, `D-01`..`D-05`, F-03, F-07):** code BE (guard import, T1 ở C3, khóa lưới EAP 41, chặn tạo user `EDUZ_SERVICE`, G5 fail-closed) và FE (xóa legacy `/items`) trên nhánh `fix/audit-import-c3-cat-config` / `fix/audit-remove-legacy-items`, chưa commit/PR; tài liệu đã đồng bộ: SRS `.md`+`.docx`, `SD_09`, `SD_12`, mô tả lớp, luồng CATEngine, cấu trúc dự án, `DECISIONS_LOG`, `AI_USAGE_LOG`, `feature-plans/audit-sync-20261211.md`. Còn nợ: đặc tả UC `.docx`, test tích hợp Postgres/Redis, review chéo.
 - **Ảnh sơ đồ `.drawio`/`.png` và 7 Sequence Diagram:** đã xử lý ngày `11/12` (xem mục Wave 5). Còn nợ: `ItemBatchJob`, `ReviewNoticeOutbox` chưa vẽ trên `TLCN.drawio.xml`; ảnh `SD_*.png` dựng bằng `render_sd.py` (không phải ảnh xuất từ EA).
 - **Báo cáo tuần `.docx` (PSR Tuần 6–7):** `PROJECT_STATUS_REPORT_Tuan-06.docx`, `Tuan-07.docx` có sẵn trong `tracking/status-reports/` trên máy Phương nhưng **bị `.gitignore` loại** (`tracking/status-reports/*.docx` — "nộp qua kênh của Khoa; không commit"); cần nhóm chốt có đưa vào repo hay nộp qua kênh Khoa.
-- **2 file `.docx` Final (`requirements/SRS_TLCN_v3.0.docx`, `requirements/20261016_MoHinhHoaYeuCau.docx`):** chờ người dùng duyệt bảng đề xuất phía trên trước khi chỉnh sửa.
+- **2 file `.docx` Final:** `requirements/SRS_TLCN_v3.0.docx` đã được đồng bộ đầy đủ theo `.md` ngày `11/12` theo yêu cầu người dùng (gồm Wave 4 + `D-01`..`D-05`; bản cũ ở `_ARCHIVE_20261211/`), còn chờ mở bằng Word để soát bố cục. `requirements/20261016_MoHinhHoaYeuCau.docx` (đặc tả UC) vẫn chờ người dùng duyệt.
 - **Các hạng mục đang chờ Staging / Phương / GVHD (ngoài phạm vi Wave 4 của nhánh này):**
   - `T-W1-01` & `T-W1-05`: ký `tracking/COMMITMENT_BASELINE.md` (Gate `G1`) và thực hiện thực nghiệm người dùng thật (Gate `G7`).
   - `T-W1-03` & `T-W1-04`: AI log máy Phương đã hợp nhất (`11/12`); còn điền tên thành viên/SHA, ngày `Tuan-01`/`Tuan-02` và xin xác nhận GVHD 12/12 tuần.
