@@ -60,7 +60,7 @@ Cấu trúc dự án được thiết kế tuân thủ nghiêm ngặt **Clean Ar
 | # | Lỗi cấu trúc thường gặp | Hậu quả | Cách giải quyết trong thiết kế v3.0 |
 |---|---|---|---|
 | 1 | Trộn lẫn logic kiểm tra kỳ thi và chấm điểm CAT vào Controller | Không test đơn vị được thuật toán, vi phạm Single Responsibility | Tách bạch: `ExamRoundModule` quản lý điều kiện vào thi; `TestSessionModule` điều phối phiên; `CatEngineModule` là domain service thuần tính toán EAP/Rasch |
-| 2 | Hardcode thuật toán và tham số CAT trong source code | Khó tinh chỉnh theta0, ngưỡng dừng SE, danh sách điểm quadrature | Đưa toàn bộ tham số thuật toán vào `config/cat.config.ts`, truy xuất qua `ConfigService` |
+| 2 | Hardcode thuật toán và tham số CAT trong source code | Khó tinh chỉnh theta0, ngưỡng dừng SE, danh sách điểm quadrature (riêng lưới EAP 41 điểm đã khóa bằng hằng số, D-05) | Đưa toàn bộ tham số thuật toán vào `config/cat.config.ts`, truy xuất qua `ConfigService` |
 | 3 | Domain Model phụ thuộc trực tiếp vào Prisma Client (`@prisma/client`) | Vi phạm Dependency Inversion, không thay thế được tầng lưu trữ | `domain/entities/*.entity.ts` là pure TypeScript class; `domain/repositories/*.interface.ts` định nghĩa hợp đồng; `infrastructure/persistence/prisma-*.repository.ts` hiện thực hóa interface |
 | 4 | Gọi API AI trực tiếp rải rác trong các use case | Không kiểm soát được chi phí token, không có cơ chế dự phòng nhà cung cấp | Tập trung qua `llm-gateway/` — quản lý prompt hash cache, token logging, rate limit và fallback |
 | 5 | Gộp chung chức năng import và lưu thẳng vào Database mà không có bước đệm | Gặp lỗi giữa chừng làm bẩn database, khó sửa lỗi theo dòng | Cơ chế "Lưới tạm" (Import Grid) trên Redis: tải nhiều file gộp vào lưới, popup lọc lỗi, bấm Lưu mới ghi DB trong 1 transaction duy nhất |
@@ -365,7 +365,7 @@ adaptive-placement-test/
 │   └── shared-types/                          # DTO & Enum dùng chung FE + BE
 │       ├── src/
 │       │   ├── enums/
-│       │   │   ├── user-role.enum.ts          # STUDENT, TEACHER, ADMIN, EDUZ_SERVICE
+│       │   │   ├── user-role.enum.ts          # STUDENT, TEACHER, ADMIN (+ EDUZ_SERVICE chỉ là actor API Key, không tạo user — D-04)
 │       │   │   ├── exam-round-status.enum.ts  # DRAFT, SCHEDULED, OPEN, CLOSED
 │       │   │   ├── item-status.enum.ts        # DRAFT, FIRST_APPROVED, SECOND_APPROVED, FINAL_APPROVED, REJECTED, AI_REJECTED
 │       │   │   ├── skill.enum.ts              # VOCABULARY, GRAMMAR (bỏ WRITING)

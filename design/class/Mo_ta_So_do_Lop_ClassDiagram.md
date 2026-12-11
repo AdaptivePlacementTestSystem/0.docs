@@ -28,6 +28,7 @@
 | 2026-11-27 (bổ sung) | Đồng bộ theo `20261127_BO_SUNG_Q1_Q8_VONG_DOI_LO_VA_API.md`: thêm `ReviewAction.CANCEL_PENDING`; audit cấp lô (`itemId = null`) cho `CONFIRM_ALL`, `UPDATE_DUE_DATE`, `CANCEL_PENDING` và `REASSIGN` (đổi GV B); comment bắt buộc sau trim khi A `REJECT`, B `REMOVE`, Admin soft-reject hoặc `cancel-pending`; C3/import chặn khi còn `DRAFT`/`FIRST_APPROVED` (quá hạn không tự mở C3); `PARTIALLY_IMPORTED`/`DONE`/`FAILED` theo trạng thái kết thúc và lỗi; `batchRevision` và transactional outbox là thiết kế đích chưa có migration ở backend. |
 | 2026-11-28 | Chốt nhóm (`20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md`): `ReviewAction` chốt 12 giá trị (thêm `REASSIGN_CONFIRMER` cho đổi GV B cấp lô, bỏ `EDIT` vì đã có `originalSnapshot`); `ItemBatch` thêm `failureReason`, `aiCallCount/aiCallLimit`, `importOperationId`, `importGroupId/importPart`; bổ sung `ItemBatchJob`, `ReviewNoticeOutbox` (có lease/lastError/sentAt/DEAD) và `Item.generatedFromRefIds`; `schema.prisma` khớp 100% nhánh `chore/sync-prisma-schema-q1-q8` (18 migrations). |
 | 2026-12-11 | Đồng bộ Wave 4 (`develop`): bổ sung `RosterImportEvent` (và quan hệ từ `ExamRound`, `User`) vào `schema.prisma`, `ClassDiagram.puml/.mmd` và tài liệu mô tả; cập nhật `TestSession` (`sessionStatus`, luật K5 `< 8` câu `ABANDONED`), `CATEngine` (`SE < 0.45`, `CEFRConfidence.MEDIUM < 0.60`, `priorSD = 1.0`, phục hồi `lastSkillPicked`), `LanguageProfile.exportForEduZ()` (`cefrEstimate: null`, `PRE_A1` → `'Pre-A1'`) và `Explanation` (xóa endpoint `/explanations/items/:itemId` theo `Q-01` PA-B). |
+| 2026-12-11 (audit) | Đồng bộ sau audit (`D-01`..`D-05`): làm rõ `UserRole` chỉ 3 role tài khoản, `EDUZ_SERVICE` là actor API Key (giữ enum DB, chặn tạo user); lưới EAP 41 điểm là hằng số bất biến, không cấu hình qua env (`CATEngine.computeEAP`); C3 bắt buộc T1 trên nội dung hiện tại; import cuối chặn khi còn câu `DRAFT`/`FIRST_APPROVED`. Không đổi `schema.prisma`/sơ đồ lớp. |
 
 ---
 # BẢNG MÔ TẢ 3 CLASS DIAGRAM (bản đề xuất đã rút gọn — Tuần 7)
@@ -128,7 +129,7 @@ Bảng lưu dấu vết idempotency (`operationId`) và kiểm toán mỗi lần
 ### 1.6 Enum
 | Enum | Giá trị | Ý nghĩa |
 |---|---|---|
-| `UserRole` | STUDENT, TEACHER, ADMIN | Ba vai trò (vai `EDUZ_SERVICE` chỉ là API Key của EduZ, không phải người dùng) |
+| `UserRole` | STUDENT, TEACHER, ADMIN | Ba vai trò tài khoản (vai `EDUZ_SERVICE` chỉ là actor API Key của EduZ, không phải người dùng; enum DB `schema.prisma` vẫn giữ giá trị này để tương thích, không migration; hệ thống chặn tạo/lưu user với role này — `D-04`, 11/12/2026) |
 | `ExamRoundStatus` | DRAFT, SCHEDULED, OPEN, CLOSED | Nháp → đã lên lịch → đang mở → đã đóng |
 
 ---

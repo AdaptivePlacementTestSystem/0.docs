@@ -104,7 +104,7 @@ Mỗi module đầy đủ theo 4 tầng: `presentation/` → `application/` (use
 | `features/exam` | `exam-runner.tsx`, `student-home.tsx`, `use-countdown.ts` |
 | `features/result` | `result-card.tsx`, `result-view.tsx`, `review-view.tsx` |
 | `features/history` | `history-view.tsx` |
-| `features/items` | `item-list.tsx`, `item-detail.tsx`, `review-queue.tsx`, `item-form.tsx` (🗄️ không còn route dùng) |
+| `features/items` | `item-list.tsx`, `item-detail.tsx`, `review-queue.tsx`, (đã xóa `item-form.tsx` cùng `createItem`/`updateItem`/`generateExplanation` ở FE — F-07 PA-A, 11/12/2026) |
 | `features/reports` | `reports-view.tsx`, `student-lookup.tsx` |
 | `components/layout` | `app-header`, `confirm-dialog`, `logout-button`, `native-select`, `states` |
 | `components/ui` | shadcn/ui: alert, badge, button, card, dialog, input, label, radio-group, select, skeleton, sonner, table, tabs, textarea |
