@@ -109,12 +109,12 @@ def build(spec: dict) -> str:
     out = [retarget(t.pre)]
     out[0] = out[0].replace(t.model_id, 'MX_' + _id('X')[5:])
 
-    actor_idx = next((i for i, (_, k) in enumerate(parts) if k == 'actor'), None)
+    actor_indices = [i for i, (_, k) in enumerate(parts) if k == 'actor']  # hỗ trợ nhiều Actor (11/12/2026)
     role_indices = [i for i, (_, k) in enumerate(parts) if k != 'actor']
     local = {}  # chỉ số người tham gia -> ea_localid
     next_local = 3
-    # Actor đứng trước (như khuôn: ea_localid 3), rồi các role theo thứ tự
-    order = ([actor_idx] if actor_idx is not None else []) + role_indices
+    # Các Actor đứng trước (như khuôn: ea_localid 3), rồi các role theo thứ tự
+    order = actor_indices + role_indices
     for i in order:
         local[i] = next_local
         next_local += 1
@@ -157,11 +157,12 @@ def build(spec: dict) -> str:
     out.append(t.msg_sep.join(msg_blocks))
     out.append(retarget(t.tail1))
 
-    if actor_idx is not None:
+    for actor_idx in actor_indices:
         name, _ = parts[actor_idx]
         a = retarget(t.actor)
         a = re.sub(r'(<UML:Actor name=")[^"]*(" xmi.id=")[^"]*(")', lambda m: m.group(1) + _attr(name) + m.group(2) + ids[actor_idx] + m.group(3), a, count=1)
         a = _set_tag(a, 'ea_localid', str(local[actor_idx]))
+        a = re.sub(r'\{[0-9A-Fa-f-]{36}\}', lambda m: '{' + str(uuid.uuid4()).upper() + '}', a)
         out.append(a)
     out.append(retarget(t.tail2))
 

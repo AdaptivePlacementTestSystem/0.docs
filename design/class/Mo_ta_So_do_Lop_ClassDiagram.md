@@ -482,7 +482,7 @@ Lược đồ gọn là tập con của schema (quyết định #128, #130, #132
 | `Student`/`Teacher` (`student_profiles`, `teacher_profiles`) | `userId` | Khóa nối về `users` (một-một) |
 | `ExamRound` (`exam_rounds`) | `createdById`, `createdAt`, `updatedAt` | Admin tạo kỳ thi và mốc kiểm toán |
 | `ExamRoundParticipant` (`exam_round_participants`) | cả bảng | Bảng nối kỳ thi và sinh viên, có `note`, `addedAt`. **Không bỏ được ở DB**: `TestSession` có khóa kép `(examRoundId, studentId)` trỏ tới đây để chỉ sinh viên được đăng ký mới có phiên thi |
-| `RosterImportEvent` (`roster_import_events`) | cả bảng (chưa vẽ draw.io) | Nhật ký idempotency (`operationId` PK) và audit mỗi lần Lưu lưới danh sách thi (`roundId`, `adminId`, `addedCount`, `createdAt`, `onDelete: Restrict`) |
+| `RosterImportEvent` (`roster_import_events`) | cả bảng (đã vẽ trên `TLCN.drawio.xml` trang 1–2 ngày 11/12/2026) | Nhật ký idempotency (`operationId` PK) và audit mỗi lần Lưu lưới danh sách thi (`roundId`, `adminId`, `addedCount`, `createdAt`, `onDelete: Restrict`) |
 | `TestSession` (`test_sessions`) | `studentId`, `examRoundId` | Khóa ngoại của hai đường nối tới `Student` và `ExamRound` |
 | `SessionResponse` (`session_responses`) | `sessionId`, `itemId` | Khóa ngoại của hai đường nối |
 | `LanguageProfile` (`language_profiles`) | `schemaVersion` | Phiên bản định dạng JSON Profile |
@@ -552,7 +552,7 @@ Tên module theo `CLAUDE.md`; các tên đánh dấu *(chờ duyệt)* là đề
 |---|---|
 | `TLCN.drawio.xml` | **Nguồn chính**, 3 trang. Sửa ở đây trước |
 | `TLCN-Trang-1.png`…`TLCN-Trang-3.png` | Ảnh xem trước dựng bằng script (đường thẳng, có chỗ cắt qua hộp); cần xuất lại từ draw.io |
-| `ClassDiagram.puml`, `ClassDiagram.mmd` | Bản text UML đồng bộ từ `TLCN.drawio.xml` + cập nhật Wave 4 (`RosterImportEvent` và quan hệ tới `ExamRound`/`User`, `SkillProfile.cefrEstimate {nullable}`). Lưu ý `TLCN.drawio.xml` & `TLCN-Trang-1..3.png` chưa xuất lại từ draw.io (đã ghi nợ đồng bộ ở `Tuan-13.md`) |
+| `ClassDiagram.puml`, `ClassDiagram.mmd` | Bản text UML đồng bộ từ `TLCN.drawio.xml` + cập nhật Wave 4 (`RosterImportEvent` và quan hệ tới `ExamRound`/`User`, `SkillProfile.cefrEstimate {nullable}`). `TLCN.drawio.xml` đã thêm `RosterImportEvent` (quan hệ tới `ExamRound`, `User`) và `SkillProfile.cefrEstimate {nullable}` ở trang 1–2; `TLCN-Trang-1.png`, `TLCN-Trang-2.png` xuất lại bằng draw.io desktop CLI ngày 11/12/2026 (trang 3 không đổi). `ItemBatchJob`, `ReviewNoticeOutbox` vẫn chưa vẽ trên draw.io |
 | `schema.prisma` | Bản tham chiếu của schema; khớp 100% với `backend/prisma/schema.prisma` |
 
 Sinh lại: `python -I Tuan7/scripts/gen_uml.py docs-repo/design/class/TLCN.drawio.xml docs-repo/design/class/ClassDiagram.puml docs-repo/design/class/ClassDiagram.mmd`.

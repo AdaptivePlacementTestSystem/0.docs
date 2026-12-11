@@ -323,7 +323,7 @@
         <mxCell id="attr_125" parent="SkillProfile" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- scorePercent: float" vertex="1">
           <mxGeometry height="22" width="220" y="62" as="geometry" />
         </mxCell>
-        <mxCell id="attr_126" parent="SkillProfile" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- cefrEstimate: CEFRLevel" vertex="1">
+        <mxCell id="attr_126" parent="SkillProfile" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- cefrEstimate: CEFRLevel {nullable}" vertex="1">
           <mxGeometry height="22" width="220" y="84" as="geometry" />
         </mxCell>
         <mxCell id="attr_127" parent="SkillProfile" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- itemsAdministered: int" vertex="1">
@@ -987,6 +987,30 @@
             <mxPoint x="18" y="-5" as="offset" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="RosterImportEvent" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;RosterImportEvent&lt;/b&gt;" vertex="1">
+          <mxGeometry height="140" width="200" x="-20" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_rie_p10" parent="RosterImportEvent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- operationId: UUID" vertex="1">
+          <mxGeometry height="22" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_rie_p11" parent="RosterImportEvent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- examRound: ExamRound" vertex="1">
+          <mxGeometry height="22" width="200" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_rie_p12" parent="RosterImportEvent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- admin: User" vertex="1">
+          <mxGeometry height="22" width="200" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_rie_p13" parent="RosterImportEvent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- addedCount: int" vertex="1">
+          <mxGeometry height="22" width="200" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_rie_p14" parent="RosterImportEvent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- createdAt: DateTime" vertex="1">
+          <mxGeometry height="22" width="200" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_rie_round_p1" edge="1" parent="1" source="ExamRound" target="RosterImportEvent" style="html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;endSize=12;exitX=0;exitY=0.85;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" value="1 — 0..*">
+          <mxGeometry relative="1" as="geometry"><Array as="points"></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="edge_rie_admin_p1" edge="1" parent="1" source="RosterImportEvent" target="User" style="html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;" value="admin 0..* — 1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="80" y="-419" /></Array></mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
@@ -1334,7 +1358,7 @@
         <mxCell id="attr_117" parent="SkillProfile" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- scorePercent: float" vertex="1">
           <mxGeometry height="22" width="220" y="62.0" as="geometry" />
         </mxCell>
-        <mxCell id="attr_118" parent="SkillProfile" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- cefrEstimate: CEFRLevel" vertex="1">
+        <mxCell id="attr_118" parent="SkillProfile" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- cefrEstimate: CEFRLevel {nullable}" vertex="1">
           <mxGeometry height="22" width="220" y="84.0" as="geometry" />
         </mxCell>
         <mxCell id="attr_119" parent="SkillProfile" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- itemsAdministered: int" vertex="1">
@@ -1585,6 +1609,30 @@
         </mxCell>
         <mxCell id="meth_register_student_d1" parent="ExamRound" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="+ registerStudent(s: Student): void" vertex="1">
           <mxGeometry as="geometry" width="250" height="24" y="212" />
+        </mxCell>
+        <mxCell id="RosterImportEvent" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;RosterImportEvent&lt;/b&gt;" vertex="1">
+          <mxGeometry height="140" width="200" x="620" y="-150" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_rie_p20" parent="RosterImportEvent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- operationId: UUID" vertex="1">
+          <mxGeometry height="22" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_rie_p21" parent="RosterImportEvent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- examRound: ExamRound" vertex="1">
+          <mxGeometry height="22" width="200" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_rie_p22" parent="RosterImportEvent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- admin: User" vertex="1">
+          <mxGeometry height="22" width="200" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_rie_p23" parent="RosterImportEvent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- addedCount: int" vertex="1">
+          <mxGeometry height="22" width="200" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="attr_rie_p24" parent="RosterImportEvent" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontColor=#000000;" value="- createdAt: DateTime" vertex="1">
+          <mxGeometry height="22" width="200" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_rie_round_p2" edge="1" parent="1" source="ExamRound" target="RosterImportEvent" style="html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" value="1 — 0..*">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="185" y="-122" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="edge_rie_admin_p2" edge="1" parent="1" source="RosterImportEvent" target="User" style="html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;strokeColor=#000000;fontColor=#000000;endArrow=open;endFill=0;endSize=12;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="admin 0..* — 1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="460" y="-38" /></Array></mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
