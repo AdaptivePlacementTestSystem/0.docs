@@ -51,6 +51,10 @@
   - `G8`/`T-W4-04`: cập nhật `TRACKING.md` (dòng "chưa `git init`", `101` TC, coverage, defect) và `evidence-checklist.md` (trạng thái 🟡 có minh chứng một phần).
   - `ISS-010`: `BAO_CAO_NGHIEM_THU_CAM_KET.md` (bản ngoài repo) lên v1.2 — `M4` lấy từ artifact CI `coverage-backend` run `48723722223` (`auth` 92,82%, `test-session` 97,15%, tổng 79,70% Lines; 7/7 module lõi ≥ 70%). **Không** đổi `M9` sang `gemini-2.5-flash`: mã và quyết định `04/12` dùng `gemini-3.5-flash-lite`.
   - `T-W3-03`/`T-W3-08`: 6 mục Admin P1 tùy chọn ghi `[KL]`/`TECH_DEBT` (xem mục "Thay đổi thiết kế").
+- [x] **Phụ lục B Mục 2–3 — Tái lập số liệu CAT (`R-02b`/`R-09`) & Mở khóa E2E CI (`M3`, `2026-12-12`, Đăng):**
+  - Lập Feature Plan `tracking/feature-plans/appendix-b-repro-and-ci-e2e.md`.
+  - Backend (`test/repro-cat-benchmark-and-ci-e2e` `2c480dd`): bổ sung `compute-eap.benchmark.spec.ts` (`avg ≈ 0,094–0,096 ms`, `p95 ≈ 0,148 ms < 50 ms`), `scripts/simulate-cat.ts` (`seed=20261211`, `N=200`, `avgItems=17,91 ≤ 20`, `SE_THRESHOLD=98,5% ≥ 85%`, `RMSE=0,4524`, `CEFR ±1=99,5%`, tất định tuyệt đối), và helper `test/support/{isolated-test-env.ts,stub-ai-provider-env.ts}` mở khóa 11 file E2E backend cho DB/Redis CI (`apt_admin_test`/`6379`). Đạt **122 files / 771 unit tests**, `lint` 0 lỗi/0 cảnh báo, `dup` 2,98%, `typecheck`/`format:check`/`build` PASS sau khi vá sạch 2 Major + 6 Minor từ Deep Audit.
+  - Frontend (`chore/ci-playwright-e2e` `d6509c9`): bổ sung job `e2e` chạy Playwright `tests/e2e/flows.spec.ts` (`MOCK_API=1`, `6/6` pass cả local lẫn mô phỏng `CI=true`) vào `.github/workflows/pipeline.yml`, chặn `package` nếu E2E fail; `380/380` unit tests, `lint`/`dup`/`typecheck`/`format:check`/`build` PASS.
 
 ## Đối chiếu với khối lượng cam kết (Bước 3 / `tracking/COMMITMENT_BASELINE.md`)
 - % hoàn thành tuần này so với kế hoạch: **N/A** — `COMMITMENT_BASELINE.md` vẫn chưa ký (`G1`) nên chưa có mốc cam kết định lượng để đối chiếu.
@@ -75,6 +79,7 @@
 
 - **Hậu kiểm audit `11/12` (`Q1`–`Q6`, xem `DECISIONS_LOG.md` cùng ngày):** `GET /sessions/:id/result` chỉ STUDENT chủ phiên; kỹ năng đến lượt hết câu ⇒ chuyển kỹ năng còn lại (cả hai hết mới `ITEM_BANK_BOUNDARY`); gỡ `POST /items/generate-explanation`; SRS ghi rõ TL không dùng MLE fallback (sàn SE 0.1) và đưa `Q-06` B4/B5 vào F-23/F-24/9b.11–9b.12. *Lý do:* đóng các điểm lệch mã–tài liệu do audit phát hiện, giảm bề mặt tấn công và quota AI, tránh phiên dừng sớm khi mới < 8 câu.
 - **Hoàn thiện sau hậu kiểm (`11/12`):** BE khóa nguyên tử `next-item` (P1, có test 2 request đồng thời nhận cùng câu), gỡ `GeminiFlashProvider`, ghi P4/P5 vào `TECH_DEBT.md` (`[KL]`); FE xóa 3 trang thừa + `review-queue.tsx` (giữ `/admin/students`); tài liệu: P3 (tổng Riemann), P8, M4–M7, `GEMINI.md` = `AGENTS.md`, SD_02 (P1 + Q4), đồng bộ 2 file `.docx`. Đo thật: BE `nest build` OK, `tsc` sạch, `oxlint` exit 0, `vitest` 120 file/757 test pass; FE `typecheck` OK, `eslint` 0 lỗi/2 cảnh báo cũ, `vitest` 52 file/380 test pass, `next build` OK (lần đầu dừng do cảnh báo bảo mật Next.js 16.4.3, chạy lại thì pass). e2e: **chưa chạy** (Docker tắt).
+- **Phụ lục B Mục 2–3 (`12/12` — Đăng chốt, chờ Phương đồng thuận phần `M9` qua PR):** (1) Tách điều kiện đo `M9` thành `≤ 30 s` cho các lô thành công ở lần thử đầu không bị lỗi 503 free-tier (`attempts = 1`), ghi nhận riêng số liệu retry/fallback; giữ nguyên `M10`. (2) Mở khóa điều kiện `safe` cho 11 file E2E backend chấp nhận DB cục bộ `apt_admin_test` / `apt_ai_review_<8 hex>` và Redis `6379`/`63657` qua helper `test/support/isolated-test-env.ts` (vẫn chặn remote host và `?host=`/`?hostaddr=`).
 
 ## Bảng đề xuất cập nhật 2 file `.docx` Final (chờ người dùng xác nhận theo `rubric-tracker` Mục 4b)
 
