@@ -37,7 +37,7 @@
 3. Ai-explainer xếp ở nhóm "Exam, Assessment & Results" (phục vụ trang kết quả); đây là cách gom của tôi, SRS không quy định nhóm.
 4. Deployment vẽ **staging** (môi trường duy nhất theo #65), không vẽ production.
 
-## 5. Điểm chưa khớp / chưa xác minh (nợ đồng bộ)
+## 5. Điểm chưa khớp / chưa xác minh (nợ đồng bộ) (lịch sử 21/10/2026 — đã cập nhật tại Mục 7–8)
 - Topology staging là **thiết kế**: theo CI-CD ngày 10/10, container chưa khởi động, mã chưa đẩy GitHub; chưa thấy compose/nginx/deploy.sh trong thư mục dự án để đối chiếu (chỉ có `frontend/Dockerfile`).
 - `ai-explainer` trong mã có `gemini-flash.provider` riêng, thiết kế đích gọi qua llm-gateway.
 - `bullmq`, `nodemailer` chưa có trong `package.json` backend.
@@ -72,4 +72,5 @@
   - `ai-explainer` (`GeminiFlashProvider`) đã nối qua `llm-gateway` (`DG-02`), bỏ endpoint public `GET /api/v1/explanations/items/:itemId` (`Q-01` PA-B); sinh viên chỉ xem lời giải qua `GET /api/v1/sessions/:id/review`.
   - `llm-gateway` dùng kiến trúc lai Gemini (`gemini-3.5-flash-lite` + `gemini-embedding-001`) + Groq (`GROQ_MODEL=qwen/qwen3.8-27b` cho G5).
   - `EduzApiKeyGuard` xóa fallback secret, fail-closed `503` (chưa cấu hình `EDUZ_API_KEY`) / `401` (thiếu hoặc sai key) theo `Q-02` PA-A.
+- **Database migrations (`11/12/2026`):** `backend/prisma/migrations/` hiện có **`19` migration** (từ `20261024000000_init` đến `20261128030000_roster_import_events`, khớp `backend/TECH_DEBT.md`), đã triển khai đầy đủ trên `develop`.
 - **Nợ đồng bộ sơ đồ vẽ (`draw.io`/PNG):** File `TLCN_Component_Deployment.drawio` và hai ảnh `TLCN_ComponentDiagram.png`, `TLCN_DeploymentDiagram.png` vẫn giữ nhãn `Nginx` (7 chỗ) và `BullMQ` (3 chỗ) từ bản vẽ gốc — đã ghi nhận vào mục "Nợ đồng bộ tài liệu" của `tracking/weekly-log/Tuan-13.md` để xuất lại từ GUI draw.io.

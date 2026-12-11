@@ -3,7 +3,7 @@
 > - Quá hạn `< 8` câu (`sessionStatus = 'ABANDONED'`) đưa thẳng về `/student/dashboard` kèm thông báo bỏ dở, không vào trang kết quả (`P0-3`/`Q-03`).
 > - Kết quả & Lịch sử SV (`S05`–`S07`): luôn hiển thị bảng lịch sử kể cả khi `latest === null`, bỏ fallback giả `0.35`/`B1`/`Cao` (null hiển thị `"Chưa có"`), xử lý nhãn `PRE_A1` (`Pre-A1` — `Vỡ lòng`), tab `"Chỉ câu sai"` có trạng thái rỗng khi 0 câu sai, khóa nút Bắt đầu khi kỳ đóng/đang thi/đã xong.
 > - Màn GV (`S08`, `S10`, `S14`): bỏ ghi chú học bổng/lộ trình bịa (`DG-01`), thay bằng khoảng $\theta$ SRS 4.6; khóa nút `"Gửi tư vấn học thuật"` khi SV thiếu email; bộ lọc câu hỏi bổ sung `PRE_A1`/`C1_PLUS` và ẩn `AI_REJECTED` với GV; gỡ mã nội bộ (`C-DIFF`/`REJECTED`/`SECOND_APPROVED`) khỏi nhãn hiển thị người dùng.
-> - Màn Admin kỳ thi (`S22`): bổ sung modal **"Thêm thí sinh"** lẻ theo MSSV ở kỳ Nháp (`POST /exam-rounds/:id/participants`, `DEF-028`) và hộp thoại kiểm tra tiếng Việt (`DEF-029`).
+> - Màn Admin kỳ thi (`S22`): bổ sung modal **"Thêm thí sinh"** lẻ theo MSSV ở kỳ chưa đóng (đặc biệt kỳ Nháp) (`POST /exam-rounds/:id/participants`, `DEF-028`) và hộp thoại kiểm tra tiếng Việt (`DEF-029`).
 
 # Danh sách màn hình theo role — luồng và chức năng
 

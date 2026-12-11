@@ -20,7 +20,7 @@
 > - Quá hạn `< 8` câu (`sessionStatus = 'ABANDONED'`, `Q-03` PA-A) chuyển thẳng về `/student/dashboard` kèm thông báo bỏ dở, không mở S05 (`P0-3`).
 > - S05/S07: hiển thị bảng lịch sử kể cả khi `latest === null`, bỏ fallback giả (`0.35`, `'B1'`, `'Cao'`) thay bằng `"Chưa có"`, chuẩn hóa nhãn `PRE_A1` (`Pre-A1` — `Vỡ lòng`) và `C1_PLUS` (`C1+` — `Cao cấp`), S06 tab `"Chỉ câu sai (0)"` có trạng thái rỗng, S02 khóa nút Bắt đầu khi kỳ đóng/đang thi/đã xong.
 > - GV (`S08`, `S10`, `S14`): gỡ ghi chú sư phạm/học bổng/lộ trình bịa (`DG-01`), thay bằng khoảng $\theta$ SRS 4.6; khóa nút `"Gửi tư vấn học thuật"` khi thiếu email; bộ lọc bổ sung `PRE_A1`/`C1_PLUS` và ẩn `AI_REJECTED` với GV; gỡ mã nội bộ (`C-DIFF`/`REJECTED`/`SECOND_APPROVED`) khỏi nhãn hiển thị người dùng.
-> - Admin (`S22`): bổ sung modal **"Thêm thí sinh"** lẻ theo MSSV ở kỳ Nháp (`POST /exam-rounds/:id/participants`, `DEF-028`) và hộp thoại kiểm tra tiếng Việt (`DEF-029`).
+> - Admin (`S22`): bổ sung modal **"Thêm thí sinh"** lẻ theo MSSV ở kỳ chưa đóng (đặc biệt kỳ Nháp) (`POST /exam-rounds/:id/participants`, `DEF-028`) và hộp thoại kiểm tra tiếng Việt (`DEF-029`).
 
 ---
 
@@ -692,7 +692,7 @@ Câu 8  (tối đa 25)                                   ⏱ 18:42
 | 2 | Câu hỏi + 4 phương án | — | Phương án SV chọn có nhãn **"Bạn đã chọn"** (`chosen-mark`); đáp án đúng có nhãn **"Đáp án đúng"** (`correct-mark`) |
 | 3 | Khối **Giải thích** | `explanation-general`, `explanation-option-A..D` | "Giải thích chung" rồi giải thích riêng từng phương án A–D. Giải thích do AI sinh **sẵn cùng lúc sinh câu**, dùng chung mọi SV |
 | 4 | Chân | — | Nút "Câu trước", "Câu sau", "Về kết quả" |
-**(e)** Không có giải thích: "Câu này chưa có giải thích." · lỗi: "Không thể tải giải thích lúc này, vui lòng thử lại sau." · tạm đóng (`REVIEW_ENABLED=false`): "Chức năng xem lại đáp án hiện đang tạm đóng." + nút về kết quả `🔶 K6` · danh sách rỗng. **Chặn đáp án:** phiên chưa `COMPLETED` → 409, không trả đáp án đúng của câu nào; phiên của người khác → 403 (SRS 15.3: đáp án đúng chỉ trả về sau khi nộp). Hai SV làm cùng một câu thấy **cùng một giải thích** (một bản gắn `Item`, sinh sẵn trong lô, chỉ lấy qua `GET /sessions/:id/review` vì endpoint `/explanations/items/:itemId` đã xóa theo `Q-01` PA-B).
+**(e)** Không có giải thích: "Câu này chưa có giải thích." · lỗi: "Không thể tải giải thích lúc này, vui lòng thử lại sau." · tạm đóng (`REVIEW_ENABLED=false`): "Chức năng xem lại đáp án hiện đang tạm đóng." + nút về kết quả `🔶 K6` · danh sách rỗng. **Chặn đáp án:** phiên chưa `COMPLETED` → 400, không trả đáp án đúng của câu nào; phiên của người khác → 403 (SRS 15.3: đáp án đúng chỉ trả về sau khi nộp). Hai SV làm cùng một câu thấy **cùng một giải thích** (một bản gắn `Item`, sinh sẵn trong lô, chỉ lấy qua `GET /sessions/:id/review` vì endpoint `/explanations/items/:itemId` đã xóa theo `Q-01` PA-B).
 
 ---
 

@@ -576,7 +576,7 @@
 												<UML:TaggedValue tag="mt" value="getSessionReviewAndExplain(sessionId) - GET /api/v1/sessions/:id/review (da xoa /explanations/items/:itemId theo Q-01 PA-B)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Guard RBAC: STUDENT owner only (403) va session COMPLETED (409 neu chua xong)()" xmi.id="EAID_2D8B07D7_8DDC_4C59_B119_0F561B61475B" visibility="public" sender="EAID_D72EF224_932B_457A_A179_6729A4AD4DA2" receiver="EAID_D72EF224_932B_457A_A179_6729A4AD4DA2">
+										<UML:Message name="Guard RBAC: STUDENT owner only (403) va session COMPLETED (400 neu chua xong)()" xmi.id="EAID_2D8B07D7_8DDC_4C59_B119_0F561B61475B" visibility="public" sender="EAID_D72EF224_932B_457A_A179_6729A4AD4DA2" receiver="EAID_D72EF224_932B_457A_A179_6729A4AD4DA2">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -617,7 +617,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_0EC0D05A_8826_4106_90C3_71D901219FEF"/>
-												<UML:TaggedValue tag="mt" value="Guard RBAC: STUDENT owner only (403) va session COMPLETED (409 neu chua xong)()"/>
+												<UML:TaggedValue tag="mt" value="Guard RBAC: STUDENT owner only (403) va session COMPLETED (400 neu chua xong)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="findByItemId(item.id) - lay giai thich da luu cung luc sinh cau hoi (DC-31)()" xmi.id="EAID_83198F70_F6A5_40B0_8CAD_0062D7DAD6D4" visibility="public" sender="EAID_D72EF224_932B_457A_A179_6729A4AD4DA2" receiver="EAID_6749FA9C_F74D_490D_B9D9_B8B64BC1479D">

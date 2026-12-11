@@ -24,7 +24,7 @@
   - Domain: `TestSessionEntity` (`domain/entities/test-session.entity.ts`), `SessionResponseEntity` (`domain/entities/session-response.entity.ts`).
   - Application: `StartSessionUseCase`, `GetActiveSessionUseCase`, `GetCurrentRoundSessionUseCase`, `ResumeSessionUseCase`, `SubmitResponseUseCase`, `ComputeResultUseCase`, `GetSessionResultUseCase`, `GetSessionReviewUseCase`, `SessionCleanupService`.
   - Infrastructure: `PrismaTestSessionRepository`, `RedisSessionCacheService`.
-  - Presentation: `TestSessionController` (`/api/v1/sessions/*` + `/api/v1/exam-rounds/:roundId/session/current`).
+  - Presentation: `TestSessionController` (`/api/v1/sessions/*`); endpoint `GET /api/v1/exam-rounds/:id/session/current` được khai báo trên `ExamRoundController` (`exam-round`) và ủy quyền cho `GetCurrentRoundSessionUseCase`.
 - Pattern áp dụng:
   - **Synchronous Dual-Write (`DG-05`):** `SubmitResponseUseCase` ghi `SessionResponse` trực tiếp vào PostgreSQL (unique `[sessionId, itemId]`), cập nhật `SessionCacheState` trên Redis và trả kèm `sessionStatus` (`'IN_PROGRESS' | 'COMPLETED' | 'ABANDONED'`).
   - **PostgreSQL Reconstruct (`C-4`):** Khi Redis miss/restart, `ResumeSessionUseCase`, `GetCurrentRoundSessionUseCase`, `TestSessionController.getNextItem` và `SubmitResponseUseCase` tái tạo đồng bộ `theta`, `se`, `lastSkillPicked`, `thetaInit`, `priorSD = Math.sqrt(priorVariance)` (`1.0`) và `itemsAdministered` từ `session_responses`.

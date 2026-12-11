@@ -45,7 +45,7 @@
 | Loại | Class Diagram mức **toàn hệ thống** (miền nghiệp vụ) | Class Diagram **miền thi thích ứng** | Class Diagram **miền soạn–duyệt câu hỏi** |
 | Thể hiện | Mọi lớp chính của TL trên một trang, để thấy hai miền nối nhau ở lớp `Item` | Sinh viên thi trong kỳ thi → phiên thi → chọn câu, ước lượng năng lực (CAT-Rasch) → hồ sơ năng lực | Câu hỏi được tạo theo **lô**, AI kiểm, giao GV duyệt hai chặng, Admin import cuối → mới được dùng để thi |
 | Dành cho | Giới thiệu, báo cáo | Giải thích thuật toán CAT, phiên thi, hồ sơ xuất cho EduZ | Giải thích quy trình sinh–duyệt đề (F-23…F-28) |
-| Số lớp / enum | 20 / 15 | 16 / 8 | 8 / 7 |
+| Số lớp / enum | 20 / 15 *(ảnh draw.io mốc cũ; bản text `ClassDiagram.puml/.mmd` hiện hành đã cập nhật lên `25 lớp / 14 enum`)* | 16 / 8 | 8 / 7 |
 
 **Hai miền gặp nhau ở `Item`**: miền soạn–duyệt *sản xuất* câu hỏi; miền thi *tiêu thụ* câu hỏi, và chỉ lấy câu `FINAL_APPROVED`.
 
@@ -85,7 +85,7 @@ Lớp cha của mọi tài khoản (hệ thống đơn trường, 3 role). Khôn
 | `+ reviewItem(item, action, comment): void` | GV A duyệt hoặc từ chối một câu được giao (`APPROVE`/`REJECT`); ghi vào `Item.firstReview` và `ItemReviewEvent` |
 | `+ confirmItem(item, action, comment): void` | GV B xác nhận hoặc loại một câu được giao (`CONFIRM`/`REMOVE`); ghi vào `Item.secondReview` và `ItemReviewEvent` |
 
-Khi Admin giao việc, giảng viên role `TEACHER` làm **GV A** (sửa, duyệt/từ chối từng câu) hoặc **GV B** (xác nhận/loại từng câu); Admin chỉ xem tiến độ/audit qua API quản trị riêng. Không còn gói: mỗi câu có một GV A (`Item.reviewerId`), còn **một GV B chung cho toàn bộ lô** nằm ở `ItemBatch.confirmerId`; B không trùng bất kỳ A nào trong lô. B thấy câu ngay sau khi A duyệt thành `FIRST_APPROVED`. Giao lại A (`POST /item-batches/:id/reassign`) chỉ đổi A của câu `DRAFT` và bắt buộc `reason`; đổi B (`POST /item-batches/:id/reassign-confirmer`) bắt buộc `reason`, giữ hạn và kết quả đã duyệt, ghi 1 event `REASSIGN` cấp lô (`itemId = null`), gửi thông báo qua transactional outbox, khiến B cũ mất ngay quyền Teacher Review đối với lô còn B mới xem các câu đã qua A và chỉ xử lý `FIRST_APPROVED`. Admin có thể chủ động gọi `cancel-pending` kèm `reason` để chuyển `DRAFT`/`FIRST_APPROVED` tồn đọng sang `REJECTED` (audit `CANCEL_PENDING` cấp lô). Câu `REJECTED`/`REMOVE` là kết thúc, không giao lại và không đưa về `DRAFT`.
+Khi Admin giao việc, giảng viên role `TEACHER` làm **GV A** (sửa, duyệt/từ chối từng câu) hoặc **GV B** (xác nhận/loại từng câu); Admin chỉ xem tiến độ/audit qua API quản trị riêng. Không còn gói: mỗi câu có một GV A (`Item.reviewerId`), còn **một GV B chung cho toàn bộ lô** nằm ở `ItemBatch.confirmerId`; B không trùng bất kỳ A nào trong lô. B thấy câu ngay sau khi A duyệt thành `FIRST_APPROVED`. giao lại A (`POST /item-batches/:id/reassign`) chỉ đổi A của câu `DRAFT` và bắt buộc `reason`; đổi B (`POST /item-batches/:id/reassign-confirmer`) bắt buộc `reason`, giữ hạn và kết quả đã duyệt, ghi 1 event `REASSIGN_CONFIRMER` cấp lô (`itemId = null`), gửi thông báo qua transactional outbox, khiến B cũ mất ngay quyền Teacher Review đối với lô còn B mới xem các câu đã qua A và chỉ xử lý `FIRST_APPROVED`. Admin có thể chủ động gọi `cancel-pending` kèm `reason` để chuyển `DRAFT`/`FIRST_APPROVED` tồn đọng sang `REJECTED` (audit `CANCEL_PENDING` cấp lô). Câu `REJECTED`/`REMOVE` là kết thúc, không giao lại và không đưa về `DRAFT`.
 
 ### 1.4 `Admin` (kế thừa `User`) — quản trị viên trường
 Không có thuộc tính riêng: Admin chỉ khác ở **quyền**. Admin **không sửa nội dung câu hỏi**.
@@ -362,7 +362,7 @@ Mỗi thao tác duyệt/giao việc để lại một dòng (truy vết, phục 
 ## 4. Trang 1 — Lược đồ tổng thể
 
 **Thể hiện:** toàn bộ miền nghiệp vụ TL trên một trang: người dùng, kỳ thi, phiên thi + CAT, hồ sơ năng lực, ngân hàng câu hỏi và quy trình soạn–duyệt.
-**Thực thể (20 lớp):** User, Student, Teacher, Admin, ExamRound, TestSession, SessionResponse, SessionCacheState, EAPComputationState, CATEngine, AbilityEstimate, LanguageProfile, SkillProfile, ErrorPattern, TestMetadata, Item, Explanation, ItemCheckResult, ItemBatch, ItemReviewEvent. **14 enum** nằm cạnh lớp dùng chúng (không vẽ mũi tên từ lớp tới enum; kiểu thuộc tính đã cho biết).
+**Thực thể (20 lớp trên `TLCN.drawio.xml` mốc cũ; bản text `ClassDiagram.puml`/`.mmd` hiện hành đã cập nhật lên `25 lớp / 14 enum` — bổ sung `RosterImportEvent`, `FirstReviewDetail`, `SecondReviewDetail`, `ItemBatchJob`, `ReviewNoticeOutbox`, đang nằm trong nợ xuất lại ảnh):** User, Student, Teacher, Admin, ExamRound, TestSession, SessionResponse, SessionCacheState, EAPComputationState, CATEngine, AbilityEstimate, LanguageProfile, SkillProfile, ErrorPattern, TestMetadata, Item, Explanation, ItemCheckResult, ItemBatch, ItemReviewEvent. **14 enum** nằm cạnh lớp dùng chúng (không vẽ mũi tên từ lớp tới enum; kiểu thuộc tính đã cho biết).
 
 | Quan hệ | Loại / bội số | Ý nghĩa |
 |---|---|---|
@@ -466,7 +466,7 @@ Các quy tắc dưới đây lấy từ SRS v3.0, `CLAUDE.md` và kế hoạch s
 | `FirstReviewDetail` / `SecondReviewDetail` | Mỗi vòng có hạn `dueAt` riêng. `originalSnapshot` ghi một lần, không sửa lại. Comment bắt buộc sau trim khi `REJECT` / `REMOVE`, tùy chọn khi `APPROVE` / `CONFIRM`. GV B không trả câu về A. Giao việc theo từng câu (không còn gói), 1 GV B chung tại `ItemBatch.confirmerId` | Họp GVHD 03/11/2026, quyết định 27/11 |
 | `ItemReviewEvent` | Chỉ ghi thêm, không sửa hay xóa. Sự kiện cấp lô (`CONFIRM_ALL`, `UPDATE_DUE_DATE`, `CANCEL_PENDING`, `REASSIGN_CONFIRMER` đổi B) có `itemId = null` và lưu `details Json?`; `ASSIGN`/`REASSIGN` (đổi A) ghi một dòng cho mỗi câu (không ghi `EDIT`) | SRS 6.2b, quyết định 27–28/11 |
 | `ItemBatchJob` / `ReviewNoticeOutbox` | `ItemBatchJob` chạy hàng đợi PostgreSQL có lease (`GENERATE`/`CHECK`) và `lastError`. `ReviewNoticeOutbox` phục vụ transactional outbox Đợt 1 cho thông báo đổi GV B (lease `leaseToken`/`leaseUntil`, `lastError`, `sentAt`, trạng thái `DEAD`) | Quyết định 27–28/11, `schema.prisma` |
-| `LanguageProfile` | Mỗi phiên hoàn thành tạo tối đa một hồ sơ (`testSessionId` duy nhất). Xuất cho EduZ ở dạng JSON Profile v1 qua `exportForEduZ()` (`cefrEstimate: null`, `PRE_A1` → `'Pre-A1'`, bảo vệ bởi `EduzApiKeyGuard` fail-closed `503`/`401`; `ProfileAccessGuard` trả `404` chống dò MSSV theo QĐ #32 và giới hạn `'me'` cho `STUDENT`) | SRS Mục IX, `Q-02`, `Q-05`, `Q-06` | SRS Mục IX |
+| `LanguageProfile` | Mỗi phiên hoàn thành tạo tối đa một hồ sơ (`testSessionId` duy nhất). Xuất cho EduZ ở dạng JSON Profile v1 qua `exportForEduZ()` (`cefrEstimate: null`, `PRE_A1` → `'Pre-A1'`, bảo vệ bởi `EduzApiKeyGuard` fail-closed `503`/`401`; `ProfileAccessGuard` trả `404` chống dò MSSV theo QĐ #32 và giới hạn `'me'` cho `STUDENT`) | SRS Mục IX, `Q-02`, `Q-05`, `Q-06` |
 
 ## 9. Đối chiếu với `schema.prisma`: cột có ở DB nhưng không vẽ
 

@@ -41,7 +41,7 @@
   - `backend/src/modules/ai-explainer/ai-explainer.module.spec.ts`
   - `backend/src/modules/ai-explainer/infrastructure/providers/gemini-flash.provider.spec.ts`
   - `backend/src/modules/item-bank/presentation/item-bank.controller.spec.ts`
-  - `frontend/src/features/result/review-view.test.tsx` (kiểm tab `"Chỉ câu sai"`, trạng thái 0 câu sai, render lời giải A–D)
+  - `frontend/tests/unit/review-view.test.tsx` (kiểm tab `"Chỉ câu sai"`, trạng thái 0 câu sai, render lời giải A–D)
 - Edge cases: phiên chưa `COMPLETED` gọi `GET /sessions/:id/review` bị chặn `400/403`; GV/Admin hoặc SV khác gọi review bị chặn `403`; `REVIEW_ENABLED=false` trả `403 REVIEW_DISABLED`; câu không có `explanation` hiển thị `"Câu này chưa có giải thích."`.
 
 ## 5. Trạng thái
