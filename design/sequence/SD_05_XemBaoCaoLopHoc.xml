@@ -254,7 +254,7 @@
 												<UML:TaggedValue tag="mt" value="Guard RBAC: RolesGuard cho phep TEACHER hoac ADMIN, chi doc (khong sua)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="GET /reports/class-distribution &amp; error-patterns?examRoundId= (distinct studentId, ho so moi nhat moi SV, Q-06)" xmi.id="EAID_148AC24C_C01B_40FF_9AD2_A60273B62C4F" visibility="public" sender="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1" receiver="EAID_573CBD44_9248_4D47_831E_E72AD700E564">
+										<UML:Message name="findByClass(classId, examRoundId) - examRoundId trong = toan he thong" xmi.id="EAID_148AC24C_C01B_40FF_9AD2_A60273B62C4F" visibility="public" sender="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1" receiver="EAID_573CBD44_9248_4D47_831E_E72AD700E564">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -295,7 +295,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-250;PtEndX=0;PtEndY=-250;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_76CFE432_59C3_4EEE_AC33_6BAA6B7536A9"/>
-												<UML:TaggedValue tag="mt" value="GET /reports/class-distribution &amp; error-patterns?examRoundId= (distinct studentId, ho so moi nhat moi SV, Q-06)"/>
+												<UML:TaggedValue tag="mt" value="findByClass(classId, examRoundId) - examRoundId trong = toan he thong"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="Tra ve danh sach ho so nang luc sinh vien (loc theo ky neu co)()" xmi.id="EAID_760BD969_6698_49CD_B06D_1D96121B5CD8" visibility="public" sender="EAID_573CBD44_9248_4D47_831E_E72AD700E564" receiver="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1">
@@ -342,7 +342,7 @@
 												<UML:TaggedValue tag="mt" value="Tra ve danh sach ho so nang luc sinh vien (loc theo ky neu co)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tinh phan bo 6 muc CEFR (PRE_A1-&gt;Pre-A1) va error_patterns tren ho so moi nhat moi SV()" xmi.id="EAID_A17445D0_B307_42DA_AFAB_71D9EE506689" visibility="public" sender="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1" receiver="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1">
+										<UML:Message name="Tinh phan bo CEFR, diem trung binh, ty le hoan thanh()" xmi.id="EAID_A17445D0_B307_42DA_AFAB_71D9EE506689" visibility="public" sender="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1" receiver="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -383,7 +383,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-350;PtEndX=0;PtEndY=-350;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_76CFE432_59C3_4EEE_AC33_6BAA6B7536A9"/>
-												<UML:TaggedValue tag="mt" value="Tinh phan bo 6 muc CEFR (PRE_A1-&gt;Pre-A1) va error_patterns tren ho so moi nhat moi SV()"/>
+												<UML:TaggedValue tag="mt" value="Tinh phan bo CEFR, diem trung binh, ty le hoan thanh()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="Tra ve bao cao tong hop()" xmi.id="EAID_899A65F9_392D_4802_8CA4_5D80CD052BC1" visibility="public" sender="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1" receiver="EAID_4C0AC6DF_D12B_4628_8FCC_C3CD6CB2C6EB">
@@ -518,7 +518,7 @@
 												<UML:TaggedValue tag="mt" value="Click Xuat CSV()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="GET /reports/export-csv?examRoundId= (distinct studentId, PRE_A1-&gt;Pre-A1, chong CSV injection)" xmi.id="EAID_D223E6A8_A3CB_438D_9460_5A30A749E7D8" visibility="public" sender="EAID_4C0AC6DF_D12B_4628_8FCC_C3CD6CB2C6EB" receiver="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1">
+										<UML:Message name="exportCSV(classId, examRoundId)" xmi.id="EAID_D223E6A8_A3CB_438D_9460_5A30A749E7D8" visibility="public" sender="EAID_4C0AC6DF_D12B_4628_8FCC_C3CD6CB2C6EB" receiver="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -559,7 +559,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-550;PtEndX=0;PtEndY=-550;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_76CFE432_59C3_4EEE_AC33_6BAA6B7536A9"/>
-												<UML:TaggedValue tag="mt" value="GET /reports/export-csv?examRoundId= (distinct studentId, PRE_A1-&gt;Pre-A1, chong CSV injection)"/>
+												<UML:TaggedValue tag="mt" value="exportCSV(classId, examRoundId)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="Dinh dang du lieu thanh CSV()" xmi.id="EAID_88046813_DC9F_4965_ACB0_D0AB3E4B7A11" visibility="public" sender="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1" receiver="EAID_C31664F6_EE1E_40AA_BC4B_4B99393839A1">

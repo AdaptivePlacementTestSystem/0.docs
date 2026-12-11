@@ -1060,7 +1060,7 @@
 												<UML:TaggedValue tag="mt" value="Tra ve grid (het han: IMPORT_GRID_EXPIRED; rong: IMPORT_GRID_EMPTY)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="1 tx: tao ExamRoundParticipant + RosterImportEvent (operationId); hoac them le POST /exam-rounds/:id/participants {studentCode} (DEF-028)" xmi.id="EAID_D8E5BEA9_0D96_4664_9DC9_2916A443FC84" visibility="public" sender="EAID_16C0ACB8_1EBE_466E_9B3D_2877F45F33FE" receiver="EAID_0DC488D7_367D_4BF1_B628_40A6685BBF4F">
+										<UML:Message name="Tao ExamRoundParticipant (roundId, studentId, note) trong 1 transaction" xmi.id="EAID_D8E5BEA9_0D96_4664_9DC9_2916A443FC84" visibility="public" sender="EAID_16C0ACB8_1EBE_466E_9B3D_2877F45F33FE" receiver="EAID_0DC488D7_367D_4BF1_B628_40A6685BBF4F">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1101,7 +1101,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-1100;PtEndX=0;PtEndY=-1100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_90200672_29B2_4240_A1B3_6DC28BA38FC7"/>
-												<UML:TaggedValue tag="mt" value="1 tx: tao ExamRoundParticipant + RosterImportEvent (operationId); hoac them le POST /exam-rounds/:id/participants {studentCode} (DEF-028)"/>
+												<UML:TaggedValue tag="mt" value="Tao ExamRoundParticipant (roundId, studentId, note) trong 1 transaction"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="Xac nhan transaction thanh cong()" xmi.id="EAID_F4EBBC5F_D9B7_47D8_9123_8722C2847223" visibility="public" sender="EAID_0DC488D7_367D_4BF1_B628_40A6685BBF4F" receiver="EAID_16C0ACB8_1EBE_466E_9B3D_2877F45F33FE">

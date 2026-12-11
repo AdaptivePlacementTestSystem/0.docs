@@ -39,7 +39,7 @@
   - Dọn sạch cảnh báo lint BE và đồng bộ `TECH_DEBT.md` trên `develop`: `backend #27` (`9b22cfe` — **`0` oxlint error, `0` warning, `738/738` unit tests pass**) + `0d1316d`, `frontend` `c77785d`.
 - [x] **Wave 4 — Đồng bộ toàn bộ tài liệu text, sơ đồ, UI, skill & Feature Plans (`2026-12-11`):**
   - Đồng bộ `requirements/SRS_TLCN_v3.0.md` theo `Q-01..Q-06` và `DEF-028`.
-  - Đồng bộ `design/class/schema.prisma` (khớp 100% `backend/prisma/schema.prisma`, `0` dòng lệch), `ClassDiagram.puml`, `ClassDiagram.mmd`, `Mo_ta_So_do_Lop_ClassDiagram.md` (`RosterImportEvent`), `MO_TA_COMPONENT_VA_DEPLOYMENT_DIAGRAM.md` (`Cloudflare Tunnel`, bỏ `BullMQ` theo `DG-05`, bỏ `/explanations/items/:itemId`), `Luong_Hoat_Dong_CATEngine.md` (`FINAL_APPROVED`, Dual-Write, `CEFRConfidence`, K5 `ABANDONED`, Redis recovery), và 7 file Sequence XML (`SD_02..SD_05`, `SD_07..SD_09` — đã kiểm parse XML hợp lệ).
+  - Đồng bộ `design/class/schema.prisma` (khớp 100% `backend/prisma/schema.prisma`, `0` dòng lệch), `ClassDiagram.puml`, `ClassDiagram.mmd`, `Mo_ta_So_do_Lop_ClassDiagram.md` (`RosterImportEvent`), `MO_TA_COMPONENT_VA_DEPLOYMENT_DIAGRAM.md` (`Cloudflare Tunnel`, bỏ `BullMQ` theo `DG-05`, bỏ `/explanations/items/:itemId`), và `Luong_Hoat_Dong_CATEngine.md` (`FINAL_APPROVED`, Dual-Write, `CEFRConfidence`, K5 `ABANDONED`, Redis recovery); thư mục `design/sequence/` được giữ nguyên bản `develop` để nhường Phương cập nhật đồng bộ `.xml` + `.png` không bị xung đột.
   - Giải quyết `ISS-005`: tích hợp `.agents/skills/rubric-tracker/SKILL.md` vào `0.docs` và chuẩn hóa tham chiếu (`SRS_TLCN_v3.0.docx`, `20261016_MoHinhHoaYeuCau.docx`, lưới đều 41 điểm `DC-26`, `backend/prisma/schema.prisma`); đồng bộ `CLAUDE.md` và 2 tài liệu UI (`design/ui/*`).
   - Đối chiếu bao phủ `F-01..F-10` và bổ sung 4 Feature Plan còn thiếu: `f04-test-session-dual-write.md`, `f05-ai-tutor-explainer.md`, `f06-f07-language-profile-api.md`, `f10-ai-question-tagging.md`.
 
@@ -84,23 +84,23 @@
 - **File `.drawio` & ảnh `.png` cần xuất lại từ GUI / công cụ render (không tự sửa file nhị phân trong Wave 4):**
   - `design/class/TLCN.drawio.xml` & `design/class/TLCN-Trang-1..3.png`: bổ sung lớp `RosterImportEvent` + quan hệ với `ExamRound`/`User` và `{nullable}` cho `SkillProfile.cefrEstimate`, sau đó xuất lại PNG từ draw.io GUI.
   - `design/component-deployment/TLCN_Component_Deployment.drawio`, `TLCN_ComponentDiagram.png`, `TLCN_DeploymentDiagram.png`: sửa 7 nhãn `Nginx` → `Cloudflare Tunnel (cloudflared)` (Staging) và 3 nhãn `BullMQ` → `item_batch_jobs` / `review_notice_outbox` / `InProcessMailQueue` (`DG-05`), bỏ đường `/explanations/items/:itemId`, sau đó xuất lại 2 ảnh PNG từ draw.io GUI.
-  - `design/sequence/SD_02_LamBaiThiThichUng.png`, `SD_03_ThemVaDuyetCauHoi.png`, `SD_04_XemKetQuaVaGiaiThichAI.png`, `SD_05_XemBaoCaoLopHoc.png`, `SD_07_ImportDanhSachThi.png`, `SD_08_QuenVaDatLaiMatKhau.png`, `SD_09_TaoLoSinhDeAI.png`: cần chạy `design/sequence/_tools/render_sd.py` (hoặc xuất từ EA) để khớp với 7 file `.xml` đã cập nhật.
+  - `design/sequence/SD_02..SD_09` (`SD_02_LamBaiThiThichUng`, `SD_03_ThemVaDuyetCauHoi`, `SD_04_XemKetQuaVaGiaiThichAI`, `SD_05_XemBaoCaoLopHoc`, `SD_07_ImportDanhSachThi`, `SD_08_QuenVaDatLaiMatKhau`, `SD_09_TaoLoSinhDeAI`): Phương đang chủ động cập nhật đồng bộ cả `.xml` + `.png` theo checklist bàn giao của Đăng (PR Wave 4 không sửa `design/sequence/`, giữ nguyên bản `develop`).
 - **2 file `.docx` Final (`requirements/SRS_TLCN_v3.0.docx`, `requirements/20261016_MoHinhHoaYeuCau.docx`):** chờ người dùng duyệt bảng đề xuất phía trên trước khi chỉnh sửa.
 - **Các hạng mục đang chờ Staging / Phương / GVHD (ngoài phạm vi Wave 4 của nhánh này):**
   - `T-W1-01` & `T-W1-05`: ký `tracking/COMMITMENT_BASELINE.md` (Gate `G1`) và thực hiện thực nghiệm người dùng thật (Gate `G7`).
   - `T-W1-03` & `T-W1-04`: tổng hợp nguồn AI log cũ từ máy Phương và hoàn thiện `tracking/weekly-log/Tuan-11.md` (phần Phương).
   - `T-W3-06`: chạy kiểm thử hồi quy 7 TC mới (`STU_026..028`, `TCH_023..025`, `AUTH_013`) trên môi trường Staging thật để đóng trạng thái `Not executed`.
   - `T-W4-04`: cập nhật `tracking/TRACKING.md` và `tracking/evidence-checklist.md` (phần Phương).
-  - `T-W4-06`: ghi nhận phiên Wave 4 vào `tracking/AI_USAGE_LOG.md` sau bước Deep Audit.
+  - `T-W4-06`: tập dượt vấn đáp Gate `G10` (log Wave 4 đã được ghi nhận vào `tracking/AI_USAGE_LOG.md`).
 
 ## Cập nhật AI Usage Log tuần này?
 - [x] Đã cập nhật `tracking/AI_USAGE_LOG.md` cho mọi phần có AI hỗ trợ tuần này
-- Tóm tắt phạm vi AI hỗ trợ tuần này: Hỗ trợ lập Feature Plan và triển khai Wave 2 (`P0-1..P0-6`), Wave 3 (`EduZ v1`, `ProfileAccessGuard`, reporting `distinct`, T2 edit check, Student/Teacher UX), dọn sạch lint BE (`738/738` tests), lập `SO_SANH_GIAI_PHAP_HIEN_CO.md` (`TC1`), dọn `DEFECT_LOG.md`, thêm 7 TC hồi quy (`101` TC), và đồng bộ Wave 4 bộ tài liệu text/sơ đồ/UI/skill/`f04`, `f05`, `f06-f07`, `f10` (phần log Wave 4 trong `AI_USAGE_LOG.md` chờ Coordinator ghi nhận sau Deep Audit — `T-W4-06`).
+- Tóm tắt phạm vi AI hỗ trợ tuần này: Hỗ trợ lập Feature Plan và triển khai Wave 2 (`P0-1..P0-6`), Wave 3 (`EduZ v1`, `ProfileAccessGuard`, reporting `distinct`, T2 edit check, Student/Teacher UX), dọn sạch lint BE (`738/738` tests), lập `SO_SANH_GIAI_PHAP_HIEN_CO.md` (`TC1`), dọn `DEFECT_LOG.md`, thêm 7 TC hồi quy (`101` TC), và đồng bộ Wave 4 bộ tài liệu text/sơ đồ/UI/skill/`f04`, `f05`, `f06-f07`, `f10` (log Wave 4 đã được ghi đầy đủ vào `tracking/AI_USAGE_LOG.md`).
 
 ## Kế hoạch tuần tiếp theo
 - [x] **Hoàn tất nhánh Wave 2, Wave 3, `DEF-028`/`DEF-029`, Gate `G4`/`TC1`, zero-lint BE và Wave 4 đồng bộ tài liệu text/sơ đồ/UI/skill/feature-plans.**
 - Xuất lại các ảnh sơ đồ `.drawio`/`.png` (`TLCN.drawio.xml`, `TLCN_Component_Deployment.drawio`, `SD_*.png`) và áp dụng bảng đề xuất vào 2 file `.docx` Final sau khi được duyệt.
-- Thực hiện `T-W3-06` (chạy 7 TC hồi quy mới trên Staging), `T-W4-04` (`TRACKING.md`, `evidence-checklist.md`), `T-W4-06` (`AI_USAGE_LOG.md` sau Deep Audit) và chốt Gate `G1`/`G7` với GVHD.
+- Thực hiện `T-W3-06` (chạy 7 TC hồi quy mới trên Staging), `T-W4-04` (`TRACKING.md`, `evidence-checklist.md`), `T-W4-06` (tập dượt vấn đáp Gate `G10`) và chốt Gate `G1`/`G7` với GVHD.
 
 ## Xác nhận
 - Sinh viên: _____________ Ngày: _______
