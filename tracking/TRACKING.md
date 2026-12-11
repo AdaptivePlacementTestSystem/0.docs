@@ -42,7 +42,7 @@ Lần cập nhật gần nhất: 2026-12-11 (Tuần 13) — `T-W4-04`/Gate `G8`.
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| Lỗi lint / 1000 dòng | ≤20 | ≤5 | 0 | BE: 0 oxlint error / 0 warning (`backend#27` `9b22cfe`); FE: N/A (chưa ghi số) |
+| Lỗi lint / 1000 dòng | ≤20 | ≤5 | 0 | BE: 0 oxlint error / 0 warning (`backend#27` `9b22cfe`; nhánh hậu kiểm 11/12 `oxlint` exit 0); FE: `eslint` 0 error / 2 warning `no-page-custom-font` (đo 11/12 trên nhánh hậu kiểm, chưa merge) |
 | Issue Blocker/Critical | ≤5 | ≤2 | 0 | N/A |
 | Trùng lặp mã | ≤10% | ≤5% | ≤3% | N/A |
 | Tỉ lệ tuần có commit | ≥50% | ≥75% | ≥90% | Chưa tính tỉ lệ. `backend`, `frontend`, `0.docs`, `shared-types` đều là repo Git trên GitHub `AdaptivePlacementTestSystem` (nhánh `develop`) — bản ghi cũ "chưa `git init`" đã lỗi thời |
@@ -55,7 +55,7 @@ Lần cập nhật gần nhất: 2026-12-11 (Tuần 13) — `T-W4-04`/Gate `G8`.
 |---|---|---|---|---|
 | Coverage module core | ≥30% | ≥50% | ≥70% | Đợt `T-W0-03`: `auth` 92,81% lines / 87,95% branches; `test-session` 96,71% lines / 80,27% branches (đo trước khi merge trọn bộ; lấy số artifact CI mới nhất khi sửa `ISS-010`) |
 | Tỉ lệ test tự động hóa | ≥20% | ≥50% | ≥70% | N/A |
-| Tỉ lệ test pass (CI cuối) | ≥80% | ≥95% | 100% | Unit: BE 738/738 (`backend#27`), FE 378/378 (`frontend#21`); bộ 101 TC thủ công: 7 TC hồi quy còn `Not executed` |
+| Tỉ lệ test pass (CI cuối) | ≥80% | ≥95% | 100% | Unit: BE 738/738 (`backend#27`), FE 378/378 (`frontend#21`); đo local 11/12 trên nhánh hậu kiểm (chưa merge, không phải CI): BE 757/757, FE 380/380; e2e chưa chạy (Docker tắt); bộ 101 TC thủ công: 7 TC hồi quy còn `Not executed` |
 | Defect Critical/Blocker còn tồn | ≤3 | ≤1 | 0 | 0 (`testing/DEFECT_LOG.md`: 11 defect, 11 `Fixed`, 0 `Verified` — chờ re-test Staging) |
 | Số tầng kiểm thử | ≥1 | ≥2 | ≥4 | 0 |
 

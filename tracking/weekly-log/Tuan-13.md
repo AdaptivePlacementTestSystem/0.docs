@@ -73,6 +73,9 @@
 - **`Q-06` phần Admin — 6 mục P1 tùy chọn (`2026-12-11`, Phương chốt):** không code thêm trong Tiểu luận. `[KL]`: chọn từng dòng khi xuất Excel danh sách thi (`B2`), sinh dư 25% + vòng bù `G6` + trạng thái `PARTIAL` (`B4` phần lớn), import Excel bỏ trống lời giải để AI viết bù (`B5`), bảng lịch sử `ItemReviewEvent` + màn chi tiết câu Admin `S10`/`S32` mở rộng (`B7` màn hình). `TECH_DEBT` (đã chốt làm ngày `10/12` nhưng đối chiếu `develop@679d70f` **chưa có trong mã**): kiểm tra cuối C3 trùng nguyên văn/toàn vẹn người duyệt/đếm `softFlagged` (`B3`), ghi `failureReason` khi lô `FAILED` (`B4` một phần), tách SMTP khỏi khóa `FOR UPDATE` + dừng retry `DEAD` ở outbox (`B6`), `setWatching(true)` gọi trong render `import-accounts-view.tsx:102` + Việt hóa trang Admin (`B7` một phần). *Lý do:* ưu tiên thời gian cho các Gate chặn điểm (`G1`, `G4`, `G7`, `G9`) trước bảo vệ.
 - **`Q-06` (Student & Teacher — `2026-12-10`) & `DEF-028`:** `ProfileAccessGuard` trả `404` thống nhất chống dò MSSV (QĐ `#32`) và giới hạn `'me'` cho `STUDENT` (`403` cho role khác); báo cáo dùng `distinct: ['studentId']` hồ sơ mới nhất mỗi SV; kiểm tra trùng T2 khi GV A sửa/duyệt (`BR-27`: `≥ 0,85` chặn `422 DUPLICATE_AFTER_EDIT`, `0,65..<0,85` gắn cờ `SOFT`); `POST /api/v1/exam-rounds/:id/participants` thêm lẻ thí sinh theo `studentCode` (`DEF-028`) và ghi nhận bảng `roster_import_events` (`RosterImportEvent`).
 
+- **Hậu kiểm audit `11/12` (`Q1`–`Q6`, xem `DECISIONS_LOG.md` cùng ngày):** `GET /sessions/:id/result` chỉ STUDENT chủ phiên; kỹ năng đến lượt hết câu ⇒ chuyển kỹ năng còn lại (cả hai hết mới `ITEM_BANK_BOUNDARY`); gỡ `POST /items/generate-explanation`; SRS ghi rõ TL không dùng MLE fallback (sàn SE 0.1) và đưa `Q-06` B4/B5 vào F-23/F-24/9b.11–9b.12. *Lý do:* đóng các điểm lệch mã–tài liệu do audit phát hiện, giảm bề mặt tấn công và quota AI, tránh phiên dừng sớm khi mới < 8 câu.
+- **Hoàn thiện sau hậu kiểm (`11/12`):** BE khóa nguyên tử `next-item` (P1, có test 2 request đồng thời nhận cùng câu), gỡ `GeminiFlashProvider`, ghi P4/P5 vào `TECH_DEBT.md` (`[KL]`); FE xóa 3 trang thừa + `review-queue.tsx` (giữ `/admin/students`); tài liệu: P3 (tổng Riemann), P8, M4–M7, `GEMINI.md` = `AGENTS.md`, SD_02 (P1 + Q4), đồng bộ 2 file `.docx`. Đo thật: BE `nest build` OK, `tsc` sạch, `oxlint` exit 0, `vitest` 120 file/757 test pass; FE `typecheck` OK, `eslint` 0 lỗi/2 cảnh báo cũ, `vitest` 52 file/380 test pass, `next build` OK (lần đầu dừng do cảnh báo bảo mật Next.js 16.4.3, chạy lại thì pass). e2e: **chưa chạy** (Docker tắt).
+
 ## Bảng đề xuất cập nhật 2 file `.docx` Final (chờ người dùng xác nhận theo `rubric-tracker` Mục 4b)
 
 > **Lưu ý:** Theo quy tắc `rubric-tracker` Mục 4b, không tự ý sửa trực tiếp 2 file `.docx` Final khi chưa có xác nhận rõ của người dùng. Dưới đây là danh sách các mục/bảng/UC cần cập nhật tương ứng với những thay đổi đã chốt & merge trên `develop`:
@@ -101,6 +104,8 @@
   - `T-W3-06`: chạy kiểm thử hồi quy 7 TC mới (`STU_026..028`, `TCH_023..025`, `AUTH_013`) trên môi trường Staging thật để đóng trạng thái `Not executed`.
   - `T-W4-04`: đã cập nhật `TRACKING.md`/`evidence-checklist.md` (`11/12`); tick đủ 12/12 sau Staging, `G1`, `G7`.
   - `T-W4-06`: tập dượt vấn đáp Gate `G10` (log Wave 4 đã được ghi nhận vào `tracking/AI_USAGE_LOG.md`).
+
+- **Hậu kiểm audit `11/12` (`Q1`–`Q6`):** ~~2 file `.docx` và SD_02 chưa đồng bộ~~ **→ đã đồng bộ cùng ngày** (bản cũ ở `_ARCHIVE_20261211/`). Còn nợ: e2e PostgreSQL/Redis thật (P7) chưa chạy vì Docker Desktop tắt; ảnh SD_02 dựng bằng `render_sd.py`, chưa mở lại bằng EA.
 
 ## Cập nhật AI Usage Log tuần này?
 - [x] Đã cập nhật `tracking/AI_USAGE_LOG.md` cho mọi phần có AI hỗ trợ tuần này
