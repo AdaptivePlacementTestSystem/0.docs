@@ -4,7 +4,8 @@
 > - `ReviewAction` chuẩn hóa **12 giá trị** (bổ sung `REASSIGN_CONFIRMER` và `CANCEL_PENDING`; bỏ `EDIT`, `EXTEND`, `FORCE_SEND`).
 > - `ItemBatch` bổ sung `failureReason`, `aiCallCount`, `aiCallLimit` (`250`), `importOperationId`, `importGroupId`, `importPart`.
 > - Bổ sung bảng/lớp **`ItemBatchJob`** (hàng đợi PostgreSQL có lease cho `GENERATE`/`CHECK`) và **`ReviewNoticeOutbox`** (`review_notice_outbox` — transactional outbox cho thông báo đổi GV B, có `leaseToken`, `leaseUntil`, `lastError`, `sentAt`, trạng thái `DEAD`), cùng `Item.generatedFromRefIds`. `batchRevision` tính SHA-256 động theo canonical JSON, không thêm cột DB.
-> - Bảng nhật ký lần lưu roster (`exam-round`) còn chờ schema từ nhánh `feat/admin-exam-rounds`.
+> - Bảng nhật ký lần lưu roster (`RosterImportEvent` / `roster_import_events`) đã được hợp nhất vào `schema.prisma`, `ClassDiagram.puml/.mmd` và đồng bộ với `backend/prisma/schema.prisma` (`11/12/2026`).
+> - Đồng bộ Wave 4 (`11/12/2026`): cập nhật theo các quyết định đã chốt & merge trên `develop` (`C-2`/`DG-05`, `C-4`, `Q-01`..`Q-06`, `DEF-028`): `CEFRConfidence.HIGH` (`SE < 0.45`), `MEDIUM` (`0.45 <= SE < 0.60`), `LOW` (`SE >= 0.60`), fallback `priorSD = 1.0`; `TestSession` trả `sessionStatus` (`ABANDONED` khi quá hạn `< 8` câu); `Explanation` chỉ truy xuất sau thi qua `GET /sessions/:id/review` (gỡ `/explanations/items/:itemId`); `LanguageProfile.exportForEduZ()` xuất `cefrEstimate = null` theo từng kỹ năng và `PRE_A1` → `'Pre-A1'`.
 
 > **Phiên bản:** Tuần 7 (2026-10-26). Mô tả bản Class Diagram **gọn** `TLCN.drawio.xml` (3 trang: Tổng thể, Core CAT/Testing, Item Authoring/Review) và ảnh xem trước `TLCN-Trang-1.png`…`TLCN-Trang-3.png`.
 > Bản mô tả cũ (47 lớp, theo `Trang-1` một trang) và sơ đồ cũ đã chuyển vào `_ARCHIVE_20261026/design/class/`.
@@ -26,6 +27,7 @@
 | 2026-11-27 | Theo quyết định Q1–Q8: nguồn GV B duy nhất là `ItemBatch.confirmerId` (không còn `Item.confirmerId` trong mô hình chuẩn); `ItemBatchStatus` thêm `PARTIALLY_IMPORTED`; `ReviewAction` có `UPDATE_DUE_DATE`; audit batch bắt buộc `batchId`, `actorId`, `itemId` nullable cho CONFIRM_ALL/UPDATE_DUE_DATE. DDL thực tế được đối chiếu theo `backend/prisma/schema.prisma`, chưa xác nhận migration ở production. |
 | 2026-11-27 (bổ sung) | Đồng bộ theo `20261127_BO_SUNG_Q1_Q8_VONG_DOI_LO_VA_API.md`: thêm `ReviewAction.CANCEL_PENDING`; audit cấp lô (`itemId = null`) cho `CONFIRM_ALL`, `UPDATE_DUE_DATE`, `CANCEL_PENDING` và `REASSIGN` (đổi GV B); comment bắt buộc sau trim khi A `REJECT`, B `REMOVE`, Admin soft-reject hoặc `cancel-pending`; C3/import chặn khi còn `DRAFT`/`FIRST_APPROVED` (quá hạn không tự mở C3); `PARTIALLY_IMPORTED`/`DONE`/`FAILED` theo trạng thái kết thúc và lỗi; `batchRevision` và transactional outbox là thiết kế đích chưa có migration ở backend. |
 | 2026-11-28 | Chốt nhóm (`20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md`): `ReviewAction` chốt 12 giá trị (thêm `REASSIGN_CONFIRMER` cho đổi GV B cấp lô, bỏ `EDIT` vì đã có `originalSnapshot`); `ItemBatch` thêm `failureReason`, `aiCallCount/aiCallLimit`, `importOperationId`, `importGroupId/importPart`; bổ sung `ItemBatchJob`, `ReviewNoticeOutbox` (có lease/lastError/sentAt/DEAD) và `Item.generatedFromRefIds`; `schema.prisma` khớp 100% nhánh `chore/sync-prisma-schema-q1-q8` (18 migrations). |
+| 2026-12-11 | Đồng bộ Wave 4 (`develop`): bổ sung `RosterImportEvent` (và quan hệ từ `ExamRound`, `User`) vào `schema.prisma`, `ClassDiagram.puml/.mmd` và tài liệu mô tả; cập nhật `TestSession` (`sessionStatus`, luật K5 `< 8` câu `ABANDONED`), `CATEngine` (`SE < 0.45`, `CEFRConfidence.MEDIUM < 0.60`, `priorSD = 1.0`, phục hồi `lastSkillPicked`), `LanguageProfile.exportForEduZ()` (`cefrEstimate: null`, `PRE_A1` → `'Pre-A1'`) và `Explanation` (xóa endpoint `/explanations/items/:itemId` theo `Q-01` PA-B). |
 
 ---
 # BẢNG MÔ TẢ 3 CLASS DIAGRAM (bản đề xuất đã rút gọn — Tuần 7)
@@ -43,7 +45,7 @@
 | Loại | Class Diagram mức **toàn hệ thống** (miền nghiệp vụ) | Class Diagram **miền thi thích ứng** | Class Diagram **miền soạn–duyệt câu hỏi** |
 | Thể hiện | Mọi lớp chính của TL trên một trang, để thấy hai miền nối nhau ở lớp `Item` | Sinh viên thi trong kỳ thi → phiên thi → chọn câu, ước lượng năng lực (CAT-Rasch) → hồ sơ năng lực | Câu hỏi được tạo theo **lô**, AI kiểm, giao GV duyệt hai chặng, Admin import cuối → mới được dùng để thi |
 | Dành cho | Giới thiệu, báo cáo | Giải thích thuật toán CAT, phiên thi, hồ sơ xuất cho EduZ | Giải thích quy trình sinh–duyệt đề (F-23…F-28) |
-| Số lớp / enum | 20 / 15 | 16 / 8 | 8 / 7 |
+| Số lớp / enum | 20 / 15 *(ảnh draw.io mốc cũ; bản text `ClassDiagram.puml/.mmd` hiện hành đã cập nhật lên `25 lớp / 14 enum`)* | 16 / 8 | 8 / 7 |
 
 **Hai miền gặp nhau ở `Item`**: miền soạn–duyệt *sản xuất* câu hỏi; miền thi *tiêu thụ* câu hỏi, và chỉ lấy câu `FINAL_APPROVED`.
 
@@ -83,7 +85,7 @@ Lớp cha của mọi tài khoản (hệ thống đơn trường, 3 role). Khôn
 | `+ reviewItem(item, action, comment): void` | GV A duyệt hoặc từ chối một câu được giao (`APPROVE`/`REJECT`); ghi vào `Item.firstReview` và `ItemReviewEvent` |
 | `+ confirmItem(item, action, comment): void` | GV B xác nhận hoặc loại một câu được giao (`CONFIRM`/`REMOVE`); ghi vào `Item.secondReview` và `ItemReviewEvent` |
 
-Khi Admin giao việc, giảng viên role `TEACHER` làm **GV A** (sửa, duyệt/từ chối từng câu) hoặc **GV B** (xác nhận/loại từng câu); Admin chỉ xem tiến độ/audit qua API quản trị riêng. Không còn gói: mỗi câu có một GV A (`Item.reviewerId`), còn **một GV B chung cho toàn bộ lô** nằm ở `ItemBatch.confirmerId`; B không trùng bất kỳ A nào trong lô. B thấy câu ngay sau khi A duyệt thành `FIRST_APPROVED`. Giao lại A (`POST /item-batches/:id/reassign`) chỉ đổi A của câu `DRAFT` và bắt buộc `reason`; đổi B (`POST /item-batches/:id/reassign-confirmer`) bắt buộc `reason`, giữ hạn và kết quả đã duyệt, ghi 1 event `REASSIGN` cấp lô (`itemId = null`), gửi thông báo qua transactional outbox, khiến B cũ mất ngay quyền Teacher Review đối với lô còn B mới xem các câu đã qua A và chỉ xử lý `FIRST_APPROVED`. Admin có thể chủ động gọi `cancel-pending` kèm `reason` để chuyển `DRAFT`/`FIRST_APPROVED` tồn đọng sang `REJECTED` (audit `CANCEL_PENDING` cấp lô). Câu `REJECTED`/`REMOVE` là kết thúc, không giao lại và không đưa về `DRAFT`.
+Khi Admin giao việc, giảng viên role `TEACHER` làm **GV A** (sửa, duyệt/từ chối từng câu) hoặc **GV B** (xác nhận/loại từng câu); Admin chỉ xem tiến độ/audit qua API quản trị riêng. Không còn gói: mỗi câu có một GV A (`Item.reviewerId`), còn **một GV B chung cho toàn bộ lô** nằm ở `ItemBatch.confirmerId`; B không trùng bất kỳ A nào trong lô. B thấy câu ngay sau khi A duyệt thành `FIRST_APPROVED`. giao lại A (`POST /item-batches/:id/reassign`) chỉ đổi A của câu `DRAFT` và bắt buộc `reason`; đổi B (`POST /item-batches/:id/reassign-confirmer`) bắt buộc `reason`, giữ hạn và kết quả đã duyệt, ghi 1 event `REASSIGN_CONFIRMER` cấp lô (`itemId = null`), gửi thông báo qua transactional outbox, khiến B cũ mất ngay quyền Teacher Review đối với lô còn B mới xem các câu đã qua A và chỉ xử lý `FIRST_APPROVED`. Admin có thể chủ động gọi `cancel-pending` kèm `reason` để chuyển `DRAFT`/`FIRST_APPROVED` tồn đọng sang `REJECTED` (audit `CANCEL_PENDING` cấp lô). Câu `REJECTED`/`REMOVE` là kết thúc, không giao lại và không đưa về `DRAFT`.
 
 ### 1.4 `Admin` (kế thừa `User`) — quản trị viên trường
 Không có thuộc tính riêng: Admin chỉ khác ở **quyền**. Admin **không sửa nội dung câu hỏi**.
@@ -110,7 +112,18 @@ Một đợt thi có cửa sổ thời gian, danh sách sinh viên được thi 
 |---|---|
 | `+ isOpen(at): boolean` | Tại thời điểm `at`, kỳ thi có đang mở không (theo trạng thái và `opensAt`/`closesAt`) |
 | `+ includesStudent(id): boolean` | Sinh viên có trong danh sách thi không |
-| `+ registerStudent(s): void` | Thêm sinh viên vào danh sách thi (tầng lưu trữ là bảng `exam_round_participants`) |
+| `+ registerStudent(s): void` | Thêm sinh viên vào danh sách thi (lưu ở `exam_round_participants`: cả qua import lưới tạm có `RosterImportEvent` lẫn thêm lẻ theo MSSV `POST /exam-rounds/:id/participants`, `DEF-028`) |
+
+### 1.5b `RosterImportEvent` — nhật ký lưu danh sách thi
+Bảng lưu dấu vết idempotency (`operationId`) và kiểm toán mỗi lần Admin bấm Lưu danh sách thí sinh từ lưới tạm (cùng transaction với `ExamRoundParticipant`, `onDelete: Restrict` với `ExamRound` và `User`).
+
+| Thuộc tính | Ý nghĩa |
+|---|---|
+| `operationId: UUID` | Khóa chính và khóa idempotency theo snapshot lưới |
+| `roundId: UUID` | Khóa ngoại tới `ExamRound` (`onDelete: Restrict`) |
+| `adminId: UUID` | Khóa ngoại tới `User` Admin thực hiện (`onDelete: Restrict`) |
+| `addedCount: int` | Số thí sinh được thêm mới trong lần lưu |
+| `createdAt: DateTime` | Thời điểm ghi nhận |
 
 ### 1.6 Enum
 | Enum | Giá trị | Ý nghĩa |
@@ -139,9 +152,9 @@ Một lần làm bài của một sinh viên trong một kỳ thi. Dữ liệu b
 
 | Phương thức | Làm gì |
 |---|---|
-| `+ submitAnswer(itemId, ans): SessionResponse` | Nhận câu trả lời, ghi `SessionResponse`, cập nhật θ/SE, kiểm điều kiện dừng |
-| `+ computeResult(): LanguageProfile` | Khi phiên kết thúc: tính CEFR và dựng hồ sơ năng lực |
-| `+ terminate(reason): void` | Kết thúc phiên với lý do (đủ câu, SE đạt ngưỡng, hết giờ…) |
+| `+ submitAnswer(itemId, ans): SessionResponse` | Nhận câu trả lời, ghi `SessionResponse`, cập nhật θ/SE, kiểm điều kiện dừng; trả kèm `sessionStatus` (`IN_PROGRESS` / `COMPLETED` / `ABANDONED`) theo `Q-03` PA-A |
+| `+ computeResult(): LanguageProfile` | Khi phiên kết thúc (`COMPLETED`): tính CEFR và dựng hồ sơ năng lực (không tạo `LanguageProfile` nếu phiên `ABANDONED`) |
+| `+ terminate(reason): void` | Kết thúc phiên với lý do: đủ câu, SE đạt ngưỡng, biên ngân hàng, hoặc quá hạn (`TIMEOUT` + `>= 8` câu → `COMPLETED`; `< 8` câu → `ABANDONED`) |
 
 ### 2.2 `SessionResponse` — một câu trả lời trong phiên
 | Thuộc tính | Ý nghĩa |
@@ -167,7 +180,7 @@ Bản sao nóng của phiên đang thi để phản hồi nhanh và chống đua
 
 | Phương thức | Làm gì |
 |---|---|
-| `+ reconstructFromDB(): void` | Dựng lại toàn bộ cache (kể cả `eapState`, `lastSkillPicked`) từ lịch sử `SessionResponse` khi Redis mất dữ liệu |
+| `+ reconstructFromDB(): void` | Dựng lại toàn bộ cache (`theta`, `se`, `lastSkillPicked`, `thetaInit`, `priorSD = 1.0`, `itemsAdministered`) từ lịch sử `SessionResponse` trong PostgreSQL khi Redis miss (`C-4`) |
 
 ### 2.4 `EAPComputationState` `<<value object>>` — trạng thái tính EAP đang dở
 | Thuộc tính | Ý nghĩa |
@@ -176,7 +189,7 @@ Bản sao nóng của phiên đang thi để phản hồi nhanh và chống đua
 | `theta`, `standardError` | θ và SE hiện thời tính từ các trọng số đó |
 
 ### 2.5 `CATEngine` `<<service>>` — bộ máy thi thích ứng
-Không lưu trạng thái; mọi tham số (θ₀ = −0,5; ngưỡng SE 0,45; tối đa 25 câu; tối thiểu 8 câu trước Early Stop) lấy từ cấu hình.
+Không lưu trạng thái; mọi tham số (`thetaInit = -0.5`; `seThreshold = 0.45`; `seMediumThreshold = 0.60`; `priorSD = 1.0`; tối đa 25 câu; tối thiểu 8 câu trước Early Stop; ngưỡng biên `outlierThetaMin = -2.5`, `outlierThetaMax = 1.5`) đọc từ `ConfigService` (`C-3`, `C-4`).
 
 | Phương thức | Làm gì |
 |---|---|
@@ -205,12 +218,12 @@ Kết quả cuối của một phiên, là dữ liệu xuất cho EduZ (JSON Pro
 | Phương thức | Làm gì |
 |---|---|
 | `+ generateFromSession(s): void` | Dựng hồ sơ từ một phiên đã xong |
-| `+ exportForEduZ(): String` | Xuất JSON Profile v1 cho hệ sinh thái EduZ |
+| `+ exportForEduZ(): String` | Xuất JSON Profile v1 (`$schema`, `ability_estimate`, `skill_profiles`, `error_patterns`, `test_metadata`) cho EduZ qua `GET /placement-profiles/:studentCode/eduz-export` (`EduzApiKeyGuard`: fail-closed `503`/`401`); `PRE_A1` xuất `'Pre-A1'`, `C1_PLUS` xuất `'C1+'` (`Q-02`, `Q-05`) |
 
 ### 2.8 `SkillProfile`, `ErrorPattern`, `TestMetadata` `<<value object>>`
 | Lớp | Thuộc tính |
 |---|---|
-| `SkillProfile` | `skill` (kỹ năng); `scorePercent` (% đúng); `cefrEstimate` (CEFR riêng kỹ năng); `itemsAdministered` (số câu đã ra); `correctCount` (số câu đúng) |
+| `SkillProfile` | `skill` (kỹ năng); `scorePercent` (% đúng); `cefrEstimate` (nullable — luôn xuất `null` trong JSON EduZ v1 vì Rasch 1PL chỉ có một θ chung, `Q-05`/`Q-D`); `itemsAdministered` (số câu đã ra); `correctCount` (số câu đúng) |
 | `TestMetadata` | `itemsAdministered` (số câu đã ra); `testDurationSeconds` (thời gian làm bài, giây); `algorithm = "EAP-41"` (thuật toán ước lượng, lưới 41 điểm); `stoppingReason` (vì sao dừng: đủ 25 câu, SE < 0,45, biên ngân hàng hoặc hết giờ). Gắn vào `LanguageProfile` để EduZ biết bài thi dừng vì lý do gì. Lưu ở cột JSON `test_metadata` |
 | `ErrorPattern` | `topicTag` (chủ đề, vd. past_simple); `skill`; `itemsAttempted`; `correctCount`; `accuracyRate` (= đúng/đã làm); `/severity` (mức nghiêm trọng, **suy ra** từ `accuracyRate`) |
 
@@ -220,7 +233,7 @@ Kết quả cuối của một phiên, là dữ liệu xuất cho EduZ (JSON Pro
 | `SessionStatus` | IN_PROGRESS, COMPLETED, ABANDONED | Đang thi / đã xong / bỏ dở (hết hạn khi < 8 câu) |
 | `StoppingReason` | MAX_ITEMS_REACHED, SE_THRESHOLD, ITEM_BANK_BOUNDARY, TIMEOUT | Đủ 25 câu / SE < 0,45 / kẹt ngoài vùng phủ ngân hàng (Outlier Early Stop) / hết giờ khi đã ≥ 8 câu |
 | `SessionState` | WAITING_FOR_ANSWER, READY_FOR_NEXT | Trạng thái máy trạng thái trong Redis |
-| `CEFRConfidence` | HIGH, MEDIUM, LOW | Độ tin cậy kết quả |
+| `CEFRConfidence` | HIGH, MEDIUM, LOW | Độ tin cậy kết quả (`HIGH`: $\mathrm{SE} < 0.45$; `MEDIUM`: $0.45 \le \mathrm{SE} < 0.60$; `LOW`: $\mathrm{SE} \ge 0.60$; fallback `priorSD = 1.0` — `C-4`) |
 | `Skill` | VOCABULARY, GRAMMAR | Hai kỹ năng thuộc phạm vi TL |
 | `CEFRLevel` | PRE_A1, A1, A2, B1, B2, C1_PLUS | Thang CEFR dùng trong hệ thống |
 
@@ -252,7 +265,7 @@ Kết quả cuối của một phiên, là dữ liệu xuất cho EduZ (JSON Pro
 *(Trang 3 chỉ vẽ `transitionTo` và `isOverdue`; hai phương thức Rasch chỉ ở trang 1–2 vì thuộc miền thi. Trang 1 không vẽ hai kiểu `FirstReviewDetail`/`SecondReviewDetail`, chỉ thể hiện qua thuộc tính của `Item`; hai kiểu này vẽ ở trang 3.)*
 
 ### 3.2 `Explanation` — lời giải thích
-`content` (nội dung giải thích), `generatedAt` (lúc sinh). **Một lần cho mỗi câu**, dùng chung cho mọi sinh viên, sinh cùng lúc sinh câu hỏi; câu import thiếu giải thích thì sinh bổ sung.
+`content` (nội dung giải thích), `generatedAt` (lúc sinh). **Một lần cho mỗi câu**, dùng chung cho mọi sinh viên, sinh cùng lúc sinh câu hỏi; câu import thiếu giải thích thì sinh bổ sung. Không có endpoint public `GET /explanations/items/:itemId` (`Q-01` PA-B đã xóa để bảo vệ ngân hàng câu hỏi — SRS 15.3); sinh viên chỉ xem lời giải sau khi hoàn thành phiên thi qua `GET /sessions/:id/review`.
 
 ### 3.3 `ItemBatch` — lô câu hỏi
 Gom câu hỏi theo nguồn để kiểm và duyệt cùng nhau. Nguồn của câu hỏi nằm ở lô, **không** nằm trên `Item`.
@@ -349,7 +362,7 @@ Mỗi thao tác duyệt/giao việc để lại một dòng (truy vết, phục 
 ## 4. Trang 1 — Lược đồ tổng thể
 
 **Thể hiện:** toàn bộ miền nghiệp vụ TL trên một trang: người dùng, kỳ thi, phiên thi + CAT, hồ sơ năng lực, ngân hàng câu hỏi và quy trình soạn–duyệt.
-**Thực thể (20 lớp):** User, Student, Teacher, Admin, ExamRound, TestSession, SessionResponse, SessionCacheState, EAPComputationState, CATEngine, AbilityEstimate, LanguageProfile, SkillProfile, ErrorPattern, TestMetadata, Item, Explanation, ItemCheckResult, ItemBatch, ItemReviewEvent. **14 enum** nằm cạnh lớp dùng chúng (không vẽ mũi tên từ lớp tới enum; kiểu thuộc tính đã cho biết).
+**Thực thể (20 lớp trên `TLCN.drawio.xml` mốc cũ; bản text `ClassDiagram.puml`/`.mmd` hiện hành đã cập nhật lên `25 lớp / 14 enum` — bổ sung `RosterImportEvent`, `FirstReviewDetail`, `SecondReviewDetail`, `ItemBatchJob`, `ReviewNoticeOutbox`, đang nằm trong nợ xuất lại ảnh):** User, Student, Teacher, Admin, ExamRound, TestSession, SessionResponse, SessionCacheState, EAPComputationState, CATEngine, AbilityEstimate, LanguageProfile, SkillProfile, ErrorPattern, TestMetadata, Item, Explanation, ItemCheckResult, ItemBatch, ItemReviewEvent. **14 enum** nằm cạnh lớp dùng chúng (không vẽ mũi tên từ lớp tới enum; kiểu thuộc tính đã cho biết).
 
 | Quan hệ | Loại / bội số | Ý nghĩa |
 |---|---|---|
@@ -445,14 +458,15 @@ Các quy tắc dưới đây lấy từ SRS v3.0, `CLAUDE.md` và kế hoạch s
 | `Admin` | Có toàn bộ quyền của `TEACHER` thông qua phân quyền (không phải kế thừa lớp). **Không sửa nội dung câu và không gõ câu bằng form**. Không thu hồi được Admin cuối cùng. Admin đầu tiên tạo bằng script cài đặt | CLAUDE.md, DC-29 |
 | `Teacher` | Chỉ làm GV A hoặc GV B khi Admin giao việc; Admin không làm GV A/B (danh sách chọn chỉ lấy role `TEACHER`). GV không import đề | #120 |
 | `ExamRound` | `durationMinutes` mặc định 45, hợp lệ 5–180; `opensAt` < `closesAt`; trạng thái chuyển **lazy** (tính khi truy cập): `DRAFT` → `SCHEDULED` → `OPEN` → `CLOSED` | SRS, DC-07…DC-10 |
-| `TestSession` | Thuộc sở hữu của `ExamRound` (Composition; DB dùng `Restrict`, không xóa kỳ đã có phiên). `expiresAt = min(startedAt + durationMinutes, closesAt)`, tính **một lần** lúc bắt đầu phiên. Hết hạn: từ 8 câu trở lên thì `COMPLETED` + `TIMEOUT`, ít hơn thì `ABANDONED`. Mỗi sinh viên chỉ có một phiên đang chạy (mã lỗi `SESSION_IN_PROGRESS`). Sinh viên phải nằm trong danh sách của kỳ thi | DC-20, #122 |
-| `CATEngine` | Không giữ trạng thái. Tham số **cấu hình, không hardcode**: θ₀ = −0,5; ngưỡng SE 0,45; tối đa 25 câu; tối thiểu 8 câu trước khi Early Stop có hiệu lực; lưới EAP 41 điểm trên [−4, +4] bước 0,2; prior N(0, 1). Thứ tự dừng: SE → đủ câu → Early Stop → hết hạn | CLAUDE.md, SRS 4.x |
+| `TestSession` | Thuộc sở hữu của `ExamRound` (Composition; DB dùng `Restrict`, không xóa kỳ đã có phiên). `expiresAt = min(startedAt + durationMinutes, closesAt)`, tính **một lần** lúc bắt đầu phiên. Hết hạn: từ 8 câu trở lên thì `COMPLETED` + `TIMEOUT` (tạo `LanguageProfile`), ít hơn thì `ABANDONED` (không tạo `LanguageProfile`); phản hồi trả kèm `sessionStatus` (`Q-03` PA-A). Mỗi sinh viên chỉ có một phiên đang chạy (mã lỗi `SESSION_IN_PROGRESS`). Sinh viên phải nằm trong danh sách của kỳ thi | DC-20, #122, `Q-03` |
+| `RosterImportEvent` | Ghi nhận mỗi lần Lưu lưới danh sách thi kèm khóa idempotency `operationId`, `roundId` (`onDelete: Restrict`), `adminId` (`onDelete: Restrict`) và `addedCount` | Quyết định 28/11 |
+| `CATEngine` | Không giữ trạng thái. Tham số **đọc từ `ConfigService`, không hardcode**: `thetaInit = -0.5`; `seThreshold = 0.45`; `seMediumThreshold = 0.60`; `priorSD = 1.0`; tối đa 25 câu; tối thiểu 8 câu trước khi Early Stop có hiệu lực (`outlierThetaMin = -2.5`, `outlierThetaMax = 1.5`, `ΔSE < 0.01` trong 3 câu liên tiếp); lưới EAP 41 điểm trên [−4, +4] bước 0,2; prior N(0, 1). Thứ tự dừng: SE → đủ câu → Early Stop → hết hạn | CLAUDE.md, SRS 4.x, `C-3`/`C-4` |
 | `Item` | Chỉ `FINAL_APPROVED` được CAT chọn, **lọc ở tầng Repository**. `irtA` cố định 1,0 (Rasch). `irtB` nằm trong [−4, +4]. Mọi câu thuộc đúng một `ItemBatch` (`batchId` bắt buộc). Câu `FINAL_APPROVED` cấm sửa. Vòng đời một chiều, không quay lại | SRS 6.x, #64, DC-34 |
 | `ItemBatch` | Trạng thái đi một chiều `GENERATING`/`IMPORTING` → `CHECKING` → `READY_TO_ASSIGN` → `IN_REVIEW` → `READY_TO_FINALIZE` (không còn `DRAFT`/`FIRST_APPROVED`) → `FINAL_CHECKED` → `PARTIALLY_IMPORTED` (sau khi import ≥ 1 câu và còn `SECOND_APPROVED`) / `DONE` (≥ 1 câu, mọi câu kết thúc); nhánh lỗi `FAILED` (gồm lô rỗng do lỗi sinh/import, lưu `failureReason`), `PARTIAL`. Lô seed là lô `IMPORTED`/`DONE` | KE_HOACH_SINH_VA_DUYET_DE_AI, quyết định 27–28/11 |
 | `FirstReviewDetail` / `SecondReviewDetail` | Mỗi vòng có hạn `dueAt` riêng. `originalSnapshot` ghi một lần, không sửa lại. Comment bắt buộc sau trim khi `REJECT` / `REMOVE`, tùy chọn khi `APPROVE` / `CONFIRM`. GV B không trả câu về A. Giao việc theo từng câu (không còn gói), 1 GV B chung tại `ItemBatch.confirmerId` | Họp GVHD 03/11/2026, quyết định 27/11 |
 | `ItemReviewEvent` | Chỉ ghi thêm, không sửa hay xóa. Sự kiện cấp lô (`CONFIRM_ALL`, `UPDATE_DUE_DATE`, `CANCEL_PENDING`, `REASSIGN_CONFIRMER` đổi B) có `itemId = null` và lưu `details Json?`; `ASSIGN`/`REASSIGN` (đổi A) ghi một dòng cho mỗi câu (không ghi `EDIT`) | SRS 6.2b, quyết định 27–28/11 |
 | `ItemBatchJob` / `ReviewNoticeOutbox` | `ItemBatchJob` chạy hàng đợi PostgreSQL có lease (`GENERATE`/`CHECK`) và `lastError`. `ReviewNoticeOutbox` phục vụ transactional outbox Đợt 1 cho thông báo đổi GV B (lease `leaseToken`/`leaseUntil`, `lastError`, `sentAt`, trạng thái `DEAD`) | Quyết định 27–28/11, `schema.prisma` |
-| `LanguageProfile` | Mỗi phiên hoàn thành tạo tối đa một hồ sơ (`testSessionId` duy nhất). Xuất cho EduZ ở dạng JSON Profile v1 qua `exportForEduZ()` | SRS Mục IX |
+| `LanguageProfile` | Mỗi phiên hoàn thành tạo tối đa một hồ sơ (`testSessionId` duy nhất). Xuất cho EduZ ở dạng JSON Profile v1 qua `exportForEduZ()` (`cefrEstimate: null`, `PRE_A1` → `'Pre-A1'`, bảo vệ bởi `EduzApiKeyGuard` fail-closed `503`/`401`; `ProfileAccessGuard` trả `404` chống dò MSSV theo QĐ #32 và giới hạn `'me'` cho `STUDENT`) | SRS Mục IX, `Q-02`, `Q-05`, `Q-06` |
 
 ## 9. Đối chiếu với `schema.prisma`: cột có ở DB nhưng không vẽ
 
@@ -468,6 +482,7 @@ Lược đồ gọn là tập con của schema (quyết định #128, #130, #132
 | `Student`/`Teacher` (`student_profiles`, `teacher_profiles`) | `userId` | Khóa nối về `users` (một-một) |
 | `ExamRound` (`exam_rounds`) | `createdById`, `createdAt`, `updatedAt` | Admin tạo kỳ thi và mốc kiểm toán |
 | `ExamRoundParticipant` (`exam_round_participants`) | cả bảng | Bảng nối kỳ thi và sinh viên, có `note`, `addedAt`. **Không bỏ được ở DB**: `TestSession` có khóa kép `(examRoundId, studentId)` trỏ tới đây để chỉ sinh viên được đăng ký mới có phiên thi |
+| `RosterImportEvent` (`roster_import_events`) | cả bảng (chưa vẽ draw.io) | Nhật ký idempotency (`operationId` PK) và audit mỗi lần Lưu lưới danh sách thi (`roundId`, `adminId`, `addedCount`, `createdAt`, `onDelete: Restrict`) |
 | `TestSession` (`test_sessions`) | `studentId`, `examRoundId` | Khóa ngoại của hai đường nối tới `Student` và `ExamRound` |
 | `SessionResponse` (`session_responses`) | `sessionId`, `itemId` | Khóa ngoại của hai đường nối |
 | `LanguageProfile` (`language_profiles`) | `schemaVersion` | Phiên bản định dạng JSON Profile |
@@ -537,7 +552,7 @@ Tên module theo `CLAUDE.md`; các tên đánh dấu *(chờ duyệt)* là đề
 |---|---|
 | `TLCN.drawio.xml` | **Nguồn chính**, 3 trang. Sửa ở đây trước |
 | `TLCN-Trang-1.png`…`TLCN-Trang-3.png` | Ảnh xem trước dựng bằng script (đường thẳng, có chỗ cắt qua hộp); cần xuất lại từ draw.io |
-| `ClassDiagram.puml`, `ClassDiagram.mmd` | Sinh tự động từ `TLCN.drawio.xml` bằng `Tuan7/scripts/gen_uml.py`, gộp 3 trang thành một mô hình (36 khối: 22 lớp và 14 enum, 28 quan hệ). **Không sửa tay**. Chưa được dựng thử bằng PlantUML hoặc Mermaid |
-| `schema.prisma` | Bản tham chiếu của schema; bản thật ở `backend/backend/prisma` |
+| `ClassDiagram.puml`, `ClassDiagram.mmd` | Bản text UML đồng bộ từ `TLCN.drawio.xml` + cập nhật Wave 4 (`RosterImportEvent` và quan hệ tới `ExamRound`/`User`, `SkillProfile.cefrEstimate {nullable}`). Lưu ý `TLCN.drawio.xml` & `TLCN-Trang-1..3.png` chưa xuất lại từ draw.io (đã ghi nợ đồng bộ ở `Tuan-13.md`) |
+| `schema.prisma` | Bản tham chiếu của schema; khớp 100% với `backend/prisma/schema.prisma` |
 
 Sinh lại: `python -I Tuan7/scripts/gen_uml.py docs-repo/design/class/TLCN.drawio.xml docs-repo/design/class/ClassDiagram.puml docs-repo/design/class/ClassDiagram.mmd`.

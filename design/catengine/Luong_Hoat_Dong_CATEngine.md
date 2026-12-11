@@ -16,7 +16,7 @@ Vì mô hình Rasch 1PL hiện tại chỉ có **một θ chung** cho cả bài 
 ### 2. `findForCAT` dùng kỹ thuật gì, và được gọi khi nào?
 
 - **Kỹ thuật:** SQL 2 bước (SRS Mục 4.4):
-  1. Lọc `WHERE status='APPROVED' AND skill=$1 AND id != ALL(usedIds)`, sắp theo `ABS(irt_b - currentTheta)` tăng dần, `LIMIT 5` → ra **Top-5 câu gần θ hiện tại nhất** thuộc đúng skill được chọn.
+  1. Lọc `WHERE status='FINAL_APPROVED' AND skill=$1 AND id != ALL(usedIds)`, sắp theo `ABS(irt_b - currentTheta)` tăng dần, `LIMIT 5` → ra **Top-5 câu gần θ hiện tại nhất** thuộc đúng skill được chọn.
   2. `ORDER BY RANDOM() LIMIT 1` trên 5 câu đó → chọn ngẫu nhiên đều 1 câu (mỗi câu 20% cơ hội).
 - **Khi nào được gọi:** **Mỗi lần cần câu mới**, không phải 1 lần lúc bắt đầu session. Xác nhận qua SRS Mục 15.5 (Redis State Machine): mỗi lần SV gọi `GET /next-item` mà `state == READY_FOR_NEXT`, hệ thống chạy lại `CATEngine` với **θ hiện tại** (đã cập nhật từ câu trước) để tìm câu mới. Nếu `state == WAITING_FOR_ANSWER` (SV bấm refresh/spam), trả lại câu cũ, **không** gọi lại `findForCAT`.
 
@@ -84,7 +84,7 @@ Với bài thi dừng ở số câu lẻ (vd dừng ở câu 15), skill ra ở *
 | **Gọi bởi** | Client `GET /next-item` |
 | **Class.phương thức** | `TestSession.getNextItem()` → delegate `CATEngine.selectNextItem(session, pool)` |
 | **Nhận** | `session` (theta=-0.5, itemsAdministered=[], usedIds=[]) |
-| **Làm gì** | 1. `pickNextSkill(session)` → `lastSkillPicked=null` → **random 50/50** → giả sử ra **`vocabulary`** (ghi lại `lastSkillPicked='vocabulary'` vào `SessionCacheState`).<br>2. `ItemBank.findForCAT('vocabulary', [], -0.5)` → SQL lọc Vocabulary APPROVED, sắp theo `\|b - (-0.5)\|`, lấy Top-5.<br>3. Random 1 câu trong Top-5. |
+| **Làm gì** | 1. `pickNextSkill(session)` → `lastSkillPicked=null` → **random 50/50** → giả sử ra **`vocabulary`** (ghi lại `lastSkillPicked='vocabulary'` vào `SessionCacheState`).<br>2. `ItemBank.findForCAT('vocabulary', [], -0.5)` → SQL lọc Vocabulary `FINAL_APPROVED`, sắp theo `\|b - (-0.5)\|`, lấy Top-5.<br>3. Random 1 câu trong Top-5. |
 | **Trả về** | 1 `Item` (không kèm đáp án đúng) |
 | **Ai xử lý tiếp** | `SessionCacheState` cập nhật `current_item_id`, `state='WAITING_FOR_ANSWER'`; câu hỏi hiển thị cho SV |
 
@@ -97,7 +97,7 @@ Với bài thi dừng ở số câu lẻ (vd dừng ở câu 15), skill ra ở *
 | **Gọi bởi** | Client `POST /responses {item_id: 'V-102', response: 'B'}` |
 | **Class.phương thức** | `TestSession.submitResponse(itemId, response)` |
 | **Nhận** | `itemId='V-102'`, `response='B'` |
-| **Làm gì** | 1. Guard: `itemId` phải khớp `current_item_id` trong Redis (chống double-submit — SRS 15.5).<br>2. Tra `Item.correctAnswer` của V-102 → so sánh → `isCorrect = true` (giả sử SV trả lời đúng).<br>3. Gọi **`CATEngine.computeEAP(responses=[{b:-0.45, isCorrect:true}])`**.<br>4. Gọi **`CATEngine.checkStoppingCriterion(session)`** với θ/SE mới.<br>5. Tạo record `SessionResponse` (itemId, response, isCorrect, thetaAfter, seAfter).<br>6. Cập nhật `SessionCacheState`: `theta`, `se`, `itemsAdministered=['V-102']`, `state='READY_FOR_NEXT'`.<br>7. Đẩy job async (BullMQ) ghi PostgreSQL, trả HTTP 200 ngay. |
+| **Làm gì** | 1. Guard (`SubmitResponseUseCase`): kiểm tra `SessionCacheState.state === 'WAITING_FOR_ANSWER'` và `currentItemId === itemId` (nếu `READY_FOR_NEXT` hoặc sai `itemId` trả `400`, chống double-submit — SRS 15.5).<br>2. Tra `Item.correctAnswer` của V-102 → so sánh → `isCorrect = true` (giả sử SV trả lời đúng).<br>3. Gọi **`CATEngine.computeEAP(responses=[{b:-0.45, isCorrect:true}])`**.<br>4. Gọi **`CATEngine.checkStoppingCriterion(session)`** với θ/SE mới.<br>5. Dual-Write đồng bộ (`DG-05`): ghi record `SessionResponse` (itemId, response, isCorrect, thetaAfter, seAfter) trực tiếp vào PostgreSQL, rồi cập nhật `SessionCacheState` (`theta`, `se`, `itemsAdministered=['V-102']`, `lastSkillPicked`, `state='READY_FOR_NEXT'`), và trả HTTP 200 kèm `sessionStatus` (`'IN_PROGRESS' \| 'COMPLETED' \| 'ABANDONED'`, `Q-03` PA-A). |
 | **Trả về (từ `computeEAP`)** | `AbilityEstimate {theta: -0.18, standardError: 0.95}` |
 | **Trả về (từ `checkStoppingCriterion`)** | `{shouldStop: false}` — vì `SE=0.95` chưa `<0.45`, chưa chạm biên, mới 1/25 câu, chưa hết giờ |
 | **Ai xử lý tiếp** | Client gọi lại `GET /next-item` |
@@ -132,8 +132,8 @@ Chu trình **Bước 2 ↔ Bước 3** lặp lại, xen kẽ skill theo round-ro
 | | |
 |---|---|
 | **Class.phương thức** | `CATEngine.checkStoppingCriterion(session)` trả `{shouldStop: true, reason: 'se_threshold'}` sau câu 18 |
-| **Ai thực thi việc dừng** | `TestSession.submitResponse()` thấy `shouldStop=true` → tự gọi **`TestSession.computeResult()`** |
-| **`computeResult()` làm gì** | 1. `theta_final = 0.33`, `se_final = 0.44`.<br>2. Map θ→CEFR (SRS Mục 4.6): `0.0 ≤ θ < 1.0` → **B1**.<br>3. `status = 'COMPLETED'`, `completedAt = now()`, `stoppingReason = 'se_threshold'`.<br>4. Gọi **`LanguageProfile.generateFromSession(session)`**. |
+| **Ai thực thi việc dừng** | `TestSession.submitResponse()` thấy `shouldStop=true`:<br>- Nếu `reason === 'timeout'` và số câu `< 8` (luật K5): gọi `abandon()` → `status = 'ABANDONED'`, **không** tạo `LanguageProfile`, trả `sessionStatus: 'ABANDONED'` (`Q-03` PA-A).<br>- Ngược lại (`SE < 0.45`, biên ngân hàng `>= 8` câu, đủ 25 câu, hoặc `TIMEOUT` `>= 8` câu): gọi **`TestSession.computeResult()`** → `status = 'COMPLETED'`, trả `sessionStatus: 'COMPLETED'`. |
+| **`computeResult()` làm gì** | 1. `theta_final = 0.33`, `se_final = 0.44`.<br>2. Map θ→CEFR (SRS Mục 4.6): `0.0 ≤ θ < 1.0` → **B1**; `cefrConfidence`: `SE = 0.44 < 0.45` → **`HIGH`** (`HIGH`: `< 0.45`; `MEDIUM`: `0.45 ≤ SE < 0.60`; `LOW`: `≥ 0.60`, fallback `priorSD = 1.0`, cấu hình từ `ConfigService` — `C-4`).<br>3. `status = 'COMPLETED'`, `completedAt = now()`, `stoppingReason = 'se_threshold'`.<br>4. Gọi **`LanguageProfile.generateFromSession(session)`**. |
 
 ### Bước 6 — Sinh hồ sơ năng lực
 
@@ -141,9 +141,9 @@ Chu trình **Bước 2 ↔ Bước 3** lặp lại, xen kẽ skill theo round-ro
 |---|---|
 | **Class.phương thức** | `LanguageProfile.generateFromSession(session)` |
 | **Nhận** | Toàn bộ `SessionResponse[]` của session (18 câu) |
-| **Làm gì** | 1. Nhóm theo `skill` → tính `SkillProfile`:<br>&nbsp;&nbsp;- Vocabulary: 9 câu hỏi, 6 đúng → `scorePercent=67%`<br>&nbsp;&nbsp;- Grammar: 9 câu hỏi, 7 đúng → `scorePercent=78%`<br>2. Gom `ErrorPattern` theo `topicTag` của các câu sai.<br>3. Tạo `TestMetadata` (itemsAdministered=18, algorithm='CAT-Rasch-1PL', thetaInit=-0.5, quadraturePoints=41, stoppingReason='se_threshold').<br>4. Gọi **`AIExplainerService.generateRecommendations(errorPatterns)`** → điền `aiRecommendations`. |
-| **Trả về** | `LanguageProfile` hoàn chỉnh (cefrLevel='B1', cefrConfidence tính từ SE=0.44 → 'medium') |
-| **Ai dùng tiếp** | SV xem kết quả; `ClassReport` tổng hợp nhiều `LanguageProfile` cho Giảng viên; `exportForEduZ()` xuất JSON cho hệ sinh thái EduZ (qua API Key M2M — xem `Mo_ta_So_do_Lop_ClassDiagram.md` mục 2) |
+| **Làm gì** | 1. Nhóm theo `skill` → tính `SkillProfile` (`cefrEstimate: null` trong payload EduZ v1 vì Rasch 1PL chỉ có một θ chung, `Q-05`/`Q-D`):<br>&nbsp;&nbsp;- Vocabulary: 9 câu hỏi, 6 đúng → `scorePercent=67%`<br>&nbsp;&nbsp;- Grammar: 9 câu hỏi, 7 đúng → `scorePercent=78%`<br>2. Gom `ErrorPattern` theo `topicTag` của các câu sai.<br>3. Tạo `TestMetadata` (`itemsAdministered=18`, `algorithm='CAT-Rasch-1PL'`, `thetaInit=-0.5`, `quadraturePoints=41`, `prior='N(0,1)'`, `itemBankVersion` từ `EDUZ_ITEM_BANK_VERSION`, `stoppingReason='se_threshold'`).<br>4. Gọi **`AIExplainerService.generateRecommendations(errorPatterns)`** → điền `aiRecommendations`. |
+| **Trả về** | `LanguageProfile` hoàn chỉnh (`cefrLevel='B1'`, `cefrConfidence` tính từ `SE=0.44 < 0.45` → **`'high'`**) |
+| **Ai dùng tiếp** | SV xem kết quả (kèm xem lại lời giải qua `GET /sessions/:id/review`, `Q-01` PA-B); `ClassReport` tổng hợp nhiều `LanguageProfile` (`distinct: ['studentId']`, `Q-06`) cho Giảng viên; `exportForEduZ()` xuất JSON v1 cho hệ sinh thái EduZ qua `GET /placement-profiles/:studentCode/eduz-export` (`EduzApiKeyGuard` fail-closed `503`/`401`, `Q-02`/`Q-05`) |
 
 ---
 
@@ -189,7 +189,7 @@ TestSession
 ## V. LƯU Ý KHI CODE (ĐỂ KHÔNG LỆCH KHỎI QUYẾT ĐỊNH ĐÃ CHỐT)
 
 - `pickNextSkill()` **không** đọc tỷ lệ 160:120 từ Item Bank — câu 1 random 50/50, từ câu 2 alternate dựa trên `session.lastSkillPicked` (không phải đếm `itemsAdministered.length % 2`, vì điểm bắt đầu không cố định). Nếu sau này đổi chiến lược (Mục 3 phương án B/C trong `tracking/feature-plans/f03-cat-engine.md`), chỉ cần sửa đúng hàm này.
-- `lastSkillPicked` phải được persist cùng `theta`/`se`/`itemsAdministered` trong `SessionCacheState`, và phải có trong `reconstructFromResponses()`/`SessionRepository.reconstruct()` khi khôi phục session từ PostgreSQL sau khi Redis mất dữ liệu (SRS Mục 15.5) — nếu không, sau reconstruct hệ thống sẽ tưởng là "câu đầu tiên" và random lại, có thể phá vỡ alternate pattern giữa lúc đang thi. Cách khôi phục đúng: suy ra `lastSkillPicked` từ `skill` của `item_id` trong `SessionResponse` **cuối cùng** đã lưu.
-- `findForCAT` **luôn** filter `status='APPROVED'` ở tầng Repository (SQL), không phải business logic — xem SRS Mục 4.4, cảnh báo bắt buộc.
+- `lastSkillPicked`, `thetaInit`, `priorSD = Math.sqrt(priorVariance)` (`1.0`), và `itemsAdministered` phải được khôi phục đồng bộ từ PostgreSQL (`session_responses`) khi Redis cache miss tại cả `ResumeSessionUseCase`, `GetCurrentRoundSessionUseCase`, `TestSessionController.getNextItem` và `SubmitResponseUseCase` (`C-4`), để không phá vỡ alternate pattern hoặc tính sai `CEFRConfidence` fallback.
+- `findForCAT` **luôn** filter `status='FINAL_APPROVED'` ở tầng Repository (SQL), không phải business logic — xem SRS Mục 4.4, cảnh báo bắt buộc.
 - Test case bắt buộc cho `computeEAP`: toàn đúng, toàn sai, xen kẽ (SRS Mục 4.3) — áp dụng luôn cho từng skill riêng nếu muốn chắc chắn round-robin không làm lệch kết quả EAP (EAP không quan tâm skill, chỉ quan tâm `b_i` và `isCorrect`, nên về mặt toán học không có rủi ro thêm — nhưng vẫn nên test).
 - Test case cho `pickNextSkill()`: vì câu 1 có random, unit test cần **mock/inject nguồn random** (không test "ra đúng skill X" ở câu 1, mà test "câu 2 luôn ngược với câu 1 đã ra", lặp lại nhiều lần hoặc chạy với cả 2 giá trị seed).
