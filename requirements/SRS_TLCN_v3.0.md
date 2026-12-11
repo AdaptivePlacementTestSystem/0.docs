@@ -181,9 +181,9 @@ $\theta_0$ có thể được cập nhật thành $\text{mean}(\theta)$ thực t
 | --- | --- | --- |
 | Prior distribution | $\mathcal{N}(\mu = 0,\sigma^2 = 1)$ | Standard normal; có thể cập nhật từ data thực |
 | Điểm lưới (grid points) | 41 điểm | Phân bổ đều trên $[-4,+4]$, bước 0.2 |
-| Integration method | Lưới đều 41 điểm trên [−4, +4], bước 0.2, prior N(0,1) (tích phân số kiểu hình thang) | Đủ chính xác cho Rasch, không cần MCMC. Sửa mô tả theo K7 (DC-26): không dùng Gaussian–Hermite; thuật toán không đổi; số điểm khóa cứng 41, mã không đọc từ cấu hình/env (`D-05`) |
+| Integration method | Lưới đều 41 điểm trên [−4, +4], bước 0.2, prior N(0,1) (tổng đều trên lưới (Riemann), mọi điểm cùng trọng số) | Đủ chính xác cho Rasch, không cần MCMC. Sửa mô tả theo K7 (DC-26): không dùng Gaussian–Hermite; thuật toán không đổi; số điểm khóa cứng 41, mã không đọc từ cấu hình/env (`D-05`) |
 
-[NOTE] Sửa mô tả theo K7 (DC-26, vòng 2 phiên 23): các bản trước ghi "Gaussian–Hermite quadrature" là chưa đúng với thuật toán đã triển khai. Thuật toán EAP là tổng rời rạc trên lưới đều 41 điểm θₖ ∈ [−4, +4], bước 0.2, prior N(0,1) (tích phân số kiểu hình thang); công thức EAP/SE bên dưới giữ nguyên. Vì các điểm cách đều nên hệ số bước 0.2 triệt tiêu giữa tử số và mẫu số. Đây là sửa mô tả, không đổi thuật toán, không đổi mã.
+[NOTE] Sửa mô tả theo K7 (DC-26, vòng 2 phiên 23): các bản trước ghi "Gaussian–Hermite quadrature" là chưa đúng với thuật toán đã triển khai. Thuật toán EAP là tổng rời rạc trên lưới đều 41 điểm θₖ ∈ [−4, +4], bước 0.2, prior N(0,1) (tổng đều trên lưới (Riemann), mọi điểm cùng trọng số); công thức EAP/SE bên dưới giữ nguyên. *(11/12/2026, P3: các bản trước ghi "tích phân số kiểu hình thang"; mã không nhân ½ trọng số ở hai đầu mút θ = ±4 nên đúng tên là tổng Riemann đều. Sai khác số học không đáng kể vì prior tại ±4 xấp xỉ 1e−4.)* Vì các điểm cách đều nên hệ số bước 0.2 triệt tiêu giữa tử số và mẫu số. Đây là sửa mô tả, không đổi thuật toán, không đổi mã.
 
 **Công thức EAP:**
 
@@ -209,7 +209,7 @@ $$
 
 Hiệu ứng **shrinkage** của prior N(0,1) (kéo θ về 0 trong 20-25 câu đầu) là hành vi đúng và mong muốn của Bayesian estimation — ngăn θ bị ước lượng quá cực đoan khi còn ít data. Prior N(-0.5, 1) là lựa chọn hợp lệ hơn về mặt lý thuyết nếu biết chắc dân số có mean = -0.5, nhưng N(0,1) là chuẩn học thuật được áp dụng rộng rãi (weakly informative).  **Sau khi có calibration data thực tế (Tuần 9-10):** Có thể cập nhật prior mean thành mean(θ) thực tế của cohort để giảm shrinkage bias.
 
-**[WARNING]** **MLE Fallback Guard (nếu EAP bị bug):** MLE trong Rasch model **không hội tụ** khi sinh viên trả lời đúng hết hoặc sai hết — θ → ±∞, hệ thống crash hoặc trả về `NaN`. Trường hợp này xảy ra thường xuyên (SV Pre-A1 sai 5-10 câu đầu liên tiếp).  **Guard condition bắt buộc khi dùng MLE fallback:** 1. Chỉ invoke MLE khi có ≥ 1 câu đúng VÀ ≥ 1 câu sai trong session. 2. Nếu chưa đủ điều kiện (toàn đúng hoặc toàn sai): dùng EAP với prior mạnh hơn N(0, 0.5) tạm thời. 3. Clip θ kết quả về [-4, +4] trong MỌI trường hợp — không để θ vượt ra ngoài lưới 41 điểm.
+**[NOTE]** **Không dùng MLE fallback trong Tiểu luận (chốt 11/12/2026, hậu kiểm audit):** runtime chỉ dùng EAP trên lưới 41 điểm. Với prior N(0,1), EAP luôn hữu hạn kể cả khi sinh viên trả lời toàn đúng hoặc toàn sai, nên không gặp vấn đề θ → ±∞ của MLE. Mã hiện hành (`compute-eap.use-case.ts`): (1) θ được clip về [−4, +4] trong mọi trường hợp; (2) SE có sàn tối thiểu **0.1** để tránh SE = 0 do sai số số học; (3) dùng log-likelihood và chặn xác suất trong [1e−12, 1 − 1e−12] để tránh underflow. *Lịch sử:* các bản trước ghi "MLE Fallback Guard (nếu EAP bị bug)" — chỉ dùng MLE khi có ≥ 1 câu đúng và ≥ 1 câu sai, nếu chưa đủ thì dùng prior N(0, 0.5); thiết kế này chưa từng được triển khai và chuyển thành hướng tham khảo cho Khóa luận.
 
 **[NOTE]** EAP với lưới đều 41 điểm là phần **dễ bug nhất** khi tự code TypeScript — cần viết unit test riêng với các test case biết trước (ví dụ: 5 câu đúng hết → θ phải tăng đáng kể; 5 câu sai hết → θ phải giảm; xen kẽ đúng/sai → θ hội tụ về giữa).
 
@@ -257,7 +257,9 @@ return this.db.query(
 );
 ```
 
-**[NOTE]** Vòng 3 (DC-39): trạng thái đã duyệt cũ được đổi tên thành FINAL_APPROVED; FIRST_APPROVED và SECOND_APPROVED là hai mức duyệt trung gian (GV vai A, GV vai B) và chưa được CAT chọn. Điều kiện lọc ở tầng Repository, Partial Index (Mục 6.2) và R9 đều đổi theo; công thức và các bước chọn câu Top-5 không đổi. Mã BE và seed hiện có còn dùng tên cũ — nợ đồng bộ, chưa sửa ở tài liệu này.
+**[NOTE]** **Kỹ năng đến lượt hết câu (chốt 11/12/2026, hậu kiểm audit):** nếu `findForCAT` không trả câu nào cho kỹ năng do `pickNextSkill()` chọn (đã dùng hết hoặc không có câu `FINAL_APPROVED` hợp lệ), hệ thống thử ngay kỹ năng còn lại và ghi `lastSkillPicked` theo kỹ năng thực sự được chọn để round-robin tiếp tục đúng; chỉ khi cả hai kỹ năng đều hết câu mới kết thúc phiên với `stopping_reason = ITEM_BANK_BOUNDARY`. Không thêm giá trị `StoppingReason` mới.
+
+**[NOTE]** Vòng 3 (DC-39): trạng thái đã duyệt cũ được đổi tên thành FINAL_APPROVED; FIRST_APPROVED và SECOND_APPROVED là hai mức duyệt trung gian (GV vai A, GV vai B) và chưa được CAT chọn. Điều kiện lọc ở tầng Repository, Partial Index (Mục 6.2) và R9 đều đổi theo; công thức và các bước chọn câu Top-5 không đổi. Mã BE (`PrismaItemRepository.findForCAT`) và seed đã dùng `FINAL_APPROVED` (đối chiếu 11/12/2026, M5).
 
 ### 4.5. Stopping Criterion
 
@@ -426,7 +428,7 @@ Runtime EAP (ước lượng năng lực) và Offline Calibration (hiệu chỉn
 
 | **Giai đoạn** | **Nội dung** | **Tuần (TL)** |
 | --- | --- | --- |
-| 0 — AI Generation | Gemini sinh theo lô qua module item-generation (F-23; sinh dư rồi lọc bằng AI check C1) hoặc Admin import file (F-24); mục tiêu ~300 câu Vocab/Grammar (dự phòng 20% bị loại) | 1–2 |
+| 0 — AI Generation | Gemini sinh theo lô qua module item-generation (F-23; TL sinh đúng N rồi lọc bằng AI check C1, sinh dư là `[KL]`) hoặc Admin import file (F-24); mục tiêu ~300 câu Vocab/Grammar (dự phòng 20% bị loại) | 1–2 |
 | 1 — Expert Validation | Duyệt hai vòng: GV vai A sửa/duyệt, GV vai B xác nhận (F-26, F-27); Admin kiểm tra C3 và import (F-28) → giữ lại ~250 câu FINAL_APPROVED | 3–4 |
 | 2 — Sourcing độ khó chuẩn | Tìm nguồn câu hỏi/ngân hàng đề đã được chuẩn hóa độ khó (CEFR-graded hoặc đã IRT-calibrated); đối chiếu và gán b_i ban đầu cho từng câu trong Item Bank dựa trên nguồn đó — thay cho việc tự tổ chức Pre-test và tự chạy calibration | 7–8 |
 | 3 — Validate & Fallback | Kiểm tra tính hợp lý của b_i đã gán (đối chiếu CEFR anchor Mục 4.6, GV Ngoại ngữ review chéo); gán b_i fallback theo CEFR anchor cho item không tìm được độ khó chuẩn từ nguồn | 9–10 |
@@ -550,7 +552,7 @@ CREATE TABLE review_notice_outbox (
 -- Mô hình duyệt theo từng câu (03/11/2026); package/assignment tables không thuộc schema chuẩn.
 -- GV B chung lấy từ item_batches.confirmer_id; items.confirmer_id legacy (nếu có trong backend) không phải nguồn sự thật.
 -- audit cấp batch: batch_id và actor_id bắt buộc; item_id nullable.
--- Trạng thái lô chuẩn có PARTIALLY_IMPORTED; PARTIAL vẫn là trạng thái sinh thiếu riêng biệt.
+-- Trạng thái lô chuẩn có PARTIALLY_IMPORTED; PARTIAL là trạng thái sinh thiếu riêng biệt, chỉ dùng ở [KL] (Q-06 B4); TL giữ enum để không migration nhưng không đặt giá trị này.
 -- Outbox Đợt 1 (review_notice_outbox) chỉ áp dụng cho thông báo đổi GV B; giữ 18 migration trong nhánh chore/sync-prisma-schema-q1-q8.
 
 CREATE TABLE item_embeddings (
@@ -841,8 +843,8 @@ Lưới tạm và OTP chỉ nằm trong Redis, không có bảng PostgreSQL tư�
 | F-20 | Import danh sách sinh viên thi | Admin tải file .xlsx MSSV vào lưới tạm của kỳ; bấm Lưu mới ghi (UCADM16) | P0 (đề xuất) |
 | F-21 | Đổi / Quên mật khẩu | POST change-password; mustChangePassword; quên mật khẩu bằng OTP 6 số qua email (UCSV08, UCSV09) | P0 (đề xuất) |
 | F-22 | Quản lý tài khoản SV & GV | Admin tạo từng tài khoản SV/GV, xem/sửa/khóa/mở khóa, gửi lại mật khẩu tạm; nâng/thu hồi quyền Admin (UCADM09) | P1 (đề xuất) |
-| F-23 | Tạo lô câu hỏi bằng AI | Admin nhập skill, CEFR, topic (tùy chọn), N; chạy nền qua hàng đợi PostgreSQL `item_batch_jobs` có lease (BullMQ [KL]): lấy câu mẫu few-shot, sinh dư kèm giải thích trong cùng lời gọi, AI check C1, bù phần thiếu; qua LLM Gateway, có trần chi phí mỗi lô (UCADM11; DC-27, DC-31, DC-45) | P0 (đề xuất) |
-| F-24 | Import đề từ file (lưới tạm) | Chỉ Admin; tải một hoặc nhiều file .xlsx vào lưới tạm, dòng lỗi/trùng bị loại kèm popup, bấm Lưu mới tạo lô source IMPORTED; AI check C2; dòng thiếu giải thích được AI sinh bổ sung (UCADM12; DC-22, DC-28, DC-32) | P0 (đề xuất) |
+| F-23 | Tạo lô câu hỏi bằng AI | Admin nhập skill, CEFR, topic (tùy chọn), N; chạy nền qua hàng đợi PostgreSQL `item_batch_jobs` có lease (BullMQ [KL]): lấy câu mẫu few-shot, sinh đúng N câu kèm giải thích trong cùng lời gọi, AI check C1 (sinh dư và bù thiếu là `[KL]`, `Q-06` B4); qua LLM Gateway, có trần chi phí mỗi lô (UCADM11; DC-27, DC-31, DC-45) | P0 (đề xuất) |
+| F-24 | Import đề từ file (lưới tạm) | Chỉ Admin; tải một hoặc nhiều file .xlsx vào lưới tạm, dòng lỗi/trùng bị loại kèm popup, bấm Lưu mới tạo lô source IMPORTED; AI check C2; file bắt buộc có lời giải, dòng thiếu bị loại với mã `EXPLANATION_REQUIRED` (AI sinh bù lời giải là `[KL]`, `Q-06` B5) (UCADM12; DC-22, DC-28, DC-32) | P0 (đề xuất) |
 | F-25 | Giao việc, hạn và nhắc | Admin giao từng câu cho GV A (`reviewerId`) và chọn **một GV B chung ở `ItemBatch.confirmerId`**; A khác B; mỗi vòng có hạn riêng tính từ thời điểm giao; nhắc lúc 08:00 ngày trước hạn; đổi hạn ghi audit cấp batch `UPDATE_DUE_DATE`; câu bị loại không giao lại | P0 |
 | F-26 | GV vai A: duyệt câu được giao | Hộp việc chỉ chứa câu giao cho mình; chỉ sửa khi câu còn `DRAFT`; Duyệt (`FIRST_APPROVED`) hoặc Từ chối (`REJECTED`, comment bắt buộc); B thấy ngay câu được A duyệt; không còn bước Gửi gói | P0 |
 | F-27 | GV vai B: confirm câu được giao | Chỉ đọc; Xác nhận (`SECOND_APPROVED`) hoặc Loại bỏ (`REJECTED`, comment bắt buộc) từng câu, hoặc `CONFIRM_ALL` trong batch đang mở cho các câu `FIRST_APPROVED` của B; ghi một audit cấp batch cho bulk; không sửa, không trả về A | P0 |
@@ -1077,7 +1079,7 @@ Admin bấm Kiểm tra (C3)
 
 Hai trạng thái cũ "chờ duyệt" và "đã duyệt" (tên cũ) bị bỏ; không còn giá trị nào ngoài sáu giá trị trên.
 
-Trạng thái đích: GENERATING/IMPORTING ⇒ CHECKING ⇒ READY_TO_ASSIGN ⇒ IN_REVIEW; chỉ khi hết DRAFT/FIRST_APPROVED mới READY_TO_FINALIZE ⇒ FINAL_CHECKED ⇒ PARTIALLY_IMPORTED sau ít nhất một câu import và còn SECOND_APPROVED. Từ PARTIALLY_IMPORTED tiếp tục xử lý cờ/import; nếu C3 stale chạy lại C3 và quyết lại cờ. DONE khi lô có item và mọi item kết thúc, kể cả không có câu import; lô rỗng do lỗi FAILED. PARTIAL (sinh thiếu) khác PARTIALLY_IMPORTED. Thiết kế chưa xác nhận triển khai.
+Trạng thái đích: GENERATING/IMPORTING ⇒ CHECKING ⇒ READY_TO_ASSIGN ⇒ IN_REVIEW; chỉ khi hết DRAFT/FIRST_APPROVED mới READY_TO_FINALIZE ⇒ FINAL_CHECKED ⇒ PARTIALLY_IMPORTED sau ít nhất một câu import và còn SECOND_APPROVED. Từ PARTIALLY_IMPORTED tiếp tục xử lý cờ/import; nếu C3 stale chạy lại C3 và quyết lại cờ. DONE khi lô có item và mọi item kết thúc, kể cả không có câu import; lô rỗng do lỗi FAILED. PARTIAL (sinh thiếu) khác PARTIALLY_IMPORTED; PARTIAL chỉ dùng ở `[KL]` (`Q-06` B4), TL không đặt trạng thái này. Thiết kế chưa xác nhận triển khai.
 
 ### 9b.11. Tạo lô: bằng AI và bằng import file
 
@@ -1086,16 +1088,16 @@ Trạng thái đích: GENERATING/IMPORTING ⇒ CHECKING ⇒ READY_TO_ASSIGN ⇒ 
 | **Bước** | **Việc** | **Tốn API?** |
 | --- | --- | --- |
 | G1 | Lấy k = 3 đến 5 câu mẫu đã duyệt cùng bộ lọc từ DB hiện tại (few-shot); ghi `items.generated_from_ref_ids` | Không |
-| G2 | Sinh dư: số câu sinh bằng N nhân (1 + overRate) (pilot 0.25), làm tròn lên, chia thành các lời gọi nhỏ (pilot 10); mỗi lời gọi trả một mảng JSON gồm nội dung, 4 đáp án, đáp án đúng, irt_b gợi ý và giải thích | Có (lời gọi chính) |
+| G2 | **TL:** sinh đúng N câu chia thành các lời gọi nhỏ; **[KL]** sinh dư: số câu sinh bằng N nhân (1 + overRate) (pilot 0.25), làm tròn lên, chia thành các lời gọi nhỏ (pilot 10); mỗi lời gọi trả một mảng JSON gồm nội dung, 4 đáp án, đáp án đúng, irt_b gợi ý và giải thích | Có (lời gọi chính) |
 | C1 | AI check lần 1 (Mục 9b.12) | Chỉ ở tầng cuối |
-| G6 | Bù thiếu: còn ít hơn N thì sinh thêm chỉ phần thiếu, tối đa R vòng (pilot 2); hết R vòng ⇒ báo "thiếu x câu" | Có, nhỏ |
+| G6 | **[KL] (`Q-06` B4, TL không làm; thiếu câu chỉ ghi log, lô đi tiếp với số câu hợp lệ, rỗng ⇒ FAILED)** Bù thiếu: còn ít hơn N thì sinh thêm chỉ phần thiếu, tối đa R vòng (pilot 2); hết R vòng ⇒ báo "thiếu x câu" | Có, nhỏ |
 | G7 | Cắt về N; irt_b khởi tạo = trung bình irt_b của k câu mẫu, calibrated = false, source = AI_GENERATED; lưu Explanation | Không |
 
 - Giải thích AI sinh cùng lời gọi G2 và lưu vào bảng explanations gắn Item (DC-31; #60, #63); A xem và sửa, B chỉ xem; C1 tầng 5 và C3 kiểm giải thích khớp đáp án. Không sinh lazy.
 
 - Kiểm soát chi phí (`DECISIONS_LOG:207–215`): trần **250 lượt gọi AI mỗi lô** (`BATCH_BUDGET_EXCEEDED` / `AI_BUDGET_EXCEEDED`, cấp lượt nguyên tử trong PostgreSQL cho sinh, embedding, G5, C2/C3 và retry); ghi tên và phiên bản mô hình thật của từng lời gọi (TC2.3); chế độ thử gọi **Gemini trực tiếp qua endpoint tương thích OpenAI** (không có LiteLLM dự phòng ở chế độ thử; toàn bộ cấu hình AI ở trạng thái **pilot / chưa kiểm chứng runtime** do smoke test sinh/C1 chưa đạt).
 
-**Bằng import file (UCADM12, chỉ Admin).** Dùng lưới tạm DC-22 (tải nhiều file, dòng lỗi bị loại kèm popup, bấm Lưu mới ghi). Cột .xlsx (đề xuất): Skill, CEFR, Topic, Câu hỏi, A, B, C, D, Đáp án, Giải thích (tùy chọn), Độ khó irt_b (tùy chọn). Bấm Lưu ⇒ tạo lô source = IMPORTED, chạy C2 trên các dòng trong lưới, rồi cùng luồng sau đó. Dòng thiếu giải thích được sinh bổ sung theo nhóm một lượt (chỉ các dòng thiếu).
+**Bằng import file (UCADM12, chỉ Admin).** Dùng lưới tạm DC-22 (tải nhiều file, dòng lỗi bị loại kèm popup, bấm Lưu mới ghi). Cột .xlsx (đề xuất): Skill, CEFR, Topic, Câu hỏi, A, B, C, D, Đáp án, Giải thích (**bắt buộc** trong TL), Độ khó irt_b (tùy chọn). Bấm Lưu ⇒ tạo lô source = IMPORTED, chạy C2 trên các dòng trong lưới, rồi cùng luồng sau đó. **TL (`Q-06` B5, 10/12/2026):** dòng thiếu giải thích bị loại khỏi lưới với mã `EXPLANATION_REQUIRED` (popup dòng bị loại); sinh bổ sung giải thích theo nhóm là `[KL]` (giữ chỉ số M11 = 100% không phụ thuộc quota AI).
 
 ### 9b.12. Ba điểm AI check (C1, C2, C3)
 
@@ -1111,7 +1113,7 @@ Nguyên tắc chung (DC-30, DC-45): (1) rẻ trước, đắt sau — luật c�
 | 4. Trùng T3 | Embedding `gemini-embedding-001@768` (pilot, chỉ câu còn lại), cosine tính trong ứng dụng | Có (embedding) | ≥ 0,90 (pilot): cờ mềm (`DUPLICATE_SEMANTIC_SUSPECT`) kèm câu bị nghi trùng |
 | 5. G5 | Kiểm đáp án độc lập (**2 lượt gọi AI riêng**): lượt 1 chọn đáp án không kèm đáp án gốc/giải thích; lượt 2 kiểm lời giải với đáp án vừa chọn | Có (2 lượt) | Khớp ⇒ `INDEPENDENT_ANSWER_CHECKED` (`PASS`); lệch ⇒ `INDEPENDENT_ANSWER_MISMATCH` (`SOFT`, không tự loại) |
 
-**C2 — khi Admin import file có sẵn** (đầu vào do người soạn): không sinh dư, không bù thiếu; luôn có kiểm trùng nội bộ file/lưới; vẫn chạy đủ tầng 1 đến 5 nhưng: tầng 1 thêm kiểm cột bắt buộc, kiểu dữ liệu, giá trị CEFR/Skill hợp lệ và lỗi hiện ngay trên lưới (dòng sai không vào lưới, có popup); tầng 2 đến 4 chạy ngay lúc tải file lên lưới để Admin thấy sớm (trùng dòng đã có trong lưới ⇒ bỏ qua, DC-22); tầng 5 (G5) chạy một lần khi bấm Lưu, không chạy mỗi lần tải thêm file; giải thích thiếu ⇒ sinh bổ sung theo nhóm.
+**C2 — khi Admin import file có sẵn** (đầu vào do người soạn): không sinh dư, không bù thiếu; luôn có kiểm trùng nội bộ file/lưới; vẫn chạy đủ tầng 1 đến 5 nhưng: tầng 1 thêm kiểm cột bắt buộc, kiểu dữ liệu, giá trị CEFR/Skill hợp lệ và lỗi hiện ngay trên lưới (dòng sai không vào lưới, có popup); tầng 2 đến 4 chạy ngay lúc tải file lên lưới để Admin thấy sớm (trùng dòng đã có trong lưới ⇒ bỏ qua, DC-22); tầng 5 (G5) chạy một lần khi bấm Lưu, không chạy mỗi lần tải thêm file; giải thích thiếu ⇒ dòng bị loại ở tầng 1 (`EXPLANATION_REQUIRED`); sinh bổ sung theo nhóm là `[KL]` (`Q-06` B5).
 
 **C3 — trước FINAL_APPROVED, Admin bấm Kiểm tra** (chỉ khi lô ở READY_TO_FINALIZE, DC-44). Mục tiêu khác C1: bắt các hỏng hóc xảy ra sau khi người can thiệp và xung đột với ngân hàng đã thay đổi trong lúc lô chờ; vì vậy chạy theo thay đổi (delta):
 
@@ -1236,6 +1238,7 @@ Không có số so sánh với kỳ trước, không có nút xuất báo cáo t
 ```
 AUTH
   POST   /api/v1/auth/login
+  GET    /api/v1/auth/me                              # Người dùng hiện tại {sub, email, role, mustChangePassword}; FE (BFF) gọi phía server
   POST   /api/v1/auth/refresh                         # [KL] (chốt Q-04 PA-A 10/12/2026; chưa triển khai ở TL, đã bỏ JWT_REFRESH_EXPIRES_IN)
   POST   /api/v1/auth/logout                          # [KL] (chốt Q-04 PA-A 10/12/2026; logout FE xóa cookie phiên cục bộ)
   POST   /api/v1/auth/change-password        # {currentPassword,newPassword}; cho phép khi mustChangePassword
@@ -1248,7 +1251,7 @@ TEST SESSION
   GET    /api/v1/exam-rounds/:roundId/session/current # Lấy phiên hiện tại của SV thuộc kỳ; không expose sessionId trên URL
   GET    /api/v1/sessions/:id/next-item              # CAT chọn câu tiếp (hoặc finished kèm sessionStatus); chỉ chủ sở hữu STUDENT
   POST   /api/v1/sessions/:id/responses              # Ghi response; trả {accepted, shouldStop, stoppingReason?, sessionStatus?}; chỉ STUDENT
-  GET    /api/v1/sessions/:id/result                 # Kết quả; chỉ chủ sở hữu STUDENT
+  GET    /api/v1/sessions/:id/result                 # Kết quả; chỉ chủ sở hữu STUDENT (@Roles(STUDENT); GV/Admin xem qua placement-profiles, chốt 11/12/2026)
   GET    /api/v1/sessions/:id/review                 # Xem lại bài làm + lời giải từ bảng explanations (chỉ sau kết thúc phiên)
   GET    /api/v1/sessions/:id/resume                 # Tiếp tục phiên; chỉ chủ sở hữu STUDENT
 LANGUAGE PROFILE
@@ -1260,6 +1263,7 @@ LANGUAGE PROFILE
 CÂU HỎI / ITEM BANK  (v3.0 vòng 3)  [đề xuất]
   # Bỏ POST/PUT/DELETE /items và POST /items/bulk-import của bản cũ (không còn form thêm từng câu; import chuyển sang lưới tạm)
   GET    /api/v1/items , /api/v1/items/:id                  # Admin xem mọi câu; GV chỉ câu được giao
+  # Đã gỡ POST /api/v1/items/generate-explanation (chốt 11/12/2026): lời giải chỉ sinh cùng lời gọi sinh câu của lô (DC-31)
 
 LÔ CÂU HỎI (ADMIN — route thực tế module item-generation, đồng bộ 28/11/2026)
   POST   /api/v1/item-batches/generate                      # tạo lô AI {name?, skill, cefrTarget, topicTag?, count, operationId}
@@ -1351,7 +1355,7 @@ Hợp đồng API phía trên đã được đồng bộ với `backend/openapi.
 | Database | PostgreSQL | Source of Truth — item bank, sessions, responses |
 | Cache | Redis | L1 cache cho CAT session (không phải source of truth) |
 | AI | Gateway lai qua endpoint tương thích OpenAI: Gemini cho sinh câu + giải thích + embedding T3, Groq cho G5; **G5 và T3 fail-closed** (thiếu/lỗi ⇒ 503, không fallback sang Gemini, giữ G5 độc lập với model sinh câu); LiteLLM chỉ dùng khi `LITELLM_BASE_URL` được cấu hình tường minh (`D-03`); timeout sinh/G5 90 s, giải thích 30 s, embedding 60 s, retry ở tầng job `item_batch_jobs` | Sinh câu hỏi + giải thích cùng lúc (Item Generation), Explainer, G5 hai lượt độc lập; trạng thái pilot / chưa kiểm chứng runtime (`DECISIONS_LOG:207–215`) |
-| IRT (runtime) | TypeScript tự implement (Phương án A) | EAP trên lưới đều 41 điểm θ ∈ [−4, +4], bước 0.2 (tích phân số kiểu hình thang) |
+| IRT (runtime) | TypeScript tự implement (Phương án A) | EAP trên lưới đều 41 điểm θ ∈ [−4, +4], bước 0.2 (tổng đều trên lưới (Riemann), mọi điểm cùng trọng số) |
 | IRT (calibration) | py-irt hoặc catR | Chạy offline, expose REST endpoint |
 | Infra | Docker + Docker Compose + Cloudflare Tunnel (`cloudflared`, Staging) / Nginx (Prod [KL]) | Staging triển khai HTTPS qua Cloudflare Tunnel; Nginx giữ làm kiến trúc tham chiếu Production/Khóa luận |
 | Async | PostgreSQL Queue (`item_batch_jobs` có lease) + Outbox (`review_notice_outbox`) + `InProcessMailQueue` (TL) / BullMQ [KL] | TL (`DG-05`): sinh/kiểm lô dùng `item_batch_jobs`; gửi email SMTP retry dùng `InProcessMailQueue`; thông báo đổi B dùng `review_notice_outbox`; nhắc hạn duyệt quét 08:00 GMT+7; ghi phản hồi thi theo Dual-Write đồng bộ PostgreSQL + Redis cache. BullMQ (async write & push Profile EduZ) thuộc phạm vi [KL] |
@@ -1412,14 +1416,14 @@ Hợp đồng API phía trên đã được đồng bộ với `backend/openapi.
 | --- | --- | --- | --- |
 | R1 | Item Bank Cold-Start | 🔴 Cao | Bootstrap từ Tuần 1; tìm & đối chiếu nguồn câu hỏi độ khó chuẩn từ Tuần 1-2 (không cần tuyển SV Pre-test) |
 | R2 | Nguồn câu hỏi độ khó chuẩn không đủ/không khớp | 🟡 TB | Fallback: gán b_i theo CEFR anchor cho item thiếu dữ liệu độ khó (Mục 6.1); GV Ngoại ngữ review kỹ item fallback trước khi import thành FINAL_APPROVED |
-| R3 | EAP bug trong TypeScript | 🟡 TB | Unit test riêng với case biết trước; MLE fallback với guard condition (clip [-4,4], ≥1 đúng+1 sai) |
+| R3 | EAP bug trong TypeScript | 🟡 TB | Unit test riêng với case biết trước (toàn đúng, toàn sai, xen kẽ); clip θ về [-4,4], sàn SE 0.1; TL không dùng MLE fallback (chốt 11/12/2026, Mục 4.3) |
 | R4 | Mất trạng thái Redis / hàng đợi nền (BullMQ [KL]) | 🟡 TB | TL: Dual-Write đồng bộ PostgreSQL + Redis cache (reconstruct từ DB nếu Redis miss), `InProcessMailQueue` retry SMTP và `item_batch_jobs` lease trên PostgreSQL; KL: bật Redis AOF persistence + BullMQ job retry 3 lần |
 | R5 | Item Exposure (lộ đề) | 🟡 TB | Randomized Top-5 giảm exposure từ 100% → ~60-70% (Mục 4.4); KL: Sympson-Hetter cap cứng ≤ 30% |
 | R6 | Scope creep | 🔴 Cao | TL = Vocab+Grammar CAT; KL mới mở rộng. Vòng 3 đã kéo sinh/duyệt đề AI vào TL — xem R15 |
 | R7 | SV biên (Pre-A1/C1+) | 🟡 TB | Outlier Early Stop (Mục 4.5) + boundary_effect flag |
 | R8 | GVHD yêu cầu "tự train model" | 🟡 TB | Runtime EAP luôn là TypeScript tự code — đáp ứng yêu cầu |
 | R9 | Item DRAFT bị CAT chọn nhầm | 🔴 Cao | WHERE status='FINAL_APPROVED' trong ItemRepository (Mục 4.4) + Partial Index |
-| R10 | MLE không hội tụ (toàn đúng/sai) | 🟡 TB | Guard condition: chỉ MLE khi ≥1 đúng+1 sai; clip θ về [-4,+4] |
+| R10 | MLE không hội tụ (toàn đúng/sai) | 🟢 Thấp | Không áp dụng ở TL: runtime chỉ dùng EAP (hữu hạn nhờ prior N(0,1)); nếu KL dùng MLE thì guard: chỉ MLE khi ≥1 đúng+1 sai, clip θ về [-4,+4] |
 | R11 | SRS spec vượt trước implementation | 🔴 Cao | Phân tầng rõ ràng Must-Have TL vs Spec KL (xem Bảng cuối Mục XIV). Kiểm chứng code tương ứng mỗi mục trước khi bảo vệ. |
 | R12 | Chất lượng câu hỏi khi Admin không sửa nội dung và việc duyệt phụ thuộc hai GV (thay R12 cũ "Admin tự duyệt", DC-18; nay theo DC-29, DC-40) | 🟡 TB | Duyệt hai vòng độc lập (A sửa/duyệt, B xác nhận); GV B chung của lô và không trùng GV A được phân công; AI check C1/C2/C3; `approved_by`/`approved_at` ghi Admin bấm Import, `item_review_events` truy vết; GV Ngoại ngữ review mẫu trước khi import (Mục 6.1) |
 | R13 | Hệ thống đơn trường: muốn phục vụ nhiều trường phải làm lại schema (DC-19) | 🟡 TB | Đa trường là phạm vi Khóa luận; TL không giữ cột khóa tenant; ghi rõ trong Mục XVI để hội đồng không hiểu nhầm là thiếu sót |
@@ -1624,6 +1628,7 @@ Hiện tại (TL): 1 trường duy nhất. Muốn đa trường ⇒ Khóa luận
 | v3.0 (đồng thuận 09/12) | 09/12/2026 | Phương & Đăng (đồng thuận 2 chiều `C-1` → `C-5`, `DECISIONS_LOG.md`) | Chuẩn hóa ngưỡng `cefr_confidence` theo `ConfigService` (`HIGH`: $\mathrm{SE} < 0.45$, `MEDIUM`: $0.45 \le \mathrm{SE} < 0.60$, `LOW`: $\mathrm{SE} \ge 0.60$) và khôi phục đồng bộ `lastSkillPicked`/`thetaInit`/`priorSD`/`itemsAdministered` khi Redis miss (`C-4`); chốt `DG-05` bỏ `BullMQ` khỏi phạm vi TL (dùng `InProcessMailQueue`, `item_batch_jobs`, `review_notice_outbox`, polling 08:00, Dual-Write đồng bộ; giữ `BullMQ` cho `[KL]`); cập nhật Staging HTTPS ingress qua Cloudflare Tunnel (`cloudflared`). |
 | v3.0 (Wave 4 sync) | 11/12/2026 | Nhóm (đồng bộ theo `develop` sau merge Wave 2–3 & `DEF-028`) | Áp dụng `Q-01` PA-B (gỡ `GET /explanations/items/:itemId`, dùng `GET /sessions/:id/review`), `Q-02` PA-A (`EduzApiKeyGuard` fail-closed `503`/`401`), `Q-03` PA-A (`sessionStatus` và K5 `< 8` câu `ABANDONED`), `Q-04` PA-A (đánh dấu `auth/refresh`, `auth/logout` là `[KL]`), `Q-05` PA-A (chuẩn hóa JSON EduZ v1 & `cefr_estimate: null`, `PRE_A1` → `'Pre-A1'`), `Q-06` (Student/Teacher: chống dò MSSV `404`, `'me'` chỉ `STUDENT`, báo cáo `distinct: ['studentId']`, `BR-27` T2 khi sửa/duyệt) và `DEF-028` (`POST /exam-rounds/:id/participants`, DDL `roster_import_events`). |
 | v3.0 (audit 11/12) | 11/12/2026 | Nhóm (soạn có hỗ trợ AI — cần thành viên rà soát) | `D-01`: guard import `DRAFT`/`FIRST_APPROVED`; `D-02`: T1 tại C3; `D-03`: G5/T3 fail-closed, gateway lai; `D-04`: 3 role tài khoản, `EDUZ_SERVICE` chỉ là actor API Key; `D-05`: khóa lưới EAP 41 điểm. |
+| v3.0 (hậu kiểm audit 11/12) | 11/12/2026 | Nhóm (soạn có hỗ trợ AI — cần thành viên rà soát) | Đồng bộ quyết định `Q-06` B4/B5 (10/12) vào F-23, F-24, 6.1, 6.2b, 9b.10–9b.12: TL sinh đúng N, không sinh dư/bù thiếu/`PARTIAL`; import bắt buộc có lời giải (`EXPLANATION_REQUIRED`). Mục 4.3: TL không dùng MLE fallback, mô tả sàn SE 0.1. Mục 4.4: kỹ năng đến lượt hết câu ⇒ chuyển kỹ năng còn lại. Mục X: thêm `GET /auth/me`, ghi chú gỡ `POST /items/generate-explanation`, `GET /sessions/:id/result` chỉ STUDENT chủ phiên. Mô tả EAP là tổng đều trên lưới (Riemann) (P3); bỏ ghi chú nợ tên trạng thái ở 4.4 (M5). `.docx` đồng bộ cùng ngày (bản cũ: `_ARCHIVE_20261211/SRS_TLCN_v3.0_truoc_hau_kiem_audit_Q1-Q6.docx`). |
 
 *SRS v2.5 — 10/09/2026 | Bản nhận xét GVHD được tích hợp đầy đủ. Changelog v2.4: (1) Viết đầy đủ thuật toán Randomized Top-5 tại Mục 4.4 kèm bảng ước lượng exposure rate; (2) Viết đầy đủ Outlier Early Stop tại Mục 4.5 kèm pseudocode phát hiện deadlock; (3) Sửa NFR 15.2: "near-zero loss" thay vì "0% tuyệt đối", giải thích rõ điều kiện Redis AOF; (4) Bổ sung State Machine Recovery sau reconstruct từ PostgreSQL tại Mục 15.5; (5) Điều chỉnh Risk R5 về 🟡 TB (Randomized Top-5 giảm nhưng không triệt tiêu exposure); (6) Thêm R11 (SRS spec vượt trước implementation); (7) Bảng phân tầng Must-Have TL vs Spec KL.*
 

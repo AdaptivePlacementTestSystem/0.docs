@@ -266,7 +266,7 @@ Kết quả cuối của một phiên, là dữ liệu xuất cho EduZ (JSON Pro
 *(Trang 3 chỉ vẽ `transitionTo` và `isOverdue`; hai phương thức Rasch chỉ ở trang 1–2 vì thuộc miền thi. Trang 1 không vẽ hai kiểu `FirstReviewDetail`/`SecondReviewDetail`, chỉ thể hiện qua thuộc tính của `Item`; hai kiểu này vẽ ở trang 3.)*
 
 ### 3.2 `Explanation` — lời giải thích
-`content` (nội dung giải thích), `generatedAt` (lúc sinh). **Một lần cho mỗi câu**, dùng chung cho mọi sinh viên, sinh cùng lúc sinh câu hỏi; câu import thiếu giải thích thì sinh bổ sung. Không có endpoint public `GET /explanations/items/:itemId` (`Q-01` PA-B đã xóa để bảo vệ ngân hàng câu hỏi — SRS 15.3); sinh viên chỉ xem lời giải sau khi hoàn thành phiên thi qua `GET /sessions/:id/review`.
+`content` (nội dung giải thích), `generatedAt` (lúc sinh). **Một lần cho mỗi câu**, dùng chung cho mọi sinh viên, sinh cùng lúc sinh câu hỏi; file import bắt buộc có lời giải (dòng thiếu bị loại `EXPLANATION_REQUIRED`); sinh bù lời giải là `[KL]` (`Q-06` B5, 10/12/2026). Không có endpoint public `GET /explanations/items/:itemId` (`Q-01` PA-B đã xóa để bảo vệ ngân hàng câu hỏi — SRS 15.3); sinh viên chỉ xem lời giải sau khi hoàn thành phiên thi qua `GET /sessions/:id/review`.
 
 ### 3.3 `ItemBatch` — lô câu hỏi
 Gom câu hỏi theo nguồn để kiểm và duyệt cùng nhau. Nguồn của câu hỏi nằm ở lô, **không** nằm trên `Item`.

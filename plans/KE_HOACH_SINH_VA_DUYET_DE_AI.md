@@ -87,9 +87,9 @@ Chạy nền qua hàng đợi PostgreSQL có lease (`item_batch_jobs`, kind `GEN
 | Bước | Việc | Tốn API? |
 |---|---|---|
 | G1 | Lấy k = 3–5 câu mẫu đã duyệt cùng bộ lọc từ DB hiện tại (few-shot); ghi `items.generated_from_ref_ids` | Không |
-| G2 | **Sinh dư** `N' = ⌈N × (1 + overRate)⌉` (pilot khởi điểm `overRate = 0.25`), chia thành các lời gọi nhỏ (`chunkSize = 10`); mỗi lời gọi trả **một mảng JSON** gồm nội dung, 4 đáp án, đáp án đúng, `irt_b` gợi ý và **giải thích** | **Có** (lời gọi chính) |
+| G2 | **[TL, `Q-06` B4 10/12/2026]** sinh đúng N câu chia lời gọi nhỏ, câu hỏng chỉ ghi log; **[KL]** **Sinh dư** `N' = ⌈N × (1 + overRate)⌉` (pilot khởi điểm `overRate = 0.25`), chia thành các lời gọi nhỏ (`chunkSize = 10`); mỗi lời gọi trả **một mảng JSON** gồm nội dung, 4 đáp án, đáp án đúng, `irt_b` gợi ý và **giải thích** | **Có** (lời gọi chính) |
 | C1 | **AI check lần 1** (Mục 4.1) | Chỉ ở tầng cuối |
-| G6 | **Bù thiếu:** còn ít hơn N thì sinh thêm **chỉ phần thiếu**, tối đa R vòng (pilot `2`); hết R vòng ⇒ báo "thiếu x câu" | Có, nhỏ |
+| G6 | **[KL] (`Q-06` B4; TL không làm, lô đi tiếp với số câu hợp lệ, rỗng ⇒ `FAILED`)** **Bù thiếu:** còn ít hơn N thì sinh thêm **chỉ phần thiếu**, tối đa R vòng (pilot `2`); hết R vòng ⇒ báo "thiếu x câu" | Có, nhỏ |
 | G7 | Cắt về N; `irt_b` khởi tạo = trung bình `irt_b` của k mẫu, `calibrated=false`, `source=AI_GENERATED`; lưu `Explanation` | Không |
 
 Kiểm soát chi phí (`DECISIONS_LOG:207–215`): trần **250 lượt gọi AI mỗi lô** (`item_batches.ai_call_count / ai_call_limit`, cấp lượt nguyên tử trong PostgreSQL cho sinh, embedding, G5, C2/C3 và retry); ghi tên và phiên bản mô hình thật cho từng lời gọi (TC2.3); chế độ thử hiện gọi **Gemini trực tiếp qua endpoint tương thích OpenAI** (không có LiteLLM dự phòng ở chế độ thử; trạng thái pilot / chưa kiểm chứng runtime).
@@ -97,7 +97,7 @@ Kiểm soát chi phí (`DECISIONS_LOG:207–215`): trần **250 lượt gọi AI
 ### 3.2. Bằng import file (Admin)
 - Dùng **lưới tạm** DC-22 (tải nhiều file, dòng lỗi bị loại + popup, bấm **Lưu** mới ghi). Cột `.xlsx` (đề xuất): `Skill`, `CEFR`, `Topic`, `Câu hỏi`, `A`, `B`, `C`, `D`, `Đáp án`, `Giải thích` (tùy chọn), `Độ khó (irt_b)` (tùy chọn).
 - Bấm **Lưu** ⇒ tạo lô `source=IMPORTED`, chạy **C2** (Mục 4.2) trên các dòng trong lưới, rồi cùng luồng sau đó.
-- Dòng thiếu giải thích ⇒ sinh theo nhóm một lượt (chỉ dòng thiếu).
+- Dòng thiếu giải thích ⇒ **[TL, `Q-06` B5 10/12/2026]** file import bắt buộc có lời giải, dòng thiếu bị loại `EXPLANATION_REQUIRED`; sinh bổ sung theo nhóm là `[KL]`. *(Thiết kế cũ: sinh theo nhóm một lượt, chỉ dòng thiếu.)*
 
 ---
 
@@ -126,7 +126,7 @@ Khác C1: **không sinh dư, không bù thiếu** (câu do người đưa vào, 
 - Tầng 1: thêm kiểm **cột bắt buộc, kiểu dữ liệu, giá trị CEFR/Skill hợp lệ**; dòng sai ⇒ không vào lưới, popup lý do (khác C1: ở đây lỗi hiện **ngay trên lưới**, chưa lưu).
 - Tầng 2–4 (trùng): chạy **ngay lúc tải file lên lưới** để Admin thấy sớm; trùng với dòng đã có trong lưới ⇒ bỏ qua (DC-22).
 - Tầng 5 (G5): chạy **một lần khi bấm Lưu**, không chạy mỗi lần tải thêm file (tiết kiệm API).
-- Giải thích thiếu ⇒ sinh bổ sung theo nhóm.
+- Giải thích thiếu ⇒ **[TL, `Q-06` B5 10/12/2026]** file import bắt buộc có lời giải, dòng thiếu bị loại `EXPLANATION_REQUIRED`; sinh bổ sung theo nhóm là `[KL]`.
 
 ### 4.3. C3 — trước `FINAL_APPROVED`: Admin bấm **Kiểm tra**
 Chỉ chạy được khi lô ở `READY_TO_FINALIZE` (DC-44). **Mục tiêu khác C1:** không lọc chất lượng ban đầu mà **bắt các hỏng hóc xảy ra sau khi người can thiệp** và **bắt xung đột với ngân hàng đã thay đổi trong lúc lô chờ**. Vì vậy chạy **theo thay đổi (delta)**:
@@ -216,7 +216,7 @@ Câu `AI_REJECTED` **không** được đưa cho GV. Thống kê bắt buộc: t
 
 ## 8. Giải thích
 
-Giải thích sinh **cùng lời gọi** G2, lưu `explanations` gắn `Item` (#63). A xem và sửa; B chỉ xem; C1 tầng 5 và C3 kiểm giải thích khớp đáp án. Câu import thiếu giải thích: sinh bổ sung theo nhóm. Phải sửa tài liệu còn ghi "lazy": `CLAUDE.md`, `Tuan2/Phuong_an_sua_doi_AI.md` mục 1.4.
+Giải thích sinh **cùng lời gọi** G2, lưu `explanations` gắn `Item` (#63). A xem và sửa; B chỉ xem; C1 tầng 5 và C3 kiểm giải thích khớp đáp án. Câu import thiếu giải thích: **[TL, `Q-06` B5 10/12/2026]** file import bắt buộc có lời giải, dòng thiếu bị loại `EXPLANATION_REQUIRED`; sinh bổ sung theo nhóm là `[KL]`. Phải sửa tài liệu còn ghi "lazy": `CLAUDE.md`, `Tuan2/Phuong_an_sua_doi_AI.md` mục 1.4.
 
 ---
 
