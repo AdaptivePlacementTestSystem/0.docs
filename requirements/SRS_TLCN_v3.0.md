@@ -20,6 +20,8 @@
 
 **[NOTE]** Changelog v3.0 vòng 3 (14/10/2026, DC-27 đến DC-45, Quyết định #110 đến #113): (1) luồng câu hỏi mới: Admin tạo lô bằng AI hoặc tự import file (lưới tạm) ⇒ AI check ⇒ Admin xem kết quả và Giao việc ⇒ GV vai A sửa/duyệt/từ chối ⇒ A gửi một gói cho GV vai B ⇒ B xác nhận hoặc loại từng câu ⇒ Admin Kiểm tra (C3) ⇒ Admin Import ⇒ FINAL_APPROVED; (2) trạng thái Item mới DRAFT → FIRST_APPROVED → SECOND_APPROVED → FINAL_APPROVED, thêm AI_REJECTED, bỏ trạng thái chờ duyệt cũ và đổi tên trạng thái đã duyệt cũ thành FINAL_APPROVED (CAT chỉ chọn FINAL_APPROVED); ItemSource được lược bỏ hoàn toàn khỏi Item (nguồn gốc xác định qua Lô ItemBatch); (3) GV không import, không có form thêm từng câu, Admin không sửa nội dung câu; (4) giải thích AI được sinh cùng lúc với câu hỏi (không sinh lazy), lưu bảng explanations; (5) khoảng irt_b hợp lệ [−4, +4] (cấu hình) khác CLAUDE.md; (6) phạm vi tăng: ai-question-generator (F-11) kéo từ Khóa luận vào Tiểu luận (F-23 đến F-28). Các đề xuất mặc định của kế hoạch sinh/duyệt đề AI bản 5 (Q-1 chọn O2, Q-3, Q-4, Q-5, Q-6) được coi là đã chấp nhận; Q-7 đến Q-10 (ngưỡng, bản quyền, mô hình embedding, pg_trgm) còn chờ chốt. Mọi tên bảng, endpoint, mã UC, màn hình và ngưỡng của phần này là đề xuất. Chi tiết: Mục IXb (9b.9 đến 9b.18) và Phụ lục A.
 
+**[NOTE]** **Changelog 10–11/12/2026 (`Q-01`..`Q-06`, `DEF-028`):** Đồng bộ các quyết định đã chốt & merge trên `develop`: (1) `Q-01` PA-B xóa hẳn endpoint `GET /api/v1/explanations/items/:itemId` để tuân thủ SRS 15.3 Item Protection — lời giải sinh sẵn trong lô theo 9b.11 và SV chỉ xem sau thi qua `GET /api/v1/sessions/:id/review`; (2) `Q-02` PA-A `EduzApiKeyGuard` xóa fallback secret, fail-closed `503` (chưa cấu hình `EDUZ_API_KEY`) / `401` (thiếu hoặc sai key); (3) `Q-03` PA-A bổ sung `sessionStatus?: 'IN_PROGRESS' | 'COMPLETED' | 'ABANDONED'` cho response nộp bài/kiểm tra kết thúc phiên, luật K5 quá hạn `< 8` câu chuyển `ABANDONED` không tạo `LanguageProfile`; (4) `Q-04` PA-A chuyển `POST /api/v1/auth/refresh` và `POST /api/v1/auth/logout` sang `[KL]`, gỡ `JWT_REFRESH_EXPIRES_IN`; (5) `Q-05` PA-A chuẩn hóa JSON EduZ v1 (`$schema`, `ability_estimate`, `skill_profiles` với `cefr_estimate: null`, `test_metadata`, `PRE_A1` → `'Pre-A1'`) khớp `ExportForEduZUseCase`; (6) `Q-06` (Student/Teacher) & `DEF-028`: `ProfileAccessGuard` chống dò MSSV trả `404` đồng nhất (QĐ #32) và giới hạn `'me'` cho `STUDENT` (role khác `403`), báo cáo lọc `distinct: ['studentId']`, T2 `BR-27` khi GV A sửa/duyệt (`≥ 0,85` trả `422 DUPLICATE_AFTER_EDIT`, `0,65..<0,85` gắn cờ `SOFT`), `POST /api/v1/exam-rounds/:id/participants` thêm lẻ thí sinh theo `studentCode`, và bổ sung bảng `roster_import_events` (`RosterImportEvent`).
+
 **[NOTE]** **Changelog 09/12/2026 (C-2/`DG-05`, C-4):** Đồng thuận 2 chiều Phương & Đăng chốt 3 đồng bộ thiết kế–hiện thực: (1) chuẩn hóa ngưỡng phân loại `cefr_confidence` theo `ConfigService` (`HIGH`: $\mathrm{SE} < 0.45$, `MEDIUM`: $0.45 \le \mathrm{SE} < 0.60$, `LOW`: $\mathrm{SE} \ge 0.60$, cấu hình qua `CAT_SE_THRESHOLD` và `CAT_SE_MEDIUM_THRESHOLD`; cờ `boundary_effect` tính độc lập theo `CAT_OUTLIER_THETA_MIN/MAX`) và khôi phục đồng bộ trạng thái CAT (`lastSkillPicked`, `thetaInit`, `priorSD`, `itemsAdministered`) khi Redis cache miss; (2) `DG-05` bỏ `BullMQ` khỏi phạm vi Tiểu luận — dùng `InProcessMailQueue` (retry SMTP), hàng đợi PostgreSQL `item_batch_jobs` có lease, outbox `review_notice_outbox`, polling nhắc hạn 08:00 GMT+7 và Dual-Write đồng bộ PostgreSQL + Redis cache (giữ `BullMQ` cho Khóa luận `[KL]`); (3) hạ tầng Staging triển khai HTTPS qua **Cloudflare Tunnel (`cloudflared`)** thay cho Nginx cục bộ (Nginx giữ làm kiến trúc tham chiếu Production/Khóa luận).
 
 **[NOTE — lịch sử, đã được Q1–Q8 cập nhật]** Họp GVHD 03/11/2026 bỏ gói duyệt và chuyển sang giao việc theo câu; khi đó mô hình còn đặt cả reviewer_id và confirmer_id trên items. Quyết định Q1–Q8 thay thế vị trí GV B: mô hình chuẩn dùng `item_batches.confirmer_id`, còn `items.reviewer_id` là GV A. Bản schema backend hiện vẫn giữ cột confirmer legacy để tương thích dữ liệu; không suy ra cột đã được xóa ở môi trường triển khai. Chi tiết lịch sử: `20261103_QUYET_DINH_THAY_DOI_THIET_KE_CLASS_DIAGRAM.md`.
@@ -631,13 +633,13 @@ Trong ngữ cảnh CAT, "huấn luyện mô hình" (Training) chính là quá tr
   "skill_profiles": {
     "vocabulary": {
       "score_percent": 68,
-      "cefr_estimate": "B1",
+      "cefr_estimate": null,
       "items_administered": 14,
       "correct_count": 9
     },
     "grammar": {
       "score_percent": 52,
-      "cefr_estimate": "A2",
+      "cefr_estimate": null,
       "items_administered": 11,
       "correct_count": 6
     }
@@ -672,7 +674,7 @@ Trong ngữ cảnh CAT, "huấn luyện mô hình" (Training) chính là quá tr
 }
 ```
 
-**[NOTE]** v3.0: JSON Profile v1 không còn trường định danh trường/tenant do hệ thống đơn trường (xem Mục XVI). Nếu EduZ cần phân biệt nhiều trường thì đó là phạm vi Khóa luận. Giá trị `cefr_confidence` (`"high"` | `"medium"` | `"low"`) được xác định theo `CAT_SE_THRESHOLD` (`0.45`) và `CAT_SE_MEDIUM_THRESHOLD` (`0.60`) tại Mục 4.6.
+**[NOTE]** v3.0: JSON Profile v1 không còn trường định danh trường/tenant do hệ thống đơn trường (xem Mục XVI). Nếu EduZ cần phân biệt nhiều trường thì đó là phạm vi Khóa luận. Giá trị `cefr_confidence` (`"high"` | `"medium"` | `"low"`) được xác định theo `CAT_SE_THRESHOLD` (`0.45`) và `CAT_SE_MEDIUM_THRESHOLD` (`0.60`) tại Mục 4.6. Theo `Q-05` PA-A (chốt & merge 10/12/2026), `ExportForEduZUseCase` xuất khớp 100% schema trên: `cefr_level` map qua `formatCefrLabel()` (`PRE_A1` → `'Pre-A1'`, `C1_PLUS` → `'C1+'`, các mức khác giữ nguyên), `skill_profiles.<skill>.cefr_estimate` luôn là `null` (vì Rasch 1PL chỉ ước lượng một $\theta$ chung, `Q-D`), và `item_bank_version` đọc từ `EDUZ_ITEM_BANK_VERSION` (mặc định `'1.0.0'`).
 
 ---
 
@@ -765,6 +767,16 @@ CREATE TABLE exam_round_participants (
     PRIMARY KEY (round_id, student_id)
 );
 
+-- Nhật ký Lưu danh sách thi (idempotency & audit khi import theo lưới, chốt 28/11/2026)
+CREATE TABLE roster_import_events (
+    operation_id UUID PRIMARY KEY,
+    round_id     UUID NOT NULL REFERENCES exam_rounds(id) ON DELETE RESTRICT,
+    admin_id     UUID NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    added_count  INT NOT NULL,
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX idx_roster_import_events_round_created ON roster_import_events (round_id, created_at);
+
 -- Ràng buộc DB: SV chỉ có phiên trong kỳ mà mình thuộc danh sách
 ALTER TABLE test_sessions
   ADD CONSTRAINT fk_session_participant
@@ -816,14 +828,14 @@ Lưới tạm và OTP chỉ nằm trong Redis, không có bảng PostgreSQL tư�
 | F-02 | Item Bank — quản lý câu hỏi và vòng đời | Câu hỏi vào ngân hàng chỉ qua lô (F-23, F-24) và đi một chiều DRAFT → FIRST_APPROVED → SECOND_APPROVED → FINAL_APPROVED (REJECTED: người loại; AI_REJECTED: máy loại). Không có form thêm từng câu; GV không import; GV vai A được sửa nội dung/đáp án/giải thích câu được giao; Admin không sửa nội dung câu; câu FINAL_APPROVED cấm sửa (#64); chỉ FINAL_APPROVED được CAT chọn. Thay mô tả "Admin tự tạo, tự duyệt" của v3.0 vòng 1-2 (DC-29, DC-39) | P0 |
 | F-03 | CAT Engine | Rasch 1PL, EAP (lưới đều 41 điểm), b-matching selection | P0 |
 | F-04 | Test Session — Dual-Write | Redis cache + PostgreSQL source of truth, chống mất data | P0 |
-| F-05 | AI Tutor Explainer | Gemini giải thích đúng/sai sau bài thi; giải thích được AI sinh cùng lúc sinh câu hỏi (cùng lời gọi G2), lưu bảng explanations gắn Item và dùng chung mọi SV (DC-31; #60, #63), không sinh lazy theo lần xem | P0 |
-| F-06 | Language Profile v1 | JSON output: skill scores + error patterns | P0 |
-| F-07 | Profile API Endpoint | GET /api/v1/placement-profiles/{student_id} | P0 |
-| F-08 | Student Result Dashboard | Radar chart, CEFR level, gợi ý cải thiện | P1 |
-| F-09 | Teacher Report | Phân phối CEFR, error pattern theo kỳ thi/toàn trường, export CSV (GV thường và Admin xem) | P1 |
+| F-05 | AI Tutor Explainer | Gemini giải thích đúng/sai sau bài thi; giải thích được AI sinh cùng lúc sinh câu hỏi (cùng lời gọi G2), lưu bảng `explanations` gắn Item và dùng chung mọi SV (DC-31; #60, #63), không sinh lazy theo lần xem; SV chỉ xem lời giải qua `GET /api/v1/sessions/:id/review` sau khi hoàn thành phiên (`Q-01` PA-B đã xóa endpoint riêng `/explanations/items/:itemId`) | P0 |
+| F-06 | Language Profile v1 | JSON output: `ability_estimate`, `skill_profiles` (`cefr_estimate: null`), `error_patterns`, `test_metadata` | P0 |
+| F-07 | Profile API Endpoint | `GET /api/v1/placement-profiles/:studentCode` (`'me'` chỉ cho `STUDENT`) & `GET /api/v1/placement-profiles/:studentCode/eduz-export` (M2M `X-Eduz-API-Key`) | P0 |
+| F-08 | Student Result Dashboard | Radar chart, CEFR level (`PRE_A1` → `Pre-A1`), bảng lịch sử thi, review câu hỏi | P1 |
+| F-09 | Teacher Report | Phân phối CEFR & error pattern theo kỳ thi/toàn trường (`distinct: ['studentId']` lấy hồ sơ mới nhất mỗi SV), export CSV (GV thường và Admin xem) | P1 |
 | F-10 | AI Question Tagging | AI gán topic_tag tự động | P2 |
 | F-18 | Tạo tài khoản SV và GV (từng người hoặc import) | Admin tạo từng người bằng form (SV: MSSV, họ tên, email; GV: Mã GV, họ tên, email) hoặc tải một/nhiều file .xlsx (chọn loại SV/GV) vào lưới tạm rồi bấm Lưu; cả hai cách sinh mật khẩu tạm, mustChangePassword = true, gửi email sau khi lưu (UCADM08, UCADM09; DC-24) | P0 (đề xuất) |
-| F-19 | Quản lý kỳ thi | Admin tạo/sửa/công bố/đóng kỳ; durationMinutes; trạng thái DRAFT/SCHEDULED/OPEN/CLOSED; theo dõi dự thi (UCADM15, UCADM17) | P0 (đề xuất) |
+| F-19 | Quản lý kỳ thi | Admin tạo/sửa/công bố/đóng kỳ; durationMinutes; trạng thái DRAFT/SCHEDULED/OPEN/CLOSED; theo dõi dự thi; thêm lẻ thí sinh theo MSSV (`DEF-028`) và gỡ thí sinh chưa thi (UCADM15, UCADM17) | P0 (đề xuất) |
 | F-20 | Import danh sách sinh viên thi | Admin tải file .xlsx MSSV vào lưới tạm của kỳ; bấm Lưu mới ghi (UCADM16) | P0 (đề xuất) |
 | F-21 | Đổi / Quên mật khẩu | POST change-password; mustChangePassword; quên mật khẩu bằng OTP 6 số qua email (UCSV08, UCSV09) | P0 (đề xuất) |
 | F-22 | Quản lý tài khoản SV & GV | Admin tạo từng tài khoản SV/GV, xem/sửa/khóa/mở khóa, gửi lại mật khẩu tạm; nâng/thu hồi quyền Admin (UCADM09) | P1 (đề xuất) |
@@ -955,7 +967,7 @@ Không quay lui trạng thái. Hàm effectiveStatus(round, now) là nguồn duy 
 | BR-08 | `opensAt < closesAt`; DRAFT sửa tự do. Chỉ công bố khi opensAt ở tương lai. Sau công bố chỉ sửa giờ: khi hiệu lực SCHEDULED và chưa mở, được sửa giờ mở/đóng, giờ mở mới phải ở tương lai và khoảng mở–đóng đủ durationMinutes; khi OPEN, giữ opensAt và chỉ kéo dài closesAt; CLOSED không sửa. expiresAt của phiên đã bắt đầu giữ nguyên. |
 | BR-09 | Danh sách thi của một kỳ chỉ gồm tài khoản role = STUDENT đã tồn tại. |
 | BR-10 | Bắt đầu phiên chỉ hợp lệ khi: SV thuộc danh sách của kỳ được chọn; kỳ ở trạng thái hiệu lực OPEN tại thời điểm hiện tại; SV chưa có phiên IN_PROGRESS (409 theo #58); SV chưa có phiên COMPLETED trong kỳ đó. |
-| BR-11 | expires_at tính một lần lúc bắt đầu phiên theo DC-20. Quá expires_at ⇒ luật K5/#77 (≥ 8 câu ⇒ COMPLETED + TIMEOUT; ít hơn ⇒ ABANDONED). |
+| BR-11 | expires_at tính một lần lúc bắt đầu phiên theo DC-20. Quá expires_at ⇒ luật K5/#77 (≥ 8 câu ⇒ COMPLETED + TIMEOUT, sinh LanguageProfile; ít hơn 8 câu ⇒ ABANDONED, không tạo LanguageProfile). Hợp đồng phản hồi `SubmitResponse` / `FinishedSession` trả kèm `sessionStatus?: 'IN_PROGRESS' \| 'COMPLETED' \| 'ABANDONED'` (`Q-03` PA-A). |
 | BR-12 | Admin đóng thủ công kỳ khi còn phiên đang chạy: phiên đang chạy tiếp tục tới expires_at đã cấp, chỉ chặn phiên mới (người dùng chốt 27/11/2026). |
 | BR-13 | Báo cáo thống kê (UCGV07/08, UCADM05) lọc được theo kỳ; mặc định hiển thị toàn hệ thống. |
 | BR-14 | Quên mật khẩu: phản hồi luôn như nhau dù email có tồn tại hay không; rate limit (quên mật khẩu theo email, đặt lại mật khẩu theo IP); vẫn phản hồi 202 khi Redis hoặc SMTP lỗi; OTP dùng một lần, hiệu lực 10 phút, tối đa 5 lần nhập sai (DC-21). |
@@ -971,7 +983,7 @@ Không quay lui trạng thái. Hàm effectiveStatus(round, now) là nguồn duy 
 | BR-24 | Hạn A/B xác định khi giao; B không tính lại khi A duyệt. Nhắc 08:00 giờ Việt Nam ngày trước hạn; đổi hạn bắt buộc reason, audit UPDATE_DUE_DATE cấp lô với hạn cũ/mới và phạm vi. Quá hạn chỉ cảnh báo; Admin chủ động xử lý, không tự loại/import/giao lại. |
 | BR-25 | A Duyệt hoặc Từ chối từng câu được giao; A chỉ được sửa khi item đang `DRAFT` và được giao cho A. Sau `FIRST_APPROVED` hoặc `REJECTED`, A không được sửa; không có bước Gửi gói. B thấy câu ngay sau khi A duyệt thành `FIRST_APPROVED`. |
 | BR-26 | B chỉ đọc; Xác nhận hoặc Loại bỏ từng câu, hoặc `CONFIRM_ALL` trong đúng batch đang mở, chỉ các câu `FIRST_APPROVED` thuộc B hiện tại. `CONFIRM_ALL` chạy một transaction và ghi một audit cấp batch với `item_id = NULL`, `updatedCount` và `itemIds` trong `details`. B không sửa và không trả về A. |
-| BR-27 | Sau mỗi lần A sửa khi item còn `DRAFT`, hệ thống chạy lại luật cứng và T1–T2; hỏng hoặc trùng ⇒ chặn Duyệt. Comment khi Approve/Confirm là tùy chọn; comment khi Reject/Remove hoặc Admin soft reject là bắt buộc. |
+| BR-27 | Sau mỗi lần A sửa hoặc bấm Duyệt (`APPROVE`) khi item còn `DRAFT`, hệ thống chạy lại luật cứng và T1–T2 (`pg_trgm` `similarity()`, fallback trigram JS): tương đồng `≥ 0,85` chặn ngay với HTTP `422 DUPLICATE_AFTER_EDIT`; mức `0,65 .. < 0,85` cho lưu/duyệt nhưng ghi `ItemCheckResult` (`level: 'SOFT'`, cờ `DUPLICATE_NEAR_SUSPECT`); mức `< 0,65` xóa cờ `DUPLICATE_NEAR_SUSPECT` cũ. Comment khi Approve/Confirm là tùy chọn; comment khi Reject/Remove hoặc Admin soft reject là bắt buộc. |
 | BR-28 | Chỉ C3/import khi không còn DRAFT hoặc FIRST_APPROVED; chỉ SECOND_APPROVED có C3 hợp lệ hoặc được Admin chấp nhận cờ mới import. Sau ít nhất một câu import và còn SECOND_APPROVED chưa kết thúc, lô PARTIALLY_IMPORTED; C3 stale phải chạy lại và quyết lại cờ mềm. DONE khi lô có item và mọi item kết thúc; lô rỗng do lỗi là FAILED. |
 | BR-29 | REJECTED/AI_REJECTED kết thúc, không giao lại/reset. Reject/Remove/soft reject bắt buộc comment. Admin được chủ động cancel-pending với reason để hủy DRAFT/FIRST_APPROVED thành REJECTED; ghi CANCEL_PENDING cấp lô và phân biệt trong báo cáo chất lượng. |
 | BR-30 | Trạng thái Item chỉ đi một chiều, không có đường quay lại; FINAL_APPROVED không sửa (#64); irt_b hợp lệ trong [−4, +4] (cấu hình, DC-34); câu mới calibrated = false, irt_b khởi tạo theo trung bình irt_b của các câu mẫu hoặc giá trị file (nếu có). |
@@ -1169,7 +1181,7 @@ Ký hiệu: A = GV vai A, B = GV vai B, Ad = Admin, H = hệ thống.
 
 **L-3 — Xem kết quả và giao việc (UCADM13).** Admin chọn nhóm A và một B chung, đặt hạn hai vòng, xem trước và xác nhận. Hệ thống ghi reviewer_id từng câu, confirmer_id cấp lô, hạn và nhật ký ASSIGN; lô IN_REVIEW và đặt nhắc.
 
-**L-4 — A duyệt (UCGV14).** A sửa/duyệt/từ chối từng câu (H kiểm lại luật cứng + T1–T2 sau sửa) ⇒ quyết định ghi vào first_review; không còn bước gửi gói.
+**L-4 — A duyệt (UCGV14).** A sửa/duyệt/từ chối từng câu (H kiểm lại luật cứng + T1–T2 sau sửa và khi duyệt: `≥ 0,85` trả `422 DUPLICATE_AFTER_EDIT`, `0,65..<0,85` gắn cờ `SOFT DUPLICATE_NEAR_SUSPECT`, `< 0,65` xóa cờ cũ) ⇒ quyết định ghi vào first_review; không còn bước gửi gói.
 
 **L-5 — B confirm (UCGV15).** B mở danh sách câu được giao ⇒ xử lý từng câu hoặc "xác nhận tất cả còn lại" ⇒ ghi second_review.
 
@@ -1222,22 +1234,26 @@ Không có số so sánh với kỳ trước, không có nút xuất báo cáo t
 ```
 AUTH
   POST   /api/v1/auth/login
-  POST   /api/v1/auth/refresh
-  POST   /api/v1/auth/logout
+  POST   /api/v1/auth/refresh                         # [KL] (chốt Q-04 PA-A 10/12/2026; chưa triển khai ở TL, đã bỏ JWT_REFRESH_EXPIRES_IN)
+  POST   /api/v1/auth/logout                          # [KL] (chốt Q-04 PA-A 10/12/2026; logout FE xóa cookie phiên cục bộ)
   POST   /api/v1/auth/change-password        # {currentPassword,newPassword}; cho phép khi mustChangePassword
   POST   /api/v1/auth/forgot-password        # {email} -> luôn 202; rate limit theo email
   POST   /api/v1/auth/reset-password         # {email,otp,newPassword}
 
 TEST SESSION
   POST   /api/v1/sessions                               # {examRoundId}; chỉ STUDENT; tạo phiên trong kỳ được phân công
+  GET    /api/v1/sessions/active                        # Lấy phiên IN_PROGRESS hiện tại (nếu có); áp dụng K5 nếu quá hạn
   GET    /api/v1/exam-rounds/:roundId/session/current # Lấy phiên hiện tại của SV thuộc kỳ; không expose sessionId trên URL
-  GET    /api/v1/sessions/:id/next-item              # CAT chọn câu tiếp; chỉ chủ sở hữu STUDENT
-  POST   /api/v1/sessions/:id/responses              # Ghi response; chỉ chủ sở hữu STUDENT
+  GET    /api/v1/sessions/:id/next-item              # CAT chọn câu tiếp (hoặc finished kèm sessionStatus); chỉ chủ sở hữu STUDENT
+  POST   /api/v1/sessions/:id/responses              # Ghi response; trả {accepted, shouldStop, stoppingReason?, sessionStatus?}; chỉ STUDENT
   GET    /api/v1/sessions/:id/result                 # Kết quả; chỉ chủ sở hữu STUDENT
+  GET    /api/v1/sessions/:id/review                 # Xem lại bài làm + lời giải từ bảng explanations (chỉ sau kết thúc phiên)
   GET    /api/v1/sessions/:id/resume                 # Tiếp tục phiên; chỉ chủ sở hữu STUDENT
 LANGUAGE PROFILE
-  GET    /api/v1/placement-profiles/:student_id
-  GET    /api/v1/placement-profiles/:student_id/history
+  GET    /api/v1/placement-profiles/:studentCode             # 'me' chỉ cho STUDENT (role khác 403); chống dò MSSV trả 404 (QĐ #32)
+  GET    /api/v1/placement-profiles/:studentCode/history     # Lịch sử các bài thi đã hoàn thành
+  GET    /api/v1/placement-profiles/:studentCode/eduz-export # M2M X-Eduz-API-Key (EduzApiKeyGuard: fail-closed 503/401, Q-02)
+  # Ghi chú Q-01 PA-B (10/12/2026): Đã xóa hẳn endpoint GET /api/v1/explanations/items/:itemId để tuân thủ SRS 15.3 Item Protection.
 
 CÂU HỎI / ITEM BANK  (v3.0 vòng 3)  [đề xuất]
   # Bỏ POST/PUT/DELETE /items và POST /items/bulk-import của bản cũ (không còn form thêm từng câu; import chuyển sang lưới tạm)
@@ -1282,8 +1298,10 @@ GV DUYỆT CÂU (UCGV14–15 — chỉ @Roles(TEACHER), Đăng phụ trách)
   POST   /api/v1/teacher/tasks/confirms/:batchId/confirm-all # một transaction, audit CONFIRM_ALL cấp lô
 
 REPORTING
-  GET    /api/v1/reports/class-distribution  # ?examRoundId= (TEACHER, ADMIN)
-  GET    /api/v1/reports/error-patterns
+  GET    /api/v1/reports/class-distribution  # ?examRoundId= (TEACHER, ADMIN; distinct: ['studentId'] hồ sơ mới nhất mỗi SV)
+  GET    /api/v1/reports/error-patterns      # ?examRoundId= (TEACHER, ADMIN; distinct: ['studentId'])
+  GET    /api/v1/reports/exam-rounds         # Danh sách kỳ thi cho bộ lọc báo cáo (TEACHER, ADMIN)
+  GET    /api/v1/reports/export-csv          # ?examRoundId= Xuất CSV hồ sơ mới nhất mỗi SV (PRE_A1 -> 'Pre-A1', chống CSV injection)
   GET    /api/v1/reports/overview            # ?examRoundId= (ADMIN) — F-29; chỉ số định nghĩa ở 9b.19 [đề xuất]
 
 IMPORT TÀI KHOẢN SV/GV (ADMIN) — lưới tạm, khóa theo (adminId, kind)  [đề xuất]
@@ -1312,12 +1330,13 @@ KỲ THI  [đề xuất]
   DELETE /api/v1/exam-rounds/:id/participants/import/grid[/:rowKey]
   POST   /api/v1/exam-rounds/:id/participants/import/save
   GET    /api/v1/exam-rounds/:id/participants                           # theo dõi dự thi (UCADM17)
+  POST   /api/v1/exam-rounds/:id/participants                           # ADMIN: thêm lẻ thí sinh theo {studentCode, note?} khi kỳ chưa CLOSED (DEF-028)
   DELETE /api/v1/exam-rounds/:id/participants/:studentId                # gỡ SV khi kỳ chưa CLOSED
   GET    /api/v1/exam-rounds/:id/participants/export                    # ?format=csv|xlsx&status=&q=&studentIds=  xuất kết quả dự thi (ADMIN, đề xuất 18/10/2026)
   GET    /api/v1/exam-rounds/mine                                       # STUDENT: kỳ tôi thuộc + trạng thái hiệu lực
 ```
 
-Hợp đồng route `item-generation` phía Admin đã đối chiếu theo nhánh `feat/admin-ai-review` (`9aea9e8`); khi hợp nhất nhánh BE cần giữ duy nhất một controller Teacher Review (`@Roles(TEACHER)`) trên `/teacher/tasks/...` & `/teacher/items/:id/...`, loại bỏ controller trùng và route tương thích cũ `/teacher-review`. Cập nhật `openapi.json` sau khi hợp nhất BE.
+Hợp đồng API phía trên đã được đồng bộ với `backend/openapi.json` trên `develop` sau các đợt merge Wave 2–3 (`Q-01`..`Q-06`) và `DEF-028`. Ghi chú `POST /api/v1/auth/refresh` & `POST /api/v1/auth/logout` thuộc phạm vi Khóa luận `[KL]` (`Q-04` PA-A) và `GET /api/v1/explanations/items/:itemId` đã xóa vĩnh viễn (`Q-01` PA-B).
 
 ---
 
@@ -1463,7 +1482,7 @@ Hợp đồng route `item-generation` phía Admin đã đối chiếu theo nhán
 
 | **Yêu cầu** | **Triển khai** |
 | --- | --- |
-| Auth | JWT Bearer token, refresh token rotation; đăng nhập chỉ bằng email + mật khẩu |
+| Auth | JWT Bearer token (`JwtAuthGuard` + `JwtStrategy` tra DB mỗi request); đăng nhập chỉ bằng email + mật khẩu; `POST /auth/refresh`, `POST /auth/logout` và refresh token rotation thuộc `[KL]` (`Q-04` PA-A) |
 | Băm mật khẩu | argon2 (Quyết định #62); mật khẩu tạm 12 ký tự từ crypto.randomInt, bắt buộc đổi lần đầu (mustChangePassword); không ghi mật khẩu vào log/tài liệu; mật khẩu mới tối thiểu 8 ký tự, gồm chữ thường, chữ hoa, chữ số và ký tự đặc biệt (chốt 09/11/2026); mật khẩu tạm 12 ký tự phải sinh đủ 4 nhóm ký tự này |
 | Quên mật khẩu | OTP 6 số, lưu bản băm trong Redis TTL 10 phút, dùng 1 lần, tối đa 5 lần nhập (bộ đếm tăng nguyên tử trước khi so khớp); phản hồi forgot-password luôn 202 (không lộ email tồn tại, kể cả khi Redis/SMTP lỗi); reset-password từ chối tài khoản bị khóa |
 | Rate limit | Đăng nhập: 5 lần/phút theo (IP + email) và 100 lần đăng nhập sai/10 phút theo IP (chỉ đếm lần thất bại, để không chặn nhầm phòng thi tập trung dùng chung IP); quên mật khẩu: 3 lần/giờ theo email; đặt lại mật khẩu: 20 lần/phút theo IP (mã RATE_LIMITED, 429); ngưỡng cấu hình qua env, chưa đo trên tải thật; backend cấu hình trust proxy theo số tầng reverse proxy (Quyết định #134, #135) |
@@ -1475,24 +1494,25 @@ Hợp đồng route `item-generation` phía Admin đã đối chiếu theo nhán
 
 ### 15.4. RBAC — Phân quyền API
 
-**[IMPORTANT]** `GET /api/v1/placement-profiles/:student_id` — ai được gọi?
+**[IMPORTANT]** `GET /api/v1/placement-profiles/:studentCode` — ai được gọi?
 
 | **Role** | **Quyền** | **Ghi chú** |
 | --- | --- | --- |
-| STUDENT | Chỉ xem Profile của chính mình (student_id phải khớp JWT sub) | Không xem được Profile của SV khác |
-| TEACHER | Xem Profile của bất kỳ SV nào; xem báo cáo thống kê (lọc theo kỳ); với lô được giao: vai A sửa/duyệt/từ chối câu của mình, vai B xác nhận/loại câu được giao cho mình; không import, không tạo lô, không ghi ngoài phạm vi được giao | GV thường chỉ xem kết quả (DC-18) ngoài việc được giao (DC-40); API câu hỏi kiểm phân công (NOT_ASSIGNED, 403); hệ thống đơn trường nên không còn phạm vi theo trường |
-| ADMIN | Siêu tập của TEACHER + toàn bộ chức năng quản trị: lô câu hỏi (tạo, import, giao việc, kiểm tra, import cuối), kỳ thi, import, tài khoản SV/GV, nâng/thu hồi Admin; không sửa và không duyệt nội dung câu (DC-29) | Không thu hồi được Admin cuối cùng (BR-18); Admin đầu tiên tạo bằng seed |
-| EduZ System (M2M) | Service Account với API Key riêng (không phải JWT) | Chỉ GET, không POST/DELETE |
+| STUDENT | Chỉ xem Profile của chính mình (`:studentCode = 'me'` hoặc khớp `studentCode` của chính mình) | Truy cập MSSV khác hoặc không tồn tại đều trả `404` đồng nhất chống dò MSSV (QĐ #32) |
+| TEACHER | Xem Profile của bất kỳ SV nào qua `:studentCode` (gọi `:studentCode = 'me'` trả `403`); xem báo cáo thống kê (lọc theo kỳ, `distinct: ['studentId']`); với lô được giao: vai A sửa/duyệt/từ chối câu của mình, vai B xác nhận/loại câu được giao cho mình; không import, không tạo lô, không ghi ngoài phạm vi được giao | GV thường chỉ xem kết quả (DC-18) ngoài việc được giao (DC-40); API câu hỏi kiểm phân công (NOT_ASSIGNED, 403); hệ thống đơn trường nên không còn phạm vi theo trường |
+| ADMIN | Siêu tập của TEACHER + toàn bộ chức năng quản trị: lô câu hỏi (tạo, import, giao việc, kiểm tra, import cuối), kỳ thi, import, tài khoản SV/GV, nâng/thu hồi Admin; không sửa và không duyệt nội dung câu (DC-29); gọi `:studentCode = 'me'` trả `403` | Không thu hồi được Admin cuối cùng (BR-18); Admin đầu tiên tạo bằng seed |
+| EduZ System (M2M) | Service Account với API Key riêng (`X-Eduz-API-Key`, qua `EduzApiKeyGuard` fail-closed `503`/`401` — `Q-02` PA-A) | Chỉ GET `/eduz-export`, không POST/DELETE |
 
 ```
-// NestJS Guard example
-@Get('placement-profiles/:studentId')
+// NestJS Guard thực tế (LanguageProfileController + ProfileAccessGuard)
+@Get(':studentCode')
 @UseGuards(JwtAuthGuard, ProfileAccessGuard)
-async getProfile(@Param('studentId') studentId: string, @CurrentUser() user: User) {
+async getProfile(@Req() req: any) {
   // ProfileAccessGuard kiểm tra:
-  // - STUDENT: user.id === studentId
-  // - TEACHER: pass through (chỉ đọc; hệ thống đơn trường, không lọc theo trường)
-  // - ADMIN/M2M: pass through
+  // - studentCode === 'me': chỉ cho phép STUDENT (role khác -> 403 Forbidden)
+  // - Không tìm thấy studentCode -> 404 NotFound (chống dò MSSV, QĐ #32)
+  // - STUDENT xem studentCode của SV khác -> 404 NotFound (QĐ #32)
+  // - TEACHER / ADMIN / EDUZ_SERVICE -> cho phép truy xuất theo targetStudent.userId
 }
 ```
 
@@ -1600,6 +1620,7 @@ Hiện tại (TL): 1 trường duy nhất. Muốn đa trường ⇒ Khóa luận
 | v3.0 (cập nhật Q1–Q8) | 27/11/2026 | Nhóm, với hỗ trợ AI; Phương đã xác nhận là người thực hiện | Cập nhật mô hình chuẩn: GV B chung cấp ItemBatch, B không trùng GV A; bỏ package khỏi luồng hiện hành nhưng giữ lịch sử; bổ sung `POST /api/v1/sessions`; cập nhật quyền session STUDENT, hạn/nhắc 08:00 ngày trước hạn, audit đổi hạn có reason, giao lại A chỉ cho DRAFT, import một phần và trạng thái PARTIALLY_IMPORTED. Backend/frontend đang có thay đổi chưa commit; route hiện hành có phần chưa khớp thiết kế đích, chưa xác nhận production. Chi tiết và các điểm còn mở xem Q1–Q8/feature plan. |
 | v3.0 (chốt nhóm 28/11) | 28/11/2026 | Đăng & Phương (tài liệu chốt `20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md`) | Đồng bộ 2 gói bàn giao của Phương: chốt `BR-08` (chỉ công bố khi `opensAt` tương lai, sau công bố chỉ sửa giờ) và `BR-12`/`Q-2` (đóng kỳ giữ phiên chạy tới `expires_at`); giữ `#136` hoãn `audit_logs` DB (`BR-18`) và `#120` (`BR-05`); cập nhật route thực tế `item-generation` (`/item-batches/generate`, `/item-batches/import/*`, `rejected-stats`, `retry-*`, `refresh-status`, `participants/import/template`); chuẩn hóa `ReviewAction` 12 giá trị (thêm `REASSIGN_CONFIRMER`, bỏ `EDIT`); bổ sung `item_batch_jobs`, `review_notice_outbox`, `ItemBatch.failure_reason`, `Item.generated_from_ref_ids`; ghi nhận AI pilot Gemini trực tiếp OpenAI-compatible + `gemini-embedding-001@768` + 50 câu/250 lượt (**chưa kiểm chứng runtime**). |
 | v3.0 (đồng thuận 09/12) | 09/12/2026 | Phương & Đăng (đồng thuận 2 chiều `C-1` → `C-5`, `DECISIONS_LOG.md`) | Chuẩn hóa ngưỡng `cefr_confidence` theo `ConfigService` (`HIGH`: $\mathrm{SE} < 0.45$, `MEDIUM`: $0.45 \le \mathrm{SE} < 0.60$, `LOW`: $\mathrm{SE} \ge 0.60$) và khôi phục đồng bộ `lastSkillPicked`/`thetaInit`/`priorSD`/`itemsAdministered` khi Redis miss (`C-4`); chốt `DG-05` bỏ `BullMQ` khỏi phạm vi TL (dùng `InProcessMailQueue`, `item_batch_jobs`, `review_notice_outbox`, polling 08:00, Dual-Write đồng bộ; giữ `BullMQ` cho `[KL]`); cập nhật Staging HTTPS ingress qua Cloudflare Tunnel (`cloudflared`). |
+| v3.0 (Wave 4 sync) | 11/12/2026 | Nhóm (đồng bộ theo `develop` sau merge Wave 2–3 & `DEF-028`) | Áp dụng `Q-01` PA-B (gỡ `GET /explanations/items/:itemId`, dùng `GET /sessions/:id/review`), `Q-02` PA-A (`EduzApiKeyGuard` fail-closed `503`/`401`), `Q-03` PA-A (`sessionStatus` và K5 `< 8` câu `ABANDONED`), `Q-04` PA-A (đánh dấu `auth/refresh`, `auth/logout` là `[KL]`), `Q-05` PA-A (chuẩn hóa JSON EduZ v1 & `cefr_estimate: null`, `PRE_A1` → `'Pre-A1'`), `Q-06` (Student/Teacher: chống dò MSSV `404`, `'me'` chỉ `STUDENT`, báo cáo `distinct: ['studentId']`, `BR-27` T2 khi sửa/duyệt) và `DEF-028` (`POST /exam-rounds/:id/participants`, DDL `roster_import_events`). |
 
 *SRS v2.5 — 10/09/2026 | Bản nhận xét GVHD được tích hợp đầy đủ. Changelog v2.4: (1) Viết đầy đủ thuật toán Randomized Top-5 tại Mục 4.4 kèm bảng ước lượng exposure rate; (2) Viết đầy đủ Outlier Early Stop tại Mục 4.5 kèm pseudocode phát hiện deadlock; (3) Sửa NFR 15.2: "near-zero loss" thay vì "0% tuyệt đối", giải thích rõ điều kiện Redis AOF; (4) Bổ sung State Machine Recovery sau reconstruct từ PostgreSQL tại Mục 15.5; (5) Điều chỉnh Risk R5 về 🟡 TB (Randomized Top-5 giảm nhưng không triệt tiêu exposure); (6) Thêm R11 (SRS spec vượt trước implementation); (7) Bảng phân tầng Must-Have TL vs Spec KL.*
 
