@@ -35,6 +35,10 @@
 - `SRS_TLCN_v3.0.docx`, `20261016_MoHinhHoaYeuCau.docx` (UCADM13, UCGV14, UCGV15), Use Case Diagram (tên UC).
 - Báo GVHD về việc `reviewerId`/`confirmerId` nằm trên `Item`.
 - Chưa có người đọc lại các tài liệu do tác vụ con sửa (SRS, kế hoạch, UI, SD_03, SD_11): mới kiểm bằng grep.
+- (14/11/2026, Quyết định #136) Admin Dashboard/quản lý tài khoản: `SRS_TLCN_v3.0.docx` chưa cập nhật (`.md` đã có F-29, mục 9b.19, BR-05/17/18/19, `/users/:id/...`; bản `.md` cũ lưu ở `_ARCHIVE_20261114/SRS_TLCN_v3.0_truoc_F29.md`); `20261016_MoHinhHoaYeuCau.docx` (UCADM05, UCADM09); Sequence Diagram mới SD_13 đến SD_15 và cập nhật SD_01 (chưa dựng XMI; nội dung ở mục G.9 của bản nháp kế hoạch); Class Diagram không đổi (không đổi schema); ảnh Stitch chưa sửa.
+- (14/11/2026) Nhật ký kiểm toán (BR-18) chưa có nơi lưu, hoãn theo yêu cầu.
+- ✅ Đã trả 14/11/2026: `SRS_TLCN_v3.0.docx` (F-29, mục 9b.19, BR-05/17/18/19, L1, API overview/lock/import, nhãn CEFR, hàng lịch sử vòng 5), `20261016_MoHinhHoaYeuCau.docx` (UCADM05, UCADM08, UCADM09), SD_13 đến SD_15 mới, SD_01 và SD_06 cập nhật (bản cũ ở `_ARCHIVE_20261114`). Còn nợ: Use Case Diagram `.xml` (chưa đổi tên UC), ghi chú `[cho xac nhan]` SD_03/SD_11, đối chiếu ảnh SD với EA khi có công cụ, Class Diagram không đổi (không đổi schema).
+- ⚠ `.docx` được sửa bằng python-docx và chưa mở bằng Word (máy không có Word/LibreOffice): chỉ kiểm bằng đọc lại nội dung; cần người mở xem định dạng (đặc biệt mục 9b.19 mới, hàng F-29, hàng lịch sử vòng 5).
 
 ## Cập nhật AI Usage Log tuần này?
 - [x] Đã cập nhật `tracking/AI_USAGE_LOG.md` (dòng 2026-11-04)

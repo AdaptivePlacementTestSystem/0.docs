@@ -42,6 +42,15 @@
   - Đồng bộ `design/class/schema.prisma` (khớp 100% `backend/prisma/schema.prisma`, `0` dòng lệch), `ClassDiagram.puml`, `ClassDiagram.mmd`, `Mo_ta_So_do_Lop_ClassDiagram.md` (`RosterImportEvent`), `MO_TA_COMPONENT_VA_DEPLOYMENT_DIAGRAM.md` (`Cloudflare Tunnel`, bỏ `BullMQ` theo `DG-05`, bỏ `/explanations/items/:itemId`), và `Luong_Hoat_Dong_CATEngine.md` (`FINAL_APPROVED`, Dual-Write, `CEFRConfidence`, K5 `ABANDONED`, Redis recovery); thư mục `design/sequence/` được giữ nguyên bản `develop` để nhường Phương cập nhật đồng bộ `.xml` + `.png` không bị xung đột.
   - Giải quyết `ISS-005`: tích hợp `.agents/skills/rubric-tracker/SKILL.md` vào `0.docs` và chuẩn hóa tham chiếu (`SRS_TLCN_v3.0.docx`, `20261016_MoHinhHoaYeuCau.docx`, lưới đều 41 điểm `DC-26`, `backend/prisma/schema.prisma`); đồng bộ `CLAUDE.md` và 2 tài liệu UI (`design/ui/*`).
   - Đối chiếu bao phủ `F-01..F-10` và bổ sung 4 Feature Plan còn thiếu: `f04-test-session-dual-write.md`, `f05-ai-tutor-explainer.md`, `f06-f07-language-profile-api.md`, `f10-ai-question-tagging.md`.
+- [x] **Wave 5 — Phương nhận bàn giao `20261211_CAC_MUC_CAN_TRIEN_KHAI_TIEP.md` (`2026-12-11`, nhánh `docs/wave5-sequence-and-gates`, chưa push):**
+  - `T-W4-02` Sequence Diagram: cập nhật `SD_02`, `SD_03`, `SD_04`, `SD_05`, `SD_07`, `SD_08`, `SD_09` (`.xml` + `.png`) theo checklist Mục 1, đối chiếu mã `backend@develop` `679d70f` (guard nộp bài `WAITING_FOR_ANSWER`/`currentItemId`, K5 `ABANDONED`, Redis miss `C-4`, dừng `SE < 0.45`/Outlier, `cefrConfidence`; Periodic Timer 08:00 + T2 3 nhánh `BR-27`; review `404/403/400` + EduZ fail-closed; `distinct studentId` + `sanitizeCsv`; `RosterImportEvent`/`operationId` + thêm lẻ thí sinh `DEF-028`; `item_batch_jobs`). Kèm các sửa `SD_01`, `SD_06`, `SD_10` từ phiên kiểm toán sáng `11/12`. Rà `SD_10`/`SD_12`: không còn lifeline/nhãn `BullMQ` cũ. Mở rộng `_tools/sd_build.py` hỗ trợ nhiều Actor (kiểm vòng tròn 15/15 SD), thêm `_tools/build_sd_20261211.py`.
+  - **Lệch so với checklist (theo mã thật):** `SD_08` OTP quên mật khẩu gửi **trực tiếp qua `MailPort` trong request** (`ForgotPasswordUseCase`), **không** qua `InProcessMailQueue` (hàng đợi này chỉ dùng cho email mật khẩu tạm) → bỏ lifeline `InProcessMailQueue` khỏi `SD_08`. `SD_09`: sinh dư `overRate 25%`, vòng bù `G6`, `PARTIAL` ghi `[KL]` (mã chưa có).
+  - `T-W4-02` ảnh `.drawio`: `TLCN.drawio.xml` thêm `RosterImportEvent` (trang 1–2) + `SkillProfile.cefrEstimate {nullable}`; `TLCN_Component_Deployment.drawio` đổi `Nginx` → `cloudflared` (Staging), bỏ `BullMQ`; xuất lại `TLCN-Trang-1/2.png`, `TLCN_ComponentDiagram.png`, `TLCN_DeploymentDiagram.png` bằng draw.io desktop CLI.
+  - `G4`/`ISS-006`: hợp nhất `AI_USAGE_LOG.md` với `origin/develop` và với log máy Phương (`d:\TLCN\0.docs\tracking\AI_USAGE_LOG.md`) — thêm 4 dòng `14/11` còn thiếu; tổng 379 dòng nhật ký. **Còn mở:** điền tên thành viên/Commit SHA cho các dòng `Chưa xác định`/`Thành viên nhóm`.
+  - `G2`/`ISS-003`: xóa mục quyết định `2026-11-28 — S23` dán lạc cuối `Tuan-11.md` (đã có trong `DECISIONS_LOG.md`).
+  - `G8`/`T-W4-04`: cập nhật `TRACKING.md` (dòng "chưa `git init`", `101` TC, coverage, defect) và `evidence-checklist.md` (trạng thái 🟡 có minh chứng một phần).
+  - `ISS-010`: `BAO_CAO_NGHIEM_THU_CAM_KET.md` (bản ngoài repo) lên v1.2 — `M4` lấy từ artifact CI `coverage-backend` run `48723722223` (`auth` 92,82%, `test-session` 97,15%, tổng 79,70% Lines; 7/7 module lõi ≥ 70%). **Không** đổi `M9` sang `gemini-2.5-flash`: mã và quyết định `04/12` dùng `gemini-3.5-flash-lite`.
+  - `T-W3-03`/`T-W3-08`: 6 mục Admin P1 tùy chọn ghi `[KL]`/`TECH_DEBT` (xem mục "Thay đổi thiết kế").
 
 ## Đối chiếu với khối lượng cam kết (Bước 3 / `tracking/COMMITMENT_BASELINE.md`)
 - % hoàn thành tuần này so với kế hoạch: **N/A** — `COMMITMENT_BASELINE.md` vẫn chưa ký (`G1`) nên chưa có mốc cam kết định lượng để đối chiếu.
@@ -50,7 +59,7 @@
 ## Vướng mắc / rủi ro phát sinh
 - **Cảnh báo bảo mật của `Next.js 16.4.3`:** khi chạy `next build` xuất hiện cảnh báo lỗ hổng bảo mật đã biết (build pass 34/34 trang). Chờ quyết định có nâng cấp `next` ở PR riêng để tránh lỗi CI hay không.
 - **Gate còn đỏ / đang xử lý:** `G1` (cam kết Bước 3 `COMMITMENT_BASELINE.md` chưa có chữ ký GVHD) và `G7` (chưa có thực nghiệm người dùng thật) vẫn đang chờ phối hợp thực hiện.
-- **Tài liệu nhị phân chưa tự xuất lại:** 2 file `.docx` Final và các ảnh `.png`/`.drawio` giữ nguyên chờ người dùng xác nhận/xuất lại từ GUI (tránh làm hỏng định dạng/layout).
+- **Tài liệu nhị phân:** ảnh `.png`/`.drawio` đã xuất lại `11/12`; 2 file `.docx` Final vẫn chờ người dùng xác nhận bảng đề xuất.
 
 ## Thay đổi thiết kế (nếu có) & lý do
 > Bắt buộc điền nếu có đổi kiến trúc/thuật toán/schema so với SRS — đây là điều kiện Mức 5 của TC2.1.
@@ -61,6 +70,7 @@
 
 - **`Q-04` = PA-A (đồng thuận `2026-12-10`):** Chuyển `POST /api/v1/auth/refresh` và `POST /api/v1/auth/logout` sang phạm vi **`[KL]`**, gỡ biến thừa `JWT_REFRESH_EXPIRES_IN`. *Lý do:* giữ đúng báo cáo nghiệm thu cam kết v1.1, tránh code thêm bảng/Redis refresh rotation cuối kỳ.
 - **`Q-05` = PA-A (`2026-12-10`):** Chuẩn hóa `ExportForEduZUseCase` khớp 100% SRS VII v1 (`$schema`, `ability_estimate`, `skill_profiles` object với `cefr_estimate: null` theo `Q-D`, `test_metadata`, `PRE_A1` → `'Pre-A1'`). *Lý do:* tuân thủ đúng hợp đồng M2M đã công bố.
+- **`Q-06` phần Admin — 6 mục P1 tùy chọn (`2026-12-11`, Phương chốt):** không code thêm trong Tiểu luận. `[KL]`: chọn từng dòng khi xuất Excel danh sách thi (`B2`), sinh dư 25% + vòng bù `G6` + trạng thái `PARTIAL` (`B4` phần lớn), import Excel bỏ trống lời giải để AI viết bù (`B5`), bảng lịch sử `ItemReviewEvent` + màn chi tiết câu Admin `S10`/`S32` mở rộng (`B7` màn hình). `TECH_DEBT` (đã chốt làm ngày `10/12` nhưng đối chiếu `develop@679d70f` **chưa có trong mã**): kiểm tra cuối C3 trùng nguyên văn/toàn vẹn người duyệt/đếm `softFlagged` (`B3`), ghi `failureReason` khi lô `FAILED` (`B4` một phần), tách SMTP khỏi khóa `FOR UPDATE` + dừng retry `DEAD` ở outbox (`B6`), `setWatching(true)` gọi trong render `import-accounts-view.tsx:102` + Việt hóa trang Admin (`B7` một phần). *Lý do:* ưu tiên thời gian cho các Gate chặn điểm (`G1`, `G4`, `G7`, `G9`) trước bảo vệ.
 - **`Q-06` (Student & Teacher — `2026-12-10`) & `DEF-028`:** `ProfileAccessGuard` trả `404` thống nhất chống dò MSSV (QĐ `#32`) và giới hạn `'me'` cho `STUDENT` (`403` cho role khác); báo cáo dùng `distinct: ['studentId']` hồ sơ mới nhất mỗi SV; kiểm tra trùng T2 khi GV A sửa/duyệt (`BR-27`: `≥ 0,85` chặn `422 DUPLICATE_AFTER_EDIT`, `0,65..<0,85` gắn cờ `SOFT`); `POST /api/v1/exam-rounds/:id/participants` thêm lẻ thí sinh theo `studentCode` (`DEF-028`) và ghi nhận bảng `roster_import_events` (`RosterImportEvent`).
 
 ## Bảng đề xuất cập nhật 2 file `.docx` Final (chờ người dùng xác nhận theo `rubric-tracker` Mục 4b)
@@ -81,16 +91,15 @@
 | `requirements/20261016_MoHinhHoaYeuCau.docx` | **UCADM15, UCADM16, UCADM17** | Bổ sung luồng thêm lẻ thí sinh theo `studentCode` (`POST /exam-rounds/:id/participants`, modal `"Thêm thí sinh"` trên S22 ở kỳ chưa `CLOSED`) và ghi nhận bảng `roster_import_events` khi lưu lưới danh sách thi. | `DEF-028`, `BUG-18` | ☐ Chờ xác nhận |
 
 ## Nợ đồng bộ tài liệu (ảnh sơ đồ & hồ sơ còn lại)
-- **File `.drawio` & ảnh `.png` cần xuất lại từ GUI / công cụ render (không tự sửa file nhị phân trong Wave 4):**
-  - `design/class/TLCN.drawio.xml` & `design/class/TLCN-Trang-1..3.png`: bổ sung lớp `RosterImportEvent` + quan hệ với `ExamRound`/`User` và `{nullable}` cho `SkillProfile.cefrEstimate`, sau đó xuất lại PNG từ draw.io GUI.
-  - `design/component-deployment/TLCN_Component_Deployment.drawio`, `TLCN_ComponentDiagram.png`, `TLCN_DeploymentDiagram.png`: sửa 7 nhãn `Nginx` → `Cloudflare Tunnel (cloudflared)` (Staging) và 3 nhãn `BullMQ` → `item_batch_jobs` / `review_notice_outbox` / `InProcessMailQueue` (`DG-05`), bỏ đường `/explanations/items/:itemId`, sau đó xuất lại 2 ảnh PNG từ draw.io GUI.
-  - `design/sequence/SD_02..SD_09` (`SD_02_LamBaiThiThichUng`, `SD_03_ThemVaDuyetCauHoi`, `SD_04_XemKetQuaVaGiaiThichAI`, `SD_05_XemBaoCaoLopHoc`, `SD_07_ImportDanhSachThi`, `SD_08_QuenVaDatLaiMatKhau`, `SD_09_TaoLoSinhDeAI`): Phương đang chủ động cập nhật đồng bộ cả `.xml` + `.png` theo checklist bàn giao của Đăng (PR Wave 4 không sửa `design/sequence/`, giữ nguyên bản `develop`).
-- **2 file `.docx` Final (`requirements/SRS_TLCN_v3.0.docx`, `requirements/20261016_MoHinhHoaYeuCau.docx`):** chờ người dùng duyệt bảng đề xuất phía trên trước khi chỉnh sửa.
+- **Audit sau `develop` (`11/12`, `D-01`..`D-05`, F-03, F-07):** code BE (guard import, T1 ở C3, khóa lưới EAP 41, chặn tạo user `EDUZ_SERVICE`, G5 fail-closed) và FE (xóa legacy `/items`) trên nhánh `fix/audit-import-c3-cat-config` / `fix/audit-remove-legacy-items`, chưa commit/PR; tài liệu đã đồng bộ: SRS `.md`+`.docx`, `SD_09`, `SD_12`, mô tả lớp, luồng CATEngine, cấu trúc dự án, `DECISIONS_LOG`, `AI_USAGE_LOG`, `feature-plans/audit-sync-20261211.md`. Còn nợ: đặc tả UC `.docx`, test tích hợp Postgres/Redis, review chéo.
+- **Ảnh sơ đồ `.drawio`/`.png` và 7 Sequence Diagram:** đã xử lý ngày `11/12` (xem mục Wave 5). Còn nợ: `ItemBatchJob`, `ReviewNoticeOutbox` chưa vẽ trên `TLCN.drawio.xml`; ảnh `SD_*.png` dựng bằng `render_sd.py` (không phải ảnh xuất từ EA).
+- **Báo cáo tuần `.docx` (PSR Tuần 6–7):** `PROJECT_STATUS_REPORT_Tuan-06.docx`, `Tuan-07.docx` có sẵn trong `tracking/status-reports/` trên máy Phương nhưng **bị `.gitignore` loại** (`tracking/status-reports/*.docx` — "nộp qua kênh của Khoa; không commit"); cần nhóm chốt có đưa vào repo hay nộp qua kênh Khoa.
+- **2 file `.docx` Final:** `requirements/SRS_TLCN_v3.0.docx` đã được đồng bộ đầy đủ theo `.md` ngày `11/12` theo yêu cầu người dùng (gồm Wave 4 + `D-01`..`D-05`; bản cũ ở `_ARCHIVE_20261211/`), còn chờ mở bằng Word để soát bố cục. `requirements/20261016_MoHinhHoaYeuCau.docx` (đặc tả UC) vẫn chờ người dùng duyệt.
 - **Các hạng mục đang chờ Staging / Phương / GVHD (ngoài phạm vi Wave 4 của nhánh này):**
   - `T-W1-01` & `T-W1-05`: ký `tracking/COMMITMENT_BASELINE.md` (Gate `G1`) và thực hiện thực nghiệm người dùng thật (Gate `G7`).
-  - `T-W1-03` & `T-W1-04`: tổng hợp nguồn AI log cũ từ máy Phương và hoàn thiện `tracking/weekly-log/Tuan-11.md` (phần Phương).
+  - `T-W1-03` & `T-W1-04`: AI log máy Phương đã hợp nhất (`11/12`); còn điền tên thành viên/SHA, ngày `Tuan-01`/`Tuan-02` và xin xác nhận GVHD 12/12 tuần.
   - `T-W3-06`: chạy kiểm thử hồi quy 7 TC mới (`STU_026..028`, `TCH_023..025`, `AUTH_013`) trên môi trường Staging thật để đóng trạng thái `Not executed`.
-  - `T-W4-04`: cập nhật `tracking/TRACKING.md` và `tracking/evidence-checklist.md` (phần Phương).
+  - `T-W4-04`: đã cập nhật `TRACKING.md`/`evidence-checklist.md` (`11/12`); tick đủ 12/12 sau Staging, `G1`, `G7`.
   - `T-W4-06`: tập dượt vấn đáp Gate `G10` (log Wave 4 đã được ghi nhận vào `tracking/AI_USAGE_LOG.md`).
 
 ## Cập nhật AI Usage Log tuần này?
@@ -99,7 +108,7 @@
 
 ## Kế hoạch tuần tiếp theo
 - [x] **Hoàn tất nhánh Wave 2, Wave 3, `DEF-028`/`DEF-029`, Gate `G4`/`TC1`, zero-lint BE và Wave 4 đồng bộ tài liệu text/sơ đồ/UI/skill/feature-plans.**
-- Xuất lại các ảnh sơ đồ `.drawio`/`.png` (`TLCN.drawio.xml`, `TLCN_Component_Deployment.drawio`, `SD_*.png`) và áp dụng bảng đề xuất vào 2 file `.docx` Final sau khi được duyệt.
+- [x] Xuất lại các ảnh sơ đồ `.drawio`/`.png` và 7 Sequence Diagram (`11/12`). Còn: áp dụng bảng đề xuất vào 2 file `.docx` Final sau khi được duyệt.
 - Thực hiện `T-W3-06` (chạy 7 TC hồi quy mới trên Staging), `T-W4-04` (`TRACKING.md`, `evidence-checklist.md`), `T-W4-06` (tập dượt vấn đáp Gate `G10`) và chốt Gate `G1`/`G7` với GVHD.
 
 ## Xác nhận

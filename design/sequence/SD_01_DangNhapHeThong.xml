@@ -31,7 +31,7 @@
 					<UML:Namespace.ownedElement>
 						<UML:Collaboration xmi.id="EAPK_E0D2752E_E2EF_43C2_9B62_2C3839D68D73_Collaboration" name="Collaborations">
 							<UML:Namespace.ownedElement>
-								<UML:ClassifierRole name="Trang Dang nhap" xmi.id="EAID_D0F4CDB4_E40B_4910_A634_7D4E8B5AF65F" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="LoginPage" xmi.id="EAID_D0F4CDB4_E40B_4910_A634_7D4E8B5AF65F" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="boundary"/>
 									</UML:ModelElement.stereotype>
@@ -60,7 +60,7 @@
 										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={76846DE7-5B6E-4DA5-9B54-3CD26640BADD}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=boundary;FQName=EAUML::boundary;@ENDSTEREO;$DES;$CLT={24453C5B-2ECF-4D55-897F-FA4BA0750DB0}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="Trang Doi mat khau" xmi.id="EAID_7CED877B_3387_4A2F_9BE0_AFB54D86C8BE" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="ChangePasswordPage" xmi.id="EAID_7CED877B_3387_4A2F_9BE0_AFB54D86C8BE" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="boundary"/>
 									</UML:ModelElement.stereotype>
@@ -89,7 +89,7 @@
 										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={9FC2A6BC-1270-47D4-90C0-94FD20A3BA2C}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=boundary;FQName=EAUML::boundary;@ENDSTEREO;$DES;$CLT={5D357E36-B132-42C6-84F2-A7B0BAE751A4}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="AuthProvider" xmi.id="EAID_675D5176_589C_45AA_84ED_7BA7B38E922B" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="AuthController" xmi.id="EAID_675D5176_589C_45AA_84ED_7BA7B38E922B" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="control"/>
 									</UML:ModelElement.stereotype>
@@ -167,8 +167,8 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="1"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Nguoi dung"/>
-												<UML:TaggedValue tag="ea_targetName" value="Trang Dang nhap"/>
+												<UML:TaggedValue tag="ea_sourceName" value="User"/>
+												<UML:TaggedValue tag="ea_targetName" value="LoginPage"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Actor"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="3"/>
@@ -195,7 +195,7 @@
 												<UML:TaggedValue tag="mt" value="Nhap email va mat khau, Click Dang nhap()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="login(email, password) [429 RATE_LIMITED: 5/phut/(IP+email), 100 lan dang nhap sai/10 phut/IP]" xmi.id="EAID_CBD39FCB_FB9D_4F93_8589_509EFF66EDA1" visibility="public" sender="EAID_D0F4CDB4_E40B_4910_A634_7D4E8B5AF65F" receiver="EAID_675D5176_589C_45AA_84ED_7BA7B38E922B">
+										<UML:Message name="POST /api/v1/auth/login -> LoginUseCase.execute(email, password) [429 RATE_LIMITED]" xmi.id="EAID_CBD39FCB_FB9D_4F93_8589_509EFF66EDA1" visibility="public" sender="EAID_D0F4CDB4_E40B_4910_A634_7D4E8B5AF65F" receiver="EAID_675D5176_589C_45AA_84ED_7BA7B38E922B">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -211,8 +211,8 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="2"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Trang Dang nhap"/>
-												<UML:TaggedValue tag="ea_targetName" value="AuthProvider"/>
+												<UML:TaggedValue tag="ea_sourceName" value="LoginPage"/>
+												<UML:TaggedValue tag="ea_targetName" value="AuthController"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="4"/>
@@ -236,7 +236,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_A43BC05A_FF3D_49A0_9119_C461574085D2"/>
-												<UML:TaggedValue tag="mt" value="login(email, password) [429 RATE_LIMITED: 5/phut/(IP+email), 100 lan dang nhap sai/10 phut/IP]"/>
+												<UML:TaggedValue tag="mt" value="POST /api/v1/auth/login -> LoginUseCase.execute(email, password) [429 RATE_LIMITED]"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="findByEmail(email)" xmi.id="EAID_1522A5A3_C222_4D0A_95CF_3FD122EA71AC" visibility="public" sender="EAID_675D5176_589C_45AA_84ED_7BA7B38E922B" receiver="EAID_D178D472_B39E_4B5F_B917_71757D7F313B">
@@ -255,7 +255,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="3"/>
-												<UML:TaggedValue tag="ea_sourceName" value="AuthProvider"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AuthController"/>
 												<UML:TaggedValue tag="ea_targetName" value="User"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
@@ -300,7 +300,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="4"/>
 												<UML:TaggedValue tag="ea_sourceName" value="User"/>
-												<UML:TaggedValue tag="ea_targetName" value="AuthProvider"/>
+												<UML:TaggedValue tag="ea_targetName" value="AuthController"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="7"/>
@@ -343,8 +343,8 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="5"/>
-												<UML:TaggedValue tag="ea_sourceName" value="AuthProvider"/>
-												<UML:TaggedValue tag="ea_targetName" value="AuthProvider"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AuthController"/>
+												<UML:TaggedValue tag="ea_targetName" value="AuthController"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="6"/>
@@ -387,8 +387,8 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="6"/>
-												<UML:TaggedValue tag="ea_sourceName" value="AuthProvider"/>
-												<UML:TaggedValue tag="ea_targetName" value="AuthProvider"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AuthController"/>
+												<UML:TaggedValue tag="ea_targetName" value="AuthController"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="6"/>
@@ -431,8 +431,8 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="7"/>
-												<UML:TaggedValue tag="ea_sourceName" value="AuthProvider"/>
-												<UML:TaggedValue tag="ea_targetName" value="Trang Dang nhap"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AuthController"/>
+												<UML:TaggedValue tag="ea_targetName" value="LoginPage"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="6"/>
@@ -475,8 +475,8 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="8"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Trang Dang nhap"/>
-												<UML:TaggedValue tag="ea_targetName" value="Nguoi dung"/>
+												<UML:TaggedValue tag="ea_sourceName" value="LoginPage"/>
+												<UML:TaggedValue tag="ea_targetName" value="User"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Actor"/>
 												<UML:TaggedValue tag="ea_sourceID" value="4"/>
@@ -519,8 +519,8 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="9"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Trang Dang nhap"/>
-												<UML:TaggedValue tag="ea_targetName" value="Trang Doi mat khau"/>
+												<UML:TaggedValue tag="ea_sourceName" value="LoginPage"/>
+												<UML:TaggedValue tag="ea_targetName" value="ChangePasswordPage"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="4"/>
@@ -563,8 +563,8 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="10"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Nguoi dung"/>
-												<UML:TaggedValue tag="ea_targetName" value="Trang Doi mat khau"/>
+												<UML:TaggedValue tag="ea_sourceName" value="User"/>
+												<UML:TaggedValue tag="ea_targetName" value="ChangePasswordPage"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Actor"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="3"/>
@@ -591,7 +591,7 @@
 												<UML:TaggedValue tag="mt" value="Nhap mat khau hien tai, mat khau moi va Click Doi mat khau()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="changePassword(currentPassword, newPassword)" xmi.id="EAID_EE06FF54_F08D_4318_9D07_864F36F25685" visibility="public" sender="EAID_7CED877B_3387_4A2F_9BE0_AFB54D86C8BE" receiver="EAID_675D5176_589C_45AA_84ED_7BA7B38E922B">
+										<UML:Message name="POST /api/v1/auth/change-password -> ChangePasswordUseCase.execute(currentPassword, newPassword)" xmi.id="EAID_EE06FF54_F08D_4318_9D07_864F36F25685" visibility="public" sender="EAID_7CED877B_3387_4A2F_9BE0_AFB54D86C8BE" receiver="EAID_675D5176_589C_45AA_84ED_7BA7B38E922B">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -607,8 +607,8 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="11"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Trang Doi mat khau"/>
-												<UML:TaggedValue tag="ea_targetName" value="AuthProvider"/>
+												<UML:TaggedValue tag="ea_sourceName" value="ChangePasswordPage"/>
+												<UML:TaggedValue tag="ea_targetName" value="AuthController"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="5"/>
@@ -632,7 +632,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_A43BC05A_FF3D_49A0_9119_C461574085D2"/>
-												<UML:TaggedValue tag="mt" value="changePassword(currentPassword, newPassword)"/>
+												<UML:TaggedValue tag="mt" value="POST /api/v1/auth/change-password -> ChangePasswordUseCase.execute(currentPassword, newPassword)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="updatePassword(newPasswordHash): mustChangePassword=false, passwordChangedAt=now (mat khau moi toi thieu 8 ky tu, du chu thuong, chu hoa, so, ky tu dac biet; token cu het hieu luc)" xmi.id="EAID_EFA35A47_8C3A_4401_911D_956766FC6624" visibility="public" sender="EAID_675D5176_589C_45AA_84ED_7BA7B38E922B" receiver="EAID_D178D472_B39E_4B5F_B917_71757D7F313B">
@@ -651,7 +651,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="12"/>
-												<UML:TaggedValue tag="ea_sourceName" value="AuthProvider"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AuthController"/>
 												<UML:TaggedValue tag="ea_targetName" value="User"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
@@ -696,7 +696,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="13"/>
 												<UML:TaggedValue tag="ea_sourceName" value="User"/>
-												<UML:TaggedValue tag="ea_targetName" value="AuthProvider"/>
+												<UML:TaggedValue tag="ea_targetName" value="AuthController"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="7"/>
@@ -739,8 +739,8 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="14"/>
-												<UML:TaggedValue tag="ea_sourceName" value="AuthProvider"/>
-												<UML:TaggedValue tag="ea_targetName" value="Trang Doi mat khau"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AuthController"/>
+												<UML:TaggedValue tag="ea_targetName" value="ChangePasswordPage"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="6"/>
@@ -783,8 +783,8 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="15"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Trang Doi mat khau"/>
-												<UML:TaggedValue tag="ea_targetName" value="Nguoi dung"/>
+												<UML:TaggedValue tag="ea_sourceName" value="ChangePasswordPage"/>
+												<UML:TaggedValue tag="ea_targetName" value="User"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Actor"/>
 												<UML:TaggedValue tag="ea_sourceID" value="5"/>
@@ -827,7 +827,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="16"/>
-												<UML:TaggedValue tag="ea_sourceName" value="AuthProvider"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AuthController"/>
 												<UML:TaggedValue tag="ea_targetName" value="User"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
@@ -872,7 +872,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="17"/>
 												<UML:TaggedValue tag="ea_sourceName" value="User"/>
-												<UML:TaggedValue tag="ea_targetName" value="AuthProvider"/>
+												<UML:TaggedValue tag="ea_targetName" value="AuthController"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="7"/>
@@ -903,7 +903,7 @@
 								</UML:Interaction>
 							</UML:Collaboration.interaction>
 						</UML:Collaboration>
-						<UML:Actor name="Nguoi dung" xmi.id="EAID_31AEA702_96C3_45F1_918A_56DE642F89FD" visibility="public" namespace="EAPK_E0D2752E_E2EF_43C2_9B62_2C3839D68D73" isRoot="false" isLeaf="false" isAbstract="false">
+						<UML:Actor name="User" xmi.id="EAID_31AEA702_96C3_45F1_918A_56DE642F89FD" visibility="public" namespace="EAPK_E0D2752E_E2EF_43C2_9B62_2C3839D68D73" isRoot="false" isLeaf="false" isAbstract="false">
 							<UML:ModelElement.taggedValue>
 								<UML:TaggedValue tag="isSpecification" value="false"/>
 								<UML:TaggedValue tag="ea_stype" value="Actor"/>

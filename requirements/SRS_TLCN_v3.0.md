@@ -22,6 +22,8 @@
 
 **[NOTE]** **Changelog 10–11/12/2026 (`Q-01`..`Q-06`, `DEF-028`):** Đồng bộ các quyết định đã chốt & merge trên `develop`: (1) `Q-01` PA-B xóa hẳn endpoint `GET /api/v1/explanations/items/:itemId` để tuân thủ SRS 15.3 Item Protection — lời giải sinh sẵn trong lô theo 9b.11 và SV chỉ xem sau thi qua `GET /api/v1/sessions/:id/review`; (2) `Q-02` PA-A `EduzApiKeyGuard` xóa fallback secret, fail-closed `503` (chưa cấu hình `EDUZ_API_KEY`) / `401` (thiếu hoặc sai key); (3) `Q-03` PA-A bổ sung `sessionStatus?: 'IN_PROGRESS' | 'COMPLETED' | 'ABANDONED'` cho response nộp bài/kiểm tra kết thúc phiên, luật K5 quá hạn `< 8` câu chuyển `ABANDONED` không tạo `LanguageProfile`; (4) `Q-04` PA-A chuyển `POST /api/v1/auth/refresh` và `POST /api/v1/auth/logout` sang `[KL]`, gỡ `JWT_REFRESH_EXPIRES_IN`; (5) `Q-05` PA-A chuẩn hóa JSON EduZ v1 (`$schema`, `ability_estimate`, `skill_profiles` với `cefr_estimate: null`, `test_metadata`, `PRE_A1` → `'Pre-A1'`) khớp `ExportForEduZUseCase`; (6) `Q-06` (Student/Teacher) & `DEF-028`: `ProfileAccessGuard` chống dò MSSV trả `404` đồng nhất (QĐ #32) và giới hạn `'me'` cho `STUDENT` (role khác `403`), báo cáo lọc `distinct: ['studentId']`, T2 `BR-27` khi GV A sửa/duyệt (`≥ 0,85` trả `422 DUPLICATE_AFTER_EDIT`, `0,65..<0,85` gắn cờ `SOFT`), `POST /api/v1/exam-rounds/:id/participants` thêm lẻ thí sinh theo `studentCode`, và bổ sung bảng `roster_import_events` (`RosterImportEvent`).
 
+**[NOTE]** **Changelog 11/12/2026 (audit sau `develop`, `D-01`..`D-05`):** (1) `D-01`: import cuối chặn tuyệt đối khi còn `DRAFT`/`FIRST_APPROVED`; (2) `D-02`: C3 bắt buộc T1 trên nội dung hiện tại; (3) `D-03`: gateway lai, G5 và T3 fail-closed, LiteLLM chỉ khi cấu hình tường minh; (4) `D-04`: `UserRole` tài khoản chỉ 3 giá trị, `EDUZ_SERVICE` là actor API Key (không migration, chặn tạo user); (5) `D-05`: lưới EAP khóa 41 điểm. Chi tiết: `tracking/DECISIONS_LOG.md` (11/12/2026).
+
 **[NOTE]** **Changelog 09/12/2026 (C-2/`DG-05`, C-4):** Đồng thuận 2 chiều Phương & Đăng chốt 3 đồng bộ thiết kế–hiện thực: (1) chuẩn hóa ngưỡng phân loại `cefr_confidence` theo `ConfigService` (`HIGH`: $\mathrm{SE} < 0.45$, `MEDIUM`: $0.45 \le \mathrm{SE} < 0.60$, `LOW`: $\mathrm{SE} \ge 0.60$, cấu hình qua `CAT_SE_THRESHOLD` và `CAT_SE_MEDIUM_THRESHOLD`; cờ `boundary_effect` tính độc lập theo `CAT_OUTLIER_THETA_MIN/MAX`) và khôi phục đồng bộ trạng thái CAT (`lastSkillPicked`, `thetaInit`, `priorSD`, `itemsAdministered`) khi Redis cache miss; (2) `DG-05` bỏ `BullMQ` khỏi phạm vi Tiểu luận — dùng `InProcessMailQueue` (retry SMTP), hàng đợi PostgreSQL `item_batch_jobs` có lease, outbox `review_notice_outbox`, polling nhắc hạn 08:00 GMT+7 và Dual-Write đồng bộ PostgreSQL + Redis cache (giữ `BullMQ` cho Khóa luận `[KL]`); (3) hạ tầng Staging triển khai HTTPS qua **Cloudflare Tunnel (`cloudflared`)** thay cho Nginx cục bộ (Nginx giữ làm kiến trúc tham chiếu Production/Khóa luận).
 
 **[NOTE — lịch sử, đã được Q1–Q8 cập nhật]** Họp GVHD 03/11/2026 bỏ gói duyệt và chuyển sang giao việc theo câu; khi đó mô hình còn đặt cả reviewer_id và confirmer_id trên items. Quyết định Q1–Q8 thay thế vị trí GV B: mô hình chuẩn dùng `item_batches.confirmer_id`, còn `items.reviewer_id` là GV A. Bản schema backend hiện vẫn giữ cột confirmer legacy để tương thích dữ liệu; không suy ra cột đã được xóa ở môi trường triển khai. Chi tiết lịch sử: `20261103_QUYET_DINH_THAY_DOI_THIET_KE_CLASS_DIAGRAM.md`.
@@ -61,7 +63,7 @@ Sinh viên năm nhất tại các trường Cao đẳng/Đại học phải làm
 
 - Hệ thống đơn trường (v3.0): không có bảng đơn vị/trường, không có cột khóa theo trường; đa trường là phạm vi Khóa luận (xem Mục XVI và R13).
 
-- Đăng nhập chỉ bằng email + mật khẩu; UserRole giữ 4 giá trị STUDENT / TEACHER / ADMIN / EDUZ_SERVICE (EDUZ_SERVICE là tác nhân máy, truy cập bằng API Key, không có giao diện).
+- Đăng nhập chỉ bằng email + mật khẩu; tài khoản người dùng (bảng `users`) chỉ có 3 role STUDENT / TEACHER / ADMIN. `EDUZ_SERVICE` không phải tài khoản mà là tác nhân máy xác thực bằng API Key, không có giao diện; enum DB vẫn giữ giá trị này để tương thích (không migration), nhưng hệ thống chặn tạo/lưu user với role này (`D-04`, 11/12/2026).
 
 ---
 
@@ -179,7 +181,7 @@ $\theta_0$ có thể được cập nhật thành $\text{mean}(\theta)$ thực t
 | --- | --- | --- |
 | Prior distribution | $\mathcal{N}(\mu = 0,\sigma^2 = 1)$ | Standard normal; có thể cập nhật từ data thực |
 | Điểm lưới (grid points) | 41 điểm | Phân bổ đều trên $[-4,+4]$, bước 0.2 |
-| Integration method | Lưới đều 41 điểm trên [−4, +4], bước 0.2, prior N(0,1) (tích phân số kiểu hình thang) | Đủ chính xác cho Rasch, không cần MCMC. Sửa mô tả theo K7 (DC-26): không dùng Gaussian–Hermite; thuật toán không đổi |
+| Integration method | Lưới đều 41 điểm trên [−4, +4], bước 0.2, prior N(0,1) (tích phân số kiểu hình thang) | Đủ chính xác cho Rasch, không cần MCMC. Sửa mô tả theo K7 (DC-26): không dùng Gaussian–Hermite; thuật toán không đổi; số điểm khóa cứng 41, mã không đọc từ cấu hình/env (`D-05`) |
 
 [NOTE] Sửa mô tả theo K7 (DC-26, vòng 2 phiên 23): các bản trước ghi "Gaussian–Hermite quadrature" là chưa đúng với thuật toán đã triển khai. Thuật toán EAP là tổng rời rạc trên lưới đều 41 điểm θₖ ∈ [−4, +4], bước 0.2, prior N(0,1) (tích phân số kiểu hình thang); công thức EAP/SE bên dưới giữ nguyên. Vì các điểm cách đều nên hệ số bước 0.2 triệt tiêu giữa tử số và mẫu số. Đây là sửa mô tả, không đổi thuật toán, không đổi mã.
 
@@ -1104,7 +1106,7 @@ Nguyên tắc chung (DC-30, DC-45): (1) rẻ trước, đắt sau — luật c�
 | **Tầng** | **Việc** | **Tốn API** | **Kết quả** |
 | --- | --- | --- | --- |
 | 1. Luật cứng | Đủ 4 đáp án khác nhau, đúng 1 đáp án đúng, độ dài hợp lệ, irt_b trong [−4, +4], đúng skill/CEFR, có giải thích | Không | Hỏng ⇒ AI_REJECTED |
-| 2. Trùng T1 | Băm chuẩn hóa so với ngân hàng, câu đang trong mọi lô khác và các câu cùng lô | Không | Trùng ⇒ AI_REJECTED |
+| 2. Trùng T1 | Băm chuẩn hóa so với ngân hàng, câu đang trong mọi lô khác và các câu cùng lô (tại C3 băm được tính lại từ nội dung hiện tại, không dùng băm cũ; không tự trùng với chính câu đang kiểm — `D-02`) | Không | Trùng ⇒ AI_REJECTED (`DUPLICATE_EXACT`) |
 | 3. Trùng T2 | pg_trgm trên nội dung + đáp án | Không | ≥ ngưỡng cao: AI_REJECTED; giữa hai ngưỡng: cờ mềm |
 | 4. Trùng T3 | Embedding `gemini-embedding-001@768` (pilot, chỉ câu còn lại), cosine tính trong ứng dụng | Có (embedding) | ≥ 0,90 (pilot): cờ mềm (`DUPLICATE_SEMANTIC_SUSPECT`) kèm câu bị nghi trùng |
 | 5. G5 | Kiểm đáp án độc lập (**2 lượt gọi AI riêng**): lượt 1 chọn đáp án không kèm đáp án gốc/giải thích; lượt 2 kiểm lời giải với đáp án vừa chọn | Có (2 lượt) | Khớp ⇒ `INDEPENDENT_ANSWER_CHECKED` (`PASS`); lệch ⇒ `INDEPENDENT_ANSWER_MISMATCH` (`SOFT`, không tự loại) |
@@ -1117,12 +1119,12 @@ Nguyên tắc chung (DC-30, DC-45): (1) rẻ trước, đắt sau — luật c�
 | --- | --- | --- | --- |
 | Luật cứng (tầng 1) | Mọi câu SECOND_APPROVED | Không tốn API | Cứng |
 | Toàn vẹn quy trình | Câu được kiểm | A thuộc phân công, B là confirmer của lô và không thuộc nhóm A; chỉ câu đã qua hai vòng mới có thể import | Cứng |
-| Trùng T1–T2 | Mọi câu, so với ngân hàng hiện tại (có thể có câu mới từ lô khác) và các câu cùng lô | Không tốn API | Cứng (T1, T2 ≥ ngưỡng cao); mềm (giữa hai ngưỡng) |
+| Trùng T1–T2 | Mọi câu, so với ngân hàng hiện tại (có thể có câu mới từ lô khác) và các câu cùng lô; T1 tính lại băm từ nội dung hiện tại, câu đã sửa sau C2 thành trùng vẫn bị bắt (`D-02`) | Không tốn API | Cứng (T1, T2 ≥ ngưỡng cao); mềm (giữa hai ngưỡng) |
 | Trùng T3 | Câu đã đổi hash hoặc chưa có embedding; còn lại chỉ so với các câu ngân hàng mới thêm kể từ lần check trước | Embedding đã lưu, cosine trong ứng dụng | Mềm |
 | G5 + giải thích khớp | Chỉ câu A đã sửa (hash khác hash lúc qua C1/C2) | Câu không sửa dùng lại kết quả lần trước; gộp nhóm | Mềm |
 | Thống kê | — | — | Báo cáo: số câu A sửa, tỷ lệ A/B loại |
 
-Kết quả C3 hiển thị cho Admin theo câu (qua / cờ mềm / lỗi cứng, mã lý do, câu bị nghi trùng, bản gốc so với bản đã sửa) và tổng hợp theo GV. Import bị khóa cho đến khi có báo cáo C3 còn hiệu lực (không câu nào đổi và ngân hàng không đổi kể từ lúc kiểm); nếu đổi, hệ thống yêu cầu kiểm lại phần chênh (FINAL_CHECK_STALE).
+Kết quả C3 hiển thị cho Admin theo câu (qua / cờ mềm / lỗi cứng, mã lý do, câu bị nghi trùng, bản gốc so với bản đã sửa) và tổng hợp theo GV. Import bị khóa cho đến khi có báo cáo C3 còn hiệu lực (không câu nào đổi và ngân hàng không đổi kể từ lúc kiểm); nếu đổi, hệ thống yêu cầu kiểm lại phần chênh (FINAL_CHECK_STALE). Import còn bị **chặn tuyệt đối** (409) nếu lô còn bất kỳ câu `DRAFT` hoặc `FIRST_APPROVED`, kiểm trong cùng transaction Serializable với việc import (`D-01`).
 
 **Xử lý câu rớt C3 (phương án O2, mặc định đã chấp nhận):** lỗi cứng (cấu trúc, trùng gần như giống hệt) tự chuyển AI_REJECTED; lỗi mềm hiện cho Admin quyết: Import hoặc Loại (REJECTED); câu bị cờ mềm mà Admin chọn Import được ghi ACCEPT_FLAG để truy vết. Hai phương án đã loại: O1 (mọi câu rớt tự AI_REJECTED — loại nhầm câu chỉ bị cờ nhẹ) và O3 (trả lại A để sửa — mở lại vòng lặp, đảo #109). Lý do chọn O2: giữ luồng một chiều; không dồn phán đoán chủ quan cho máy; Admin không sửa nội dung nên không phá tính độc lập.
 
@@ -1187,7 +1189,7 @@ Ký hiệu: A = GV vai A, B = GV vai B, Ad = Admin, H = hệ thống.
 
 **L-6 — Theo dõi, chỉnh hạn, giao lại.** Ad xem tiến độ theo câu/GV, chỉnh hạn, giao lại.
 
-**L-7 — Kiểm tra và import (UCADM14, đề xuất).** Lô READY_TO_FINALIZE ⇒ Ad bấm Kiểm tra (C3) ⇒ xem báo cáo ⇒ quyết lỗi mềm ⇒ Import (H chạy lại T1–T2 nhanh) ⇒ FINAL_APPROVED.
+**L-7 — Kiểm tra và import (UCADM14, đề xuất).** Lô READY_TO_FINALIZE ⇒ Ad bấm Kiểm tra (C3) ⇒ xem báo cáo ⇒ quyết lỗi mềm ⇒ Import (chặn nếu còn câu DRAFT/FIRST_APPROVED; H chạy lại T1–T2 nhanh) ⇒ FINAL_APPROVED.
 
 **L-8 — Quá hạn.** Hiển thị, không tự đổi trạng thái; Ad xử lý như L-6.
 
@@ -1348,7 +1350,7 @@ Hợp đồng API phía trên đã được đồng bộ với `backend/openapi.
 | Frontend | Next.js (React/TypeScript) | SSR |
 | Database | PostgreSQL | Source of Truth — item bank, sessions, responses |
 | Cache | Redis | L1 cache cho CAT session (không phải source of truth) |
-| AI | Gemini trực tiếp qua endpoint tương thích OpenAI (không có LiteLLM dự phòng ở chế độ thử) | Sinh câu hỏi + giải thích cùng lúc (Item Generation), Explainer, G5 hai lượt độc lập; trạng thái pilot / chưa kiểm chứng runtime (`DECISIONS_LOG:207–215`) |
+| AI | Gateway lai qua endpoint tương thích OpenAI: Gemini cho sinh câu + giải thích + embedding T3, Groq cho G5; **G5 và T3 fail-closed** (thiếu/lỗi ⇒ 503, không fallback sang Gemini, giữ G5 độc lập với model sinh câu); LiteLLM chỉ dùng khi `LITELLM_BASE_URL` được cấu hình tường minh (`D-03`); timeout sinh/G5 90 s, giải thích 30 s, embedding 60 s, retry ở tầng job `item_batch_jobs` | Sinh câu hỏi + giải thích cùng lúc (Item Generation), Explainer, G5 hai lượt độc lập; trạng thái pilot / chưa kiểm chứng runtime (`DECISIONS_LOG:207–215`) |
 | IRT (runtime) | TypeScript tự implement (Phương án A) | EAP trên lưới đều 41 điểm θ ∈ [−4, +4], bước 0.2 (tích phân số kiểu hình thang) |
 | IRT (calibration) | py-irt hoặc catR | Chạy offline, expose REST endpoint |
 | Infra | Docker + Docker Compose + Cloudflare Tunnel (`cloudflared`, Staging) / Nginx (Prod [KL]) | Staging triển khai HTTPS qua Cloudflare Tunnel; Nginx giữ làm kiến trúc tham chiếu Production/Khóa luận |
@@ -1621,6 +1623,7 @@ Hiện tại (TL): 1 trường duy nhất. Muốn đa trường ⇒ Khóa luận
 | v3.0 (chốt nhóm 28/11) | 28/11/2026 | Đăng & Phương (tài liệu chốt `20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md`) | Đồng bộ 2 gói bàn giao của Phương: chốt `BR-08` (chỉ công bố khi `opensAt` tương lai, sau công bố chỉ sửa giờ) và `BR-12`/`Q-2` (đóng kỳ giữ phiên chạy tới `expires_at`); giữ `#136` hoãn `audit_logs` DB (`BR-18`) và `#120` (`BR-05`); cập nhật route thực tế `item-generation` (`/item-batches/generate`, `/item-batches/import/*`, `rejected-stats`, `retry-*`, `refresh-status`, `participants/import/template`); chuẩn hóa `ReviewAction` 12 giá trị (thêm `REASSIGN_CONFIRMER`, bỏ `EDIT`); bổ sung `item_batch_jobs`, `review_notice_outbox`, `ItemBatch.failure_reason`, `Item.generated_from_ref_ids`; ghi nhận AI pilot Gemini trực tiếp OpenAI-compatible + `gemini-embedding-001@768` + 50 câu/250 lượt (**chưa kiểm chứng runtime**). |
 | v3.0 (đồng thuận 09/12) | 09/12/2026 | Phương & Đăng (đồng thuận 2 chiều `C-1` → `C-5`, `DECISIONS_LOG.md`) | Chuẩn hóa ngưỡng `cefr_confidence` theo `ConfigService` (`HIGH`: $\mathrm{SE} < 0.45$, `MEDIUM`: $0.45 \le \mathrm{SE} < 0.60$, `LOW`: $\mathrm{SE} \ge 0.60$) và khôi phục đồng bộ `lastSkillPicked`/`thetaInit`/`priorSD`/`itemsAdministered` khi Redis miss (`C-4`); chốt `DG-05` bỏ `BullMQ` khỏi phạm vi TL (dùng `InProcessMailQueue`, `item_batch_jobs`, `review_notice_outbox`, polling 08:00, Dual-Write đồng bộ; giữ `BullMQ` cho `[KL]`); cập nhật Staging HTTPS ingress qua Cloudflare Tunnel (`cloudflared`). |
 | v3.0 (Wave 4 sync) | 11/12/2026 | Nhóm (đồng bộ theo `develop` sau merge Wave 2–3 & `DEF-028`) | Áp dụng `Q-01` PA-B (gỡ `GET /explanations/items/:itemId`, dùng `GET /sessions/:id/review`), `Q-02` PA-A (`EduzApiKeyGuard` fail-closed `503`/`401`), `Q-03` PA-A (`sessionStatus` và K5 `< 8` câu `ABANDONED`), `Q-04` PA-A (đánh dấu `auth/refresh`, `auth/logout` là `[KL]`), `Q-05` PA-A (chuẩn hóa JSON EduZ v1 & `cefr_estimate: null`, `PRE_A1` → `'Pre-A1'`), `Q-06` (Student/Teacher: chống dò MSSV `404`, `'me'` chỉ `STUDENT`, báo cáo `distinct: ['studentId']`, `BR-27` T2 khi sửa/duyệt) và `DEF-028` (`POST /exam-rounds/:id/participants`, DDL `roster_import_events`). |
+| v3.0 (audit 11/12) | 11/12/2026 | Nhóm (soạn có hỗ trợ AI — cần thành viên rà soát) | `D-01`: guard import `DRAFT`/`FIRST_APPROVED`; `D-02`: T1 tại C3; `D-03`: G5/T3 fail-closed, gateway lai; `D-04`: 3 role tài khoản, `EDUZ_SERVICE` chỉ là actor API Key; `D-05`: khóa lưới EAP 41 điểm. |
 
 *SRS v2.5 — 10/09/2026 | Bản nhận xét GVHD được tích hợp đầy đủ. Changelog v2.4: (1) Viết đầy đủ thuật toán Randomized Top-5 tại Mục 4.4 kèm bảng ước lượng exposure rate; (2) Viết đầy đủ Outlier Early Stop tại Mục 4.5 kèm pseudocode phát hiện deadlock; (3) Sửa NFR 15.2: "near-zero loss" thay vì "0% tuyệt đối", giải thích rõ điều kiện Redis AOF; (4) Bổ sung State Machine Recovery sau reconstruct từ PostgreSQL tại Mục 15.5; (5) Điều chỉnh Risk R5 về 🟡 TB (Randomized Top-5 giảm nhưng không triệt tiêu exposure); (6) Thêm R11 (SRS spec vượt trước implementation); (7) Bảng phân tầng Must-Have TL vs Spec KL.*
 

@@ -1,63 +1,76 @@
 # Bản cam kết sản phẩm cuối cùng & Bộ metric đánh giá (Bước 3 của Quy trình rubric)
 
-> **GATE G1 — BẮT BUỘC:** Văn bản này phải được thống nhất và **ký bởi sinh viên + GVHD trước khi qua 50% thời gian thực hiện đồ án** (với lộ trình 12 tuần TL → trước khi kết thúc Tuần 6). Nếu bộ môn đánh giá đề tài "chưa rõ ràng về mục tiêu, sản phẩm hoặc metric" tại thời điểm này → **đồ án không được thực hiện tiếp và bị đánh giá Không đạt**. Không có cơ chế bổ sung sau đó.
+> **GATE G1 — BẮT BUỘC:** Văn bản này phải được thống nhất và **ký bởi sinh viên + GVHD** theo quy trình rubric của Khoa.
 >
-> Trạng thái hiện tại: ⬜ **CHƯA KÝ** — cần hoàn tất trước Tuần 6.
+> Trạng thái hiện tại: ⬜ **CHƯA KÝ** — đã đồng bộ toàn bộ nội dung kỹ thuật với `04_CAM_KET_SAN_PHAM_VA_METRIC_THEO_DOI_KIEM_CHUNG.docx`, `SRS_TLCN_v3.0.md`, `DC-46` (`SE < 0.45`), các quyết định `C-1..C-5` / `DG-01..DG-05` (`2026-12-09`) và bộ chốt `Q-01..Q-06` (`2026-12-10`); chờ điền thông tin hành chính và hoàn tất xác nhận/ký với GVHD.
 >
-> ℹ️ **Văn bản này KHÔNG liên quan đến việc dùng AI hay không.** Đây là cam kết về *phạm vi sản phẩm + KPI*, bắt buộc cho mọi đồ án theo quy trình rubric. Việc ghi nhận sử dụng AI (Claude Code) nằm ở `tracking/AI_USAGE_LOG.md` — hai việc độc lập, không thay thế nhau.
+> ℹ️ **Văn bản này độc lập với `0.docs/tracking/AI_USAGE_LOG.md`.** Đây là cam kết về *phạm vi sản phẩm + KPI* cho đồ án Tiểu luận chuyên ngành.
+
+---
 
 ## 1. Thông tin đề tài
 
-- Tên đề tài: Kiến trúc hệ thống chẩn đoán năng lực ngôn ngữ toàn diện (Placement Test) tích hợp AI tự thích ứng
-- Sinh viên thực hiện: (họ tên, MSSV) — điền 2 thành viên
-- GVHD: (điền)
-- Ngày bắt đầu thực hiện: (điền)
-- Ngày ký cam kết này: (điền — phải ≤ Tuần 6)
+- **Tên đề tài:** Kiến trúc hệ thống chẩn đoán năng lực ngôn ngữ toàn diện (Placement Test) tích hợp AI tự thích ứng
+- **Sinh viên thực hiện:**
+  - Huỳnh Hoài Phương — MSSV: *(điền)*
+  - Phạm Trần Thiên Đăng — MSSV: *(điền)*
+- **GVHD:** *(điền họ tên đầy đủ)*
+- **Ngày bắt đầu thực hiện:** *(điền)*
+- **Ngày cập nhật đồng bộ bản cam kết:** `2026-12-10`
+- **Ngày ký cam kết:** *(chưa ký — điền khi GVHD xác nhận)*
 
-## 2. Mục tiêu đề tài (tóm tắt từ SRS Mục I–II)
+---
 
-Xây dựng microservice chẩn đoán năng lực ngôn ngữ bằng CAT (Rasch 1PL) + AI Explainer, chẩn đoán trong 20–25 câu, xuất Language Competency Profile JSON chuẩn hóa cho hệ sinh thái EduZ. Phạm vi Tiểu luận: Vocabulary + Grammar CAT; không bao gồm Writing, Multi-tenant (hệ thống đơn trường, DC-19), đăng nhập SSO, Sympson-Hetter Exposure Control (thuộc Khóa luận — xem bảng "Must-Have TL vs Spec KL", SRS Mục XIV). **Cập nhật 16/10/2026 (SRS v3.0):** phạm vi Tiểu luận tăng so với bản ban đầu — thêm quản lý tài khoản SV/GV và import, kỳ thi, đổi/quên mật khẩu, và quy trình sinh + duyệt câu hỏi hai chặng bằng AI (F-18 đến F-28). Mục 3 dưới đây đã thêm các dòng tương ứng; **phạm vi tăng cần GVHD xác nhận trước khi ký (Q-11).**
+## 2. Mục tiêu & Phạm vi Tiểu luận (SRS v3.0 + Các quyết định đã chốt)
 
-## 3. Sản phẩm đầu ra cam kết (Must-Have Tiểu luận — theo SRS Mục XIV & IX)
+Xây dựng hệ thống kiểm tra xếp lớp tiếng Anh thích ứng **CAT–Rasch (1PL)** kết hợp **AI sinh/kiểm định đề & giải thích đáp án**, chẩn đoán năng lực tiếng Anh trong tối đa 25 câu (trung bình $\le 20$ câu) và xuất **Language Competency Profile JSON v1** theo thang **CEFR** (`PRE_A1`, `A1`, `A2`, `B1`, `B2`, `C1_PLUS`).
 
-| # | Tính năng | Nguồn đặc tả | Trạng thái tại thời điểm ký |
+- **Trong phạm vi Tiểu luận:** 2 kỹ năng `Vocabulary` và `Grammar`; hệ thống **đơn trường** (`DC-19`); 3 vai trò `STUDENT`, `TEACHER`, `ADMIN`; Auth JWT + argon2 + đổi mật khẩu bắt buộc lần đầu + quên mật khẩu OTP 6 số (`F-01`, `F-21`); Quản lý tài khoản & import lưới tạm Redis (`F-18`, `F-22`); Kỳ thi `ExamRound` & roster (`F-19`, `F-20`); Item Bank & quy trình sinh/duyệt 2 vòng GV A → GV B → Admin C3 (`F-02`, `F-23..F-28`); CAT Engine Rasch 1PL (`F-03`, `DC-46` ngưỡng dừng `SE < 0.45`); Test Session Dual-Write (`F-04`); AI Explainer dùng chung theo câu (`F-05`, `DG-02`); Language Profile, Student Dashboard & Teacher Class Report (`F-06..F-09`).
+- **Ngoài phạm vi Tiểu luận (chuyển Khóa luận `[KL]`):** Kỹ năng `Writing`, EduZ SSO, Multi-tenant (`Institution`), Sympson-Hetter Exposure Control, IRT 2PL (bảo toàn mục tiêu `SE < 0.35` cho Khóa luận), hàng đợi `BullMQ` (`DG-05` — Tiểu luận dùng `InProcessMailQueue` + `ItemBatchJobStore` + polling nhắc hạn), bảng audit riêng cho `UCADM09` (`DG-03`), `POST /auth/refresh` & `POST /auth/logout` phía server (`Q-04` PA-A — Tiểu luận dùng JWT `httpOnly` cookie + vô hiệu khi đổi MK/khóa tài khoản), và 4 mục mở rộng Admin (`Q-06`: checkbox chọn dòng xuất Excel `P18-1`, sinh dư `overRate=25%`/vòng bù `G6`/`PARTIAL`, import Excel bỏ trống lời giải để AI viết bù, bảng lịch sử `ItemReviewEvent` & màn `S10`/`S32` mở rộng).
+
+---
+
+## 3. Năm cam kết trạng thái sản phẩm cuối kỳ (`C1–C5`)
+
+| Mã | Khía cạnh bàn giao | Trạng thái cam kết cuối kỳ | Tiêu chí nghiệm thu tối thiểu |
 |---|---|---|---|
-| 1 | Auth JWT (đăng nhập email + mật khẩu argon2, đổi mật khẩu bắt buộc lần đầu; SSO EduZ thuộc Khóa luận) | F-01, F-21 | ⬜ |
-| 2 | Item Bank + vòng đời câu hỏi một chiều (DRAFT → FIRST_APPROVED → SECOND_APPROVED → FINAL_APPROVED; câu chỉ vào ngân hàng qua lô) | F-02 | ⬜ |
-| 3 | CAT Engine: Rasch 1PL, EAP 41-quadrature, Randomized Top-5 b-matching | F-03 | ⬜ |
-| 4 | Test Session Dual-Write (Redis + PostgreSQL) + Redis State Machine | F-04 | ⬜ |
-| 5 | Outlier Early Stop (chống ceiling/floor deadlock) | SRS Mục 4.5 | ⬜ |
-| 6 | AI Tutor Explainer (Gemini) | F-05 | ⬜ |
-| 7 | Language Profile JSON v1 | F-06, F-07 | ⬜ |
-| 8 | Student Result Dashboard | F-08 | ⬜ |
-| 9 | Teacher Class Report | F-09 | ⬜ |
-| 10 | BullMQ Async Write (và email/nhắc việc/sinh lô chạy nền) | Recommended (TL nếu đủ thời gian) | ⬜ |
-| 11 | Quản lý tài khoản SV/GV: tạo lẻ, import file (lưới tạm), khóa/mở khóa, nâng/thu hồi Admin; quên mật khẩu OTP | F-18, F-22 (UCADM08, UCADM09, UCSV08, UCSV09) — **mới v3.0, chờ GVHD xác nhận** | ⬜ |
-| 12 | Kỳ thi (ExamRound) + import danh sách thi + theo dõi dự thi | F-19, F-20 (UCADM15–17) — **mới v3.0, chờ GVHD xác nhận** | ⬜ |
-| 13 | Tạo lô câu hỏi bằng AI hoặc import file, AI kiểm 3 điểm (C1/C2/C3), giao việc, GV A duyệt và gửi gói, GV B xác nhận, Admin kiểm tra và import cuối | F-23 đến F-28 (UCADM11–14, UCGV14, UCGV15) — **mới v3.0, chờ GVHD xác nhận** | ⬜ |
+| **C1** | Môi trường vận hành | Triển khai công khai trên Staging (`Docker Compose`, **Cloudflare Tunnel `cloudflared` HTTPS**, `PostgreSQL 16`, `Redis 7`), sẵn sàng cho GV và SV truy cập qua trình duyệt. | Truy cập ổn định qua tên miền công khai HTTPS; tự động build & kiểm thử qua GitHub Actions CI (`backend` & `frontend`). |
+| **C2** | Mức độ hoàn thiện chức năng | Hoàn thiện 100% sáu phân hệ cốt lõi theo phạm vi Tiểu luận cho 3 vai trò (`STUDENT`, `TEACHER`, `ADMIN`). | Thông suốt luồng đầu–cuối: tạo lô AI/import → duyệt 2 vòng → mở kỳ thi → thi CAT thích ứng → trả kết quả & báo cáo; **0 lỗi Blocker/Critical** còn mở. |
+| **C3** | Ngân hàng câu hỏi & dữ liệu vận hành | Tối thiểu **250 câu** `Vocabulary` + `Grammar` ở trạng thái `FINAL_APPROVED` (phủ dải $b \in [-4, +4]$ theo thang CEFR `PRE_A1`–`C1_PLUS`) kèm giải thích dùng chung. | Chỉ đưa câu `FINAL_APPROVED` vào CAT; không lộ `correctAnswer`, `irtB` hay giải thích trong payload khi đang thi (xóa endpoint giải thích rời `GET /explanations/items/:itemId` theo `Q-01`). |
+| **C4** | An toàn dữ liệu & kiểm toán | Cưỡng chế RBAC và quyền sở hữu ở tầng máy chủ, băm mật khẩu `argon2`, OTP băm trong Redis, rate-limit, M2M EduZ fail-closed không dùng secret mặc định (`Q-02`), và lưu nhật ký kiểm toán bất biến cho quy trình duyệt câu hỏi (`item_review_events`; audit `UCADM09` hoãn `[KL]` theo `DG-03`, refresh/logout server-side hoãn `[KL]` theo `Q-04`). | **0 secret lộ** trong mã nguồn/Git (Gitleaks/CodeQL); các ca truy cập trái quyền (`401`/`403`, IDOR) và sửa câu sau duyệt đều bị chặn có kiểm thử. |
+| **C5** | Hồ sơ đồng bộ & minh chứng | Đồng bộ mã nguồn với `SRS_TLCN_v3.0`, sơ đồ thiết kế, hợp đồng OpenAPI, hồ sơ kiểm thử (`DEFECT_LOG`, `TLCN_TestCases.xlsx`, Coverage), `AI_USAGE_LOG` và báo cáo tuần trên kho Git chung `0.docs/`. | Đầy đủ báo cáo tuần & nhật ký AI trên `0.docs/tracking/`; toàn bộ số liệu nghiệm thu cuối kỳ trích xuất từ log chạy thật và Commit SHA thống nhất. |
 
-*(Điều chỉnh bảng này nếu phạm vi thực tế của nhóm khác SRS — nhưng phải ghi rõ lý do và có xác nhận GVHD.)*
+---
 
-## 4. Bộ KPI/metric định lượng cam kết (≥5 theo yêu cầu TC1 Mức 5 — điền số liệu mục tiêu cụ thể)
+## 4. Bộ 11 chỉ số đo lường định lượng cam kết (`M1–M11`)
 
-| # | KPI | Cách đo | Mục tiêu cam kết | Ngưỡng đối chiếu rubric (Mục 5) |
+| Mã | Nhóm | Chỉ số đo lường (Metric) | Ngưỡng cam kết cuối kỳ | Cách đo & bằng chứng nghiệm thu |
 |---|---|---|---|---|
-| 1 | Số câu trung bình đến khi dừng (stopping criterion) | Log `test_metadata.items_administered` | ≤ ___ câu (so với 40–50 câu cố định) | — |
-| 2 | Thời gian hoàn thành bài thi trung bình | `test_duration_seconds` | ≤ ___ phút (so với timeout 45') | — |
-| 3 | Tỉ lệ phiên đạt SE(θ) < 0.35 trước hard-stop | Thống kê `stopping_reason` | ≥ ___% | — |
-| 4 | API latency p95 (submit + next-item) | Đo qua APM/log | < 300ms (NFR SRS 15.1) | — |
-| 5 | Coverage module `cat-engine` | Coverage report | ≥ ___% | Mức 3: ≥30% · Mức 4: ≥50% · Mức 5: ≥70% |
-| 6 | (tuỳ chọn) Exposure rate câu phổ biến nhất sau N phiên | Query `items.exposure_rate` | ≤ ___% | Baseline SRS 4.4: ~60–70% |
+| **M1** | A. Web & Hạ tầng | Thời gian tải trang chính (LCP) | **`< 2,5 giây` (p75)** | Đo bằng Lighthouse / Chrome DevTools trên 3 trang chính (`/login`, `/student/dashboard`, `/take`) tại Staging. |
+| **M2** | A. Web & Hạ tầng | Độ trễ API lõi thi CAT & tính EAP | **API `< 300 ms` (p95); EAP `< 50 ms`** | Benchmark `POST /responses` + `GET /next-item` và đo hàm `ComputeEapUseCase` trong tiến trình. |
+| **M3** | A. Web & Hạ tầng | Tỷ lệ test tự động pass trên CI cuối & lỗi tồn đọng | **100% pass CI cuối; 0 Blocker/Critical** | Kết quả GitHub Actions (`Unit`, `Integration Postgres/Redis`, `OpenAPI Contract`) và `0.docs/testing/DEFECT_LOG.md`. |
+| **M4** | A. Web & Hạ tầng | Độ phủ mã nguồn (Code Coverage) các module lõi | **`≥ 70%` (Statements / Lines)** | `npm run test:cov` (`@vitest/coverage-v8`) trên 7 module lõi BE: `cat-engine`, `test-session`, `exam-round`, `item-generation`, `auth`, `user-admin`, `user-import`. |
+| **M5** | A. Web & Hạ tầng | Thời gian hoạt động môi trường demo/staging | **`≥ 99%`** trong giờ thi thử và bảo vệ | Giám sát `/api/v1/health` + `/api/v1/ready` (UptimeRobot/BetterStack cửa sổ 24–72h). |
+| **M6** | B. Lõi CAT–Rasch | Số câu hỏi trung bình đến khi dừng bài thi | **`≤ 20 câu`** (tối đa `25` câu) | Thống kê `test_metadata->>'itemsAdministered'` trên mô phỏng ($N = 200$) và phiên thi thực nghiệm. |
+| **M7** | B. Lõi CAT–Rasch | Tỷ lệ phiên đạt chuẩn dừng sớm & đúng 3 ca SRS 4.3 | **`≥ 85%` đạt `SE(θ) < 0,45`** (`DC-46`, Rasch 1PL); **pass 3/3 ca SRS 4.3** + Outlier Early Stop (`ΔSE < 0.01`, 3 câu liên tiếp) | Thống kê `stopping_reason` kết hợp unit test SRS 4.3 (toàn đúng, toàn sai, xen kẽ, Outlier Early Stop). *(Ngưỡng `SE < 0,35` bảo toàn cho Khóa luận IRT 2PL).* |
+| **M8** | B. Lõi CAT–Rasch | Khả năng phục hồi phiên thi khi gián đoạn / mất Redis | **`100%` khôi phục đúng trạng thái** trong TTL (`7200s`) | Integration/E2E mô phỏng mất Redis (`test-session-redis-recovery.e2e-spec.ts`), reconstruct từ PostgreSQL bảo toàn cả `theta`, `se`, `lastSkillPicked`. |
+| **M9** | C. Tích hợp AI | Thời gian phản hồi sinh lô câu hỏi AI kèm giải thích | **`≤ 30 giây / lô`** (10–20 câu/lô) | Đo thời gian xử lý job qua LLM Gateway (kiến trúc lai Gemini + Groq, có trần ngân sách gọi AI). |
+| **M10** | C. Tích hợp AI | Độ chính xác AI trên bộ câu hỏi mẫu (C1/C2/C3 + duyệt 2 vòng) | **`≥ 80%`** đạt duyệt trên mẫu **`≥ 30 câu`** | Tỷ lệ câu vượt qua AI check 3 giai đoạn và được 2 thành viên đóng vai GV A / GV B duyệt chéo không bị loại. |
+| **M11** | C. Tích hợp AI | Độ phủ giải thích AI & độ trễ trả hồ sơ năng lực | **100% câu `FINAL_APPROVED` có giải thích (không fallback tĩnh); trả kết quả `< 500 ms` (p95)** | Truy vấn bảng `explanations` trên Staging và benchmark API xem kết quả sau nộp bài. |
 
-## 5. Khối lượng công việc & phân công theo thành viên
+---
 
-| Thành viên | Module phụ trách chính | % khối lượng dự kiến |
+## 5. Phân công phụ trách chính
+
+| Thành viên | Module / Phạm vi phụ trách chính | % khối lượng dự kiến |
 |---|---|---|
-| Thành viên 1 | | |
-| Thành viên 2 | | |
+| **Huỳnh Hoài Phương** | Phân hệ Admin (`user-admin`, `user-import`, `exam-round`, `item-generation`, `llm-gateway`, `ai-explainer`), CI/CD & VPS Staging, UAT Auth/Admin, hồ sơ cam kết & tracking | 50% |
+| **Phạm Trần Thiên Đăng** | Phân hệ Student & Teacher (`auth`, `cat-engine`, `test-session`, `language-profile`, `reporting`, `item-bank` duyệt 2 vòng), tối ưu thuật toán CAT (`DC-46`), UAT Student/Teacher & kiểm thử phục hồi Redis | 50% |
+
+---
 
 ## 6. Xác nhận
 
-- Sinh viên 1: _________________________ Ngày: __________
-- Sinh viên 2: _________________________ Ngày: __________
-- GVHD: _________________________ Ngày: __________ (email/chữ ký xác nhận là hợp lệ)
+- Sinh viên 1 (Huỳnh Hoài Phương): _________________________ Ngày: __________
+- Sinh viên 2 (Phạm Trần Thiên Đăng): _________________________ Ngày: __________
+- GVHD: _________________________ Ngày: __________ *(email/chữ ký xác nhận là hợp lệ)*

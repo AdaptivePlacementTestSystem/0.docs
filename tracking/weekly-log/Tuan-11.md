@@ -85,8 +85,3 @@
 ## Xác nhận
 - Sinh viên: _____________ Ngày: _______
 - GVHD (chữ ký/email xác nhận): _____________ Ngày: _______
-
-
-## 2026-11-28 — S23: operationId theo snapshot lưới
-
-Phương chốt giữ cơ chế thực tế: backend tạo và trả `operationId` theo snapshot lưới; frontend S23 sử dụng mã này khi Lưu và giữ nguyên khi thử lại cùng snapshot. Không sinh mã mới riêng khi bấm Lưu. Lý do: thống nhất hợp đồng và tính idempotency với mã hiện hành; cần review tích hợp.

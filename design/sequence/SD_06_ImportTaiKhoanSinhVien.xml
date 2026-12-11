@@ -31,7 +31,7 @@
 					<UML:Namespace.ownedElement>
 						<UML:Collaboration xmi.id="EAPK_349FAFB5_3896_4655_936D_4E3174870CF5_Collaboration" name="Collaborations">
 							<UML:Namespace.ownedElement>
-								<UML:ClassifierRole name="Trang Import tai khoan" xmi.id="EAID_161ECB0B_1110_4A46_B387_25C5EFBC8FA5" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="AccountImportPage" xmi.id="EAID_161ECB0B_1110_4A46_B387_25C5EFBC8FA5" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="boundary"/>
 									</UML:ModelElement.stereotype>
@@ -205,7 +205,7 @@
 										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={53E3FDAE-6DCA-4061-A86C-98F83E86D452}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={F2ED6F05-C535-4C2F-A100-84E4E696C6C4}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="MailQueue" xmi.id="EAID_9B3AAA2D_F042_4816_87D2_D89A2B3F8658" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="InProcessMailQueue" xmi.id="EAID_9B3AAA2D_F042_4816_87D2_D89A2B3F8658" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="entity"/>
 									</UML:ModelElement.stereotype>
@@ -284,7 +284,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="1"/>
 												<UML:TaggedValue tag="ea_sourceName" value="Admin"/>
-												<UML:TaggedValue tag="ea_targetName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_targetName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Actor"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="3"/>
@@ -327,7 +327,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="2"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_targetName" value="UserImportController"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
@@ -768,7 +768,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="12"/>
 												<UML:TaggedValue tag="ea_sourceName" value="ImportUseCases"/>
-												<UML:TaggedValue tag="ea_targetName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_targetName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="6"/>
@@ -811,7 +811,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="13"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_targetName" value="Admin"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Actor"/>
@@ -856,7 +856,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="14"/>
 												<UML:TaggedValue tag="ea_sourceName" value="Admin"/>
-												<UML:TaggedValue tag="ea_targetName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_targetName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Actor"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="3"/>
@@ -899,7 +899,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="15"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_targetName" value="UserImportController"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
@@ -988,7 +988,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="17"/>
 												<UML:TaggedValue tag="ea_sourceName" value="Admin"/>
-												<UML:TaggedValue tag="ea_targetName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_targetName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Actor"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="3"/>
@@ -1031,7 +1031,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="18"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_targetName" value="UserImportController"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
@@ -1208,7 +1208,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="22"/>
 												<UML:TaggedValue tag="ea_sourceName" value="ImportUseCases"/>
-												<UML:TaggedValue tag="ea_targetName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_targetName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="6"/>
@@ -1251,7 +1251,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="23"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_targetName" value="UserImportController"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
@@ -1560,7 +1560,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="30"/>
 												<UML:TaggedValue tag="ea_sourceName" value="ImportSaveWorker"/>
-												<UML:TaggedValue tag="ea_targetName" value="MailQueue"/>
+												<UML:TaggedValue tag="ea_targetName" value="InProcessMailQueue"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="7"/>
@@ -1604,7 +1604,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="31"/>
 												<UML:TaggedValue tag="ea_sourceName" value="UserImportController"/>
-												<UML:TaggedValue tag="ea_targetName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_targetName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="5"/>
@@ -1647,7 +1647,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="32"/>
-												<UML:TaggedValue tag="ea_sourceName" value="Trang Import tai khoan"/>
+												<UML:TaggedValue tag="ea_sourceName" value="AccountImportPage"/>
 												<UML:TaggedValue tag="ea_targetName" value="Admin"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Actor"/>
@@ -1691,7 +1691,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="33"/>
-												<UML:TaggedValue tag="ea_sourceName" value="MailQueue"/>
+												<UML:TaggedValue tag="ea_sourceName" value="InProcessMailQueue"/>
 												<UML:TaggedValue tag="ea_targetName" value="SMTP Server"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
@@ -1736,7 +1736,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="34"/>
 												<UML:TaggedValue tag="ea_sourceName" value="SMTP Server"/>
-												<UML:TaggedValue tag="ea_targetName" value="MailQueue"/>
+												<UML:TaggedValue tag="ea_targetName" value="InProcessMailQueue"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="11"/>

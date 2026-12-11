@@ -7,10 +7,10 @@
 		</XMI.documentation>
 	</XMI.header>
 	<XMI.content>
-		<UML:Model name="EA Model" xmi.id="MX_E8254_57F5_4D97_9DB2_F48CB5D25148">
+		<UML:Model name="EA Model" xmi.id="MX_6EBBE_2C70_4BDA_990A_27F2B18D5B74">
 			<UML:Namespace.ownedElement>
 				<UML:Class name="EARootClass" xmi.id="EAID_11111111_5487_4080_A7F4_41526CB0AA00" isRoot="true" isLeaf="false" isAbstract="false"/>
-				<UML:Package name="sd 12 Kiem tra (C3) va Import cuoi (Admin)" xmi.id="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097" isRoot="false" isLeaf="false" isAbstract="false" visibility="public">
+				<UML:Package name="sd 12 Kiem tra (C3) va Import cuoi (Admin)" xmi.id="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00" isRoot="false" isLeaf="false" isAbstract="false" visibility="public">
 					<UML:ModelElement.taggedValue>
 						<UML:TaggedValue tag="parent" value="EAPK_C6E96C5F_81FC_4ac1_AE5F_D5001EA62203"/>
 						<UML:TaggedValue tag="created" value="2026-10-13 00:00:00"/>
@@ -29,9 +29,9 @@
 						<UML:TaggedValue tag="tpos" value="0"/>
 					</UML:ModelElement.taggedValue>
 					<UML:Namespace.ownedElement>
-						<UML:Collaboration xmi.id="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097_Collaboration" name="Collaborations">
+						<UML:Collaboration xmi.id="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00_Collaboration" name="Collaborations">
 							<UML:Namespace.ownedElement>
-								<UML:ClassifierRole name="Trang Kiem tra va Import" xmi.id="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="Trang Kiem tra va Import" xmi.id="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="boundary"/>
 									</UML:ModelElement.stereotype>
@@ -42,7 +42,7 @@
 										<UML:TaggedValue tag="ea_ntype" value="0"/>
 										<UML:TaggedValue tag="version" value="1.0"/>
 										<UML:TaggedValue tag="isActive" value="false"/>
-										<UML:TaggedValue tag="package" value="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097"/>
+										<UML:TaggedValue tag="package" value="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00"/>
 										<UML:TaggedValue tag="date_created" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
@@ -57,10 +57,10 @@
 										<UML:TaggedValue tag="ea_localid" value="4"/>
 										<UML:TaggedValue tag="ea_eleType" value="element"/>
 										<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
-										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={C0019AAD-7135-4EB2-BECA-38DBEBBA2578}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=boundary;FQName=EAUML::boundary;@ENDSTEREO;$DES;$CLT={DAB74F9C-747B-44C3-A9FE-A3A1A5FCAF29}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
+										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={8797C0AC-F6F0-4524-8645-AD586755758F}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=boundary;FQName=EAUML::boundary;@ENDSTEREO;$DES;$CLT={29535CA7-9144-4A1A-9641-49954A851184}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="ItemBatchService" xmi.id="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="ItemBatchService" xmi.id="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="control"/>
 									</UML:ModelElement.stereotype>
@@ -71,7 +71,7 @@
 										<UML:TaggedValue tag="ea_ntype" value="0"/>
 										<UML:TaggedValue tag="version" value="1.0"/>
 										<UML:TaggedValue tag="isActive" value="false"/>
-										<UML:TaggedValue tag="package" value="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097"/>
+										<UML:TaggedValue tag="package" value="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00"/>
 										<UML:TaggedValue tag="date_created" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
@@ -86,10 +86,10 @@
 										<UML:TaggedValue tag="ea_localid" value="5"/>
 										<UML:TaggedValue tag="ea_eleType" value="element"/>
 										<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
-										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={4D11FA54-57B8-462F-87AA-416417CD543C}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=control;FQName=EAUML::control;@ENDSTEREO;$DES;$CLT={F322CC69-BF82-4744-8C6D-100644EE4971}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
+										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={EAD0CAB5-AA11-4DAF-8962-0B42A55F1BB9}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=control;FQName=EAUML::control;@ENDSTEREO;$DES;$CLT={E12B977A-24B2-405D-A99E-5E0548DE2870}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="ItemCheckService" xmi.id="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="ItemCheckService" xmi.id="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="control"/>
 									</UML:ModelElement.stereotype>
@@ -100,7 +100,7 @@
 										<UML:TaggedValue tag="ea_ntype" value="0"/>
 										<UML:TaggedValue tag="version" value="1.0"/>
 										<UML:TaggedValue tag="isActive" value="false"/>
-										<UML:TaggedValue tag="package" value="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097"/>
+										<UML:TaggedValue tag="package" value="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00"/>
 										<UML:TaggedValue tag="date_created" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
@@ -115,10 +115,10 @@
 										<UML:TaggedValue tag="ea_localid" value="6"/>
 										<UML:TaggedValue tag="ea_eleType" value="element"/>
 										<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
-										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={D9187B9B-512C-472A-85D3-2E7254E3E20A}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=control;FQName=EAUML::control;@ENDSTEREO;$DES;$CLT={C6A5DDE5-3AC3-4411-9CA3-921D374BDABD}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
+										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={F6757272-4D18-4E3D-A6ED-BA97A3A2E1CE}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=control;FQName=EAUML::control;@ENDSTEREO;$DES;$CLT={2AD1A064-4392-41D1-8008-245A2CEA8B37}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="LLM Gateway" xmi.id="EAID_B33FC974_E003_427A_9052_455BA2ED43B4" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="LLM Gateway" xmi.id="EAID_CF9E633E_E07A_421E_B3E0_B4B638FFD583" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="control"/>
 									</UML:ModelElement.stereotype>
@@ -129,7 +129,7 @@
 										<UML:TaggedValue tag="ea_ntype" value="0"/>
 										<UML:TaggedValue tag="version" value="1.0"/>
 										<UML:TaggedValue tag="isActive" value="false"/>
-										<UML:TaggedValue tag="package" value="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097"/>
+										<UML:TaggedValue tag="package" value="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00"/>
 										<UML:TaggedValue tag="date_created" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
@@ -144,10 +144,10 @@
 										<UML:TaggedValue tag="ea_localid" value="7"/>
 										<UML:TaggedValue tag="ea_eleType" value="element"/>
 										<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
-										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={226D710B-3D55-4B5B-85D1-C996ED974A9A}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=control;FQName=EAUML::control;@ENDSTEREO;$DES;$CLT={159FEC79-02D0-4301-9499-654973F48A01}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
+										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={EF32D519-98EC-4AB0-A33C-B632407094C2}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=control;FQName=EAUML::control;@ENDSTEREO;$DES;$CLT={D29F945B-6028-41E0-A83F-D6CF3B1C1718}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="ItemBatch" xmi.id="EAID_DD67BC36_1B06_4C9F_B89F_3D5F893870EA" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="ItemBatch" xmi.id="EAID_09BF6122_19CF_4A82_A4F5_29C51E8C1940" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="entity"/>
 									</UML:ModelElement.stereotype>
@@ -158,7 +158,7 @@
 										<UML:TaggedValue tag="ea_ntype" value="0"/>
 										<UML:TaggedValue tag="version" value="1.0"/>
 										<UML:TaggedValue tag="isActive" value="false"/>
-										<UML:TaggedValue tag="package" value="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097"/>
+										<UML:TaggedValue tag="package" value="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00"/>
 										<UML:TaggedValue tag="date_created" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
@@ -173,10 +173,10 @@
 										<UML:TaggedValue tag="ea_localid" value="8"/>
 										<UML:TaggedValue tag="ea_eleType" value="element"/>
 										<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
-										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={07E2291B-5395-4CAE-B851-1F9D9854D41B}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={4F9591C4-82CC-4E79-B783-EAF55D16B052}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
+										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={7F5E82CA-45E4-4A2A-BCB3-76E13223079A}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={E255F47F-C4AC-4249-B888-625E3DAB5352}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="Item" xmi.id="EAID_E8445EF1_2000_4261_AC76_1C62DFC0C5B1" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="Item" xmi.id="EAID_87C27FB5_5FD8_48E0_96FB_2A7FA8FE8DD4" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="entity"/>
 									</UML:ModelElement.stereotype>
@@ -187,7 +187,7 @@
 										<UML:TaggedValue tag="ea_ntype" value="0"/>
 										<UML:TaggedValue tag="version" value="1.0"/>
 										<UML:TaggedValue tag="isActive" value="false"/>
-										<UML:TaggedValue tag="package" value="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097"/>
+										<UML:TaggedValue tag="package" value="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00"/>
 										<UML:TaggedValue tag="date_created" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
@@ -202,10 +202,10 @@
 										<UML:TaggedValue tag="ea_localid" value="9"/>
 										<UML:TaggedValue tag="ea_eleType" value="element"/>
 										<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
-										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={E129C275-DC10-4DC0-8EEE-BF8B2B013710}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={E16B4302-E438-47EB-B304-2A0B97E743EB}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
+										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={BDC97B84-BFD6-4274-B6A7-DA81E30517D6}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={CFC5A185-8C68-496D-BF0E-930E4842476C}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="ItemCheckResult" xmi.id="EAID_DA15DB95_4AA0_4F01_BAF8_D2189203324C" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="ItemCheckResult" xmi.id="EAID_BFEB08FA_22B2_4730_BA32_D4EA20B43BD1" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="entity"/>
 									</UML:ModelElement.stereotype>
@@ -216,7 +216,7 @@
 										<UML:TaggedValue tag="ea_ntype" value="0"/>
 										<UML:TaggedValue tag="version" value="1.0"/>
 										<UML:TaggedValue tag="isActive" value="false"/>
-										<UML:TaggedValue tag="package" value="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097"/>
+										<UML:TaggedValue tag="package" value="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00"/>
 										<UML:TaggedValue tag="date_created" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
@@ -231,10 +231,10 @@
 										<UML:TaggedValue tag="ea_localid" value="10"/>
 										<UML:TaggedValue tag="ea_eleType" value="element"/>
 										<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
-										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={2B56ED3C-348B-4D69-8BDF-A35D2FFA8A98}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={9BAEBBE8-1B94-4079-9ACC-EF41682B62E2}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
+										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={E8ECDEA5-B7BA-4907-8071-AF7EF7C45BFD}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={CE00CE73-A524-4677-B90B-6524AC6A47C6}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="PostgreSQL" xmi.id="EAID_D31B03F9_E552_46DD_93F1_B01B1B092004" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="PostgreSQL" xmi.id="EAID_CDE40E78_D673_4726_8422_7B947F33C5E8" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="entity"/>
 									</UML:ModelElement.stereotype>
@@ -245,7 +245,7 @@
 										<UML:TaggedValue tag="ea_ntype" value="0"/>
 										<UML:TaggedValue tag="version" value="1.0"/>
 										<UML:TaggedValue tag="isActive" value="false"/>
-										<UML:TaggedValue tag="package" value="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097"/>
+										<UML:TaggedValue tag="package" value="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00"/>
 										<UML:TaggedValue tag="date_created" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
@@ -260,14 +260,14 @@
 										<UML:TaggedValue tag="ea_localid" value="11"/>
 										<UML:TaggedValue tag="ea_eleType" value="element"/>
 										<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
-										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={5A76FB84-66C9-4375-8AFB-78A38C85D330}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={C5700CAE-2421-4B3B-A8C8-42DE92979CEB}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
+										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={3356AAF0-FB5C-41C8-86E2-0AD6C24B75AA}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={E21B1711-7FCE-4E55-B44C-70EA9F432554}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
 							</UML:Namespace.ownedElement>
 							<UML:Collaboration.interaction>
-								<UML:Interaction xmi.id="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097_INT" name="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097_INT">
+								<UML:Interaction xmi.id="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00_INT" name="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00_INT">
 									<UML:Interaction.message>
-										<UML:Message name="Mo lo READY_TO_FINALIZE (khong con DRAFT/FIRST_APPROVED), xem bao cao va Click Kiem tra()" xmi.id="EAID_D759D469_EC6F_4FFC_8551_86157D378BF9" visibility="public" sender="EAID_EE90F9AF_8CF5_484A_AC33_DD270999EB7D" receiver="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071">
+										<UML:Message name="Mo lo READY_TO_FINALIZE (khong con DRAFT/FIRST_APPROVED), xem bao cao va Click Kiem tra()" xmi.id="EAID_7D241B4C_67B2_4FB7_AF69_41ABBCE9B460" visibility="public" sender="EAID_93DF40AE_AC98_4D17_9A30_6951011929B0" receiver="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -307,11 +307,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Mo lo READY_TO_FINALIZE (khong con DRAFT/FIRST_APPROVED), xem bao cao va Click Kiem tra()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="getOrRunFinalCheck(batchId) - GET/POST /api/v1/item-batches/:id/final-check" xmi.id="EAID_193774F8_46C5_4820_8193_A96696F6BA6A" visibility="public" sender="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="getOrRunFinalCheck(batchId) - GET/POST /api/v1/item-batches/:id/final-check" xmi.id="EAID_8835B229_09DC_4573_AD51_793455640E4F" visibility="public" sender="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -351,11 +351,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="getOrRunFinalCheck(batchId) - GET/POST /api/v1/item-batches/:id/final-check"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Guard RBAC: chi ADMIN; khong con DRAFT/FIRST_APPROVED (qua han khong tu mo C3, phai cho/doi/cancel-pending)()" xmi.id="EAID_0E25F927_7B5D_43A7_B387_9E58D8EE13B1" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="Guard RBAC: chi ADMIN; khong con DRAFT/FIRST_APPROVED (qua han khong tu mo C3, phai cho/doi/cancel-pending)()" xmi.id="EAID_7E78DF68_733A_4ECB_872F_E3F7757ED481" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -395,11 +395,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Guard RBAC: chi ADMIN; khong con DRAFT/FIRST_APPROVED (qua han khong tu mo C3, phai cho/doi/cancel-pending)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="runC3(batchId) - chay tren cac cau SECOND_APPROVED con lai" xmi.id="EAID_A2AE2872_3314_46D0_A7C9_CACCBB0ECDEA" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931">
+										<UML:Message name="runC3(batchId) - chay tren cac cau SECOND_APPROVED con lai" xmi.id="EAID_7A850C25_9906_4459_8296_0B844401DEDB" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -439,11 +439,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="runC3(batchId) - chay tren cac cau SECOND_APPROVED con lai"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="loadPrevious(batchId) - ket qua C1 / C2 / C3 truoc kem content_hash va versions" xmi.id="EAID_752CFF14_0313_4E8B_9F54_9E29F49F90D0" visibility="public" sender="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" receiver="EAID_DA15DB95_4AA0_4F01_BAF8_D2189203324C">
+										<UML:Message name="loadPrevious(batchId) - ket qua C1 / C2 / C3 truoc kem content_hash va versions" xmi.id="EAID_83C5C03E_9B45_4162_807F_62080F885BB5" visibility="public" sender="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" receiver="EAID_BFEB08FA_22B2_4730_BA32_D4EA20B43BD1">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -483,11 +483,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="loadPrevious(batchId) - ket qua C1 / C2 / C3 truoc kem content_hash va versions"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve ket qua truoc()" xmi.id="EAID_E417326A_A515_46C7_87A1_BF5C5742C8AB" visibility="public" sender="EAID_DA15DB95_4AA0_4F01_BAF8_D2189203324C" receiver="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931">
+										<UML:Message name="Tra ve ket qua truoc()" xmi.id="EAID_A6CEDF5E_769F_4380_B639_E85A6CFBA442" visibility="public" sender="EAID_BFEB08FA_22B2_4730_BA32_D4EA20B43BD1" receiver="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -527,11 +527,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Tra ve ket qua truoc()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Luat cung va toan ven quy trinh tren moi cau SECOND_APPROVED (A khac B, lich su duyet hop le)()" xmi.id="EAID_CEBD6EC8_6CF8_4C71_A654_B9278D1C851F" visibility="public" sender="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" receiver="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931">
+										<UML:Message name="Luat cung va toan ven quy trinh tren moi cau SECOND_APPROVED (A khac B, lich su duyet hop le)()" xmi.id="EAID_F104E367_C668_4667_80E4_712BE7D4B3F2" visibility="public" sender="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" receiver="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -571,11 +571,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Luat cung va toan ven quy trinh tren moi cau SECOND_APPROVED (A khac B, lich su duyet hop le)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="T1-T2 so voi ngan hang hien tai va cac cau cung lo" xmi.id="EAID_2917E5FD_F02A_4153_8AE6_E1010A47098B" visibility="public" sender="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" receiver="EAID_D31B03F9_E552_46DD_93F1_B01B1B092004">
+										<UML:Message name="T1 tinh lai hash tu noi dung HIEN TAI (khong dung hash cu, khong tu trung chinh minh) + T2 so voi ngan hang hien tai va cac cau cung lo (D-02)" xmi.id="EAID_D0656B1D_AB6B_4CF5_BEC3_F4B1710A4C2A" visibility="public" sender="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" receiver="EAID_CDE40E78_D673_4726_8422_7B947F33C5E8">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -615,11 +615,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
-												<UML:TaggedValue tag="mt" value="T1-T2 so voi ngan hang hien tai va cac cau cung lo"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
+												<UML:TaggedValue tag="mt" value="T1 tinh lai hash tu noi dung HIEN TAI (khong dung hash cu, khong tu trung chinh minh) + T2 so voi ngan hang hien tai va cac cau cung lo (D-02)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve cau trung (cung: &gt;= nguong cao; mem: giua hai nguong)()" xmi.id="EAID_7408C616_2348_4D93_A29B_14DEBB84963B" visibility="public" sender="EAID_D31B03F9_E552_46DD_93F1_B01B1B092004" receiver="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931">
+										<UML:Message name="Tra ve cau trung (cung: T1 DUPLICATE_EXACT hoac T2 &gt;= nguong cao; mem: giua hai nguong)()" xmi.id="EAID_F7F9A510_CC45_4F18_9395_66B15E222723" visibility="public" sender="EAID_CDE40E78_D673_4726_8422_7B947F33C5E8" receiver="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -659,11 +659,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
-												<UML:TaggedValue tag="mt" value="Tra ve cau trung (cung: &gt;= nguong cao; mem: giua hai nguong)()"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
+												<UML:TaggedValue tag="mt" value="Tra ve cau trung (cung: T1 DUPLICATE_EXACT hoac T2 &gt;= nguong cao; mem: giua hai nguong)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="T3 embed(chi cau doi hash hoac chua co embedding); so voi ngan hang hien tai" xmi.id="EAID_9AD954A3_4113_4533_95E1_6499A895B87B" visibility="public" sender="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" receiver="EAID_B33FC974_E003_427A_9052_455BA2ED43B4">
+										<UML:Message name="T3 embed(chi cau doi hash hoac chua co embedding); so voi ngan hang hien tai; loi/thieu embedding: 503 T3_UNAVAILABLE, fail-closed (D-03)" xmi.id="EAID_B9199B60_330A_4A5C_B3A8_9153401364E8" visibility="public" sender="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" receiver="EAID_CF9E633E_E07A_421E_B3E0_B4B638FFD583">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -703,11 +703,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
-												<UML:TaggedValue tag="mt" value="T3 embed(chi cau doi hash hoac chua co embedding); so voi ngan hang hien tai"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
+												<UML:TaggedValue tag="mt" value="T3 embed(chi cau doi hash hoac chua co embedding); so voi ngan hang hien tai; loi/thieu embedding: 503 T3_UNAVAILABLE, fail-closed (D-03)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve vector; cosine trong ung dung (co mem kem cau nghi trung)()" xmi.id="EAID_684E6AEE_828B_422E_B9C7_F92CBF9EDED1" visibility="public" sender="EAID_B33FC974_E003_427A_9052_455BA2ED43B4" receiver="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931">
+										<UML:Message name="Tra ve vector; cosine trong ung dung (co mem kem cau nghi trung)()" xmi.id="EAID_5C70EA5F_2EC5_4843_AD95_D76F6D1F132F" visibility="public" sender="EAID_CF9E633E_E07A_421E_B3E0_B4B638FFD583" receiver="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -747,11 +747,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Tra ve vector; cosine trong ung dung (co mem kem cau nghi trung)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="G5 checkAnswers chi cho cau A da sua (hash khac C1 / C2), gop nhom" xmi.id="EAID_03A9F25B_AE28_44D8_8A45_D6265C90B876" visibility="public" sender="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" receiver="EAID_B33FC974_E003_427A_9052_455BA2ED43B4">
+										<UML:Message name="G5 checkAnswers chi cho cau A da sua (hash khac C1 / C2), gop nhom; thieu/loi Groq: 503, khong fallback Gemini (D-03)" xmi.id="EAID_46A46570_6700_4E53_9475_A83928A9FF6E" visibility="public" sender="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" receiver="EAID_CF9E633E_E07A_421E_B3E0_B4B638FFD583">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -791,11 +791,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
-												<UML:TaggedValue tag="mt" value="G5 checkAnswers chi cho cau A da sua (hash khac C1 / C2), gop nhom"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
+												<UML:TaggedValue tag="mt" value="G5 checkAnswers chi cho cau A da sua (hash khac C1 / C2), gop nhom; thieu/loi Groq: 503, khong fallback Gemini (D-03)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve ket qua kiem dap an va giai thich khop (lech: co mem)()" xmi.id="EAID_FA4DC144_E07B_48F4_BF77_CF74476BC3A0" visibility="public" sender="EAID_B33FC974_E003_427A_9052_455BA2ED43B4" receiver="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931">
+										<UML:Message name="Tra ve ket qua kiem dap an va giai thich khop (lech: co mem)()" xmi.id="EAID_74C96858_6B43_48BD_8A9C_45B6570CAFE6" visibility="public" sender="EAID_CF9E633E_E07A_421E_B3E0_B4B638FFD583" receiver="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -835,11 +835,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Tra ve ket qua kiem dap an va giai thich khop (lech: co mem)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Loi cung: updateStatus(AI_REJECTED) kem ma ly do" xmi.id="EAID_CE195B53_DF10_475F_BEB7_978F3150F702" visibility="public" sender="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" receiver="EAID_E8445EF1_2000_4261_AC76_1C62DFC0C5B1">
+										<UML:Message name="Loi cung: updateStatus(AI_REJECTED) kem ma ly do" xmi.id="EAID_515C159F_5CDD_4B7E_9B59_E5F00B0F0CE0" visibility="public" sender="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" receiver="EAID_87C27FB5_5FD8_48E0_96FB_2A7FA8FE8DD4">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -879,11 +879,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Loi cung: updateStatus(AI_REJECTED) kem ma ly do"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Xac nhan cap nhat()" xmi.id="EAID_527AB90E_DB87_4A19_B7CA_3A018B4D19E3" visibility="public" sender="EAID_E8445EF1_2000_4261_AC76_1C62DFC0C5B1" receiver="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931">
+										<UML:Message name="Xac nhan cap nhat()" xmi.id="EAID_D251BDC2_5853_46ED_8B78_FC15BA152E60" visibility="public" sender="EAID_87C27FB5_5FD8_48E0_96FB_2A7FA8FE8DD4" receiver="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -923,11 +923,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Xac nhan cap nhat()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="save(checkpoint=C3, content_hash, level PASS / SOFT / HARD, reason_codes, versions)" xmi.id="EAID_C6DBBCA4_B1CF_4561_9AF0_7619269802EA" visibility="public" sender="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" receiver="EAID_DA15DB95_4AA0_4F01_BAF8_D2189203324C">
+										<UML:Message name="save(checkpoint=C3, content_hash, level PASS / SOFT / HARD, reason_codes, versions)" xmi.id="EAID_34A703FC_D757_4D98_8029_2883BE2DCE50" visibility="public" sender="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" receiver="EAID_BFEB08FA_22B2_4730_BA32_D4EA20B43BD1">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -967,11 +967,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="save(checkpoint=C3, content_hash, level PASS / SOFT / HARD, reason_codes, versions)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Xac nhan da luu()" xmi.id="EAID_CD9A94F2_1966_49A8_A229_642269B4AB34" visibility="public" sender="EAID_DA15DB95_4AA0_4F01_BAF8_D2189203324C" receiver="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931">
+										<UML:Message name="Xac nhan da luu()" xmi.id="EAID_5A72352A_81D9_443F_B13E_32AA840E7702" visibility="public" sender="EAID_BFEB08FA_22B2_4730_BA32_D4EA20B43BD1" receiver="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1011,11 +1011,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Xac nhan da luu()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve bao cao C3 (theo cau, thong ke A sua, ty le A / B loai, stale status)()" xmi.id="EAID_C02068CB_F9C9_4329_B55A_EBA8FAA47263" visibility="public" sender="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="Tra ve bao cao C3 (theo cau, thong ke A sua, ty le A / B loai, stale status)()" xmi.id="EAID_10418B81_B6E0_4D0B_AC8D_89D888D01A6A" visibility="public" sender="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1055,11 +1055,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Tra ve bao cao C3 (theo cau, thong ke A sua, ty le A / B loai, stale status)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="updateStatus(FINAL_CHECKED)" xmi.id="EAID_A334E71A_D2C1_4C07_A1EB_CE1FF2A07D83" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_DD67BC36_1B06_4C9F_B89F_3D5F893870EA">
+										<UML:Message name="updateStatus(FINAL_CHECKED)" xmi.id="EAID_1DB6CCE3_91C2_47B9_B02C_902ABEDCA89C" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_09BF6122_19CF_4A82_A4F5_29C51E8C1940">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1099,11 +1099,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="updateStatus(FINAL_CHECKED)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Xac nhan cap nhat()" xmi.id="EAID_8956A8C0_3588_408B_8F68_85501F0C4CEA" visibility="public" sender="EAID_DD67BC36_1B06_4C9F_B89F_3D5F893870EA" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="Xac nhan cap nhat()" xmi.id="EAID_3EEC61FF_0DEB_4588_85F7_6433FD5F4E0B" visibility="public" sender="EAID_09BF6122_19CF_4A82_A4F5_29C51E8C1940" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1143,11 +1143,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Xac nhan cap nhat()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="GET /final-check tra run, scope, flags, decisions, versions, stale status/reason (chua chay/dang chay/loi)()" xmi.id="EAID_CD54018C_FE1E_40F7_BFD8_E7ED5F646DFA" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071">
+										<UML:Message name="GET /final-check tra run, scope, flags, decisions, versions, stale status/reason (chua chay/dang chay/loi)()" xmi.id="EAID_3D41E170_FE11_46C5_8345_A6C433421912" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1187,11 +1187,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="GET /final-check tra run, scope, flags, decisions, versions, stale status/reason (chua chay/dang chay/loi)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Hien thi bao cao C3()" xmi.id="EAID_B44957E6_A687_453A_B10A_58AABD93AD22" visibility="public" sender="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071" receiver="EAID_EE90F9AF_8CF5_484A_AC33_DD270999EB7D">
+										<UML:Message name="Hien thi bao cao C3()" xmi.id="EAID_1FAFD239_6423_4A8E_BCC5_A6FA5190DA51" visibility="public" sender="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4" receiver="EAID_93DF40AE_AC98_4D17_9A30_6951011929B0">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1231,11 +1231,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Hien thi bao cao C3()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Voi tung cau co mem: Click Chap nhan (comment tuy chon) hoac Loai (bat buoc comment)" xmi.id="EAID_55FF52F1_7478_4C58_A842_7B3F1E777BF7" visibility="public" sender="EAID_EE90F9AF_8CF5_484A_AC33_DD270999EB7D" receiver="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071">
+										<UML:Message name="Voi tung cau co mem: Click Chap nhan (comment tuy chon) hoac Loai (bat buoc comment)" xmi.id="EAID_17AC1CDB_0726_4CE7_99B7_06E1EE6F5B10" visibility="public" sender="EAID_93DF40AE_AC98_4D17_9A30_6951011929B0" receiver="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1275,11 +1275,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Voi tung cau co mem: Click Chap nhan (comment tuy chon) hoac Loai (bat buoc comment)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="decideSoftFlag(itemId, IMPORT or REJECT, comment) - POST /item-batches/:id/items/:itemId/flag-decision" xmi.id="EAID_17CCBECB_E64E_4B19_B5D0_B4DDD7D05D85" visibility="public" sender="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="decideSoftFlag(itemId, IMPORT or REJECT, comment) - POST /item-batches/:id/items/:itemId/flag-decision" xmi.id="EAID_B880328D_7A85_44CD_8A8C_36E855B554EE" visibility="public" sender="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1319,11 +1319,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="decideSoftFlag(itemId, IMPORT or REJECT, comment) - POST /item-batches/:id/items/:itemId/flag-decision"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Neu decision=REJECT va comment rong sau trim -&gt; 400 VALIDATION_FAILED()" xmi.id="EAID_C7744590_2DFF_4F9D_BCA4_EA8BDB6234C0" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="Neu decision=REJECT va comment rong sau trim -&gt; 400 VALIDATION_FAILED()" xmi.id="EAID_52657F6C_0ABF_427A_9279_61596E16C3A6" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1363,11 +1363,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Neu decision=REJECT va comment rong sau trim -&gt; 400 VALIDATION_FAILED()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Loai: updateStatus(REJECTED); Chap nhan: ghi item_review_events ACCEPT_FLAG (giu lich su quyet dinh)" xmi.id="EAID_76630163_667D_4922_90FE_FA381E23EB7C" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_E8445EF1_2000_4261_AC76_1C62DFC0C5B1">
+										<UML:Message name="Loai: updateStatus(REJECTED); Chap nhan: ghi item_review_events ACCEPT_FLAG (giu lich su quyet dinh)" xmi.id="EAID_5CDC79C9_69C7_41F2_BE95_49657F8ABE6E" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_87C27FB5_5FD8_48E0_96FB_2A7FA8FE8DD4">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1407,11 +1407,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Loai: updateStatus(REJECTED); Chap nhan: ghi item_review_events ACCEPT_FLAG (giu lich su quyet dinh)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Xac nhan cap nhat()" xmi.id="EAID_8D6AAD3F_672E_4420_B37F_485186F27DA5" visibility="public" sender="EAID_E8445EF1_2000_4261_AC76_1C62DFC0C5B1" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="Xac nhan cap nhat()" xmi.id="EAID_6C36DDF6_0E25_46FF_96AE_E933405EA916" visibility="public" sender="EAID_87C27FB5_5FD8_48E0_96FB_2A7FA8FE8DD4" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1451,11 +1451,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Xac nhan cap nhat()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve ket qua quyet dinh()" xmi.id="EAID_2C474E6E_530B_4A98_96E0_436A9F1993BA" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071">
+										<UML:Message name="Tra ve ket qua quyet dinh()" xmi.id="EAID_DBC06CBC_1712_4809_BA7A_A4984D600F9F" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1495,11 +1495,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Tra ve ket qua quyet dinh()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Click Import" xmi.id="EAID_12271333_3CF6_4882_B6A4_AF12110A19E6" visibility="public" sender="EAID_EE90F9AF_8CF5_484A_AC33_DD270999EB7D" receiver="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071">
+										<UML:Message name="Click Import" xmi.id="EAID_B6261FCB_0908_441D_9C81_0A59E1BEF47C" visibility="public" sender="EAID_93DF40AE_AC98_4D17_9A30_6951011929B0" receiver="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1539,11 +1539,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Click Import"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="importBatch(batchId) - POST /api/v1/item-batches/:id/import" xmi.id="EAID_DA30FB1A_564A_4092_994A_E4A45F42B23F" visibility="public" sender="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="importBatch(batchId) - POST /api/v1/item-batches/:id/import" xmi.id="EAID_70ED6D04_4BF4_4918_8CB2_046CA03D6EE3" visibility="public" sender="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1583,11 +1583,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="importBatch(batchId) - POST /api/v1/item-batches/:id/import"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Kiem C3 con hieu luc (item, bank, policy khong doi); neu stale -&gt; 409 FINAL_CHECK_STALE, chay lai C3 &amp; Admin quyet lai TAT CA co mem (khong ke thua ACCEPT_FLAG cu)()" xmi.id="EAID_C39CB1DE_238C_4A84_AEAB_897832E1BE18" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="D-01: trong tx Serializable dem cau DRAFT / FIRST_APPROVED cua lo; con &gt;= 1 -&gt; 409 Conflict, chan tuyet doi, khong import()" xmi.id="EAID_267F0044_E202_476D_B664_479A4A61F043" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1627,11 +1627,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
-												<UML:TaggedValue tag="mt" value="Kiem C3 con hieu luc (item, bank, policy khong doi); neu stale -&gt; 409 FINAL_CHECK_STALE, chay lai C3 &amp; Admin quyet lai TAT CA co mem (khong ke thua ACCEPT_FLAG cu)()"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
+												<UML:TaggedValue tag="mt" value="D-01: trong tx Serializable dem cau DRAFT / FIRST_APPROVED cua lo; con &gt;= 1 -&gt; 409 Conflict, chan tuyet doi, khong import()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="quickRecheck(batchId) - T1-T2 nhanh va re-validate luc import chong tranh chap" xmi.id="EAID_A93A6968_0BDB_4492_AB7D_BF63BF343B93" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931">
+										<UML:Message name="Kiem C3 con hieu luc (item, bank, policy khong doi); neu stale -&gt; 409 FINAL_CHECK_STALE, chay lai C3 &amp; Admin quyet lai TAT CA co mem (khong ke thua ACCEPT_FLAG cu)()" xmi.id="EAID_836681A8_AE87_41D3_A51C_91C5691472A0" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1647,6 +1647,50 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="32"/>
+												<UML:TaggedValue tag="ea_sourceName" value="ItemBatchService"/>
+												<UML:TaggedValue tag="ea_targetName" value="ItemBatchService"/>
+												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
+												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
+												<UML:TaggedValue tag="ea_sourceID" value="5"/>
+												<UML:TaggedValue tag="ea_targetID" value="5"/>
+												<UML:TaggedValue tag="src_visibility" value="Public"/>
+												<UML:TaggedValue tag="src_isOrdered" value="false"/>
+												<UML:TaggedValue tag="src_targetScope" value="instance"/>
+												<UML:TaggedValue tag="src_changeable" value="none"/>
+												<UML:TaggedValue tag="src_isNavigable" value="false"/>
+												<UML:TaggedValue tag="src_containment" value="Unspecified"/>
+												<UML:TaggedValue tag="src_style" value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Non-Navigable;"/>
+												<UML:TaggedValue tag="dst_visibility" value="Public"/>
+												<UML:TaggedValue tag="dst_aggregation" value="0"/>
+												<UML:TaggedValue tag="dst_isOrdered" value="false"/>
+												<UML:TaggedValue tag="dst_targetScope" value="instance"/>
+												<UML:TaggedValue tag="dst_changeable" value="none"/>
+												<UML:TaggedValue tag="dst_isNavigable" value="true"/>
+												<UML:TaggedValue tag="dst_containment" value="Unspecified"/>
+												<UML:TaggedValue tag="dst_style" value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Navigable;"/>
+												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
+												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
+												<UML:TaggedValue tag="virtualInheritance" value="0"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
+												<UML:TaggedValue tag="mt" value="Kiem C3 con hieu luc (item, bank, policy khong doi); neu stale -&gt; 409 FINAL_CHECK_STALE, chay lai C3 &amp; Admin quyet lai TAT CA co mem (khong ke thua ACCEPT_FLAG cu)()"/>
+											</UML:ModelElement.taggedValue>
+										</UML:Message>
+										<UML:Message name="quickRecheck(batchId) - T1-T2 nhanh va re-validate luc import chong tranh chap" xmi.id="EAID_8023576F_F1ED_4E0F_A068_857ECDF56C88" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E">
+											<UML:ModelElement.taggedValue>
+												<UML:TaggedValue tag="style" value="1"/>
+												<UML:TaggedValue tag="ea_type" value="Sequence"/>
+												<UML:TaggedValue tag="direction" value="Source -&gt; Destination"/>
+												<UML:TaggedValue tag="linemode" value="1"/>
+												<UML:TaggedValue tag="linecolor" value="-1"/>
+												<UML:TaggedValue tag="linewidth" value="0"/>
+												<UML:TaggedValue tag="seqno" value="33"/>
+												<UML:TaggedValue tag="headStyle" value="0"/>
+												<UML:TaggedValue tag="lineStyle" value="0"/>
+												<UML:TaggedValue tag="privatedata1" value="Synchronous"/>
+												<UML:TaggedValue tag="privatedata2" value="retval=void;"/>
+												<UML:TaggedValue tag="privatedata3" value="Call"/>
+												<UML:TaggedValue tag="privatedata4" value="1"/>
+												<UML:TaggedValue tag="ea_localid" value="33"/>
 												<UML:TaggedValue tag="ea_sourceName" value="ItemBatchService"/>
 												<UML:TaggedValue tag="ea_targetName" value="ItemCheckService"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
@@ -1671,11 +1715,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="quickRecheck(batchId) - T1-T2 nhanh va re-validate luc import chong tranh chap"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="T1-T2 so voi ngan hang vao thoi diem import" xmi.id="EAID_3D8D734F_757A_42D6_A15C_F56CF63CB888" visibility="public" sender="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" receiver="EAID_D31B03F9_E552_46DD_93F1_B01B1B092004">
+										<UML:Message name="T1-T2 so voi ngan hang vao thoi diem import" xmi.id="EAID_6A87D4B6_8D78_451C_BADB_097A398BEF6D" visibility="public" sender="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" receiver="EAID_CDE40E78_D673_4726_8422_7B947F33C5E8">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1683,14 +1727,14 @@
 												<UML:TaggedValue tag="linemode" value="1"/>
 												<UML:TaggedValue tag="linecolor" value="-1"/>
 												<UML:TaggedValue tag="linewidth" value="0"/>
-												<UML:TaggedValue tag="seqno" value="33"/>
+												<UML:TaggedValue tag="seqno" value="34"/>
 												<UML:TaggedValue tag="headStyle" value="0"/>
 												<UML:TaggedValue tag="lineStyle" value="0"/>
 												<UML:TaggedValue tag="privatedata1" value="Synchronous"/>
 												<UML:TaggedValue tag="privatedata2" value="retval=void;"/>
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
-												<UML:TaggedValue tag="ea_localid" value="33"/>
+												<UML:TaggedValue tag="ea_localid" value="34"/>
 												<UML:TaggedValue tag="ea_sourceName" value="ItemCheckService"/>
 												<UML:TaggedValue tag="ea_targetName" value="PostgreSQL"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
@@ -1715,11 +1759,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="T1-T2 so voi ngan hang vao thoi diem import"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve ket qua()" xmi.id="EAID_4162C13F_5DB9_4C3D_96F4_AE83C957F00B" visibility="public" sender="EAID_D31B03F9_E552_46DD_93F1_B01B1B092004" receiver="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931">
+										<UML:Message name="Tra ve ket qua()" xmi.id="EAID_38ACEDAC_3C4D_43C5_BC61_8E14CC6985E1" visibility="public" sender="EAID_CDE40E78_D673_4726_8422_7B947F33C5E8" receiver="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1727,14 +1771,14 @@
 												<UML:TaggedValue tag="linemode" value="1"/>
 												<UML:TaggedValue tag="linecolor" value="-1"/>
 												<UML:TaggedValue tag="linewidth" value="0"/>
-												<UML:TaggedValue tag="seqno" value="34"/>
+												<UML:TaggedValue tag="seqno" value="35"/>
 												<UML:TaggedValue tag="headStyle" value="0"/>
 												<UML:TaggedValue tag="lineStyle" value="0"/>
 												<UML:TaggedValue tag="privatedata1" value="Synchronous"/>
 												<UML:TaggedValue tag="privatedata2" value="retval=void;"/>
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
-												<UML:TaggedValue tag="ea_localid" value="34"/>
+												<UML:TaggedValue tag="ea_localid" value="35"/>
 												<UML:TaggedValue tag="ea_sourceName" value="PostgreSQL"/>
 												<UML:TaggedValue tag="ea_targetName" value="ItemCheckService"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
@@ -1759,11 +1803,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Tra ve ket qua()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve PASS (neu trung: cau do AI_REJECTED, khong import)()" xmi.id="EAID_4F8BA446_E04B_4CDF_B000_90508D8B62E9" visibility="public" sender="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="Tra ve PASS (neu trung: cau do AI_REJECTED, khong import)()" xmi.id="EAID_AF4FF9C8_BA1A_43AE_A17E_BC348227A9D6" visibility="public" sender="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1771,14 +1815,14 @@
 												<UML:TaggedValue tag="linemode" value="1"/>
 												<UML:TaggedValue tag="linecolor" value="-1"/>
 												<UML:TaggedValue tag="linewidth" value="0"/>
-												<UML:TaggedValue tag="seqno" value="35"/>
+												<UML:TaggedValue tag="seqno" value="36"/>
 												<UML:TaggedValue tag="headStyle" value="0"/>
 												<UML:TaggedValue tag="lineStyle" value="0"/>
 												<UML:TaggedValue tag="privatedata1" value="Synchronous"/>
 												<UML:TaggedValue tag="privatedata2" value="retval=void;"/>
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
-												<UML:TaggedValue tag="ea_localid" value="35"/>
+												<UML:TaggedValue tag="ea_localid" value="36"/>
 												<UML:TaggedValue tag="ea_sourceName" value="ItemCheckService"/>
 												<UML:TaggedValue tag="ea_targetName" value="ItemBatchService"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
@@ -1803,11 +1847,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Tra ve PASS (neu trung: cau do AI_REJECTED, khong import)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="1 tx: updateStatus(FINAL_APPROVED) cho cau SECOND_APPROVED du dieu kien; approved_by, approved_at, calibrated=false" xmi.id="EAID_F69A35EF_A56B_4CDE_BE9D_7D30C890E1D8" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_E8445EF1_2000_4261_AC76_1C62DFC0C5B1">
+										<UML:Message name="1 tx: updateStatus(FINAL_APPROVED) cho cau SECOND_APPROVED du dieu kien; approved_by, approved_at, calibrated=false" xmi.id="EAID_249C2ADC_8B7E_44EA_8651_6790A213313F" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_87C27FB5_5FD8_48E0_96FB_2A7FA8FE8DD4">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1815,14 +1859,14 @@
 												<UML:TaggedValue tag="linemode" value="1"/>
 												<UML:TaggedValue tag="linecolor" value="-1"/>
 												<UML:TaggedValue tag="linewidth" value="0"/>
-												<UML:TaggedValue tag="seqno" value="36"/>
+												<UML:TaggedValue tag="seqno" value="37"/>
 												<UML:TaggedValue tag="headStyle" value="0"/>
 												<UML:TaggedValue tag="lineStyle" value="0"/>
 												<UML:TaggedValue tag="privatedata1" value="Synchronous"/>
 												<UML:TaggedValue tag="privatedata2" value="retval=void;"/>
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
-												<UML:TaggedValue tag="ea_localid" value="36"/>
+												<UML:TaggedValue tag="ea_localid" value="37"/>
 												<UML:TaggedValue tag="ea_sourceName" value="ItemBatchService"/>
 												<UML:TaggedValue tag="ea_targetName" value="Item"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
@@ -1847,11 +1891,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="1 tx: updateStatus(FINAL_APPROVED) cho cau SECOND_APPROVED du dieu kien; approved_by, approved_at, calibrated=false"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Xac nhan transaction thanh cong()" xmi.id="EAID_34122BEE_7E6F_46AD_A0A9_7ABE72D4BA47" visibility="public" sender="EAID_E8445EF1_2000_4261_AC76_1C62DFC0C5B1" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="Xac nhan transaction thanh cong()" xmi.id="EAID_FE84A88B_5822_4545_8C43_FB057DE63602" visibility="public" sender="EAID_87C27FB5_5FD8_48E0_96FB_2A7FA8FE8DD4" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1859,14 +1903,14 @@
 												<UML:TaggedValue tag="linemode" value="1"/>
 												<UML:TaggedValue tag="linecolor" value="-1"/>
 												<UML:TaggedValue tag="linewidth" value="0"/>
-												<UML:TaggedValue tag="seqno" value="37"/>
+												<UML:TaggedValue tag="seqno" value="38"/>
 												<UML:TaggedValue tag="headStyle" value="0"/>
 												<UML:TaggedValue tag="lineStyle" value="0"/>
 												<UML:TaggedValue tag="privatedata1" value="Synchronous"/>
 												<UML:TaggedValue tag="privatedata2" value="retval=void;"/>
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
-												<UML:TaggedValue tag="ea_localid" value="37"/>
+												<UML:TaggedValue tag="ea_localid" value="38"/>
 												<UML:TaggedValue tag="ea_sourceName" value="Item"/>
 												<UML:TaggedValue tag="ea_targetName" value="ItemBatchService"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
@@ -1891,11 +1935,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Xac nhan transaction thanh cong()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="updateStatus: &gt;=1 imported &amp; SECOND_APPROVED con -&gt; PARTIALLY_IMPORTED; &gt;=1 item all terminal -&gt; DONE (ke ca 0 imported); empty do loi -&gt; FAILED" xmi.id="EAID_78F81765_03DF_4DC6_9CA0_642F73130710" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_DD67BC36_1B06_4C9F_B89F_3D5F893870EA">
+										<UML:Message name="updateStatus: &gt;=1 imported &amp; SECOND_APPROVED con -&gt; PARTIALLY_IMPORTED; &gt;=1 item all terminal -&gt; DONE (ke ca 0 imported); empty do loi -&gt; FAILED" xmi.id="EAID_98CD420C_7FCC_4F17_86F0_ACBDEBB9B69A" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_09BF6122_19CF_4A82_A4F5_29C51E8C1940">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1903,14 +1947,14 @@
 												<UML:TaggedValue tag="linemode" value="1"/>
 												<UML:TaggedValue tag="linecolor" value="-1"/>
 												<UML:TaggedValue tag="linewidth" value="0"/>
-												<UML:TaggedValue tag="seqno" value="38"/>
+												<UML:TaggedValue tag="seqno" value="39"/>
 												<UML:TaggedValue tag="headStyle" value="0"/>
 												<UML:TaggedValue tag="lineStyle" value="0"/>
 												<UML:TaggedValue tag="privatedata1" value="Synchronous"/>
 												<UML:TaggedValue tag="privatedata2" value="retval=void;"/>
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
-												<UML:TaggedValue tag="ea_localid" value="38"/>
+												<UML:TaggedValue tag="ea_localid" value="39"/>
 												<UML:TaggedValue tag="ea_sourceName" value="ItemBatchService"/>
 												<UML:TaggedValue tag="ea_targetName" value="ItemBatch"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
@@ -1935,11 +1979,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="updateStatus: &gt;=1 imported &amp; SECOND_APPROVED con -&gt; PARTIALLY_IMPORTED; &gt;=1 item all terminal -&gt; DONE (ke ca 0 imported); empty do loi -&gt; FAILED"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Xac nhan cap nhat()" xmi.id="EAID_C31429EF_970F_4CD1_9529_C000919C31A0" visibility="public" sender="EAID_DD67BC36_1B06_4C9F_B89F_3D5F893870EA" receiver="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244">
+										<UML:Message name="Xac nhan cap nhat()" xmi.id="EAID_983A2A46_FF76_4EA8_A5B8_28EBD94BF774" visibility="public" sender="EAID_09BF6122_19CF_4A82_A4F5_29C51E8C1940" receiver="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1947,14 +1991,14 @@
 												<UML:TaggedValue tag="linemode" value="1"/>
 												<UML:TaggedValue tag="linecolor" value="-1"/>
 												<UML:TaggedValue tag="linewidth" value="0"/>
-												<UML:TaggedValue tag="seqno" value="39"/>
+												<UML:TaggedValue tag="seqno" value="40"/>
 												<UML:TaggedValue tag="headStyle" value="0"/>
 												<UML:TaggedValue tag="lineStyle" value="0"/>
 												<UML:TaggedValue tag="privatedata1" value="Synchronous"/>
 												<UML:TaggedValue tag="privatedata2" value="retval=void;"/>
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
-												<UML:TaggedValue tag="ea_localid" value="39"/>
+												<UML:TaggedValue tag="ea_localid" value="40"/>
 												<UML:TaggedValue tag="ea_sourceName" value="ItemBatch"/>
 												<UML:TaggedValue tag="ea_targetName" value="ItemBatchService"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
@@ -1979,11 +2023,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Xac nhan cap nhat()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve so cau FINAL_APPROVED va trang thai lo()" xmi.id="EAID_AADAD541_4955_4A67_B3B7_EFAEFCB0644B" visibility="public" sender="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" receiver="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071">
+										<UML:Message name="Tra ve so cau FINAL_APPROVED va trang thai lo()" xmi.id="EAID_6EC59800_D59F_41CF_B2FB_44B1E0624894" visibility="public" sender="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" receiver="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1991,14 +2035,14 @@
 												<UML:TaggedValue tag="linemode" value="1"/>
 												<UML:TaggedValue tag="linecolor" value="-1"/>
 												<UML:TaggedValue tag="linewidth" value="0"/>
-												<UML:TaggedValue tag="seqno" value="40"/>
+												<UML:TaggedValue tag="seqno" value="41"/>
 												<UML:TaggedValue tag="headStyle" value="0"/>
 												<UML:TaggedValue tag="lineStyle" value="0"/>
 												<UML:TaggedValue tag="privatedata1" value="Synchronous"/>
 												<UML:TaggedValue tag="privatedata2" value="retval=void;"/>
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
-												<UML:TaggedValue tag="ea_localid" value="40"/>
+												<UML:TaggedValue tag="ea_localid" value="41"/>
 												<UML:TaggedValue tag="ea_sourceName" value="ItemBatchService"/>
 												<UML:TaggedValue tag="ea_targetName" value="Trang Kiem tra va Import"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
@@ -2023,11 +2067,11 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Tra ve so cau FINAL_APPROVED va trang thai lo()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Hien thi so cau da import (ke ca 0 khi DONE) - san sang cho CAT Engine()" xmi.id="EAID_76F9ED00_830B_4FB3_8EDC_56BD214CC1AE" visibility="public" sender="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071" receiver="EAID_EE90F9AF_8CF5_484A_AC33_DD270999EB7D">
+										<UML:Message name="Hien thi so cau da import (ke ca 0 khi DONE) - san sang cho CAT Engine()" xmi.id="EAID_978FE8FC_83B3_4E6E_BBFA_190CAB2BB42F" visibility="public" sender="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4" receiver="EAID_93DF40AE_AC98_4D17_9A30_6951011929B0">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -2035,14 +2079,14 @@
 												<UML:TaggedValue tag="linemode" value="1"/>
 												<UML:TaggedValue tag="linecolor" value="-1"/>
 												<UML:TaggedValue tag="linewidth" value="0"/>
-												<UML:TaggedValue tag="seqno" value="41"/>
+												<UML:TaggedValue tag="seqno" value="42"/>
 												<UML:TaggedValue tag="headStyle" value="0"/>
 												<UML:TaggedValue tag="lineStyle" value="0"/>
 												<UML:TaggedValue tag="privatedata1" value="Synchronous"/>
 												<UML:TaggedValue tag="privatedata2" value="retval=void;"/>
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
-												<UML:TaggedValue tag="ea_localid" value="41"/>
+												<UML:TaggedValue tag="ea_localid" value="42"/>
 												<UML:TaggedValue tag="ea_sourceName" value="Trang Kiem tra va Import"/>
 												<UML:TaggedValue tag="ea_targetName" value="Admin"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
@@ -2067,7 +2111,7 @@
 												<UML:TaggedValue tag="privatedata5" value="SX=0;SY=-12;EX=0;EY=0;$LLB=;LLT=;LMT=;LMB=;LRT=;LRB=;IRHS=;ILHS=;"/>
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
-												<UML:TaggedValue tag="diagram" value="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A"/>
+												<UML:TaggedValue tag="diagram" value="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5"/>
 												<UML:TaggedValue tag="mt" value="Hien thi so cau da import (ke ca 0 khi DONE) - san sang cho CAT Engine()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
@@ -2075,14 +2119,14 @@
 								</UML:Interaction>
 							</UML:Collaboration.interaction>
 						</UML:Collaboration>
-						<UML:Actor name="Admin" xmi.id="EAID_EE90F9AF_8CF5_484A_AC33_DD270999EB7D" visibility="public" namespace="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097" isRoot="false" isLeaf="false" isAbstract="false">
+						<UML:Actor name="Admin" xmi.id="EAID_93DF40AE_AC98_4D17_9A30_6951011929B0" visibility="public" namespace="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00" isRoot="false" isLeaf="false" isAbstract="false">
 							<UML:ModelElement.taggedValue>
 								<UML:TaggedValue tag="isSpecification" value="false"/>
 								<UML:TaggedValue tag="ea_stype" value="Actor"/>
 								<UML:TaggedValue tag="ea_ntype" value="0"/>
 								<UML:TaggedValue tag="version" value="1.0"/>
 								<UML:TaggedValue tag="isActive" value="false"/>
-								<UML:TaggedValue tag="package" value="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097"/>
+								<UML:TaggedValue tag="package" value="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00"/>
 								<UML:TaggedValue tag="date_created" value="2026-10-13 00:00:00"/>
 								<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 								<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
@@ -2102,13 +2146,13 @@
 				</UML:Package>
 			</UML:Namespace.ownedElement>
 		</UML:Model>
-		<UML:Diagram name="sd 12 Kiem tra (C3) va Import cuoi (Admin)" xmi.id="EAID_24BFAC8E_B6B7_4C97_9252_1D3D11104B7A" diagramType="SequenceDiagram" owner="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097" toolName="Enterprise Architect 2.5">
+		<UML:Diagram name="sd 12 Kiem tra (C3) va Import cuoi (Admin)" xmi.id="EAID_96DA300A_680B_44F3_B848_2945CBB1FAF5" diagramType="SequenceDiagram" owner="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00" toolName="Enterprise Architect 2.5">
 			<UML:ModelElement.taggedValue>
 				<UML:TaggedValue tag="version" value="1.0"/>
 				<UML:TaggedValue tag="author" value="THIEN DANG"/>
 				<UML:TaggedValue tag="created_date" value="2026-10-13 00:00:00"/>
 				<UML:TaggedValue tag="modified_date" value="2026-10-13 00:00:00"/>
-				<UML:TaggedValue tag="package" value="EAPK_EBACB4DE_0A1B_42A3_8FB7_681CE1A68097"/>
+				<UML:TaggedValue tag="package" value="EAPK_59844B85_5EEF_4CFB_928E_9D97438FFF00"/>
 				<UML:TaggedValue tag="type" value="Sequence"/>
 				<UML:TaggedValue tag="swimlanes" value="locked=false;orientation=0;width=0;inbar=false;names=false;color=-1;bold=false;fcol=0;tcol=-1;ofCol=-1;ufCol=-1;hl=0;ufh=0;hh=0;cls=0;bw=0;hli=0;SwimlaneFont=lfh:-13,lfw:0,lfi:0,lfu:0,lfs:0,lfface:Calibri,lfe:0,lfo:0,lfchar:1,lfop:0,lfcp:0,lfq:0,lfpf=0,lfWidth=0;"/>
 				<UML:TaggedValue tag="matrixitems" value="locked=false;matrixactive=false;swimlanesactive=true;kanbanactive=false;width=1;clrLine=0;"/>
@@ -2117,56 +2161,57 @@
 				<UML:TaggedValue tag="styleex" value="ExcludeRTF=0;DocAll=0;HideQuals=0;AttPkg=1;ShowTests=0;ShowMaint=0;SuppressFOC=0;INT_ARGS=;INT_RET=;INT_ATT=;SeqTopMargin=50;MatrixActive=0;SwimlanesActive=1;KanbanActive=0;MatrixLineWidth=1;MatrixLineClr=0;MatrixLocked=0;TConnectorNotation=UML 2.1;TExplicitNavigability=0;AdvancedElementProps=1;AdvancedFeatureProps=1;AdvancedConnectorProps=1;m_bElementClassifier=1;SPT=1;MDGDgm=;STBLDgm=;ShowNotes=0;VisibleAttributeDetail=0;ShowOpRetType=1;SuppressBrackets=0;SuppConnectorLabels=0;PrintPageHeadFoot=0;ShowAsList=0;SuppressedCompartments=;Theme=:119;"/>
 			</UML:ModelElement.taggedValue>
 			<UML:Diagram.element>
-				<UML:DiagramElement geometry="Left=60;Top=50;Right=110;Bottom=2210;" subject="EAID_EE90F9AF_8CF5_484A_AC33_DD270999EB7D" seqno="1" style="DUID=4937E3A1;"/>
-				<UML:DiagramElement geometry="Left=230;Top=50;Right=280;Bottom=2210;" subject="EAID_3141E915_53A9_44A9_AD4B_EF0E9439B071" seqno="2" style="DUID=39E6F5A1;"/>
-				<UML:DiagramElement geometry="Left=400;Top=50;Right=450;Bottom=2210;" subject="EAID_7A782165_E9AB_4AED_AC65_372FA9E93244" seqno="3" style="DUID=059EAAA4;"/>
-				<UML:DiagramElement geometry="Left=570;Top=50;Right=620;Bottom=2210;" subject="EAID_A31A0C70_BF07_4A47_B968_6E1BB0142931" seqno="4" style="DUID=C75705D0;"/>
-				<UML:DiagramElement geometry="Left=740;Top=50;Right=790;Bottom=2210;" subject="EAID_B33FC974_E003_427A_9052_455BA2ED43B4" seqno="5" style="DUID=2BFF021B;"/>
-				<UML:DiagramElement geometry="Left=910;Top=50;Right=960;Bottom=2210;" subject="EAID_DD67BC36_1B06_4C9F_B89F_3D5F893870EA" seqno="6" style="DUID=8B01324F;"/>
-				<UML:DiagramElement geometry="Left=1080;Top=50;Right=1130;Bottom=2210;" subject="EAID_E8445EF1_2000_4261_AC76_1C62DFC0C5B1" seqno="7" style="DUID=E813E17C;"/>
-				<UML:DiagramElement geometry="Left=1250;Top=50;Right=1300;Bottom=2210;" subject="EAID_DA15DB95_4AA0_4F01_BAF8_D2189203324C" seqno="8" style="DUID=FC4AF9FD;"/>
-				<UML:DiagramElement geometry="Left=1420;Top=50;Right=1470;Bottom=2210;" subject="EAID_D31B03F9_E552_46DD_93F1_B01B1B092004" seqno="9" style="DUID=D0E2FB73;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_D759D469_EC6F_4FFC_8551_86157D378BF9" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_193774F8_46C5_4820_8193_A96696F6BA6A" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_0E25F927_7B5D_43A7_B387_9E58D8EE13B1" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_A2AE2872_3314_46D0_A7C9_CACCBB0ECDEA" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_752CFF14_0313_4E8B_9F54_9E29F49F90D0" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_E417326A_A515_46C7_87A1_BF5C5742C8AB" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_CEBD6EC8_6CF8_4C71_A654_B9278D1C851F" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_2917E5FD_F02A_4153_8AE6_E1010A47098B" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_7408C616_2348_4D93_A29B_14DEBB84963B" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_9AD954A3_4113_4533_95E1_6499A895B87B" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_684E6AEE_828B_422E_B9C7_F92CBF9EDED1" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_03A9F25B_AE28_44D8_8A45_D6265C90B876" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_FA4DC144_E07B_48F4_BF77_CF74476BC3A0" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_CE195B53_DF10_475F_BEB7_978F3150F702" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_527AB90E_DB87_4A19_B7CA_3A018B4D19E3" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_C6DBBCA4_B1CF_4561_9AF0_7619269802EA" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_CD9A94F2_1966_49A8_A229_642269B4AB34" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_C02068CB_F9C9_4329_B55A_EBA8FAA47263" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_A334E71A_D2C1_4C07_A1EB_CE1FF2A07D83" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_8956A8C0_3588_408B_8F68_85501F0C4CEA" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_CD54018C_FE1E_40F7_BFD8_E7ED5F646DFA" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_B44957E6_A687_453A_B10A_58AABD93AD22" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_55FF52F1_7478_4C58_A842_7B3F1E777BF7" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_17CCBECB_E64E_4B19_B5D0_B4DDD7D05D85" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_C7744590_2DFF_4F9D_BCA4_EA8BDB6234C0" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_76630163_667D_4922_90FE_FA381E23EB7C" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_8D6AAD3F_672E_4420_B37F_485186F27DA5" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_2C474E6E_530B_4A98_96E0_436A9F1993BA" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_12271333_3CF6_4882_B6A4_AF12110A19E6" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_DA30FB1A_564A_4092_994A_E4A45F42B23F" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_C39CB1DE_238C_4A84_AEAB_897832E1BE18" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_A93A6968_0BDB_4492_AB7D_BF63BF343B93" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_3D8D734F_757A_42D6_A15C_F56CF63CB888" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_4162C13F_5DB9_4C3D_96F4_AE83C957F00B" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_4F8BA446_E04B_4CDF_B000_90508D8B62E9" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_F69A35EF_A56B_4CDE_BE9D_7D30C890E1D8" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_34122BEE_7E6F_46AD_A0A9_7ABE72D4BA47" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_78F81765_03DF_4DC6_9CA0_642F73130710" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_C31429EF_970F_4CD1_9529_C000919C31A0" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_AADAD541_4955_4A67_B3B7_EFAEFCB0644B" style=";Hidden=0;"/>
-				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_76F9ED00_830B_4FB3_8EDC_56BD214CC1AE" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="Left=60;Top=50;Right=110;Bottom=2250;" subject="EAID_93DF40AE_AC98_4D17_9A30_6951011929B0" seqno="1" style="DUID=0E1306AC;"/>
+				<UML:DiagramElement geometry="Left=230;Top=50;Right=280;Bottom=2250;" subject="EAID_0381DCD2_C0B0_464A_8084_12EDEC1A2FD4" seqno="2" style="DUID=B10A4A97;"/>
+				<UML:DiagramElement geometry="Left=400;Top=50;Right=450;Bottom=2250;" subject="EAID_C48B5D4B_55D2_4F34_836B_9F36993D09D5" seqno="3" style="DUID=155E05E4;"/>
+				<UML:DiagramElement geometry="Left=570;Top=50;Right=620;Bottom=2250;" subject="EAID_44009E36_368F_43ED_AE3A_A4AD5D470F5E" seqno="4" style="DUID=90B64337;"/>
+				<UML:DiagramElement geometry="Left=740;Top=50;Right=790;Bottom=2250;" subject="EAID_CF9E633E_E07A_421E_B3E0_B4B638FFD583" seqno="5" style="DUID=77B1AC9C;"/>
+				<UML:DiagramElement geometry="Left=910;Top=50;Right=960;Bottom=2250;" subject="EAID_09BF6122_19CF_4A82_A4F5_29C51E8C1940" seqno="6" style="DUID=56A7654A;"/>
+				<UML:DiagramElement geometry="Left=1080;Top=50;Right=1130;Bottom=2250;" subject="EAID_87C27FB5_5FD8_48E0_96FB_2A7FA8FE8DD4" seqno="7" style="DUID=4DB5B53F;"/>
+				<UML:DiagramElement geometry="Left=1250;Top=50;Right=1300;Bottom=2250;" subject="EAID_BFEB08FA_22B2_4730_BA32_D4EA20B43BD1" seqno="8" style="DUID=7BB3BFB4;"/>
+				<UML:DiagramElement geometry="Left=1420;Top=50;Right=1470;Bottom=2250;" subject="EAID_CDE40E78_D673_4726_8422_7B947F33C5E8" seqno="9" style="DUID=F920D214;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_7D241B4C_67B2_4FB7_AF69_41ABBCE9B460" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_8835B229_09DC_4573_AD51_793455640E4F" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_7E78DF68_733A_4ECB_872F_E3F7757ED481" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_7A850C25_9906_4459_8296_0B844401DEDB" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_83C5C03E_9B45_4162_807F_62080F885BB5" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_A6CEDF5E_769F_4380_B639_E85A6CFBA442" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_F104E367_C668_4667_80E4_712BE7D4B3F2" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_D0656B1D_AB6B_4CF5_BEC3_F4B1710A4C2A" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_F7F9A510_CC45_4F18_9395_66B15E222723" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_B9199B60_330A_4A5C_B3A8_9153401364E8" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_5C70EA5F_2EC5_4843_AD95_D76F6D1F132F" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_46A46570_6700_4E53_9475_A83928A9FF6E" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_74C96858_6B43_48BD_8A9C_45B6570CAFE6" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_515C159F_5CDD_4B7E_9B59_E5F00B0F0CE0" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_D251BDC2_5853_46ED_8B78_FC15BA152E60" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_34A703FC_D757_4D98_8029_2883BE2DCE50" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_5A72352A_81D9_443F_B13E_32AA840E7702" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_10418B81_B6E0_4D0B_AC8D_89D888D01A6A" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_1DB6CCE3_91C2_47B9_B02C_902ABEDCA89C" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_3EEC61FF_0DEB_4588_85F7_6433FD5F4E0B" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_3D41E170_FE11_46C5_8345_A6C433421912" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_1FAFD239_6423_4A8E_BCC5_A6FA5190DA51" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_17AC1CDB_0726_4CE7_99B7_06E1EE6F5B10" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_B880328D_7A85_44CD_8A8C_36E855B554EE" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_52657F6C_0ABF_427A_9279_61596E16C3A6" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_5CDC79C9_69C7_41F2_BE95_49657F8ABE6E" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_6C36DDF6_0E25_46FF_96AE_E933405EA916" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_DBC06CBC_1712_4809_BA7A_A4984D600F9F" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_B6261FCB_0908_441D_9C81_0A59E1BEF47C" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_70ED6D04_4BF4_4918_8CB2_046CA03D6EE3" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_267F0044_E202_476D_B664_479A4A61F043" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_836681A8_AE87_41D3_A51C_91C5691472A0" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_8023576F_F1ED_4E0F_A068_857ECDF56C88" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_6A87D4B6_8D78_451C_BADB_097A398BEF6D" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_38ACEDAC_3C4D_43C5_BC61_8E14CC6985E1" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_AF4FF9C8_BA1A_43AE_A17E_BC348227A9D6" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_249C2ADC_8B7E_44EA_8651_6790A213313F" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_FE84A88B_5822_4545_8C43_FB057DE63602" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_98CD420C_7FCC_4F17_86F0_ACBDEBB9B69A" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_983A2A46_FF76_4EA8_A5B8_28EBD94BF774" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_6EC59800_D59F_41CF_B2FB_44B1E0624894" style=";Hidden=0;"/>
+				<UML:DiagramElement geometry="SX=0;SY=0;EX=0;EY=0;Path=;" subject="EAID_978FE8FC_83B3_4E6E_BBFA_190CAB2BB42F" style=";Hidden=0;"/>
 			</UML:Diagram.element>
 		</UML:Diagram>
 	</XMI.content>

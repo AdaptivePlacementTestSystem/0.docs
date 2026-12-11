@@ -28,6 +28,7 @@
 | 2026-11-27 (bổ sung) | Đồng bộ theo `20261127_BO_SUNG_Q1_Q8_VONG_DOI_LO_VA_API.md`: thêm `ReviewAction.CANCEL_PENDING`; audit cấp lô (`itemId = null`) cho `CONFIRM_ALL`, `UPDATE_DUE_DATE`, `CANCEL_PENDING` và `REASSIGN` (đổi GV B); comment bắt buộc sau trim khi A `REJECT`, B `REMOVE`, Admin soft-reject hoặc `cancel-pending`; C3/import chặn khi còn `DRAFT`/`FIRST_APPROVED` (quá hạn không tự mở C3); `PARTIALLY_IMPORTED`/`DONE`/`FAILED` theo trạng thái kết thúc và lỗi; `batchRevision` và transactional outbox là thiết kế đích chưa có migration ở backend. |
 | 2026-11-28 | Chốt nhóm (`20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md`): `ReviewAction` chốt 12 giá trị (thêm `REASSIGN_CONFIRMER` cho đổi GV B cấp lô, bỏ `EDIT` vì đã có `originalSnapshot`); `ItemBatch` thêm `failureReason`, `aiCallCount/aiCallLimit`, `importOperationId`, `importGroupId/importPart`; bổ sung `ItemBatchJob`, `ReviewNoticeOutbox` (có lease/lastError/sentAt/DEAD) và `Item.generatedFromRefIds`; `schema.prisma` khớp 100% nhánh `chore/sync-prisma-schema-q1-q8` (18 migrations). |
 | 2026-12-11 | Đồng bộ Wave 4 (`develop`): bổ sung `RosterImportEvent` (và quan hệ từ `ExamRound`, `User`) vào `schema.prisma`, `ClassDiagram.puml/.mmd` và tài liệu mô tả; cập nhật `TestSession` (`sessionStatus`, luật K5 `< 8` câu `ABANDONED`), `CATEngine` (`SE < 0.45`, `CEFRConfidence.MEDIUM < 0.60`, `priorSD = 1.0`, phục hồi `lastSkillPicked`), `LanguageProfile.exportForEduZ()` (`cefrEstimate: null`, `PRE_A1` → `'Pre-A1'`) và `Explanation` (xóa endpoint `/explanations/items/:itemId` theo `Q-01` PA-B). |
+| 2026-12-11 (audit) | Đồng bộ sau audit (`D-01`..`D-05`): làm rõ `UserRole` chỉ 3 role tài khoản, `EDUZ_SERVICE` là actor API Key (giữ enum DB, chặn tạo user); lưới EAP 41 điểm là hằng số bất biến, không cấu hình qua env (`CATEngine.computeEAP`); C3 bắt buộc T1 trên nội dung hiện tại; import cuối chặn khi còn câu `DRAFT`/`FIRST_APPROVED`. Không đổi `schema.prisma`/sơ đồ lớp. |
 
 ---
 # BẢNG MÔ TẢ 3 CLASS DIAGRAM (bản đề xuất đã rút gọn — Tuần 7)
@@ -128,7 +129,7 @@ Bảng lưu dấu vết idempotency (`operationId`) và kiểm toán mỗi lần
 ### 1.6 Enum
 | Enum | Giá trị | Ý nghĩa |
 |---|---|---|
-| `UserRole` | STUDENT, TEACHER, ADMIN | Ba vai trò (vai `EDUZ_SERVICE` chỉ là API Key của EduZ, không phải người dùng) |
+| `UserRole` | STUDENT, TEACHER, ADMIN | Ba vai trò tài khoản (vai `EDUZ_SERVICE` chỉ là actor API Key của EduZ, không phải người dùng; enum DB `schema.prisma` vẫn giữ giá trị này để tương thích, không migration; hệ thống chặn tạo/lưu user với role này — `D-04`, 11/12/2026) |
 | `ExamRoundStatus` | DRAFT, SCHEDULED, OPEN, CLOSED | Nháp → đã lên lịch → đang mở → đã đóng |
 
 ---
@@ -482,7 +483,7 @@ Lược đồ gọn là tập con của schema (quyết định #128, #130, #132
 | `Student`/`Teacher` (`student_profiles`, `teacher_profiles`) | `userId` | Khóa nối về `users` (một-một) |
 | `ExamRound` (`exam_rounds`) | `createdById`, `createdAt`, `updatedAt` | Admin tạo kỳ thi và mốc kiểm toán |
 | `ExamRoundParticipant` (`exam_round_participants`) | cả bảng | Bảng nối kỳ thi và sinh viên, có `note`, `addedAt`. **Không bỏ được ở DB**: `TestSession` có khóa kép `(examRoundId, studentId)` trỏ tới đây để chỉ sinh viên được đăng ký mới có phiên thi |
-| `RosterImportEvent` (`roster_import_events`) | cả bảng (chưa vẽ draw.io) | Nhật ký idempotency (`operationId` PK) và audit mỗi lần Lưu lưới danh sách thi (`roundId`, `adminId`, `addedCount`, `createdAt`, `onDelete: Restrict`) |
+| `RosterImportEvent` (`roster_import_events`) | cả bảng (đã vẽ trên `TLCN.drawio.xml` trang 1–2 ngày 11/12/2026) | Nhật ký idempotency (`operationId` PK) và audit mỗi lần Lưu lưới danh sách thi (`roundId`, `adminId`, `addedCount`, `createdAt`, `onDelete: Restrict`) |
 | `TestSession` (`test_sessions`) | `studentId`, `examRoundId` | Khóa ngoại của hai đường nối tới `Student` và `ExamRound` |
 | `SessionResponse` (`session_responses`) | `sessionId`, `itemId` | Khóa ngoại của hai đường nối |
 | `LanguageProfile` (`language_profiles`) | `schemaVersion` | Phiên bản định dạng JSON Profile |
@@ -552,7 +553,7 @@ Tên module theo `CLAUDE.md`; các tên đánh dấu *(chờ duyệt)* là đề
 |---|---|
 | `TLCN.drawio.xml` | **Nguồn chính**, 3 trang. Sửa ở đây trước |
 | `TLCN-Trang-1.png`…`TLCN-Trang-3.png` | Ảnh xem trước dựng bằng script (đường thẳng, có chỗ cắt qua hộp); cần xuất lại từ draw.io |
-| `ClassDiagram.puml`, `ClassDiagram.mmd` | Bản text UML đồng bộ từ `TLCN.drawio.xml` + cập nhật Wave 4 (`RosterImportEvent` và quan hệ tới `ExamRound`/`User`, `SkillProfile.cefrEstimate {nullable}`). Lưu ý `TLCN.drawio.xml` & `TLCN-Trang-1..3.png` chưa xuất lại từ draw.io (đã ghi nợ đồng bộ ở `Tuan-13.md`) |
+| `ClassDiagram.puml`, `ClassDiagram.mmd` | Bản text UML đồng bộ từ `TLCN.drawio.xml` + cập nhật Wave 4 (`RosterImportEvent` và quan hệ tới `ExamRound`/`User`, `SkillProfile.cefrEstimate {nullable}`). `TLCN.drawio.xml` đã thêm `RosterImportEvent` (quan hệ tới `ExamRound`, `User`) và `SkillProfile.cefrEstimate {nullable}` ở trang 1–2; `TLCN-Trang-1.png`, `TLCN-Trang-2.png` xuất lại bằng draw.io desktop CLI ngày 11/12/2026 (trang 3 không đổi). `ItemBatchJob`, `ReviewNoticeOutbox` vẫn chưa vẽ trên draw.io |
 | `schema.prisma` | Bản tham chiếu của schema; khớp 100% với `backend/prisma/schema.prisma` |
 
 Sinh lại: `python -I Tuan7/scripts/gen_uml.py docs-repo/design/class/TLCN.drawio.xml docs-repo/design/class/ClassDiagram.puml docs-repo/design/class/ClassDiagram.mmd`.
