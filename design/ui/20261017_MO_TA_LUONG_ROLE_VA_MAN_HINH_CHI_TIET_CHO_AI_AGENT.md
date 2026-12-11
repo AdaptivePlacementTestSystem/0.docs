@@ -15,7 +15,12 @@
 > **Cập nhật 2026-11-03 (họp GVHD, bỏ gói):** không còn `ItemPackage`/`PackageStatus`/nút "Gửi cho B"/"Ép gửi gói"/`PACKAGE_INCOMPLETE`. Admin giao **từng câu** cho GV A và GV B; Hộp việc của GV là **danh sách câu được giao** (gom theo lô chỉ để hiển thị). Kết quả hai vòng ghi vào `Item.firstReview`/`secondReview`. `ReviewAction` bỏ `EXTEND`, `FORCE_SEND`, thêm `ASSIGN`. Nguồn: `D:\TLCN\20261103_QUYET_DINH_THAY_DOI_THIET_KE_CLASS_DIAGRAM.md`. Chỗ ghi **⚠ chờ xác nhận** là điểm quyết định chưa nói rõ (route mới, thời điểm B thấy câu, mốc hạn vòng 2, sửa lại sau khi Duyệt...), AI chỉ viết tạm. **Chưa cập nhật mã FE** (`tasks/reviews/[packageId]`, `tasks/confirms/[packageId]` còn theo mô hình cũ).
 > **Giới hạn trung thực:** chưa chạy FE; chưa sinh thử UI từ file này; mọi số liệu trong ví dụ là **dữ liệu mẫu (mock)**; tên màn/route/nhãn tiếng Việt mới là đề xuất cho tới khi nhóm duyệt W0.1.
 
-> **Q1–Q8 đã chốt 25–26/11/2026:** dùng các quyết định trong `decisions/20261125_QUYET_DINH_DONG_BO_8_DIEM_NGHIEP_VU.md` và bản tiếp nhận `drafts/20261126_BAN_GIAO_CONG_VIEC_CON_LAI_AGENT_Q1_Q8.md`; các dòng chi tiết cũ trong tài liệu này không được ưu tiên nếu trái quyết định. Cập nhật hiện hành: một GV B chung ở `ItemBatch.confirmerId`; B thấy từng câu ngay khi A approve; comment bắt buộc khi Reject/Remove/Admin soft reject; `CONFIRM_ALL` chỉ các `FIRST_APPROVED` của B trong batch `IN_REVIEW`, một transaction và một audit cấp batch; hạn B không tính lại khi A duyệt; đổi hạn có `reason` bắt buộc và audit; quá hạn chỉ cảnh báo; giao lại chỉ GV A cho `DRAFT`, giữ B/hạn/kết quả; import một phần dùng `PARTIALLY_IMPORTED`; route thi `/student/exams/[roundId]/take` lấy current session, không đặt sessionId trong URL, chỉ STUDENT owner được thao tác. OpenAPI item-generation chưa được phát hành/merge; contract phía dưới phải được xem là đặc tả nghiệp vụ/UI, chưa phải OpenAPI runtime đã xác minh.
+> **Q1–Q8 (25–26/11) & Đồng bộ Wave 4 (11/12/2026):** Đã cập nhật theo mã nguồn `frontend/src` & `backend` trên `develop` (`P0-1`..`P0-6`, `Q-01`..`Q-06`, `DG-01`, `DEF-028`, `DEF-029`):
+> - `mustChangePassword=true` chặn sớm ngay khi đăng nhập/vào route gốc và chuyển về `/change-password?first=1` (`P0-6`); `POST /auth/refresh` & `POST /auth/logout` thuộc `[KL]` (`Q-04` PA-A).
+> - Quá hạn `< 8` câu (`sessionStatus = 'ABANDONED'`, `Q-03` PA-A) chuyển thẳng về `/student/dashboard` kèm thông báo bỏ dở, không mở S05 (`P0-3`).
+> - S05/S07: hiển thị bảng lịch sử kể cả khi `latest === null`, bỏ fallback giả (`0.35`, `'B1'`, `'Cao'`) thay bằng `"Chưa có"`, chuẩn hóa nhãn `PRE_A1` (`Pre-A1` — `Vỡ lòng`) và `C1_PLUS` (`C1+` — `Cao cấp`), S06 tab `"Chỉ câu sai (0)"` có trạng thái rỗng, S02 khóa nút Bắt đầu khi kỳ đóng/đang thi/đã xong.
+> - GV (`S08`, `S10`, `S14`): gỡ ghi chú sư phạm/học bổng/lộ trình bịa (`DG-01`), thay bằng khoảng $\theta$ SRS 4.6; khóa nút `"Gửi tư vấn học thuật"` khi thiếu email; bộ lọc bổ sung `PRE_A1`/`C1_PLUS` và ẩn `AI_REJECTED` với GV; gỡ mã nội bộ (`C-DIFF`/`REJECTED`/`SECOND_APPROVED`) khỏi nhãn hiển thị người dùng.
+> - Admin (`S22`): bổ sung modal **"Thêm thí sinh"** lẻ theo MSSV ở kỳ Nháp (`POST /exam-rounds/:id/participants`, `DEF-028`) và hộp thoại kiểm tra tiếng Việt (`DEF-029`).
 
 ---
 
@@ -92,10 +97,11 @@ Mỗi màn có cùng khuôn: **(a) Thông tin chung** (route, file Next.js, guar
 | Responsive | mobile-first 360 → 768 → 1280 px; không cuộn ngang ở 360 px; nội dung tối đa rộng 1120 px, căn giữa |
 | Logo `[D]` | ô vuông bo `#2563EB` chứa đường cong chữ S đi lên kết thúc bằng dấu tích trắng + chữ "**Adaptive** Placement Test" + dòng nhỏ "Kiểm tra xếp lớp tiếng Anh thích ứng"; có bản chỉ biểu tượng |
 
-**Huy hiệu CEFR (luôn kèm chữ):** Pre-A1 `#E0F2FE`, A1 `#BAE6FD`, A2 `#7DD3FC`, B1 `#38BDF8`, B2 `#0EA5E9`, C1+ `#0369A1` (chữ trắng ở B2, C1+).
+**Huy hiệu CEFR (luôn kèm chữ):** `PRE_A1` (`Pre-A1` / `Vỡ lòng`) `#E0F2FE`, `A1` (`Sơ cấp`) `#BAE6FD`, `A2` (`Tiền trung cấp`) `#7DD3FC`, `B1` (`Trung cấp`) `#38BDF8`, `B2` (`Trung cao cấp`) `#0EA5E9`, `C1_PLUS` (`C1+` / `Cao cấp`) `#0369A1` (chữ trắng ở B2, C1+).
 
 ### 2.2. Từ điển nhãn tiếng Việt cho enum (dùng thống nhất ở MỌI màn)
-**Trạng thái câu hỏi `ItemStatus`** (nhãn và màu là đề xuất `⚠️ ĐX`):
+**Lưu ý hiển thị (`Q-06`):** Giao diện người dùng cuối **chỉ hiển thị nhãn tiếng Việt**, tuyệt đối không lộ mã nội bộ (`C-DIFF`, `REJECTED`, `SECOND_APPROVED`, `AI_REJECTED`, `SE_REACHED`) ra nhãn người dùng.
+**Trạng thái câu hỏi `ItemStatus`**:
 | Giá trị | Nhãn | Màu | Ai thấy |
 |---|---|---|---|
 | `DRAFT` | Chờ duyệt vòng 1 | `#94A3B8` | Admin, GV A (câu mình) |
@@ -187,7 +193,7 @@ Mỗi màn có cùng khuôn: **(a) Thông tin chung** (route, file Next.js, guar
 | C-EMPTY | Trạng thái rỗng | Chữ xám căn giữa trong thẻ + (nếu có) nút hành động liên quan. |
 | C-ERROR | Khối lỗi | Dải đỏ nhạt `#FEE2E2` + thông điệp + nút "Thử lại". |
 | C-IMPORT-GRID | Lưới tạm import (xem Mục 2.7) | Dùng chung cho S19, S23, S27. |
-| C-DIFF | So sánh bản gốc/bản sửa | 2 cột "Bản gốc" | "Bản A đã sửa"; phần khác nhau: **gạch dưới/gạch ngang + nhãn chữ "đã đổi"**, không chỉ dùng màu. Dùng ở S10, S35, S32. |
+| C-DIFF *(mã nội bộ đặc tả, không hiện ra UI)* | So sánh bản gốc/bản sửa | 2 cột "Bản gốc" \| "Bản A đã sửa"; phần khác nhau: **gạch dưới/gạch ngang + nhãn chữ "đã đổi"**, không chỉ dùng màu. Dùng ở S10, S35, S32. |
 | C-FLAG | Chip cờ mềm | Viên thuốc cam nhạt `#FEF3C7` + biểu tượng "!" + mã lý do dịch tiếng Việt + (nếu có) liên kết "xem câu nghi trùng". Bấm mở khung xem câu nghi trùng (chỉ đọc). |
 | C-PROGRESS | Thanh tiến độ | Mảnh 6 px, kèm số "x / y" bằng chữ. |
 | C-DUE | Huy hiệu hạn | "Còn N ngày" (xanh) / "Hôm nay" (cam) / "Quá hạn" (đỏ, kèm chữ). Quá hạn **chỉ cảnh báo, không khóa thao tác**. |
@@ -286,7 +292,7 @@ Trang chủ theo role sau đăng nhập: STUDENT → `/student/dashboard`; TEACH
 
 ### 3.6. Bảo vệ route (guard) — quy tắc cho FE
 - Chưa đăng nhập → `/login` (giữ `?next=` đường dẫn cũ).
-- `mustChangePassword=true` → mọi route (trừ `/change-password`, đăng xuất) chuyển về `/change-password`.
+- `mustChangePassword=true` → chuyển hướng sớm ngay tại `/` và guard về `/change-password?first=1` (`P0-6`), ẩn điều hướng/nút Hủy; backend chặn mọi route khác (`403 PASSWORD_CHANGE_REQUIRED`).
 - Sai role → 403. TEACHER mở route Admin (`/admin/**`) → 403. STUDENT mở `/teacher/**`, `/admin/**` → 403. ADMIN mở `/student/**` → 403.
 - TEACHER mở `/teacher/tasks/reviews/[batchId]` có câu không giao cho mình hoặc `…/confirms/[batchId]` không có câu giao cho mình → 403 (`NOT_ASSIGNED`).
 - Token **không** lưu ở `localStorage` (cookie `httpOnly`).
@@ -320,8 +326,8 @@ Chỉ `FINAL_APPROVED` được CAT chọn; `FINAL_APPROVED` **cấm sửa**.
 1. **Đăng nhập (S01):** nhập Email + mật khẩu → `POST /auth/login`. Thành công: nếu `mustChangePassword=true` → S16 (bị chặn mọi route khác); ngược lại về trang chủ theo role (Mục 3.1). Sai → dải lỗi, giữ ô Email. Khóa (`is_active=false`) → không đăng nhập được.
 2. **Mật khẩu tạm lần đầu:** tài khoản do Admin tạo nhận **email mật khẩu tạm** (12 ký tự; không hiển thị ở UI). Đăng nhập lần đầu bắt buộc đổi (S16). Sau thành công: `mustChangePassword=false`, cấp lại token, toast "Đã đổi mật khẩu." → trang chủ theo role.
 3. **Quên mật khẩu:** S01 → "Quên mật khẩu?" → S17 (nhập email; **luôn 202, thông điệp trung tính**) → email có **OTP 6 số** (hiệu lực 10 phút, dùng 1 lần, sai tối đa 5 lần rồi hủy mã) → S18 (email + OTP + mật khẩu mới) → về S01 (**không tự đăng nhập**).
-4. **Phiên đăng nhập:** access token + refresh token xoay vòng; FE giữ token qua cookie httpOnly (BFF, #50); khi access token hết hạn FE gọi `POST /auth/refresh`, hỏng → về S01 kèm toast "Phiên đăng nhập đã hết hạn…"; bấm **Đăng xuất** gọi `POST /auth/logout` rồi về S01. Sau khi **đổi mật khẩu** (S16) hoặc **đổi quyền** (S24) token cũ mất hiệu lực quyền cũ (UCSV08, BR-18). Đăng nhập sai liên tiếp vượt ngưỡng → 429 `RATE_LIMITED` (ngưỡng chưa chốt; UI không hiển thị con số).
-5. **Chính sách mật khẩu:** mật khẩu mới ≠ mật khẩu hiện tại; độ dài tối thiểu **8** (`🔶 TODO-CONFIRM Q-4`, đề xuất).
+4. **Phiên đăng nhập:** access token trong cookie `httpOnly` (BFF, #50); khi hết hạn về `/login` kèm toast "Phiên đăng nhập đã hết hạn…"; bấm **Đăng xuất** FE xóa cookie phiên cục bộ rồi về `/login` (`POST /auth/refresh` và `POST /auth/logout` thuộc phạm vi **`[KL]`**, chốt `Q-04` PA-A). Sau khi **đổi mật khẩu** (S16) hoặc **đổi quyền** (S24) token cũ mất hiệu lực quyền cũ (UCSV08, BR-18). Đăng nhập sai liên tiếp vượt ngưỡng → 429 `RATE_LIMITED`.
+5. **Chính sách mật khẩu:** mật khẩu mới ≠ mật khẩu hiện tại; độ dài tối thiểu **8** ký tự, gồm chữ thường, chữ hoa, chữ số và ký tự đặc biệt (`Q-4` đã chốt).
 
 ### 4.3. Luồng Sinh viên (STUDENT)
 **Tiền đề:** Admin đã tạo tài khoản SV (S24/S19), tạo kỳ thi (S21), thêm SV vào kỳ (S23) và **Công bố** kỳ (S22).
@@ -354,7 +360,7 @@ Chỉ `FINAL_APPROVED` được CAT chọn; `FINAL_APPROVED` **cấm sửa**.
 ### 4.5. Luồng Quản trị (ADMIN)
 **A. Tài khoản**
 1. **Tạo từng người** (S24 → "Thêm sinh viên"/"Thêm giảng viên" → form → Lưu) **hoặc import** (S24 → "Import" → S19: chọn loại SV/GV → tải 1..n file vào **lưới tạm** → popup dòng bị loại / "Tài khoản đã tồn tại" → **Lưu**).
-2. Khi Lưu: tạo tài khoản (`role` = STUDENT/TEACHER, `mustChangePassword=true`), sinh mật khẩu tạm 12 ký tự (argon2), **xếp hàng email** (BullMQ + MailPort). Email gửi thất bại sau retry (BullMQ, 3 lần): **không rollback tài khoản**; hệ thống ghi nhật ký phía server (BR-05, BR-15). **UI không có cột hay bộ lọc trạng thái email** (#120); Admin dùng "Gửi lại mật khẩu tạm" từng tài khoản (`🔶 BR-05`, Mục 9).
+2. Khi Lưu: tạo tài khoản (`role` = STUDENT/TEACHER, `mustChangePassword=true`), sinh mật khẩu tạm 12 ký tự (argon2), **xếp hàng email** (`InProcessMailQueue` + `MailPort`; `BullMQ` thuộc `[KL]` theo `DG-05`). Email gửi thất bại sau retry: **không rollback tài khoản**; hệ thống ghi nhật ký phía server (BR-05, BR-15). **UI không có cột hay bộ lọc trạng thái email** (#120); Admin dùng "Gửi lại mật khẩu tạm" từng tài khoản (`🔶 BR-05`, Mục 9).
 3. Quản lý: sửa họ tên/email, **Khóa/Mở khóa** (`is_active`), **Gửi lại mật khẩu tạm** (SV), với GV: **Nâng lên Admin / Thu hồi Admin**. Không tự thu hồi mình; không thu hồi Admin cuối (`🔶 BR-18 đề xuất`). Không xóa cứng tài khoản đã có phiên/hồ sơ (chỉ khóa).
 
 **B. Kỳ thi**
@@ -506,7 +512,7 @@ Chỉ `FINAL_APPROVED` được CAT chọn; `FINAL_APPROVED` **cấm sửa**.
 ---
 
 ### S16 — Đổi mật khẩu (dùng chung 3 role)
-**(a)** Route `/change-password` · L-AUTH (thẻ ≤ 420 px) · Ai vào: mọi role đã đăng nhập · API `POST /auth/change-password {currentPassword,newPassword}` · UC UCSV08 `⚠️ ĐX`.
+**(a)** Route `/change-password` (vào khi buộc đổi dùng `?first=1`, `P0-6`) · L-AUTH (thẻ ≤ 420 px) · Ai vào: mọi role đã đăng nhập · API `POST /auth/change-password {currentPassword,newPassword}` · UC UCSV08.
 **(b)**
 ```
             [logo nhỏ]
@@ -525,7 +531,7 @@ Chỉ `FINAL_APPROVED` được CAT chọn; `FINAL_APPROVED` **cấm sửa**.
 **(c)**
 | # | Thành phần | testid | Quy tắc |
 |---|---|---|---|
-| 1 | Dòng phụ lần đầu | `cp-first-login-note` | Chỉ hiện khi vào do `mustChangePassword=true`; khi đó **ẩn mọi điều hướng**, không có nút "Hủy" |
+| 1 | Dòng phụ lần đầu | `cp-first-login-note` | Chỉ hiện khi vào do `mustChangePassword=true` (`/change-password?first=1`, `P0-6`); khi đó **ẩn mọi điều hướng**, không có nút "Hủy" |
 | 2 | Mật khẩu hiện tại (C-PASSWORD) | `cp-current` | Bắt buộc. Lần đầu: là mật khẩu tạm trong email |
 | 3 | Mật khẩu mới (C-PASSWORD) + dòng gợi ý quy tắc | `cp-new` | Bắt buộc; ≠ mật khẩu hiện tại; độ dài tối thiểu **8** `🔶 Q-4` (đọc từ cấu hình, không hardcode) |
 | 4 | Nhập lại mật khẩu mới | `cp-confirm` | Phải trùng ô 3: "Mật khẩu nhập lại không khớp." |
@@ -595,9 +601,9 @@ Kết quả gần nhất
 |---|---|---|---|
 | 1 | Lời chào chữ thuần "Xin chào, {tên}" + dòng phụ hướng dẫn việc kế tiếp | — | Không biểu tượng cảm xúc |
 | 2 | **Thẻ "Kỳ thi của tôi"** (danh sách) | `my-rounds` | Mỗi kỳ SV thuộc là một hàng `round-card-{id}`: tên kỳ (đậm), C-BADGE trạng thái (Chưa mở/Đang mở/Đã đóng/Đã thi), dòng phụ "giờ mở–đóng · {durationMinutes} phút · tối đa 25 câu" (kỳ chưa mở: "Mở lúc HH:mm, dd/MM/yyyy") |
-| 3 | Nút chính **"Bắt đầu bài thi"** trong hàng kỳ | `start-exam` | **Chỉ bật khi kỳ Đang mở** và SV chưa có phiên hoàn thành trong kỳ và không có bài dở; bấm → `/student/exams/[roundId]`. Kỳ khác: không hiện nút (hoặc tắt kèm `title` lý do) |
+| 3 | Nút chính **"Bắt đầu bài thi"** trong hàng kỳ | `start-exam` | **Chỉ bật khi kỳ Đang mở** và SV chưa có phiên hoàn thành trong kỳ và không có bài dở; **khóa nút** khi kỳ đã đóng, đang có phiên thi hoặc đã hoàn thành (`Q-06`); bấm → `/student/exams/[roundId]`. |
 | 4 | **Biến thể bài dở dang** (thay hàng kỳ tương ứng) | `resume-banner` | Viền cam nhạt `#FEF3C7`; tiêu đề "Bạn đang có một bài thi dở dang."; dòng "Đã làm {n} câu · còn {mm:ss}" (tính theo `expiresAt`); nút chính **"Tiếp tục bài thi"** `resume-btn` → `/student/exams/[roundId]/take`; **không hiện nút Bắt đầu** ở kỳ đó |
-| 5 | Thẻ **"Kết quả gần nhất"** | `latest-result` | Chỉ hiện khi có kết quả: huy hiệu CEFR lớn, "Ngày dd/MM/yyyy · {n} câu", liên kết "Xem kết quả →" (S05), "Lịch sử bài thi →" (S07). Chưa thi: thay bằng dòng xám "Bạn chưa hoàn thành bài thi nào." |
+| 5 | Thẻ **"Kết quả gần nhất"** + Bảng lịch sử | `latest-result` | Hiển thị bảng lịch sử các bài thi ngay cả khi `latest === null` (chưa có hồ sơ hoàn thành mới nhất, `Q-06`). Khi có `latest`: huy hiệu CEFR lớn (hỗ trợ đủ `PRE_A1` `Pre-A1`..`C1_PLUS` `C1+`), "Ngày dd/MM/yyyy · {n} câu", liên kết "Xem kết quả →" (S05), "Lịch sử bài thi →" (S07). Chưa có hồ sơ: hiển thị `"Chưa có"` (không dùng fallback giả). |
 **(e)** Rỗng (chưa thuộc kỳ nào): "Bạn chưa thuộc kỳ thi nào. Vui lòng liên hệ quản trị viên." · Lỗi tải trạng thái phiên: vẫn cho vào, dải cảnh báo nhỏ, **không chặn** · Bài bị hủy do hết giờ < 8 câu: dải thông tin đầu trang "Bài thi trước bị hủy do hết thời gian khi làm chưa đủ 8 câu." `[D]`.
 **(f)** Mock: 2 kỳ (Đang mở, Chưa mở) + 1 kết quả A2.
 **(g)** AC: nút Bắt đầu chỉ bật ở kỳ Đang mở; có bài dở → chỉ có "Tiếp tục"; số phút hiển thị = `durationMinutes` của kỳ (không cố định 45).
@@ -649,8 +655,8 @@ Câu 8  (tối đa 25)                                   ⏱ 18:42
 | 5 | 4 thẻ phương án A–D (radio, cao ≥ 56 px, chữ cái A–D trong ô vuông bên trái) | `option-A`…`option-D` | Chọn nhanh bằng phím A–D hoặc 1–4; chỉ chọn được 1 |
 | 6 | Nút chính **"Nộp đáp án"** | `submit-answer` | Vô hiệu khi chưa chọn; cố định đáy màn hình trên điện thoại; nộp hai lần chỉ ghi một lần |
 **KHÔNG hiển thị (tuyệt đối):** đúng/sai, điểm năng lực θ, SE, mức CEFR tạm tính, nút quay lại/bỏ qua/gợi ý, thanh tiến độ tới 25, logo/menu/avatar.
-**(d)** Nộp → khóa tất cả + spinner → `POST responses` → tải câu kế (skeleton; quá 1 giây hiện "Đang chuẩn bị câu tiếp theo…") hoặc, nếu đã dừng, chuyển `/student/results/[sessionId]`. F5 → quay lại đúng câu cũ (`resume`).
-**(e)** Trạng thái cần vẽ: chưa chọn · đã chọn · đang nộp · đang chuẩn bị câu kế · **lỗi mạng khi nộp** (giữ lựa chọn + "Thử lại") · mất kết nối (C-OFFLINE, khóa nút nộp) · còn 5 phút · **hết giờ**: "Đã hết thời gian, đang chuyển đến kết quả…" → S05 (≥ 8 câu) hoặc S02 kèm thông báo hủy (< 8 câu).
+**(d)** Nộp → khóa tất cả + spinner → `POST responses` → tải câu kế (skeleton; quá 1 giây hiện "Đang chuẩn bị câu tiếp theo…"). Khi `shouldStop=true`: nếu `sessionStatus === 'ABANDONED'` (quá hạn `< 8` câu, `Q-03` PA-A) thì **chuyển thẳng về `/student/dashboard`** (S02) kèm thông báo bỏ dở, **không vào S05** (`P0-3`); nếu `sessionStatus === 'COMPLETED'` thì chuyển `/student/results/[sessionId]`. F5 → quay lại đúng câu cũ (`resume`).
+**(e)** Trạng thái cần vẽ: chưa chọn · đã chọn · đang nộp · đang chuẩn bị câu kế · **lỗi mạng khi nộp** (giữ lựa chọn + "Thử lại") · mất kết nối (C-OFFLINE, khóa nút nộp) · còn 5 phút · **hết giờ**: "Bài thi trước đã quá hạn và bị đóng do chưa đủ số câu để tính kết quả." → S02 (`ABANDONED`, `sessionStatus: 'ABANDONED'`) hoặc → S05 (`COMPLETED`, `≥ 8` câu).
 **(f)** Mock: 1 câu Ngữ pháp, 4 phương án, đồng hồ 18:42.
 **(g)** AC: nút nộp tắt khi chưa chọn; nộp xong tự chuyển câu mà không hiện đúng/sai; F5 về đúng câu; hết giờ → màn kết quả/S02 đúng luật.
 
@@ -661,9 +667,9 @@ Câu 8  (tối đa 25)                                   ⏱ 18:42
 **(c)** Các khối là thẻ trắng xếp dọc, theo thứ tự:
 | # | Khối | testid | Nội dung / quy tắc |
 |---|---|---|---|
-| 1 | **Tóm tắt** | `cefr-badge` | Huy hiệu CEFR rất lớn (nền theo thang CEFR) + "Độ tin cậy: Cao/Vừa/Thấp" + một câu lý do dừng (nhãn `stoppingReason`, Mục 2.2) |
-| 2 | **Năng lực** | `theta-value`, `se-value`, `ci-value` | Dải ngang chia 6 đoạn Pre-A1…C1+ theo màu CEFR, một chấm đánh dấu vị trí; 3 số nhỏ: θ = -0,28 · SE = 0,31 · KTC 95% = [-0,89 ; 0,33]; biểu tượng (i): "θ là thước đo năng lực; càng cao càng giỏi." |
-| 3 | **Theo kỹ năng** | `skill-vocab`, `skill-grammar` | **2 thanh ngang** (không radar): "Từ vựng 68% (9/14 đúng)", "Ngữ pháp 52% (6/11 đúng)". Thiếu dữ liệu → "Đang cập nhật" (không bịa số) |
+| 1 | **Tóm tắt** | `cefr-badge` | Huy hiệu CEFR rất lớn (nền theo thang CEFR 6 mức `PRE_A1` `Pre-A1`..`C1_PLUS` `C1+`) + "Độ tin cậy: Cao/Vừa/Thấp" (`HIGH`: `SE < 0.45`, `MEDIUM`: `0.45 ≤ SE < 0.60`, `LOW`: `SE ≥ 0.60`; null → `"Chưa có"`, bỏ mọi fallback giả `'B1'`/`'Cao'`/`0.35`/`'SE_REACHED'`) + một câu lý do dừng (nhãn tiếng Việt `stoppingReason`, Mục 2.2) |
+| 2 | **Năng lực** | `theta-value`, `se-value`, `ci-value` | Dải ngang chia 6 đoạn Pre-A1…C1+ theo màu CEFR, một chấm đánh dấu vị trí; 3 số nhỏ: θ · SE · KTC 95% (khi null hiển thị `"Chưa có"`, không dùng fallback `0`/`0.35`/`[0,0]`); biểu tượng (i): "θ là thước đo năng lực; càng cao càng giỏi." |
+| 3 | **Theo kỹ năng** | `skill-vocab`, `skill-grammar` | **2 thanh ngang** (không radar): "Từ vựng {x}% ({a}/{b} đúng)", "Ngữ pháp {y}% ({c}/{d} đúng)". Thiếu dữ liệu → `"Chưa có"` (không bịa số) |
 | 4 | **Chủ đề cần cải thiện** | `error-patterns` | Bảng gọn: chủ đề, kỹ năng, đúng/đã làm, tỉ lệ, mức nghiêm trọng (Nhẹ/Trung bình/Nghiêm trọng, huy hiệu chữ); sắp nghiêm trọng nhất trước |
 | 5 | **Gợi ý học tập (AI)** | `recommendations` | 2–3 gạch đầu dòng, ví dụ "Ưu tiên luyện Past Simple và Past Continuous trước."; rỗng → ẩn khối |
 | 6 | **Thông tin bài thi** | `exam-info` | Số câu, thời gian làm |
@@ -682,19 +688,19 @@ Câu 8  (tối đa 25)                                   ⏱ 18:42
 **(c)**
 | # | Thành phần | testid | Quy tắc |
 |---|---|---|---|
-| 1 | Danh sách câu | `review-list` | Mỗi dòng `review-item-{n}`: "3 · ✕ Sai · Ngữ pháp" / "4 · ✓ Đúng · Từ vựng" (biểu tượng **và** chữ) |
+| 1 | Danh sách câu & Tab lọc | `review-list` | Tab `"Tất cả"` / `"Chỉ câu sai ({wrongCount})"` (`Q-06`). Khi `wrongCount === 0` và chọn tab `"Chỉ câu sai (0)"`, hiển thị trạng thái rỗng rõ ràng `"Bạn đã trả lời đúng tất cả câu hỏi."` (không để khoảng trắng). Mỗi dòng `review-item-{n}`: "3 · ✕ Sai · Ngữ pháp" / "4 · ✓ Đúng · Từ vựng" (biểu tượng **và** chữ) |
 | 2 | Câu hỏi + 4 phương án | — | Phương án SV chọn có nhãn **"Bạn đã chọn"** (`chosen-mark`); đáp án đúng có nhãn **"Đáp án đúng"** (`correct-mark`) |
 | 3 | Khối **Giải thích** | `explanation-general`, `explanation-option-A..D` | "Giải thích chung" rồi giải thích riêng từng phương án A–D. Giải thích do AI sinh **sẵn cùng lúc sinh câu**, dùng chung mọi SV |
 | 4 | Chân | — | Nút "Câu trước", "Câu sau", "Về kết quả" |
-**(e)** Không có giải thích: "Câu này chưa có giải thích." · lỗi: "Không thể tải giải thích lúc này, vui lòng thử lại sau." · tạm đóng (`REVIEW_ENABLED=false`): "Chức năng xem lại đáp án hiện đang tạm đóng." + nút về kết quả `🔶 K6` · danh sách rỗng. **Chặn đáp án:** phiên chưa `COMPLETED` → 409, không trả đáp án đúng của câu nào; phiên của người khác → 403 (SRS 15.3: đáp án đúng chỉ trả về sau khi nộp). Hai SV làm cùng một câu thấy **cùng một giải thích** (một bản gắn `Item`, không sinh lại).
+**(e)** Không có giải thích: "Câu này chưa có giải thích." · lỗi: "Không thể tải giải thích lúc này, vui lòng thử lại sau." · tạm đóng (`REVIEW_ENABLED=false`): "Chức năng xem lại đáp án hiện đang tạm đóng." + nút về kết quả `🔶 K6` · danh sách rỗng. **Chặn đáp án:** phiên chưa `COMPLETED` → 409, không trả đáp án đúng của câu nào; phiên của người khác → 403 (SRS 15.3: đáp án đúng chỉ trả về sau khi nộp). Hai SV làm cùng một câu thấy **cùng một giải thích** (một bản gắn `Item`, sinh sẵn trong lô, chỉ lấy qua `GET /sessions/:id/review` vì endpoint `/explanations/items/:itemId` đã xóa theo `Q-01` PA-B).
 
 ---
 
 ### S07 — Lịch sử bài thi
-**(a)** Route `/student/history` · L-STUDENT (≤ 1120 px) · API `GET /placement-profiles/:id/history` · UC UCSV06.
-**(c)** Máy tính: bảng 5 cột (Ngày thi · Số câu · CEFR (huy hiệu) · θ · SE), hàng cao 56 px, mới nhất trên cùng, bấm hàng → S05 (`history-row-{sessionId}`). Có thể thêm cột **"Kỳ thi"** `⚠️ ĐX` (chưa duyệt). Điện thoại: danh sách thẻ (huy hiệu CEFR + ngày + "25 câu").
+**(a)** Route `/student/history` · L-STUDENT (≤ 1120 px) · API `GET /placement-profiles/me/history` (hoặc `:studentCode/history`, `'me'` chỉ cho `STUDENT`) · UC UCSV06.
+**(c)** Máy tính: bảng 5 cột (Ngày thi · Số câu · CEFR (huy hiệu `Pre-A1`..`C1+`) · θ · SE), hàng cao 56 px, mới nhất trên cùng, bấm hàng → S05 (`history-row-{sessionId}`). **Luôn hiển thị bảng/khối lịch sử kể cả khi `latest === null`** (`Q-06`); dữ liệu null hiển thị `"Chưa có"`. Điện thoại: danh sách thẻ.
 **(e)** Rỗng: "Bạn chưa hoàn thành bài thi nào." + nút chính "Bắt đầu bài thi" → S02.
-**(e2) Dòng theo trạng thái (UCSV06):** `COMPLETED` → bấm xem S05; `IN_PROGRESS` còn hạn → nhãn "Đang làm dở" + nút "Tiếp tục" → S04; `ABANDONED` → nhãn "Bị hủy (hết giờ)", không bấm xem kết quả. Chỉ hiện phiên của chính SV; sửa `student_id` trên URL → 403.
+**(e2) Dòng theo trạng thái (UCSV06):** `COMPLETED` → bấm xem S05; `IN_PROGRESS` còn hạn → nhãn "Đang làm dở" + nút "Tiếp tục" → S04; `ABANDONED` → nhãn "Đã bỏ dở", không bấm xem kết quả. Chỉ hiện phiên của chính SV; truy cập MSSV khác → `404` thống nhất chống dò MSSV (QĐ #32).
 
 ---
 
@@ -835,8 +841,8 @@ Chi tiết câu đang chọn:  Bản gốc │ Bản A đã sửa      (khác bi
 **(c)** Một thẻ căn giữa ≤ 560 px: nhãn "Mã số sinh viên", ô nhập (`student-code-input`, bắt buộc, khớp **chính xác**), nút chính "Tìm" (`student-search`). **Không vẽ danh sách đầy đủ** (chưa có endpoint, `🔶 O6`). Không thấy: "Không tìm thấy sinh viên." Tìm thấy → `/teacher/students/[studentId]`.
 
 ### S14 — Hồ sơ năng lực sinh viên
-**(a)** Route `/teacher/students/[studentId]` (tham số = MSSV `🔶 R-6`) · API `GET /placement-profiles/:id`, `…/history`.
-**(c)** Đầu trang: tên + MSSV. Tái dùng đúng các khối của **S05** (huy hiệu CEFR + độ tin cậy, θ/SE/KTC, 2 thanh kỹ năng, chủ đề cần cải thiện, gợi ý AI, banner vùng biên) + thẻ **"Lịch sử các lần thi"** (bảng: ngày, số câu, CEFR, θ, SE). Rỗng: "Sinh viên chưa có hồ sơ năng lực." · "Không tìm thấy sinh viên." Admin xem mọi SV; GV xem theo quyền của hệ thống (đơn trường).
+**(a)** Route `/teacher/students/[studentId]` (tham số = MSSV) · API `GET /placement-profiles/:studentCode`, `…/history` (`ProfileAccessGuard` trả `404` thống nhất chống dò MSSV với SV, `403` nếu GV/Admin gọi `'me'`).
+**(c)** Đầu trang: tên + MSSV + nút **"Gửi tư vấn học thuật"** (mở `mailto:` khi SV có email; **vô hiệu/khóa nút** kèm tooltip `"Sinh viên chưa có email nên không thể gửi tư vấn học thuật."` khi thiếu email, `Q-06`). Tái dùng đúng các khối của **S05** (huy hiệu CEFR + độ tin cậy, θ/SE/KTC, 2 thanh kỹ năng, chủ đề cần cải thiện, gợi ý AI từ hồ sơ thật, banner vùng biên, kèm bảng tham chiếu khoảng $\theta$ SRS 4.6) + thẻ **"Lịch sử các lần thi"**. **Không hiển thị** ghi chú sư phạm lưu cục bộ hay lộ trình khóa học/học bổng bịa (`DG-01`, `Q-06`). Rỗng: "Sinh viên chưa có hồ sơ năng lực." · "Không tìm thấy sinh viên." Admin xem mọi SV; GV xem theo quyền của hệ thống (đơn trường).
 
 ---
 
@@ -846,7 +852,8 @@ Chi tiết câu đang chọn:  Bản gốc │ Bản A đã sửa      (khác bi
 |---|---|---|
 | Phạm vi dữ liệu | Chỉ câu **được giao cho mình**; có thể rỗng | Mọi câu |
 | Nút trên đầu trang | **Không có** | "Tạo lô bằng AI" → S26 (`create-batch-ai`), "Import đề từ file" → S27 (`import-items`), liên kết "Lô cần xử lý (n) →" → S28 |
-| Chip lọc trạng thái | 5 giá trị (không `AI_REJECTED`) | 5 giá trị (không `AI_REJECTED`; câu AI loại xem ở tab của lô, S29) |
+| Chip lọc trạng thái | 5 giá trị nhãn tiếng Việt (ẩn `AI_REJECTED` với GV; không lộ mã nội bộ `REJECTED`/`SECOND_APPROVED`) | 5 giá trị (không `AI_REJECTED`; câu AI loại xem ở tab của lô, S29) |
+| Chip lọc CEFR | 6 giá trị (`PRE_A1` `"Pre-A1"`, `A1`, `A2`, `B1`, `B2`, `C1_PLUS` `"C1+"`) | 6 giá trị (`PRE_A1`..`C1_PLUS`) |
 | Chip "Lô" | Không | Có (`filter-batch`) |
 **(b)**
 ```
@@ -876,7 +883,7 @@ Lô cần xử lý (3) →                                                      
 | 2 | Dải chỉ đọc | `readonly-banner` | `FINAL_APPROVED`: dải xanh nhạt "Câu hỏi đã vào ngân hàng nên không thể chỉnh sửa." + `approved_by`, `approved_at`. Ở mọi trạng thái **không** có Lưu/Sửa/Xóa/Nhân bản/Duyệt/Từ chối |
 | 3 | **Kết quả AI kiểm** (**chỉ Admin**) | `check-results` | C1/C2/C3: mỗi lần Qua/Cờ mềm/Lỗi cứng + mã lý do + liên kết tới câu nghi trùng |
 | 4 | **Lịch sử** (**chỉ Admin**) | `item-history` | `ReviewAction` ai/lúc nào (Duyệt, Từ chối, Xác nhận, Loại bỏ, Chấp nhận cờ, Import…) |
-| 5 | Bản gốc so bản sửa | `diff-original-edited` | Chỉ khi A đã sửa (C-DIFF) |
+| 5 | Bản gốc so bản sửa | `diff-original-edited` | Chỉ khi A đã sửa (hiển thị 2 cột "Bản gốc" \| "Bản A đã sửa" với nhãn tiếng Việt, không lộ mã nội bộ `C-DIFF`) |
 **(e)** GV mở câu không được giao → 403.
 
 ---
@@ -1023,14 +1030,14 @@ Cờ mềm chưa quyết định (chưa được import): 2
 **(d)** OK → toast, về S22. **Quy tắc sửa theo trạng thái (BR-08, chốt 27/11):** `DRAFT` sửa tự do · sau công bố chỉ sửa giờ · `SCHEDULED` chưa mở sửa giờ mở/đóng nếu giờ mở mới ở tương lai và cửa sổ đủ thời lượng · `OPEN` chỉ kéo dài giờ đóng · `CLOSED` chỉ xem. Chỉ công bố khi giờ mở còn ở tương lai; hạn của phiên đã bắt đầu giữ nguyên.
 
 ### S22 — Chi tiết kỳ thi / Theo dõi dự thi
-**(a)** Route `/admin/exam-rounds/[roundId]` · API `GET /exam-rounds/:id`, `…/participants`, `POST …/publish|close`, `DELETE …/participants/:studentId`, `GET …/participants/export?format=csv|xlsx&status=&q=&studentIds=` `⚠️ ĐX` · UC UCADM15, UCADM17.
+**(a)** Route `/admin/exam-rounds/[roundId]` · API `GET /exam-rounds/:id`, `GET\|POST …/participants` (`DEF-028`), `POST …/publish|close`, `DELETE …/participants/:studentId`, `GET …/participants/export?format=csv|xlsx&status=&q=&studentIds=` `⚠️ ĐX` · UC UCADM15, UCADM17.
 **(c)**
 | # | Thành phần | testid | Quy tắc |
 |---|---|---|---|
 | 1 | Đầu trang: tên, trạng thái, giờ mở/đóng, thời lượng | — | |
 | 2 | Nút **"Công bố"** (chính) | `publish-round` | Hiện khi `DRAFT`; **bật khi có ≥ 1 SV** (`title`: "Cần ít nhất 1 sinh viên"); kiểm `opensAt` ở tương lai; → `DRAFT → SCHEDULED` |
-| 3 | Nút **"Đóng kỳ"** | `close-round` | Hiện khi `SCHEDULED`/`OPEN`; hộp xác nhận ghi rõ: "Phiên đang làm bài vẫn tiếp tục tới hết thời gian của phiên; chỉ chặn sinh viên bắt đầu phiên mới." (chốt Q-2 ngày 27/11) |
-| 4 | Nút phụ "Import danh sách" (→ S23), "Sửa" (→ S21) | `import-roster` | "Import" ẩn khi `CLOSED` |
+| 3 | Nút **"Đóng kỳ"** | `close-round` | Hiện khi `SCHEDULED`/`OPEN`; hộp thoại xác nhận tiếng Việt (`DEF-029`): "Phiên đang làm bài vẫn tiếp tục tới hết thời gian của phiên; chỉ chặn sinh viên bắt đầu phiên mới." (chốt Q-2 ngày 27/11) |
+| 4 | Nút phụ **"Thêm thí sinh"** (modal thêm lẻ theo MSSV `studentCode` + ghi chú tùy chọn, gọi `POST /exam-rounds/:id/participants` cho kỳ chưa `CLOSED`, đặc biệt hữu ích khi kỳ `DRAFT` — `DEF-028`), "Import danh sách" (→ S23), "Sửa" (→ S21) | `add-participant`, `import-roster` | Ẩn khi `CLOSED`; lỗi nhập liệu/hộp thoại xác nhận dùng hoàn toàn tiếng Việt (`DEF-029`) |
 | 5 | Bảng SV | `participants-table` | Cột: ô tick · MSSV · Họ tên · Ghi chú · Trạng thái dự thi (Chưa thi / Đang thi / Hoàn thành / Bỏ dở) · nút chữ **"Gỡ"** (`remove-participant-{id}`; **chỉ bật ở dòng "Chưa thi"** và khi kỳ chưa đóng; dòng Đang thi/Hoàn thành/Bỏ dở ẩn nút hoặc vô hiệu kèm `title` giải thích — khóa ngoại phiên thi chặn xóa) |
 | 6 | Bộ lọc trạng thái và ô tìm MSSV/Họ tên | `participants-filter`, `participants-search` | Lọc bảng; "chọn tất cả theo bộ lọc" ở ô tick đầu cột |
 | 7 | Nút **"Xuất CSV"** và **"Xuất Excel"** (`#120`, `⚠️ ĐX` UC/API) | `export-csv`, `export-xlsx` | Có dòng được tick: chỉ xuất các dòng đó (một hoặc nhiều SV); không tick: xuất toàn bộ danh sách đang lọc. Tải file ngay (đồng bộ). Cột: MSSV · Họ tên · Trạng thái · Mức CEFR · θ · SE · Thời điểm bắt đầu · Thời điểm nộp. Chống CSV injection (ô bắt đầu bằng `= + - @`). Không có dòng khớp: toast "Không có dữ liệu để xuất" |
@@ -1226,7 +1233,7 @@ Cuối cùng liệt kê: các điểm TODO-CONFIRM đã dùng mặc định, cá
 ### 10.5. Phụ lục E — Ma trận 30 Use Case ↔ màn ↔ API ↔ BR
 | UC | Tên | Màn | API chính | BR |
 |---|---|---|---|---|
-| UCSV01 / UCGV01 / UCADM01 | Đăng nhập | S01 | `POST /auth/login`, `/auth/refresh`, `/auth/logout` | BR-02, 05, 06, 19 |
+| UCSV01 / UCGV01 / UCADM01 | Đăng nhập | S01 | `POST /auth/login` (`/auth/refresh`, `/auth/logout` thuộc `[KL]` theo `Q-04`) | BR-02, 05, 06, 19 |
 | UCSV02 | Bắt đầu bài thi | S02, S03 | `GET /exam-rounds/mine`, `POST /sessions` | BR-07…11 |
 | UCSV03 | Làm bài | S04 | `GET /sessions/:id/next-item`, `POST /sessions/:id/responses` | BR-10, 11 |
 | UCSV04 | Xem kết quả | S05 | `GET /sessions/:id/result` | BR-16 |
@@ -1238,7 +1245,7 @@ Cuối cùng liệt kê: các điểm TODO-CONFIRM đã dùng mặc định, cá
 | UCGV02 | Xem ngân hàng (GV) | S08, S10 | `GET /items`, `GET /items/:id` | BR-16, 21, 29, 30 |
 | UCGV04 | Sửa câu (bước con của UCGV14) | S11 | `PATCH /teacher/items/:id` | BR-27, 30 |
 | UCGV07 | Xem báo cáo lớp | S12 | `GET /reports/class-distribution`, `/reports/error-patterns` | BR-13 |
-| UCGV08 | Xuất báo cáo CSV | S12 | (chưa có endpoint riêng trong API Contract) `⚠️ ĐX` | BR-13 |
+| UCGV08 | Xuất báo cáo CSV | S12 | `GET /reports/export-csv?examRoundId=` | BR-13 |
 | UCGV09 | Xem hồ sơ SV | S13, S14 | `GET /placement-profiles/:id`, `…/history` | BR-16 |
 | UCGV14 | Duyệt câu (GV A) | S33, S11 | `GET /teacher/tasks/reviews[:batchId]`, `PATCH /teacher/items/:id`, `POST /teacher/items/:id/approve` hoặc `/reject` | BR-16, 22, 24, 27 |
 | UCGV15 | Xác nhận câu (GV B) | S34, S35 | `GET /teacher/tasks/confirms[:batchId]`, `POST /teacher/items/:id/confirm` hoặc `/remove`, `POST /teacher/tasks/confirms/:batchId/confirm-all` | BR-16, 24, 26 |
