@@ -854,7 +854,7 @@
 												<UML:TaggedValue tag="mt" value="Tra ve ket qua kiem tra()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Khoi tao theta0=-0.5, SE=1.0, itemsUsed=[]; expiresAt = min(startedAt + durationMinutes, closesAt)()" xmi.id="EAID_A02DF2BF_7D37_462D_8967_76B6838CE8FD" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA">
+										<UML:Message name="Khoi tao theta0=-0.5, priorSD=1.0, lastSkillPicked=null, state=READY_FOR_NEXT; expiresAt = min(startedAt + durationMinutes, closesAt)()" xmi.id="EAID_A02DF2BF_7D37_462D_8967_76B6838CE8FD" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -895,7 +895,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_FAD2A3D0_28AE_457A_AFC7_CBCA70CAB213"/>
-												<UML:TaggedValue tag="mt" value="Khoi tao theta0=-0.5, SE=1.0, itemsUsed=[]; expiresAt = min(startedAt + durationMinutes, closesAt)()"/>
+												<UML:TaggedValue tag="mt" value="Khoi tao theta0=-0.5, priorSD=1.0, lastSkillPicked=null, state=READY_FOR_NEXT; expiresAt = min(startedAt + durationMinutes, closesAt)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="save TestSession(examRoundId, startedAt, expiresAt)" xmi.id="EAID_1AF39BA6_3A2B_4DEA_820E_DE167F7398BD" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_6D176815_B2BC_4E4C_A2AA_505E7D75E9C7">
@@ -1426,7 +1426,7 @@
 												<UML:TaggedValue tag="mt" value="Chon dap an va Click Nop()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="submitResponse(sessionId, itemId, answer) - verify STUDENT session owner" xmi.id="EAID_DB9F66FE_0DAD_4D42_9E0B_1A4303CF9F3C" visibility="public" sender="EAID_9E73FD43_7C0A_432F_8F43_C89866261525" receiver="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA">
+										<UML:Message name="submitResponse(sessionId, itemId, answer) - verify STUDENT owner, state=WAITING_FOR_ANSWER &amp; currentItemId" xmi.id="EAID_DB9F66FE_0DAD_4D42_9E0B_1A4303CF9F3C" visibility="public" sender="EAID_9E73FD43_7C0A_432F_8F43_C89866261525" receiver="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1467,10 +1467,10 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_FAD2A3D0_28AE_457A_AFC7_CBCA70CAB213"/>
-												<UML:TaggedValue tag="mt" value="submitResponse(sessionId, itemId, answer) - verify STUDENT session owner"/>
+												<UML:TaggedValue tag="mt" value="submitResponse(sessionId, itemId, answer) - verify STUDENT owner, state=WAITING_FOR_ANSWER &amp; currentItemId"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Neu now &gt; expiresAt: dong phien theo luat K5 (&gt;=8 cau: COMPLETED + TIMEOUT; &lt;8 cau: ABANDONED)()" xmi.id="EAID_D2E80F93_2D57_4522_BBC0_F911ED653715" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA">
+										<UML:Message name="Neu now &gt; expiresAt (K5): &gt;=8 cau -&gt; COMPLETED+TIMEOUT; &lt;8 cau -&gt; ABANDONED (khong tao LanguageProfile, tra sessionStatus=ABANDONED)()" xmi.id="EAID_D2E80F93_2D57_4522_BBC0_F911ED653715" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1511,7 +1511,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_FAD2A3D0_28AE_457A_AFC7_CBCA70CAB213"/>
-												<UML:TaggedValue tag="mt" value="Neu now &gt; expiresAt: dong phien theo luat K5 (&gt;=8 cau: COMPLETED + TIMEOUT; &lt;8 cau: ABANDONED)()"/>
+												<UML:TaggedValue tag="mt" value="Neu now &gt; expiresAt (K5): &gt;=8 cau -&gt; COMPLETED+TIMEOUT; &lt;8 cau -&gt; ABANDONED (khong tao LanguageProfile, tra sessionStatus=ABANDONED)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="computeEAP(responses)" xmi.id="EAID_531AD16E_1EF1_426C_B990_5CF2F2CD8406" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_883FAB95_0E44_49D3_B3D1_D2064E0049E6">
@@ -1646,7 +1646,7 @@
 												<UML:TaggedValue tag="mt" value="Tra ve theta-hat moi + SE moi()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="saveResponse(sessionId, itemId, answer, isCorrect, thetaAfter, seAfter)" xmi.id="EAID_11CA12A2_8BC9_4E2A_A70C_149FE055E1BB" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_6D176815_B2BC_4E4C_A2AA_505E7D75E9C7">
+										<UML:Message name="Dual-Write dong bo PostgreSQL saveResponse + Redis cache (phuc hoi lastSkillPicked/thetaInit/priorSD khi Redis miss, C-4/DG-05)" xmi.id="EAID_11CA12A2_8BC9_4E2A_A70C_149FE055E1BB" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_6D176815_B2BC_4E4C_A2AA_505E7D75E9C7">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1687,7 +1687,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_FAD2A3D0_28AE_457A_AFC7_CBCA70CAB213"/>
-												<UML:TaggedValue tag="mt" value="saveResponse(sessionId, itemId, answer, isCorrect, thetaAfter, seAfter)"/>
+												<UML:TaggedValue tag="mt" value="Dual-Write dong bo PostgreSQL saveResponse + Redis cache (phuc hoi lastSkillPicked/thetaInit/priorSD khi Redis miss, C-4/DG-05)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="updateSessionCache(theta, SE, itemsAdministered, state)" xmi.id="EAID_3CA215C8_2EF9_40A4_9185_F9C7BB31F6A0" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_A9168D2E_A9BC_4A07_9E54_CAF86CCFA4C8">
@@ -1734,7 +1734,7 @@
 												<UML:TaggedValue tag="mt" value="updateSessionCache(theta, SE, itemsAdministered, state)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="checkStoppingCriterion(theta, SE, itemCount)" xmi.id="EAID_44B82FE2_9AEE_4D9C_B7F5_A58EA46F71B5" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_883FAB95_0E44_49D3_B3D1_D2064E0049E6">
+										<UML:Message name="checkStoppingCriterion(theta, SE&lt;0.45, dSE&lt;0.01 x3 khi &gt;=8 cau, itemCount=25)" xmi.id="EAID_44B82FE2_9AEE_4D9C_B7F5_A58EA46F71B5" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_883FAB95_0E44_49D3_B3D1_D2064E0049E6">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1775,7 +1775,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_FAD2A3D0_28AE_457A_AFC7_CBCA70CAB213"/>
-												<UML:TaggedValue tag="mt" value="checkStoppingCriterion(theta, SE, itemCount)"/>
+												<UML:TaggedValue tag="mt" value="checkStoppingCriterion(theta, SE&lt;0.45, dSE&lt;0.01 x3 khi &gt;=8 cau, itemCount=25)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="Tra ve Tiep tuc hoac Dung()" xmi.id="EAID_C9CE08C1_3B88_47FF_BCA3_04DAC355A283" visibility="public" sender="EAID_883FAB95_0E44_49D3_B3D1_D2064E0049E6" receiver="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA">
@@ -1910,7 +1910,7 @@
 												<UML:TaggedValue tag="mt" value="computeResult(): anh xa theta sang cap CEFR theo bang neo()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve ket qua cuoi (theta, SE, cap CEFR)" xmi.id="EAID_7B884F27_FB95_4860_93DA_B738BF6721D7" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_9E73FD43_7C0A_432F_8F43_C89866261525">
+										<UML:Message name="Tra ve sessionStatus=COMPLETED, theta, SE, cefrConfidence (HIGH&lt;0.45, MEDIUM&lt;0.60), cap CEFR" xmi.id="EAID_7B884F27_FB95_4860_93DA_B738BF6721D7" visibility="public" sender="EAID_DCCA0ABC_168D_4D5D_BC8D_0AEB61C7AEAA" receiver="EAID_9E73FD43_7C0A_432F_8F43_C89866261525">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1951,10 +1951,10 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_FAD2A3D0_28AE_457A_AFC7_CBCA70CAB213"/>
-												<UML:TaggedValue tag="mt" value="Tra ve ket qua cuoi (theta, SE, cap CEFR)"/>
+												<UML:TaggedValue tag="mt" value="Tra ve sessionStatus=COMPLETED, theta, SE, cefrConfidence (HIGH&lt;0.45, MEDIUM&lt;0.60), cap CEFR"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Hoan thanh; chuyen /student/results/[sessionId] (hoac /review, chi STUDENT chu so huu)()" xmi.id="EAID_D61B665E_219B_4251_8494_5FBF6BE95C2C" visibility="public" sender="EAID_9E73FD43_7C0A_432F_8F43_C89866261525" receiver="EAID_6B55ED86_509A_4948_8C50_127B214C5718">
+										<UML:Message name="COMPLETED -&gt; /student/results/[sessionId] (hoac /review); ABANDONED -&gt; /student/dashboard kem thong bao bo do (Q-03)()" xmi.id="EAID_D61B665E_219B_4251_8494_5FBF6BE95C2C" visibility="public" sender="EAID_9E73FD43_7C0A_432F_8F43_C89866261525" receiver="EAID_6B55ED86_509A_4948_8C50_127B214C5718">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1995,7 +1995,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_FAD2A3D0_28AE_457A_AFC7_CBCA70CAB213"/>
-												<UML:TaggedValue tag="mt" value="Hoan thanh; chuyen /student/results/[sessionId] (hoac /review, chi STUDENT chu so huu)()"/>
+												<UML:TaggedValue tag="mt" value="COMPLETED -&gt; /student/results/[sessionId] (hoac /review); ABANDONED -&gt; /student/dashboard kem thong bao bo do (Q-03)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 									</UML:Interaction.message>

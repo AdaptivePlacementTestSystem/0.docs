@@ -263,7 +263,7 @@
 										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={53DA4712-910D-404E-8FB5-331C7F52D1CE}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={B979AAFB-EE34-45D7-8A04-DD06063E6984}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="BullMQ" xmi.id="EAID_DD8DC56E_8A68_40E1_A3CB_B56DC676ABB2" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="ItemBatchJob (PG queue)" xmi.id="EAID_DD8DC56E_8A68_40E1_A3CB_B56DC676ABB2" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="entity"/>
 									</UML:ModelElement.stereotype>
@@ -516,7 +516,7 @@
 												<UML:TaggedValue tag="mt" value="Tra ve batchId()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="enqueue job generateBatch(batchId)" xmi.id="EAID_953141C8_10AC_4E52_A82B_C525F1553A63" visibility="public" sender="EAID_D73825FB_43E0_494B_AD6E_CD876A95CDD5" receiver="EAID_DD8DC56E_8A68_40E1_A3CB_B56DC676ABB2">
+										<UML:Message name="enqueue job generateBatch(batchId) vao item_batch_jobs (PostgreSQL lease, bo BullMQ theo DG-05)" xmi.id="EAID_953141C8_10AC_4E52_A82B_C525F1553A63" visibility="public" sender="EAID_D73825FB_43E0_494B_AD6E_CD876A95CDD5" receiver="EAID_DD8DC56E_8A68_40E1_A3CB_B56DC676ABB2">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -533,7 +533,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="6"/>
 												<UML:TaggedValue tag="ea_sourceName" value="ItemGenerationService"/>
-												<UML:TaggedValue tag="ea_targetName" value="BullMQ"/>
+												<UML:TaggedValue tag="ea_targetName" value="ItemBatchJob (PG queue)"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="5"/>
@@ -557,7 +557,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-350;PtEndX=0;PtEndY=-350;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_7F702116_E493_4CAB_9068_EE13D47261C2"/>
-												<UML:TaggedValue tag="mt" value="enqueue job generateBatch(batchId)"/>
+												<UML:TaggedValue tag="mt" value="enqueue job generateBatch(batchId) vao item_batch_jobs (PostgreSQL lease, bo BullMQ theo DG-05)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="Tra ve batchId (202)()" xmi.id="EAID_9932D9B4_C938_4D2E_A0EA_69CAE553333E" visibility="public" sender="EAID_D73825FB_43E0_494B_AD6E_CD876A95CDD5" receiver="EAID_79FA1912_CF7D_4C70_B577_FA7DBB278CA7">
@@ -664,7 +664,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="9"/>
-												<UML:TaggedValue tag="ea_sourceName" value="BullMQ"/>
+												<UML:TaggedValue tag="ea_sourceName" value="ItemBatchJob (PG queue)"/>
 												<UML:TaggedValue tag="ea_targetName" value="ItemGenerationService"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>

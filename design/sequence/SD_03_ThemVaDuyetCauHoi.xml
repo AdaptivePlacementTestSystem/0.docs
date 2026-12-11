@@ -205,7 +205,7 @@
 										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={D3E8B038-2AB5-48A8-9C28-101EF6E477A3}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={32783670-1B8A-4E60-BEBB-07C4DEA7DA5B}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="BullMQ" xmi.id="EAID_2BF458FB_EEB0_48C8_A5DC_BF4CE503DF23" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="Periodic Timer" xmi.id="EAID_2BF458FB_EEB0_48C8_A5DC_BF4CE503DF23" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="entity"/>
 									</UML:ModelElement.stereotype>
@@ -810,7 +810,7 @@
 												<UML:TaggedValue tag="mt" value="Tra ve ket qua trung (hoac khong)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve PASS hoac loi INVALID_AFTER_EDIT / DUPLICATE_AFTER_EDIT (422, chan Duyet)()" xmi.id="EAID_B75BAE2D_83B4_4A45_9F06_8146D180E1F8" visibility="public" sender="EAID_ED65CAE5_DDB8_4F05_AB7E_33B2A70E4A0F" receiver="EAID_517425E9_D97E_4B5C_B570_6635B640DAD6">
+										<UML:Message name="T2 &gt;=0.85 -&gt; 422 DUPLICATE_AFTER_EDIT; 0.65..&lt;0.85 -&gt; SOFT DUPLICATE_NEAR_SUSPECT; &lt;0.65 xoa co cu (BR-27)()" xmi.id="EAID_B75BAE2D_83B4_4A45_9F06_8146D180E1F8" visibility="public" sender="EAID_ED65CAE5_DDB8_4F05_AB7E_33B2A70E4A0F" receiver="EAID_517425E9_D97E_4B5C_B570_6635B640DAD6">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -851,7 +851,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_8649F451_953F_430D_9C4B_4375C1CB38D4"/>
-												<UML:TaggedValue tag="mt" value="Tra ve PASS hoac loi INVALID_AFTER_EDIT / DUPLICATE_AFTER_EDIT (422, chan Duyet)()"/>
+												<UML:TaggedValue tag="mt" value="T2 &gt;=0.85 -&gt; 422 DUPLICATE_AFTER_EDIT; 0.65..&lt;0.85 -&gt; SOFT DUPLICATE_NEAR_SUSPECT; &lt;0.65 xoa co cu (BR-27)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="save(noi dung da sua, originalSnapshot ghi 1 lan, status giu DRAFT)" xmi.id="EAID_1E40B228_9833_4CCA_940B_E4D6885733BA" visibility="public" sender="EAID_517425E9_D97E_4B5C_B570_6635B640DAD6" receiver="EAID_8FEC47B9_7034_4872_BD57_E0A5B103524E">
@@ -1030,7 +1030,7 @@
 												<UML:TaggedValue tag="mt" value="Click Duyet cau hop le (comment tuy chon)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="approve(itemId, comment?) - POST /api/v1/teacher/items/:id/approve" xmi.id="EAID_37BCD0F3_96B8_4745_85AF_A3B92352FDCE" visibility="public" sender="EAID_6B1F7760_278F_48DF_AE41_74F3F6E1E4F1" receiver="EAID_517425E9_D97E_4B5C_B570_6635B640DAD6">
+										<UML:Message name="approve(itemId, comment?) - POST /api/v1/teacher/items/:id/approve (chay lai T1-T2; &gt;=0.85 chan 422)" xmi.id="EAID_37BCD0F3_96B8_4745_85AF_A3B92352FDCE" visibility="public" sender="EAID_6B1F7760_278F_48DF_AE41_74F3F6E1E4F1" receiver="EAID_517425E9_D97E_4B5C_B570_6635B640DAD6">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -1071,7 +1071,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_8649F451_953F_430D_9C4B_4375C1CB38D4"/>
-												<UML:TaggedValue tag="mt" value="approve(itemId, comment?) - POST /api/v1/teacher/items/:id/approve"/>
+												<UML:TaggedValue tag="mt" value="approve(itemId, comment?) - POST /api/v1/teacher/items/:id/approve (chay lai T1-T2; &gt;=0.85 chan 422)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="updateStatus(FIRST_APPROVED)" xmi.id="EAID_62DC9E99_7632_4E0A_B4BC_7EA6523564D3" visibility="public" sender="EAID_517425E9_D97E_4B5C_B570_6635B640DAD6" receiver="EAID_8FEC47B9_7034_4872_BD57_E0A5B103524E">

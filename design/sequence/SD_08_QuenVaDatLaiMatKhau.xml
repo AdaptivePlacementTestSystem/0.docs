@@ -176,7 +176,7 @@
 										<UML:TaggedValue tag="$ea_xref_property" value="$XREFPROP=$XID={3FA8D677-5989-4385-8C0A-100726BEF8A4}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=entity;FQName=EAUML::entity;@ENDSTEREO;$DES;$CLT={96779777-35F4-4C84-9D37-60D750924883}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 									</UML:ModelElement.taggedValue>
 								</UML:ClassifierRole>
-								<UML:ClassifierRole name="BullMQ" xmi.id="EAID_61139F20_30A6_4139_99AF_0B7EC9AF1635" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
+								<UML:ClassifierRole name="InProcessMailQueue" xmi.id="EAID_61139F20_30A6_4139_99AF_0B7EC9AF1635" visibility="public" base="EAID_11111111_5487_4080_A7F4_41526CB0AA00">
 									<UML:ModelElement.stereotype>
 										<UML:Stereotype name="entity"/>
 									</UML:ModelElement.stereotype>
@@ -546,7 +546,7 @@
 												<UML:TaggedValue tag="mt" value="Luu ban bam OTP, TTL 10 phut, bo dem so lan sai = 0"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="enqueue job gui email OTP (hien tai gui truc tiep trong request, no ky thuat BullMQ)" xmi.id="EAID_C536564F_5BAD_4D36_94AE_C83F5609543A" visibility="public" sender="EAID_D3C35EC8_360B_4C74_A8ED_509E304FBE7D" receiver="EAID_61139F20_30A6_4139_99AF_0B7EC9AF1635">
+										<UML:Message name="enqueue job gui email OTP qua InProcessMailQueue (retry SMTP trong tien trinh, bo BullMQ theo DG-05)" xmi.id="EAID_C536564F_5BAD_4D36_94AE_C83F5609543A" visibility="public" sender="EAID_D3C35EC8_360B_4C74_A8ED_509E304FBE7D" receiver="EAID_61139F20_30A6_4139_99AF_0B7EC9AF1635">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -563,7 +563,7 @@
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="8"/>
 												<UML:TaggedValue tag="ea_sourceName" value="PasswordResetService"/>
-												<UML:TaggedValue tag="ea_targetName" value="BullMQ"/>
+												<UML:TaggedValue tag="ea_targetName" value="InProcessMailQueue"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_sourceID" value="6"/>
@@ -587,7 +587,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-450;PtEndX=0;PtEndY=-450;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_ED9A356C_20F3_42CE_B04D_2458A2E9C424"/>
-												<UML:TaggedValue tag="mt" value="enqueue job gui email OTP (hien tai gui truc tiep trong request, no ky thuat BullMQ)"/>
+												<UML:TaggedValue tag="mt" value="enqueue job gui email OTP qua InProcessMailQueue (retry SMTP trong tien trinh, bo BullMQ theo DG-05)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="Tra ve 202 (phan hoi luon giong nhau, ke ca khi email khong ton tai hoac Redis/SMTP loi)()" xmi.id="EAID_8A7BA2BE_95D4_4391_926F_097A291926A1" visibility="public" sender="EAID_D3C35EC8_360B_4C74_A8ED_509E304FBE7D" receiver="EAID_8629AED1_E554_471A_8D7B_D4D85F7D6FDB">
@@ -694,7 +694,7 @@
 												<UML:TaggedValue tag="privatedata3" value="Call"/>
 												<UML:TaggedValue tag="privatedata4" value="1"/>
 												<UML:TaggedValue tag="ea_localid" value="11"/>
-												<UML:TaggedValue tag="ea_sourceName" value="BullMQ"/>
+												<UML:TaggedValue tag="ea_sourceName" value="InProcessMailQueue"/>
 												<UML:TaggedValue tag="ea_targetName" value="MailPort"/>
 												<UML:TaggedValue tag="ea_sourceType" value="Sequence"/>
 												<UML:TaggedValue tag="ea_targetType" value="Sequence"/>

@@ -356,7 +356,7 @@
 												<UML:TaggedValue tag="mt" value="getOrCreateProfile(sessionId)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tra ve {cefr_level, skill_profiles, error_patterns}()" xmi.id="EAID_6F51E15F_678F_4C21_A5D7_A41C6834AC06" visibility="public" sender="EAID_A9BD6C5A_6D33_4FED_9259_E96235E388BE" receiver="EAID_95885F24_7408_4E2D_9356_520D2D1162A7">
+										<UML:Message name="Tra ve {cefr_level, skill_profiles (cefr_estimate: null), error_patterns, PRE_A1-&gt;Pre-A1}; EduZ: /eduz-export (EduzApiKeyGuard 503/401, Q-02/Q-05)()" xmi.id="EAID_6F51E15F_678F_4C21_A5D7_A41C6834AC06" visibility="public" sender="EAID_A9BD6C5A_6D33_4FED_9259_E96235E388BE" receiver="EAID_95885F24_7408_4E2D_9356_520D2D1162A7">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -397,7 +397,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_0EC0D05A_8826_4106_90C3_71D901219FEF"/>
-												<UML:TaggedValue tag="mt" value="Tra ve {cefr_level, skill_profiles, error_patterns}()"/>
+												<UML:TaggedValue tag="mt" value="Tra ve {cefr_level, skill_profiles (cefr_estimate: null), error_patterns, PRE_A1-&gt;Pre-A1}; EduZ: /eduz-export (EduzApiKeyGuard 503/401, Q-02/Q-05)()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="Tra ve theta, SE, cap CEFR, danh sach cau da lam()" xmi.id="EAID_42D58315_8DEE_40A1_96E2_FDCEF253E072" visibility="public" sender="EAID_95885F24_7408_4E2D_9356_520D2D1162A7" receiver="EAID_BE2F4CBF_5BDC_40BC_8210_7D8A12F4BC05">
@@ -532,7 +532,7 @@
 												<UML:TaggedValue tag="mt" value="Mo /student/results/[sessionId]/review hoac Click Xem giai thich AI()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="getSessionReviewAndExplain(sessionId) - GET /api/v1/sessions/:id/review" xmi.id="EAID_2FCD62C8_85BF_40D3_BA48_DD81C02D8E56" visibility="public" sender="EAID_BE2F4CBF_5BDC_40BC_8210_7D8A12F4BC05" receiver="EAID_D72EF224_932B_457A_A179_6729A4AD4DA2">
+										<UML:Message name="getSessionReviewAndExplain(sessionId) - GET /api/v1/sessions/:id/review (da xoa /explanations/items/:itemId theo Q-01 PA-B)" xmi.id="EAID_2FCD62C8_85BF_40D3_BA48_DD81C02D8E56" visibility="public" sender="EAID_BE2F4CBF_5BDC_40BC_8210_7D8A12F4BC05" receiver="EAID_D72EF224_932B_457A_A179_6729A4AD4DA2">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -573,7 +573,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_0EC0D05A_8826_4106_90C3_71D901219FEF"/>
-												<UML:TaggedValue tag="mt" value="getSessionReviewAndExplain(sessionId) - GET /api/v1/sessions/:id/review"/>
+												<UML:TaggedValue tag="mt" value="getSessionReviewAndExplain(sessionId) - GET /api/v1/sessions/:id/review (da xoa /explanations/items/:itemId theo Q-01 PA-B)"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 										<UML:Message name="Guard RBAC: STUDENT owner only (403) va session COMPLETED (409 neu chua xong)()" xmi.id="EAID_2D8B07D7_8DDC_4C59_B119_0F561B61475B" visibility="public" sender="EAID_D72EF224_932B_457A_A179_6729A4AD4DA2" receiver="EAID_D72EF224_932B_457A_A179_6729A4AD4DA2">

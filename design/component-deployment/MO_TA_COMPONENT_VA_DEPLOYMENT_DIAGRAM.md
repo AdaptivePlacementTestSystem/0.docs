@@ -1,9 +1,9 @@
 # Mô tả Component Diagram và Deployment Diagram (Tiểu luận v3.0)
 
 - Ngày lập: 2026-10-21 (Tuần 5/12). Ký pháp theo `D:\UML tieng Viet.pdf` mục XII (Component) và XV (Deployment).
-- Tệp: `Update/TLCN_Component_Deployment.drawio` (2 trang, mở bằng draw.io), ảnh `TLCN_ComponentDiagram.png`, `TLCN_DeploymentDiagram.png`.
+- Tệp: `design/component-deployment/TLCN_Component_Deployment.drawio` (2 trang, mở bằng draw.io), ảnh `TLCN_ComponentDiagram.png`, `TLCN_DeploymentDiagram.png`.
 - Nhãn trên sơ đồ giữ tiếng Anh theo quy ước CLAUDE.md #4; phần chú giải/ghi chú ngắn bằng tiếng Việt.
-- Nguồn: SRS v3.0 Mục III, XV; `Update/KE_HOACH_CAU_TRUC_DU_AN.md` (mục 3, 3b); `CI-CD/MO_TA_CI_CD_VA_DIEM_CHAN.md`; DECISIONS_LOG #13, #48, #50, #51, #65, #70, #71, #74, #122; `backend/backend/src/app.module.ts`.
+- Nguồn: SRS v3.0 Mục III, XV; `design/structure/KE_HOACH_CAU_TRUC_DU_AN.md` (mục 3, 3b); `plans/cicd/MO_TA_CI_CD_VA_DIEM_CHAN.md`; DECISIONS_LOG #13, #48, #50, #51, #65, #70, #71, #74, #122, `DG-05`, `Q-01`..`Q-06`; `backend/src/app.module.ts`.
 
 ## 1. Quy ước ký pháp đã áp dụng
 | PDF | Trong bản vẽ |
@@ -15,21 +15,21 @@
 | `<<artifact>>`, `<<deployment spec>>`, `<<deploy>>` | image, migrations, nginx.conf, .env, compose; mũi tên `<<deploy>>` từ GitHub Actions và `<<pull image>>` |
 
 ## 2. Component Diagram — các thành phần
-- **Ngoài hệ thống:** Web Browser, EduZ (M2M, API Key), SMTP, Gemini, Fallback LLM (đề xuất, nét đứt).
-- **Nginx API Gateway** → Frontend (Web UI) và Backend (REST).
-- **Frontend (Next.js):** UI Pages, BFF Route Handlers (cookie httpOnly, #50), API Client (kiểu từ OpenAPI, #51), `@apt/shared-types` (#122).
+- **Ngoài hệ thống:** Web Browser, EduZ (M2M qua `X-Eduz-API-Key`, `EduzApiKeyGuard` fail-closed `503`/`401` theo `Q-02`), Brevo SMTP Relay (`Q-5`), Gemini (`gemini-3.5-flash-lite` + `gemini-embedding-001`), Groq (`GROQ_MODEL=qwen/qwen3.8-27b` cho kiểm tra độc lập G5).
+- **Ingress:** Staging dùng **Cloudflare Tunnel (`cloudflared`)** (HTTPS TLS 1.2+); `Nginx API Gateway` giữ làm kiến trúc tham chiếu Production/Khóa luận `[KL]`.
+- **Frontend (Next.js):** UI Pages, BFF Route Handlers (cookie httpOnly, #50), API Client (kiểu sinh từ `openapi.json`, #51), `@apt/shared-types` (#122).
 - **Backend (NestJS), 13 module khớp `app.module.ts`**, gom 3 nhóm:
-  - Identity & Administration: auth, user-admin, user-import, mail.
-  - Question Bank & AI: item-generation, llm-gateway, item-bank.
-  - Exam, Assessment & Results: exam-round, test-session, cat-engine, language-profile, reporting, ai-explainer.
-- **Infrastructure adapters:** PrismaModule, Redis Client, BullMQ.
+  - Identity & Administration: `auth`, `user-admin`, `user-import`, `mail` (`MailPort` + `SmtpMailAdapter` + `InProcessMailQueue`).
+  - Question Bank & AI: `item-generation`, `llm-gateway`, `item-bank`.
+  - Exam, Assessment & Results: `exam-round`, `test-session`, `cat-engine`, `language-profile`, `reporting`, `ai-explainer` (`GeminiFlashProvider` gọi qua `llm-gateway`; **không còn** endpoint public `GET /explanations/items/:itemId` theo `Q-01` PA-B — lời giải sinh sẵn trong lô và chỉ trả qua `GET /sessions/:id/review`).
+- **Infrastructure adapters (Tiểu luận, `DG-05`):** `PrismaModule` (PostgreSQL 16 — nguồn sự thật, gồm hàng đợi `item_batch_jobs` có lease và outbox `review_notice_outbox`), `Redis Client` (Redis 7 — L1 cache + lưới tạm + OTP), `InProcessMailQueue` (SMTP retry) và polling nhắc hạn 08:00 GMT+7; ghi phản hồi thi theo Dual-Write đồng bộ PostgreSQL + Redis cache. **`BullMQ` đã chuyển sang phạm vi Khóa luận `[KL]`** (`DG-05`).
 - **Dữ liệu:** PostgreSQL 16, Redis 7; IRT Calibration (py-irt/catR) offline, nét đứt (thuộc KL/F-12).
 
 ## 3. Deployment Diagram — các node
 - Client Device/Web Browser; EduZ Server (ngoài).
-- **staging : Linux Server** (dùng chung, cổng 8443) chứa Docker Compose với 6 container: nginx, frontend, backend, postgres, redis, vector; kèm `farmnongviet` (xám, không được đụng, #71).
+- **staging : Linux Server** (dùng chung) chứa Docker Compose với các container: `cloudflared` (Cloudflare Tunnel), `frontend`, `backend`, `postgres`, `redis`; kèm `farmnongviet` (xám, không được đụng, #71). (Sơ đồ vẽ gốc 21/10/2026 hiển thị `nginx`/`vector` cần xuất lại ảnh theo mục 8).
 - Đường phát hành: Developer Workstation → GitHub Actions → GHCR → SSH `deploy.sh` → server (`<<deploy>>`, `<<pull image>>`).
-- Ngoài: Gemini, SMTP (chưa chọn, Q-5), Better Stack (ping health + log), DNS BKNS.
+- Ngoài: Gemini, Groq, Brevo SMTP Relay, Better Stack (ping health + log), DNS BKNS / Cloudflare.
 
 ## 4. Quyết định trình bày tôi đã tự chọn (đảo lại được, vui lòng xác nhận)
 1. Xuất ra file draw.io riêng, **không sửa** `TLCN.drawio.xml` (đang là Class Diagram).
@@ -63,3 +63,13 @@
   - Hàng đợi & Outbox trong PostgreSQL (`item_batch_jobs` và `review_notice_outbox` trong `schema.prisma` qua 18 migration): sinh/kiểm lô AI chạy trên hàng đợi PostgreSQL có lease (`item_batch_jobs`); thông báo đổi GV B chung (`reassign-confirmer`) dùng transactional outbox **`review_notice_outbox`** (có `lease_token`, `lease_until`, `last_error`, `sent_at`, trạng thái `DEAD`), tách riêng khỏi việc chuyển sweep nhắc hạn 08:00 và `InProcessMailQueue` (thuộc hạng mục Mail/BullMQ riêng). `batchRevision` tính SHA-256 động theo canonical JSON, không thêm cột DB.
   - `item-generation` vs `item-bank`: Route thực tế phía Admin là `POST /item-batches/generate`, `/item-batches/import/*`, `GET /item-batches/rejected-stats`, `retry-generation`/`retry-checks`/`refresh-status`; luồng Teacher Review (`UCGV14–15`) thống nhất trên `/teacher/tasks/...` và `/teacher/items/:id/...` do một controller ở `item-bank` (`@Roles(TEACHER)` only) phụ trách.
   - Ảnh PNG (`TLCN_ComponentDiagram.png`, `TLCN_DeploymentDiagram.png`) cần xuất lại từ GUI draw.io khi rà soát trình bày cuối.
+
+## 8. Cập nhật đồng bộ Wave 4 (`11/12/2026` — `DG-05`, `Q-01`..`Q-06`)
+- **Hạ tầng & Hàng đợi (`DG-05`):**
+  - Bỏ **`BullMQ`** khỏi phạm vi Tiểu luận (chuyển sang `[KL]`); thay bằng `InProcessMailQueue` (gửi email mật khẩu tạm/nhắc hạn qua Brevo SMTP Relay), hàng đợi PostgreSQL **`item_batch_jobs`** (có lease) cho sinh/kiểm lô, outbox **`review_notice_outbox`** cho thông báo đổi GV B, polling nhắc hạn 08:00 GMT+7 và Dual-Write đồng bộ PostgreSQL + Redis cache.
+  - Staging dùng **Cloudflare Tunnel (`cloudflared`)** thay cho container `nginx`; `Nginx` giữ làm kiến trúc tham chiếu Production / Khóa luận `[KL]`.
+- **AI & Bảo mật (`Q-01`, `Q-02`, `DG-02`, `04/12`):**
+  - `ai-explainer` (`GeminiFlashProvider`) đã nối qua `llm-gateway` (`DG-02`), bỏ endpoint public `GET /api/v1/explanations/items/:itemId` (`Q-01` PA-B); sinh viên chỉ xem lời giải qua `GET /api/v1/sessions/:id/review`.
+  - `llm-gateway` dùng kiến trúc lai Gemini (`gemini-3.5-flash-lite` + `gemini-embedding-001`) + Groq (`GROQ_MODEL=qwen/qwen3.8-27b` cho G5).
+  - `EduzApiKeyGuard` xóa fallback secret, fail-closed `503` (chưa cấu hình `EDUZ_API_KEY`) / `401` (thiếu hoặc sai key) theo `Q-02` PA-A.
+- **Nợ đồng bộ sơ đồ vẽ (`draw.io`/PNG):** File `TLCN_Component_Deployment.drawio` và hai ảnh `TLCN_ComponentDiagram.png`, `TLCN_DeploymentDiagram.png` vẫn giữ nhãn `Nginx` (7 chỗ) và `BullMQ` (3 chỗ) từ bản vẽ gốc — đã ghi nhận vào mục "Nợ đồng bộ tài liệu" của `tracking/weekly-log/Tuan-13.md` để xuất lại từ GUI draw.io.
