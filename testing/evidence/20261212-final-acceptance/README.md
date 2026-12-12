@@ -36,3 +36,10 @@ DEF-001, DEF-002, DEF-003, DEF-021, DEF-022, DEF-026, DEF-028, DEF-029: chi ti�
 ## Quan sát mới (OBS-01…05)
 
 Xem `testing/DEFECT_LOG.md` Mục 4: nhãn G5 PASS nằm dưới "Cảnh báo mềm"; lô Pilot Batch 1 treo `GENERATING` sau khi job `FAILED`; 34 câu dữ liệu giả có phương án lộ đáp án; trang Lịch sử hiện "Đang làm dở" trong vài giây trước khi chốt lười; trang báo cáo của GV gọi `/exam-rounds` bị 403.
+
+## Bổ sung cho bình luận GitHub Issues (12/12)
+
+| File | Nội dung |
+|---|---|
+| `DEF_026_theta_se_trajectory.png` | Biểu đồ dựng từ `DEF_026_all_wrong_trajectory_readonly.out.txt`: θ và SE sau từng câu của phiên `7d514574` (trả lời sai hết); |ΔSE| luôn ≥ 0,023 nên Outlier Early Stop không kích hoạt; dừng `SE_THRESHOLD` ở câu 15 (SE 0,4488). |
+| `DEF_026_teacher_history_row.png` | Lịch sử thi của SV 23110289 trên trang GV: kỳ DEF-026 hoàn thành 15 câu, Pre-A1, θ −3,31 (±0,45). |
