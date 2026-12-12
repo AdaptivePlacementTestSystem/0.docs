@@ -2,7 +2,7 @@
 
 > Ngưỡng lấy từ Mục 5 (Bộ metric đo lường) của rubric. Cập nhật cột "Hiện tại" mỗi tuần khi có số liệu mới (thủ công hoặc nhờ Claude Code cập nhật khi được hỏi "cập nhật tracking").
 
-Lần cập nhật gần nhất: 2026-12-11 (Tuần 13) — `T-W4-04`/Gate `G8`. Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
+Lần cập nhật gần nhất: 2026-12-12 (Tuần 13) — nghiệm thu cuối trên Staging `BE@44bd3d3`/`FE@855b4e8` (bằng chứng `testing/evidence/20261212-final-acceptance/`). Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
 
 ## TC1 — Tính thực tiễn
 
@@ -10,7 +10,7 @@ Lần cập nhật gần nhất: 2026-12-11 (Tuần 13) — `T-W4-04`/Gate `G8`.
 |---|---|---|---|---|
 | Số bên liên quan đã khảo sát/phỏng vấn | ≥1 | ≥2 | ≥3 (hoặc ≥30 phiếu) | Chưa có minh chứng khảo sát lưu trong `0.docs` (cần bổ sung dữ liệu phiếu và kết quả) |
 | Số giải pháp hiện có đã so sánh | ≥1 | ≥2 | ≥3 | 4 (`requirements/SO_SANH_GIAI_PHAP_HIEN_CO.md`, PR `0.docs#34`) |
-| Số KPI định lượng đã chốt (Bước 3) | 1 | ≥3 | ≥5 | 11 KPI `M1–M11` đã soạn trong `COMMITMENT_BASELINE.md` §4; **chưa ký GVHD** (Gate `G1`) |
+| Số KPI định lượng đã chốt (Bước 3) | 1 | ≥3 | ≥5 | 11 KPI `M1–M11` trong bản cam kết v2.1 chính thức (`COMMITMENT_BASELINE.md`, 12/12, hai thành viên đồng thuận); nghiệm thu 12/12: 9/11 `PASS`, `M3`/`M5` `PARTIAL`; **chưa có xác nhận GVHD** (Gate `G1`) |
 
 ## TC2.1 — Phân tích & thiết kế
 
@@ -25,10 +25,10 @@ Lần cập nhật gần nhất: 2026-12-11 (Tuần 13) — `T-W4-04`/Gate `G8`.
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| Tỉ lệ chức năng cốt lõi hoạt động | ≥70% | ≥85% | 100% | N/A — chưa nghiệm thu trên Staging (`T-W3-06`) |
+| Tỉ lệ chức năng cốt lõi hoạt động | ≥70% | ≥85% | 100% | Luồng đầu–cuối của 5/5 phân hệ chạy thật trên Staging ngày 12/12 (`C2` `PASS`); UAT 101 TC: 99 `Pass`, 2 `Suspended` |
 | Số lỗi chặn khi demo | ≤2 | ≤1 | 0 | N/A |
-| Môi trường đang chạy | Local | Staging công khai | Production có người dùng thật | Local; Staging (Cloudflare Tunnel) chờ deploy `develop` mới nhất và nghiệm thu (`T-W3-06`) |
-| Tỉ lệ khối lượng vs cam kết Bước 3 | ≥70% | ≥90% | ≥100% | N/A (chưa chốt cam kết) |
+| Môi trường đang chạy | Local | Staging công khai | Production có người dùng thật | Staging công khai (Cloudflare Tunnel) chạy `develop` `backend@44bd3d3`, `frontend@855b4e8`; `/health` và `/ready` 200 (12/12) |
+| Tỉ lệ khối lượng vs cam kết Bước 3 | ≥70% | ≥90% | ≥100% | 13/16 hạng mục cam kết `PASS` (≈ 81%), 3 `PARTIAL` (`C5`, `M3`, `M5`), 0 `FAIL` (nghiệm thu 12/12, `BAO_CAO_NGHIEM_THU_CAM_KET.md` v2.0) |
 
 ## TC2.3 — Làm chủ AI
 
@@ -53,17 +53,17 @@ Lần cập nhật gần nhất: 2026-12-11 (Tuần 13) — `T-W4-04`/Gate `G8`.
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| Coverage module core | ≥30% | ≥50% | ≥70% | Đợt `T-W0-03`: `auth` 92,81% lines / 87,95% branches; `test-session` 96,71% lines / 80,27% branches (đo trước khi merge trọn bộ; lấy số artifact CI mới nhất khi sửa `ISS-010`) |
+| Coverage module core | ≥30% | ≥50% | ≥70% | Artifact CI `48930929521` (`backend@44bd3d3`): tổng Lines 80,11%; 7/7 module lõi ≥ 70% Lines, thấp nhất `item-generation` 74,11% (`testing/evidence/20261212-final-acceptance/m4_coverage_develop_44bd3d3.txt`) |
 | Tỉ lệ test tự động hóa | ≥20% | ≥50% | ≥70% | N/A |
-| Tỉ lệ test pass (CI cuối) | ≥80% | ≥95% | 100% | Unit: BE 738/738 (`backend#27`), FE 378/378 (`frontend#21`); đo local 11/12 trên nhánh hậu kiểm (chưa merge, không phải CI): BE 757/757, FE 380/380; e2e chưa chạy (Docker tắt); bộ 101 TC thủ công: 7 TC hồi quy còn `Not executed` |
-| Defect Critical/Blocker còn tồn | ≤3 | ≤1 | 0 | 0 (`testing/DEFECT_LOG.md`: 11 defect, 11 `Fixed`, 0 `Verified` — chờ re-test Staging) |
-| Số tầng kiểm thử | ≥1 | ≥2 | ≥4 | 0 |
+| Tỉ lệ test pass (CI cuối) | ≥80% | ≥95% | 100% | 100% trên CI `develop`: BE 771/771 unit + 59/59 E2E (`0 skipped`, run `48930929521`); FE 380/380 unit + 6/6 Playwright (run `48931041064`). UAT thủ công 101 TC: 99 `Pass`, 2 `Suspended` (`STU_028`, `TCH_025`) |
+| Defect Critical/Blocker còn tồn | ≤3 | ≤1 | 0 | 0 (`testing/DEFECT_LOG.md`: 11 defect, **11/11 `Verified`** trên Staging 12/12; thêm 5 quan sát `OBS-01..05` chưa mở defect) |
+| Số tầng kiểm thử | ≥1 | ≥2 | ≥4 | 4: unit (BE/FE), integration/E2E BE trên Postgres + Redis thật trong CI, Playwright E2E FE trong CI, UAT thủ công trên Staging |
 
 ## TC2.6 — CI/CD
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| Số chặng pipeline | ≥2 | ≥4 | ≥6 | 0 |
+| Số chặng pipeline | ≥2 | ≥4 | ≥6 | 5 job trong `pipeline.yml` backend: `security`, `build-test`, `package`, `deploy-staging` (`workflow_dispatch`), `deploy-production`; deploy Staging 12/12 run `48935275284` (BE), `48935278751` (FE) |
 | Build xanh | ≥60% | ≥80% | ≥90% | N/A |
 | Số lần deploy tự động | ≥1 | ≥5 | ≥10 | 0 |
 | Thời gian commit→staging | ≤60' | ≤30' | ≤15' | N/A |
@@ -75,7 +75,7 @@ Lần cập nhật gần nhất: 2026-12-11 (Tuần 13) — `T-W4-04`/Gate `G8`.
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
 | Tần suất báo cáo tiến độ (số lần báo cáo có xác nhận GVHD ÷ số tuần) | ≥0,5 lần/tuần | ≥0,8 lần/tuần | ≥1,0 lần/tuần | Có `weekly-log/Tuan-01` → `Tuan-13`; chưa có xác nhận GVHD lưu trong repo → chưa tính được tần suất hợp lệ (Gate `G2`) |
-| Chốt sản phẩm cuối + metric trước mốc 50% thời gian | — | — | Điều kiện bắt buộc (gate G1) | ⬜ chưa ký |
+| Chốt sản phẩm cuối + metric trước mốc 50% thời gian | — | — | Điều kiện bắt buộc (gate G1) | 🟡 Nhóm đã đồng thuận bản cam kết v2.1 (12/12); ⬜ chưa có xác nhận GVHD, chưa ký |
 
 ## TC2.7 — Thực nghiệm người dùng
 
@@ -95,6 +95,6 @@ BE nhánh `feat/admin-ai-review` `9c9f59d`: 411/411 unit, E2E tuần tự 58/58;
 
 BE nhánh `fix/admin-gemini-model` (chưa commit sau `@976038a`): **94/94 file, 497/497 unit tests PASS**; tổng Lines **69,13%** / Statements **67,92%** / Branches **56,31%** (`lint` 0 lỗi, `typecheck` 0 lỗi). Lines theo module: `user-admin` **98,2%**, `reporting` **91,9%**, `mail` **91,2%**, `user-import` **89,0%**, `cat-engine` **86,0%**, `llm-gateway` **83,0%**, `exam-round` **77,7%** (tăng từ 40,2%), `item-generation` **73,0%** (tăng từ 63,9%), `item-bank` 66,9%, `test-session` 59,4%, `auth` 50,3%. Số đo local, chờ chạy CI sau khi commit/PR.
 
-### Bộ test case và defect (cập nhật 11/12/2026)
+### Bộ test case và defect (cập nhật 12/12/2026)
 
-`testing/cases/*.yaml`: **101 TC** (Admin 35, Auth 13, Student 28, Teacher 25) → `testing/output/TLCN_TestCases.xlsx` (thay cho số 93/94 cũ). `testing/DEFECT_LOG.md`: 11 defect `DEF-001..003`, `DEF-021..026`, `DEF-028`, `DEF-029` đều `Fixed`, chờ re-test trên Staging để chuyển `Verified`.
+`testing/cases/*.yaml`: **101 TC** (Admin 35, Auth 13, Student 28, Teacher 25) → `testing/output/TLCN_TestCases.xlsx` (thay cho số 93/94 cũ). Kết quả 12/12: 99 `Pass`, 2 `Suspended` (`STU_028` bước 1 và `TCH_025` bước 4 cần SV chỉ có phiên bỏ dở). `testing/DEFECT_LOG.md`: 11 defect `DEF-001..003`, `DEF-021..026`, `DEF-028`, `DEF-029` đều `Verified` trên Staging (`DEF-023..025` do Đăng, 8 defect còn lại do Phương ngày 12/12); 5 quan sát mới `OBS-01..05` ở Mục 4 của `DEFECT_LOG.md`.

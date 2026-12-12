@@ -366,6 +366,26 @@ Phương chốt giữ cơ chế thực tế: backend tạo và trả `operationI
   - **`.docx`:** người dùng yêu cầu rõ đồng bộ `SRS_TLCN_v3.0.docx` và `20261016_MoHinhHoaYeuCau.docx` (UCADM11, UCADM12, UCSV04); bản cũ lưu ở `_ARCHIVE_20261211/*_truoc_hau_kiem_audit_Q1-Q6.docx`. Hai câu trong `.md` không có đoạn tương ứng trong `.docx` nên không sửa: chú thích SQL `PARTIAL` (6.2b) và dòng `PARTIAL (sinh thiếu) khác PARTIALLY_IMPORTED` (9b.10).
 - **Nợ đồng bộ tài liệu:** ~~`SRS_TLCN_v3.0.docx` và `20261016_MoHinhHoaYeuCau.docx` chưa áp các thay đổi; SD_02 chưa vẽ nhánh chuyển kỹ năng~~ **→ Đã trả cùng ngày** (xem mục trên; SD_02 dựng lại bằng `design/sequence/_tools/build_sd_20261211_q4.py`). Còn nợ: e2e với PostgreSQL/Redis thật (P7) chưa chạy vì Docker Desktop đang tắt trên máy chạy phiên.
 
+## 2026-12-11 — Xác nhận bản nháp cam kết sản phẩm & bộ metric v2.0 (`drafts/20261211_CAM_KET_SAN_PHAM_VA_METRIC.md`)
+
+> Một thành viên chốt qua `AskUserQuestion` trong phiên Claude Code ngày `11/12`; đồng đội còn lại rà qua PR. **Chưa thay `COMMITMENT_BASELINE.md`, chưa ký G1.**
+
+- **Điều kiện đo:**
+  - `M1`: Lighthouse desktop, 1 lần làm nóng rồi 5 lần đo, lấy p75 < 2,5 s.
+  - `M5`: ≥ 99% trong cửa sổ 72h, probe 5 phút trên `/api/v1/ready`.
+  - `M4`: Lines ≥ 70% cho từng module trong 7 module lõi, lấy từ `lcov.info` của CI.
+  - `M9`: lô chuẩn 10 câu, trung vị ≤ 30 s trên ≥ 3 lô, đo bằng SQL `item_batch_jobs`.
+  - `M10`: mẫu ≥ 30 câu từ ≥ 3 lô.
+  - *(Phương án bị loại: giữ nguyên chữ baseline cũ; đo M1 trong mạng nội bộ VPS; giữ lô 10–20 câu; bỏ ngưỡng M9.)*
+- **Số liệu lịch sử không tái lập được từ repo** (mô phỏng N=200 của `M6`/`M7`, EAP 0,129 ms, Profile 141,93 ms): ghi `PARTIAL — chờ tái lập` cho tới khi commit script. *(Phương án bị loại: giữ `PASS` như `BAO_CAO_NGHIEM_THU_CAM_KET.md` v1.2.)*
+- **Phạm vi cam kết còn 5 phân hệ:** xác thực & tài khoản; kỳ thi; ngân hàng câu hỏi & sinh/duyệt AI (gồm F-10); CAT & phiên thi; kết quả/hồ sơ/báo cáo.
+  - Tích hợp EduZ M2M **chưa tích hợp**, chỉ là điểm mở rộng: có `exportForEduZ`, guard và Schema v1, nhưng không tính vào `C2`.
+  - F-10 (AI gán `topicTag` khi Admin để trống chủ đề) có làm và tính vào nghiệm thu.
+  - **Lệch còn mở:** `COMMITMENT_BASELINE.md` và `04_CAM_KET_...docx` vẫn ghi "sáu phân hệ".
+- **Model Groq G5:** lấy theo mã, `openai/gpt-oss-20b` (mặc định trong `.env.example`/`deploy/docker-compose.yml`). Đã sửa `docs-repo/CLAUDE.md` (trước đó ghi `qwen/qwen3.8-27b`). *(Phương án bị loại: đổi mã theo CLAUDE.md.)*
+- **Phân công đo:**
+  - Phương: C1, C3, M1, M5, M9, M11 (độ phủ).
+  - Đăng: C2, M2, M3, M4, M6, M7, M8, M10 (vai GV).
 
 ## 2026-12-12 — Chốt phương án đo `M9`/`M10` và mở khóa 11 file E2E backend trên CI (Phụ lục B Mục 2–3)
 
@@ -374,3 +394,24 @@ Phương chốt giữ cơ chế thực tế: backend tạo và trả `operationI
 - **Điều kiện đo `M9` (đề xuất cho bản nháp cam kết trước khi ký G1):** Giữ `M9`, nhưng **tách điều kiện đo**: cam kết trung vị `≤ 30 s` trên các lô chuẩn 10 câu **thành công ở lần thử đầu không bị lỗi 503 từ free-tier (`attempts = 1`)**, đồng thời ghi nhận riêng thời gian retry/fallback khi API free-tier nghẽn (thay vì gộp thời gian retry 503 vào ngưỡng cứng). *Phương án bị loại:* (PA-2) rút `M9` khỏi bảng cam kết sang chỉ số quan sát; (PA-3) bỏ cả `M9` và `M10`.
 - **Định nghĩa lại `M10` theo Cách 3 — kiểm định kỹ thuật tự động tầng `C1` (đề xuất cho bản nháp cam kết v2.1 trước khi ký G1):** Đổi `M10` từ *"2 thành viên tự đóng vai GV A/GV B duyệt ngôn ngữ"* sang **tỉ lệ câu AI sinh đạt kiểm định kỹ thuật tự động tầng `C1`** (hợp lệ schema `checkGeneratedBatch` + không bị loại cứng bởi lọc trùng `T1`/`T2` `status <> 'AI_REJECTED'` + vượt qua kiểm định chéo độc lập `G5` `level = 'PASS'` — model khác họ Groq `openai/gpt-oss-20b` tự giải 2 lượt đồng thuận cả đáp án lẫn lời giải) đạt **≥ 80%** trên mẫu **≥ 30 câu** từ **≥ 3 lô** AI, đo hoàn toàn tự động bằng SQL `R-08` trên `items` & `item_check_results`. *Lý do:* cả 2 thành viên là sinh viên CNPM, không có chuyên môn sư phạm Ngôn ngữ Anh để tự chấm chuẩn ngôn ngữ; cách đo mới khách quan và tái lập được 100%; ghi nhận trung thực việc mời giảng viên Ngôn ngữ Anh thẩm định hàng loạt vào **Hạn chế & Hướng phát triển (`[KL]`)** (quy trình duyệt 2 vòng GV A/B vẫn được kiểm chứng đầy đủ về chức năng ở `C2`/`M3`). *Phương án bị loại:* (Cách 1) nhờ chuyên gia tiếng Anh ngoài nhóm duyệt 30 câu; (Cách 2) 2 sinh viên tự duyệt bằng checklist + từ điển/LLM đối chứng.
 - **Khóa an toàn (`safe`) cho 11 file E2E backend (`M3`, Phụ lục B Mục 3):** Gom về helper dùng chung `backend/test/support/isolated-test-env.ts` chấp nhận DB PostgreSQL cục bộ (`localhost`/`127.0.0.1`) với tên `/apt_admin_test` (đồng bộ 6 file `test/integration/*.e2e-spec.ts` và CI `pipeline.yml`) hoặc `/apt_ai_review_<8 hex>`, chặn `?host=`/`?hostaddr=`, và đọc cổng Redis động (`6379` hoặc `63657`) từ `ADMIN_TEST_REDIS_PORT`. *Phương án bị loại:* chỉ mở `apt_admin_test` khi `CI=true` (gây khó khi tự chạy lại full 59/59 E2E trên máy local trước khi mở PR).
+
+## 2026-12-12 — Phương đồng thuận `M9`/`M10` Cách 3, chốt bản cam kết v2.1 chính thức và ghi nhận kết quả nghiệm thu cuối
+
+> Người quyết định: Huỳnh Hoài Phương (trả lời `AskUserQuestion` trong phiên Claude Code ngày 12/12/2026). Bằng chứng: `testing/evidence/20261212-final-acceptance/`.
+
+- **Đồng thuận điều chỉnh `M9` và `M10` Cách 3** (mục 12/12 phía trên, do Đăng đề xuất): Phương đồng thuận, chốt chính thức. *(Phương án bị loại: giữ `M9` gộp cả lô retry; giữ `M10` duyệt chéo bởi 2 thành viên.)*
+- **Chốt bản cam kết v2.1 thành bản chính thức:**
+  - `tracking/COMMITMENT_BASELINE.md` viết lại theo v2.1; bản đầy đủ ở `tracking/20261212_CAM_KET_SAN_PHAM_VA_METRIC.md`.
+  - Bản cũ (`COMMITMENT_BASELINE` 10/12, nháp v2.0 11/12, Word `04_...docx` 10/12, báo cáo nghiệm thu v1.2) chuyển vào `_ARCHIVE_20261212/`.
+  - Gate `G1` vẫn **chưa có xác nhận GVHD**; không ghi là đã ký.
+- **Tên đề tài trong hồ sơ cam kết:** dùng tên theo phiếu đăng ký: *"Xây dựng hệ thống chẩn đoán năng lực ngôn ngữ toàn diện cho sinh viên tích hợp trí tuệ nhân tạo tự thích ứng"*. SRS `.md`/`.docx` Final **chưa** đổi tên, chờ hỏi lại vì là bản Final.
+- **Gộp stash cũ:** gộp `phuong-local-20261211` vào nhánh nghiệm thu, xung đột ở `AI_USAGE_LOG.md`/`DECISIONS_LOG.md` được giải bằng cách giữ cả hai phía. Stash `phuong-local-sd-tracking-20261211` **không áp dụng**: nội dung tracking đã có trên `develop`; phần sơ đồ SD là bản cũ hơn bản đã dựng lại trên `develop`, áp dụng sẽ làm lùi sơ đồ. Stash được giữ nguyên để nhóm xem lại.
+- **Kết quả nghiệm thu cuối** (`BE@44bd3d3`, `FE@855b4e8`): 13 `PASS`, 3 `PARTIAL` (`C5`, `M3`, `M5`), 0 `FAIL`. Số liệu chi tiết ở `COMMITMENT_BASELINE.md` §3–4.
+- **Cách ghi `DEFECT_LOG.md`:** cập nhật thủ công 8 defect sang `Verified`, không ghi đè bằng `export_defect_log.py --repo`. Lý do: GitHub Issues chỉ có `#21..#29`, tất cả vẫn nhãn `status:fixed`; export sẽ làm mất `DEF-001..003` và trạng thái `Verified` của `DEF-023..025`. Đổi nhãn và thêm bình luận `Resolution & Regression` trên GitHub để export khớp là việc tiếp theo, cần người dùng đồng ý vì là thao tác trên GitHub.
+- **Trạng thái `Suspended` cho `STU_028` và `TCH_025`** (đề xuất của Claude Code, người dùng có thể đổi):
+  - Mỗi ca thiếu đúng 1 bước cần một SV chỉ có phiên bỏ dở; Staging không có tài khoản như vậy mà nhóm đăng nhập được.
+  - Template chỉ cho phép `Not executed`/`Pass`/`Fail`/`Suspended`/`Crashed`. Chọn `Suspended` (bị chặn do tiền điều kiện), các bước đã chạy vẫn ghi `Pass`.
+- **Đợt bổ sung lời giải cho dữ liệu seed (11/12) — ghi nhận sự kiện, chưa đủ thông tin để ghi thành quyết định:**
+  - Sự kiện: 567 câu lô `CLOTH Gold Pool (Seed)` và các câu lô `Dữ liệu giả để dev/test` được thêm lời giải thẳng vào bảng `explanations` (`generated_at = 2026-12-11 12:28:41 UTC`), không qua `llm-gateway` hay luồng import (`AI_USAGE_LOG.md`, dòng 11/12 "Một agent AI khác").
+  - Kết quả kiểm: R-03 ngày 12/12 cho 611/611 câu `FINAL_APPROVED` có lời giải, 0 rỗng.
+  - **Chưa xác định:** thành viên thực hiện, công cụ/model, prompt, script, và việc xóa 3 lô AI thử cùng đợt có chủ đích hay không. Liên quan `Q-06` B5 (sinh bù lời giải là `[KL]`). Cần thành viên thực hiện bổ sung các thông tin này; không suy đoán thay.
