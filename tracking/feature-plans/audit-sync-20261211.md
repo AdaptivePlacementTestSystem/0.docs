@@ -21,6 +21,13 @@ Nguồn: `drafts/20261211_KE_HOACH_TRIEN_KHAI_CAP_NHAT_SAU_AUDIT.md`. Nhánh BE:
 ## Tài liệu đã đồng bộ (11/12/2026)
 SRS `.md` + `.docx` (đầy đủ theo `.md`; bản cũ ở `_ARCHIVE_20261211/`), `SD_09` (G5 fail-closed, LiteLLM tường minh) và `SD_12` (T1 ở C3, guard `DRAFT`/`FIRST_APPROVED`, T3/G5 fail-closed) dựng bằng `design/sequence/_tools/build_sd_20261211_audit.py` + `render_sd.py`, `Mo_ta_So_do_Lop_ClassDiagram.md`, `Luong_Hoat_Dong_CATEngine.md`, `design/structure/*`, `DECISIONS_LOG.md`, `AI_USAGE_LOG.md`, `weekly-log/Tuan-13.md`. F-06 (`SD_02/04/05`) và F-08 (BullMQ) đã được Wave 4/5 đồng bộ trước đó; đặc tả UC `.docx` đã có gate import. Không đổi `schema.prisma` (giữ enum `EDUZ_SERVICE`).
 
-## Còn lại
-- Mở `SRS_TLCN_v3.0.docx` bằng Word soát bố cục (bảng `CEFRConfidence`, khối API/SQL); ảnh `SD_09/12.png` dựng bằng script, không phải xuất từ EA.
-- Chưa commit/PR 3 repo (BE `fix/audit-import-c3-cat-config`, FE `fix/audit-remove-legacy-items`, docs); review chéo; test tích hợp Postgres/Redis; BE route `POST /items/generate-explanation` chưa quyết gỡ.
+## Trạng thái
+- [x] Đang lên kế hoạch
+- [x] Đang code (`D-01..D-05`, `F-03`, `F-07`)
+- [x] Test pass (`backend#29` & CI E2E Postgres/Redis `backend#31` `59/59` pass; `frontend#24`)
+- [x] Đã merge vào `develop` — `backend#29` (`6be9317`), `frontend#24` (`3d5378f`), `0.docs@7729455` (`2026-12-11`)
+- [x] Đã cập nhật `tracking/AI_USAGE_LOG.md` và `tracking/weekly-log/Tuan-13.md`
+
+## Còn lại (cập nhật 13/12/2026)
+- Mở `SRS_TLCN_v3.0.docx` bằng Word soát bố cục lần cuối.
+- BE route `POST /items/generate-explanation` đã được gỡ ở `Q5` (`backend#30` `50eebc2`); allowlist OpenAPI đã cập nhật ở đợt Phương án 1B (`13/12/2026`).

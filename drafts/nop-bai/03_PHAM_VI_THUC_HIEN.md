@@ -49,7 +49,7 @@ Ràng buộc nghiệp vụ chính đã chốt: Admin không sửa nội dung câ
 
 - 2 thành viên, 12 tuần. Môi trường staging 1 instance, server 2 GB RAM dùng chung (Quyết định #123).
 - Nguồn câu hỏi và bản quyền ngân hàng tham chiếu còn mở (Q-8); mô hình embedding chưa chốt (Q-9).
-- Giả định kỹ thuật: tham số CAT (θ₀ = −0,5; SE 0,35; tối đa 25 câu; tối thiểu 8 câu trước Early Stop) đặt trong cấu hình và có thể đổi sau khi calibration.
+- Giả định kỹ thuật: tham số CAT (θ₀ = −0,5; SE < 0,45; tối đa 25 câu; tối thiểu 8 câu trước Early Stop) đặt trong cấu hình và có thể đổi sau khi calibration.
 
 ## 6. Rủi ro phạm vi
 

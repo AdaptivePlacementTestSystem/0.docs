@@ -171,8 +171,8 @@ Mỗi màn có cùng khuôn: **(a) Thông tin chung** (route, file Next.js, guar
 
 | Role | Mục menu (thứ tự) → route |
 |---|---|
-| **TEACHER** | **Hộp việc** (huy hiệu số việc chưa xong = câu chưa quyết của vai A + câu chưa quyết của vai B) → `/teacher/tasks/reviews` · **Báo cáo lớp học** → `/teacher/reports` · **Hồ sơ sinh viên** → `/teacher/students` · **Ngân hàng câu hỏi** (chỉ xem; chốt 16/10, #116) → `/teacher/item-bank` |
-| **ADMIN** | **Tổng quan** → `/admin/dashboard` · **Ngân hàng câu hỏi** → `/admin/item-bank` · **Lô câu hỏi** (chấm vàng = số lô cần xử lý) → `/admin/item-batches` · **Kỳ thi** → `/admin/exam-rounds` · **Tài khoản** → `/admin/users/students` · **Báo cáo lớp học** → `/teacher/reports` `🔶 R-2` · **Hồ sơ sinh viên** → `/teacher/students` `🔶 R-2`. **Không có "Hộp việc"** (Admin không làm A/B; `🔶 P25-1`) |
+| **TEACHER** | **Hộp việc** (huy hiệu số việc chưa xong = câu chưa quyết của vai A + câu chưa quyết của vai B) → `/teacher/tasks/reviews` · **Báo cáo lớp học** → `/teacher/reports` · **Hồ sơ sinh viên** → `/teacher/students` · **Ngân hàng câu hỏi** (chỉ xem; chốt 16/10, #116) → `/teacher/items` |
+| **ADMIN** | **Tổng quan** → `/admin/dashboard` · **Ngân hàng câu hỏi** → `/admin/item-bank` · **Lô câu hỏi** (chấm vàng = số lô cần xử lý) → `/admin/item-batches` · **Kỳ thi** → `/admin/exam-rounds` · **Tài khoản** → `/admin/users/students` · **Báo cáo lớp học** → `/admin/reports` · **Hồ sơ sinh viên** → `/admin/students`. **Không có "Hộp việc"** (Admin không làm A/B; `🔶 P25-1`) |
 
 - **Hộp việc có hai tab** hiển thị trên cả S33 và S34 (cùng khung tab ở đầu trang, mỗi tab là một route): "**Cần duyệt**" (`/teacher/tasks/reviews`) và "**Cần xác nhận**" (`/teacher/tasks/confirms`), kèm huy hiệu số. Tab không có việc: trạng thái rỗng "Bạn chưa có việc nào được giao." Mục "Hộp việc" ở menu mở tab "Cần duyệt" `⚠️ ĐX`.
 
@@ -263,8 +263,8 @@ Trang chủ theo role sau đăng nhập: STUDENT → `/student/dashboard`; TEACH
 | S12 | `/teacher/reports` | `reports/page.tsx` | `GET /reports/class-distribution`, `…/error-patterns` (`?examRoundId=`) | UCGV07, UCGV08, UCADM05 |
 | S13 | `/teacher/students` | `students/page.tsx` | (tra cứu theo MSSV) | UCGV09, UCADM04 |
 | S14 | `/teacher/students/[studentId]` (giá trị tham số = **MSSV** `🔶 R-6`) | `students/[studentId]/page.tsx` | `GET /placement-profiles/:id`, `…/history` | UCGV09, UCADM04 |
-| S08 | `/teacher/item-bank` | `item-bank/page.tsx` | `GET /items` (GV: chỉ câu được giao) | UCGV02 |
-| S10 | `/teacher/item-bank/[id]` | `item-bank/[id]/page.tsx` | `GET /items/:id` | UCGV04 (xem), UCGV06 (xem) |
+| S08 | `/teacher/items` | `items/page.tsx` | `GET /items` (GV: chỉ câu được giao) | UCGV02 |
+| S10 | `/teacher/items/[id]` | `items/[id]/page.tsx` | `GET /items/:id` | UCGV04 (xem), UCGV06 (xem) |
 | — | `/teacher/dashboard` | (cấu trúc đích có, **chưa có đặc tả nội dung**) | — | `🔶 R-1` — không sinh trong đợt này |
 
 ### 3.4. Quản trị (`app/(admin)/admin/…`)
@@ -285,7 +285,7 @@ Trang chủ theo role sau đăng nhập: STUDENT → `/student/dashboard`; TEACH
 | S23 | `/admin/exam-rounds/[roundId]/import` | `[roundId]/import/page.tsx` | `GET …/participants/import/template`, `…/participants/import/{upload,grid,save}` | UCADM16 |
 | S24 | `/admin/users/students`, `/admin/users/teachers` (hai tab = hai route) | `users/students/page.tsx`, `users/teachers/page.tsx` | `GET\|POST\|PATCH /students`, `/teachers`, `POST /students/:id/lock\|unlock\|resend-temporary-password`, `PATCH /users/:id/role` | UCADM09 |
 | S19 | `/admin/users/import` (tham số `?kind=STUDENT\|TEACHER`) | `users/import/page.tsx` | `/users/import/{upload,grid,save}?kind=` | UCADM08 |
-| S12–S14 | Admin dùng chung `/teacher/reports`, `/teacher/students[/…]` `🔶 R-2` | — | như Teacher | UCADM04, UCADM05 |
+| S12–S14 | Admin dùng `/admin/reports`, `/admin/students`, `/admin/students/[studentId]` | `reports/page.tsx`, `students/page.tsx`, `students/[studentId]/page.tsx` | như Teacher | UCADM04, UCADM05 |
 
 ### 3.5. Trang lỗi (S15)
 `app/403/page.tsx` (đã có), `app/not-found.tsx` (404), `app/error.tsx` (500). Mọi route sai role/không được giao → 403.
@@ -447,7 +447,7 @@ Chỉ `FINAL_APPROVED` được CAT chọn; `FINAL_APPROVED` **cấm sửa**.
 - **Xem lại đáp án tắt (UCSV05, K6):** hiện "Chức năng xem lại đáp án hiện đang tạm đóng."
 
 **Teacher**
-- **Không được giao việc:** Hộp việc rỗng ("Bạn chưa có việc nào được giao."); `/teacher/item-bank` rỗng.
+- **Không được giao việc:** Hộp việc rỗng ("Bạn chưa có việc nào được giao."); `/teacher/items` rỗng.
 - **Mở câu không phải của mình:** 403 `NOT_ASSIGNED` → S15.
 - **Sửa xong bị trùng (UCGV14 4a):** lưu bị từ chối, nội dung cũ giữ nguyên, Duyệt bị khóa.
 - **Hạn sắp hết (UCGV14 2a):** nhận email nhắc lúc 08:00 giờ VN ngày trước hạn; việc vẫn hiện trong Hộp việc (không có chuông).
@@ -460,7 +460,7 @@ Chỉ `FINAL_APPROVED` được CAT chọn; `FINAL_APPROVED` **cấm sửa**.
 - **Kỳ thi (UCADM15):** `opensAt ≥ closesAt` hoặc thời lượng > khoảng mở–đóng → lỗi form; Công bố khi chưa có SV → bị khóa với `title`; sửa kỳ CLOSED → bị chặn.
 - **Import danh sách thi (UCADM16):** MSSV chưa có tài khoản → bị loại, popup nhắc import tài khoản trước (S19); gỡ SV chỉ khi chưa có phiên.
 - **Theo dõi dự thi (UCADM17):** dữ liệu cập nhật theo thời gian thực (làm mới định kỳ `[D]` 15 giây khi kỳ `OPEN`); xuất CSV/Excel `⚠️ ĐX`.
-- **Tạo lô AI (UCADM11):** hết ngân sách hoặc hết vòng bù → lô `PARTIAL`; Gemini lỗi → tự chuyển nhà cung cấp dự phòng, thất bại hoàn toàn → lô `FAILED`.
+- **Tạo lô AI (UCADM11):** hết ngân sách hoặc hết vòng bù → lô `PARTIAL` `[KL]`; Gemini hoặc Groq G5 (`openai/gpt-oss-20b`) lỗi áp dụng quy tắc **fail-closed** (không fallback từ Groq G5 sang Gemini), vượt hạn mức hoặc thất bại hoàn toàn → đánh dấu lô `FAILED` kèm `failureReason` để Admin kiểm tra/chạy lại (`retry-generation` / `retry-checks`).
 - **Giao việc (UCADM13):** B trùng nhóm A → 409; nhóm A rỗng → lỗi form; lô không ở `READY_TO_ASSIGN` → dải thông báo.
 - **Kiểm tra C3 và Import (UCADM14):** lô chưa `READY_TO_FINALIZE` → 409 `BATCH_NOT_READY_TO_FINALIZE` (nút Kiểm tra khóa); ngân hàng đổi trong lúc chờ → `FINAL_CHECK_STALE`; lỗi cứng ở C3 → tự `AI_REJECTED` và không được import.
 
@@ -846,7 +846,7 @@ Chi tiết câu đang chọn:  Bản gốc │ Bản A đã sửa      (khác bi
 
 ---
 
-### S08 — Ngân hàng câu hỏi (CHỈ XEM) — Teacher `/teacher/item-bank`, Admin `/admin/item-bank`
+### S08 — Ngân hàng câu hỏi (CHỈ XEM) — Teacher `/teacher/items`, Admin `/admin/item-bank`
 **(a)** API `GET /items` · UC UCGV02 (GV), UCADM06 (Admin). **Khác biệt theo role:**
 | | Teacher | Admin |
 |---|---|---|
@@ -874,7 +874,7 @@ Lô cần xử lý (3) →                                                      
 | 3 | Bảng C-TABLE | `items-table` | Cột: Nội dung (cắt 1–2 dòng) · Kỹ năng · CEFR (huy hiệu) · Chủ đề · Trạng thái (C-BADGE) · Nguồn · Lô · `irt_b` · Cập nhật lần cuối. Bấm hàng → S10 |
 **KHÔNG có:** nút Thêm câu hỏi, Xóa, Sửa, Nhân bản. **(e)** Rỗng: "Không tìm thấy câu hỏi phù hợp." · đang lọc: bảng cũ mờ.
 
-### S10 — Chi tiết câu hỏi (CHỈ ĐỌC) — Teacher `/teacher/item-bank/[id]`, Admin `/admin/item-bank/[id]`
+### S10 — Chi tiết câu hỏi (CHỈ ĐỌC) — Teacher `/teacher/items/[id]`, Admin `/admin/item-bank/[id]`
 **(a)** API `GET /items/:id` · UC UCGV02 (GV), UCADM06 (Admin); UCGV04 là bước sửa câu nằm trong UCGV14 (S11), UCGV06 ngoài phạm vi.
 **(c)** Một thẻ ≤ 720 px:
 | # | Khối | testid | Nội dung / quy tắc |
@@ -1127,8 +1127,8 @@ Sau mỗi lượt: đối chiếu AC (g) từng màn, đối chiếu "KHÔNG hi�
 | Q-7…Q-10 | Ngưỡng/tham số AI, bản quyền, mô hình embedding, `pg_trgm` | **UI không hiển thị con số ngưỡng nào** | S26, S27, S29, S32 |
 | ~~—~~ | ~~"Ép gửi gói" (Admin gửi thay A)~~ **Đã bỏ 03/11/2026** cùng khái niệm gói | — | S29 |
 | R-1 | Cấu trúc đích có `/teacher/dashboard` nhưng **chưa có nội dung đặc tả** | Không sinh; GV vào `/teacher/tasks/reviews` (nếu có việc) hoặc `/teacher/reports` | Mục 3.1 |
-| R-2 | Admin xem báo cáo/hồ sơ SV ở đâu: cấu trúc đích chỉ ghi `/teacher/reports` và `/admin/dashboard` | Admin dùng chung `/teacher/reports`, `/teacher/students[/…]` (guard cho phép ADMIN; sidebar dựng theo role) | S12–S14 |
-| ✅ R-3 | Menu GV 4 mục, có "Ngân hàng câu hỏi" → `/teacher/item-bank` | **Đã chốt 16/10 (#116)**; S08 với Teacher không có nút tạo lô/import | Mục 2.4, S08 |
+| R-2 | Admin xem báo cáo/hồ sơ SV ở đâu | Admin có route riêng `/admin/reports`, `/admin/students`, `/admin/students/[studentId]` (dùng chung feature components với Teacher) | S12–S14 |
+| ✅ R-3 | Menu GV 4 mục, có "Ngân hàng câu hỏi" → `/teacher/items` | **Đã chốt theo mã FE thực tế**; S08 với Teacher không có nút tạo lô/import | Mục 2.4, S08 |
 | R-4 | "Đổi mật khẩu" tự nguyện có mục trong menu avatar? | Có (SV) / đáy sidebar (GV, Admin) `⚠️ ĐX` | S16 |
 | R-5 | Giữ hay bỏ màn Tổng quan Admin (S36, cũ E2) | **Đã chốt giữ (14/11/2026)**, làm trang chủ Admin | S36 |
 | R-6 | Tham số `[studentId]` của S14 là MSSV hay UUID user (API hiện tra theo MSSV) | MSSV | S13, S14 |
@@ -1185,8 +1185,8 @@ Sau mỗi lượt: đối chiếu AC (g) từng màn, đối chiếu "KHÔNG hi�
 | C6 | S06 | `/results/[sessionId]/review` | `/student/results/[sessionId]/review` |
 | C7 | S07 | `/history` | `/student/history` |
 | C9–C11 | S16–S18 | `/change-password`, `/forgot-password`, `/reset-password` | không đổi |
-| D2 / E3 | S08 | `/teacher/items`, `/teacher/item-bank` | `/teacher/item-bank`, `/admin/item-bank` |
-| D4 / E4 | S10 | `/teacher/items/[id]` | `/teacher/item-bank/[id]`, `/admin/item-bank/[id]` |
+| D2 / E3 | S08 | `/teacher/items`, `/teacher/item-bank` | `/teacher/items`, `/admin/item-bank` |
+| D4 / E4 | S10 | `/teacher/items/[id]` | `/teacher/items/[id]`, `/admin/item-bank/[id]` |
 | D5 | S11 | `/teacher/review-queue`, `/teacher/items/review` | `/teacher/tasks/reviews/[batchId]` |
 | D6 / E5 | S12 | `/teacher/reports` | không đổi |
 | D7 / E6 | S13 | `/teacher/students` | không đổi |

@@ -15,7 +15,7 @@ Ngưỡng rubric cần nhắm tới (Mục 5 — TC2.4):
 
 1. **`git init` ngay khi có source code đầu tiên** — repo trống không tính là "tuần có commit".
 2. **Mỗi thành viên commit ít nhất 1 lần thực chất mỗi tuần**, kể cả tuần chỉ làm tài liệu/thiết kế (commit docs/SRS cũng tính).
-3. **Không commit thẳng vào `main`.** Luồng: `feature/<ten-module>` → Pull Request → **thành viên còn lại review** → merge. Với nhóm 2 người, review chéo bắt buộc 100% để đạt ngưỡng ≥90%.
+3. **Không commit thẳng vào `main` và `develop`.** Luồng: `feat|fix|docs|chore|test|refactor/<ten-chuc-nang>` → Pull Request → **thành viên còn lại review** → merge. Với nhóm 2 người, review chéo bắt buộc 100% để đạt ngưỡng ≥90%.
 4. **Commit message theo Conventional Commits:** `feat:`, `fix:`, `docs:`, `test:`, `chore:`, `refactor:` + mô tả ngắn có ý nghĩa (không dùng "update", "fix bug").
 5. **Không bao giờ commit `.env` thật.** Chỉ commit `.env.example`. Bật `gitleaks` hoặc `git-secrets` trong pre-commit hook và trong CI (xem TC2.6).
 6. **Checklist review PR (đặc biệt với PR chứa code do AI sinh):**
@@ -30,9 +30,9 @@ Ngưỡng rubric cần nhắm tới (Mục 5 — TC2.4):
 
 `feat|fix|docs|chore|test|refactor/<ten-chuc-nang>` → PR (squash) → `develop` → PR (merge commit) → `main`. `hotfix/<ten>` → PR vào `main`, sau đó merge ngược về `develop`. Không commit/push thẳng vào `main` và `develop`. Công cụ ép quy tắc: `devkit/` (git hook + CI + ruleset), xem `devkit/README.md`.
 
-## Setup gợi ý (Tuần 1–2)
+## Công cụ kiểm tra đang áp dụng (CI & local hook)
 
-- ESLint + Prettier cho cả NestJS (backend) và Next.js (frontend), fail CI nếu có lỗi.
-- Husky + lint-staged: chạy lint/format trước mỗi commit.
-- SonarCloud (miễn phí cho repo public) hoặc CodeQL (GitHub) cho static analysis + duplication.
-- README.md gốc: hướng dẫn cài đặt, chạy dev, chạy test, biến môi trường cần thiết — bắt buộc cho cả Mức 3 trở lên.
+- **Linter & Formatter:** Backend dùng `oxlint` (`oxlint --type-aware`) + `Prettier`; Frontend dùng `ESLint` (`eslint-config-next`) + `Prettier` — fail CI nếu có lỗi.
+- **Git hooks (`.githooks/`):** cài qua `devkit/install.sh` (`core.hooksPath = .githooks`), chạy kiểm tra nhánh, Conventional Commits, file `.env`/secret (`gitleaks` nếu đã cài), `lint` và `test` cục bộ trước khi commit/push.
+- **Static analysis & Duplication:** CodeQL (GitHub Actions) + `jscpd` (`npm run dup`, ngưỡng `≤ 3%`) + `gitleaks`.
+- **README.md gốc:** hướng dẫn cài đặt, chạy dev, chạy test, biến môi trường cần thiết — bắt buộc cho cả Mức 3 trở lên.

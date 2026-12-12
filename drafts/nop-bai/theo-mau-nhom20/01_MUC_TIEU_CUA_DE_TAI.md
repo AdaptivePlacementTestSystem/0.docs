@@ -1,6 +1,6 @@
 # MỤC TIÊU CỦA ĐỀ TÀI
 
-**Đề tài:** Kiến trúc hệ thống chẩn đoán năng lực ngôn ngữ toàn diện (Placement Test) tích hợp AI tự thích ứng
+**Đề tài:** Xây dựng hệ thống chẩn đoán năng lực ngôn ngữ toàn diện cho sinh viên tích hợp trí tuệ nhân tạo tự thích ứng
 **Hạn nộp:** 16:44 thứ Sáu 20/11/2026 · **Cần GVHD xác nhận**
 **Trạng thái:** BẢN NHÁP, viết theo cấu trúc phần mở đầu của mẫu Nhom20_FinalProject. Nguồn: SRS v3.0 Mục I, II, XIII.
 
@@ -16,7 +16,7 @@ Kiểm tra thích ứng trên máy tính (Computerized Adaptive Testing, CAT) d�
 
 **Mục tiêu cụ thể.** Mỗi mục tiêu gắn với một cách kiểm chứng để có thể đo được:
 
-1. **Chẩn đoán năng lực bằng CAT-Rasch**, nghĩa là ước lượng năng lực θ bằng EAP trên lưới 41 điểm, chọn câu theo Randomized Top-5 b-matching và dừng khi sai số chuẩn SE < 0,35 hoặc đủ 25 câu. *Kiểm chứng:* chạy bộ kiểm thử tự động và ghi `test_metadata` của từng phiên.
+1. **Chẩn đoán năng lực bằng CAT-Rasch**, nghĩa là ước lượng năng lực θ bằng EAP trên lưới 41 điểm, chọn câu theo Randomized Top-5 b-matching và dừng khi sai số chuẩn SE < 0,45 hoặc đủ 25 câu. *Kiểm chứng:* chạy bộ kiểm thử tự động và ghi `test_metadata` của từng phiên.
 2. **Rút ngắn bài kiểm tra** so với đề cố định 40–50 câu. *Kiểm chứng:* số câu trung bình mỗi phiên (`items_administered`).
 3. **Giải thích đúng/sai bằng AI** sau bài thi, giải thích được sinh cùng lúc sinh câu hỏi và dùng chung cho mọi sinh viên. *Kiểm chứng:* mọi câu `FINAL_APPROVED` đều có bản ghi trong bảng `explanations`.
 4. **Xuất hồ sơ năng lực chuẩn hóa** qua API cho EduZ. *Kiểm chứng:* gọi `GET /api/v1/placement-profiles/{student_id}` và đối chiếu schema v1.

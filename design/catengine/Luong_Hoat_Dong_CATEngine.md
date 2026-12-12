@@ -1,6 +1,6 @@
 # LUỒNG HOẠT ĐỘNG CHI TIẾT — CAT ENGINE (Bắt đầu → Kết thúc bài thi)
 
-**Tài liệu tham chiếu:** `SRS_TLCN (3).md` Mục 4.1–4.5, 6.3, VII, 15.5; `Mo_ta_So_do_Lop_ClassDiagram.md` mục 5–11.
+**Tài liệu tham chiếu:** `SRS_TLCN_v3.0.md` Mục 4.1–4.5, 6.3, VII, 15.5; `Mo_ta_So_do_Lop_ClassDiagram.md` mục 5–11.
 **Quyết định thiết kế áp dụng trong tài liệu này:** xem `tracking/feature-plans/f03-cat-engine.md` Mục 3 — quy tắc chọn skill là **Round-robin cố định** (Vocabulary/Grammar xen kẽ), do người dùng chốt ngày 2026-09-14 vì mô hình hiện tại là **unidimensional** (1 θ chung, không có SE riêng theo từng skill).
 
 ---
@@ -73,7 +73,7 @@ Với bài thi dừng ở số câu lẻ (vd dừng ở câu 15), skill ra ở *
 | **Gọi bởi** | Sinh viên nhấn "Bắt đầu thi" |
 | **Class.phương thức** | `TestSession.start(studentId)` |
 | **Nhận** | `studentId` |
-| **Làm gì** | Tạo record `TestSession` mới: `status='IN_PROGRESS'`, `startedAt=now()`. Khởi tạo `SessionCacheState` trên Redis: `theta=-0.5` (`thetaInit`), `se=null` (chưa có ước lượng), `itemsAdministered=[]`, `lastSkillPicked=null`, `state='READY_FOR_NEXT'`. |
+| **Làm gì** | Tạo record `TestSession` mới: `status='IN_PROGRESS'`, `startedAt=now()`. Khởi tạo `SessionCacheState` trên Redis: `theta=-0.5` (`thetaInit`), `se=1.0` (`priorSD = Math.sqrt(priorVariance)`), `itemsAdministered=[]`, `lastSkillPicked=null`, `state='READY_FOR_NEXT'`. |
 | **Trả về** | `sessionId` |
 | **Ai xử lý tiếp** | Client gọi `GET /next-item` với `sessionId` này |
 
@@ -144,6 +144,8 @@ Chu trình **Bước 2 ↔ Bước 3** lặp lại, xen kẽ skill theo round-ro
 | **Làm gì** | 1. Nhóm theo `skill` → tính `SkillProfile` (`cefrEstimate: null` trong payload EduZ v1 vì Rasch 1PL chỉ có một θ chung, `Q-05`/`Q-D`):<br>&nbsp;&nbsp;- Vocabulary: 9 câu hỏi, 6 đúng → `scorePercent=67%`<br>&nbsp;&nbsp;- Grammar: 9 câu hỏi, 7 đúng → `scorePercent=78%`<br>2. Gom `ErrorPattern` theo `topicTag` của các câu sai.<br>3. Tạo `TestMetadata` (`itemsAdministered=18`, `algorithm='CAT-Rasch-1PL'`, `thetaInit=-0.5`, `quadraturePoints=41`, `prior='N(0,1)'`, `itemBankVersion` từ `EDUZ_ITEM_BANK_VERSION`, `stoppingReason='se_threshold'`).<br>4. Gọi **`AIExplainerService.generateRecommendations(errorPatterns)`** → điền `aiRecommendations`. |
 | **Trả về** | `LanguageProfile` hoàn chỉnh (`cefrLevel='B1'`, `cefrConfidence` tính từ `SE=0.44 < 0.45` → **`'high'`**) |
 | **Ai dùng tiếp** | SV xem kết quả (kèm xem lại lời giải qua `GET /sessions/:id/review`, `Q-01` PA-B); `ClassReport` tổng hợp nhiều `LanguageProfile` (`distinct: ['studentId']`, `Q-06`) cho Giảng viên; `exportForEduZ()` xuất JSON v1 cho hệ sinh thái EduZ qua `GET /placement-profiles/:studentCode/eduz-export` (`EduzApiKeyGuard` fail-closed `503`/`401`, `Q-02`/`Q-05`) |
+
+> **Lưu ý quy ước chữ hoa/thường (Prisma/API nội bộ vs EduZ JSON):** Các giá trị chữ thường (`vocabulary`, `grammar`, `high`, `medium`, `low`, `se_threshold`, `max_items_reached`...) chỉ áp dụng trong **payload JSON EduZ v1** (`GET /placement-profiles/:studentCode/eduz-export`); còn trong **Prisma schema và API nội bộ**, hệ thống dùng **UPPER_CASE** (`VOCABULARY`, `GRAMMAR`, `HIGH`, `MEDIUM`, `LOW`, `SE_THRESHOLD`, `MAX_ITEMS_REACHED`...).
 
 ---
 

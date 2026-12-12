@@ -2,23 +2,24 @@
 
 > Thư mục này **không chứa mã chạy thật**; nó chỉ trỏ tới nơi mọi thứ nằm và giúp bạn kiểm tra nhanh. Bản gốc của từng file ở các repo bên dưới.
 
+> **Cập nhật hiện trạng (12/12/2026):** Cấu trúc triển khai thực tế tại `backend/.github/workflows/pipeline.yml`, `frontend/.github/workflows/pipeline.yml`, `backend/deploy/docker-compose.yml` và `backend/deploy/deploy.sh` sử dụng **Cloudflare Tunnel (`cloudflared`)** (không còn Nginx `:8443` hay `vector`, không publish port ra host). `deploy-staging` chạy thủ công qua `workflow_dispatch` trên `develop`; `deploy-production` chạy khi `push` lên `main`; smoke timeout là **60s** (`19` migrations trong `backend/prisma/migrations/`).
+
 ## 1. Mọi thứ nằm ở đâu
 
 | Thứ | Vị trí |
 |---|---|
-| **Mô tả CI/CD và các điểm chặn cần quyết định (đọc trước)** | `D:\TLCN\docs-repo\plans\cicd\MO_TA_CI_CD_VA_DIEM_CHAN.md` |
-| Pipeline CI/CD backend | `D:\TLCN\backend\backend\.github\workflows\pipeline.yml`, `rollback.yml` |
-| Pipeline CI/CD frontend | `D:\TLCN\frontend\.github\workflows\pipeline.yml`, `rollback.yml` |
-| Dockerfile | `backend\backend\Dockerfile`, `frontend\Dockerfile` |
-| Cấu hình staging (compose, Nginx, gửi log, deploy) | `D:\TLCN\backend\backend\deploy\` (`docker-compose.yml`, `nginx\`, `vector\`, `deploy.sh`, `.env.staging.example`) |
-| Endpoint health | BE: `src/modules/health/`; FE: `src/app/api/health/` |
+| **Mô tả CI/CD và các điểm chặn** | `0.docs/plans/cicd/MO_TA_CI_CD_VA_DIEM_CHAN.md` |
+| Pipeline CI/CD backend | `backend/.github/workflows/pipeline.yml`, `rollback.yml` |
+| Pipeline CI/CD frontend | `frontend/.github/workflows/pipeline.yml`, `rollback.yml` |
+| Dockerfile | `backend/Dockerfile`, `frontend/Dockerfile` |
+| Cấu hình deploy (compose, tunnel, deploy) | `backend/deploy/` (`docker-compose.yml`, `deploy.sh`, `backup-postgres.sh`, `staging-ctl.sh`, `.env.example`) |
+| Endpoint health | BE: `src/modules/health/` (`/api/v1/health`, `/api/v1/ready`); FE: `src/app/api/health/` |
 | Đo trùng lặp | `.jscpd.json` + `npm run dup` (mỗi repo) |
 | SonarCloud (tùy chọn) | `sonar-project.properties` (mỗi repo) |
 | Quy ước mã, nợ kỹ thuật | `CODING_CONVENTION.md`, `TECH_DEBT.md` (mỗi repo) |
-| Đo số liệu từ GitHub | `backend\backend\scripts\ci-metrics.sh` |
-| Hướng dẫn A–Z | `D:\TLCN\Tuan4\HUONG_DAN_CI_CD_TU_A_DEN_Z.md` |
-| Kế hoạch / theo dõi | `D:\TLCN\Tuan4\KE_HOACH_CI_CD_VA_TRIEN_KHAI.md`, `TRACKING_CI_CD_VA_TRIEN_KHAI.md` |
-| Quyết định | `D:\TLCN\0.docs\tracking\DECISIONS_LOG.md` (#65–#74 và #79–#81) |
+| Đo số liệu từ GitHub | `backend/scripts/ci-metrics.sh` |
+| Hướng dẫn A–Z | `0.docs/plans/cicd/README.md` & `MO_TA_CI_CD_VA_DIEM_CHAN.md` |
+| Quyết định | `0.docs/tracking/DECISIONS_LOG.md` (#65–#74 và #79–#81) |
 
 ## 2. Kiểm tra nhanh ở máy
 
@@ -45,11 +46,9 @@ Quét secret (gitleaks) cần làm đúng phần **sẽ commit**: sau khi `git a
 | Server (Docker, user `deploy`, tên miền, chứng chỉ HTTPS) | Xong, đã kiểm |
 | `docker build` backend, frontend | **Đã chạy thật, thành công** (BE 847 MB, FE 296 MB) |
 | Chạy stack (Postgres, Redis, backend, frontend) bằng Docker ở máy | Chạy, health `healthy`; kịch bản tắt/bật Redis và Postgres: `/ready` báo 503 rồi tự về 200 |
-| Cấu hình Nginx | `nginx -t` thành công (chứng chỉ giả lập) |
-| Cấu hình gửi log (vector) | `vector validate` thành công; chưa gửi thử log thật |
-| Workflow GitHub | `actionlint` sạch; **chưa chạy trên GitHub** |
-| Migration cơ sở dữ liệu | **Thiếu**: `prisma/migrations` trống ⇒ DB staging sẽ không có bảng (cần quyết định) |
-| Deploy lên staging | **Chưa** |
+| Stack & Cloudflare Tunnel (`cloudflared`) | Dùng chung `backend/deploy/docker-compose.yml` cho Staging & Production; không Nginx `:8443`, không `vector` |
+| Migration cơ sở dữ liệu | Đã có **`19` migrations** trong `backend/prisma/migrations/` |
+| Deploy lên Staging / Production | Staging kích hoạt bằng `workflow_dispatch` (`develop`); Production tự động khi `push` `main` |
 
 ## 5. Minh chứng cần chụp (TC2.4, TC2.5, TC2.6, TC3)
 

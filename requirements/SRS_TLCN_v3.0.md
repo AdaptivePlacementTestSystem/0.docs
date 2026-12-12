@@ -12,7 +12,7 @@
 
 **Lộ trình:** Tiểu luận chuyên ngành (3 tháng) → Khóa luận tốt nghiệp (3 tháng tiếp theo)
 
-**Nhóm:** 2 người | **Cập nhật:** 14/10/2026 (v3.0 — Hệ thống đơn trường; Admin tạo tài khoản SV và GV (từng người hoặc import); Kỳ thi; đăng nhập email + mật khẩu; đổi/quên mật khẩu qua OTP; vòng 3 (14/10/2026): Admin tạo lô câu hỏi bằng AI hoặc import file, AI check ba điểm, duyệt hai vòng GV A và GV B, Admin kiểm tra và import cuối)
+**Nhóm:** 2 người | **Cập nhật:** 13/12/2026 (đồng bộ tài liệu tiền phát hành theo mã nguồn BE/OpenAPI/Prisma; lịch sử v3.0 từ 14/10/2026 — Hệ thống đơn trường; Admin tạo tài khoản SV và GV (từng người hoặc import); Kỳ thi; đăng nhập email + mật khẩu; đổi/quên mật khẩu qua OTP; vòng 3 (14/10/2026): Admin tạo lô câu hỏi bằng AI hoặc import file, AI check ba điểm, duyệt hai vòng GV A và GV B, Admin kiểm tra và import cuối)
 
 **[NOTE]** **Changelog v2.3:** Bổ sung 4 bản vá kiến trúc theo Team Review vòng 2: (1) Tránh lộ đề với Randomized Top-5 b-matching; (2) Chuyển Async Write (BullMQ) chống nghẽn cổ chai PostgreSQL; (3) Thêm cơ chế Early-Stop chống Deadlock kịch trần; (4) Redis State Machine chống API Race Condition.
 
@@ -111,6 +111,7 @@ Module này là **node đầu tiên** trong vòng lặp học tập. Không có 
 
 ```
 src/modules/
+├── health/                # (v3.0) Liveness & Readiness probe: GET /api/v1/health, GET /api/v1/ready (PostgreSQL & Redis)
 ├── auth/                  # JWT Auth: email + mật khẩu (argon2), đổi/quên/đặt lại mật khẩu (OTP), mustChangePassword
 ├── user-import/           # (v3.0) Import tài khoản SV/GV theo lưới tạm, tham số kind (UCADM08)
 ├── user-admin/            # (v3.0) Tạo từng tài khoản SV/GV, quản lý tài khoản SV/GV, nâng/thu hồi Admin, RolesGuard (UCADM09) [tên module: đề xuất]
@@ -122,7 +123,7 @@ src/modules/
 ├── cat-engine/            # ⭐ CAT Algorithm: IRT + EAP + Item Selection
 ├── test-session/          # Session management: dual-write Redis + PostgreSQL
 ├── language-profile/      # Tổng hợp + xuất JSON Profile
-├── ai-explainer/          # Gemini: giải thích đúng/sai
+├── ai-explainer/          # Giữ chỗ (@Module({})); lời giải tiếng Việt được sinh cùng lúc với câu hỏi trong item-generation (DC-31), GeminiFlashProvider đã gỡ (Q5, 11/12/2026)
 ├── ai-question-generator/ # (v3.0 vòng 3: phần sinh đề đã kéo vào TL, nằm trong item-generation; không tạo thư mục riêng — đề xuất)
 └── reporting/             # Dashboard báo cáo GV/Admin (lọc theo kỳ thi)
 ```
@@ -471,9 +472,9 @@ CREATE TABLE items (
 
     calibrated      BOOLEAN DEFAULT FALSE,   -- Đã calibrate thực tế chưa?
     times_used      INT DEFAULT 0,
-    exposure_rate   FLOAT DEFAULT 0.0,       -- [RESERVED] Tỉ lệ xuất hiện/tổng phiên thi
-    p_value         FLOAT,                   -- Tỉ lệ trả lời đúng thực tế
-    item_fit_mnsq   FLOAT,                   -- Rasch item fit (MNSQ, expected ≈ 1.0)
+    exposure_rate   FLOAT DEFAULT 0.0,       -- [RESERVED / KL – chưa migrate trong schema.prisma] Tỉ lệ xuất hiện/tổng phiên thi
+    p_value         FLOAT,                   -- [RESERVED / KL – chưa migrate trong schema.prisma] Tỉ lệ trả lời đúng thực tế
+    item_fit_mnsq   FLOAT,                   -- [RESERVED / KL – chưa migrate trong schema.prisma] Rasch item fit (MNSQ, expected ≈ 1.0)
     created_at      TIMESTAMPTZ DEFAULT NOW(),
     updated_at      TIMESTAMPTZ DEFAULT NOW()
 );
@@ -486,7 +487,7 @@ CREATE INDEX idx_items_content_hash ON items (content_hash);                    
 CREATE INDEX idx_items_content_trgm ON items USING GIN (content gin_trgm_ops);    -- T2: extension được bật trong migration 20261126120400_enable_pg_trgm; quyền CREATE EXTENSION cần có ở môi trường áp dụng
 ```
 
-**[NOTE]** DDL items: `approved_by` / `approved_at` ghi Admin bấm Import (chuyển câu sang FINAL_APPROVED); hai vòng duyệt được lưu trong `first_review` / `second_review`, audit ở `item_review_events`. Mô hình chuẩn Q1–Q8 dùng `item_batches.confirmer_id` làm nguồn GV B duy nhất, không có `items.confirmer_id`; backend có thể còn cột legacy để tương thích dữ liệu. Bảng audit có `batch_id NOT NULL`, `actor_id NOT NULL`, `item_id` nullable cho sự kiện cấp batch. Trạng thái lô gồm `PARTIALLY_IMPORTED`.
+**[NOTE]** DDL items: `approved_by` / `approved_at` ghi Admin bấm Import (chuyển câu sang FINAL_APPROVED); hai vòng duyệt được lưu trong `first_review` / `second_review`, audit ở `item_review_events`. Mô hình chuẩn Q1–Q8 dùng `item_batches.confirmer_id` làm nguồn GV B duy nhất, không có `items.confirmer_id`; backend có thể còn cột legacy để tương thích dữ liệu. Bảng audit có `batch_id NOT NULL`, `actor_id NOT NULL`, `item_id` nullable cho sự kiện cấp batch. Trạng thái lô gồm `PARTIALLY_IMPORTED`. (18 migration nền tại 28/11/2026 trên nhánh `chore/sync-prisma-schema-q1-q8`; hiện 19 migration sau `20261128030000_roster_import_events`.)
 
 **[NOTE]** Lô seed (quyết định 16/10/2026): mọi câu thuộc một lô, kể cả câu seed. Script cài đặt phải tạo tài khoản Admin hệ thống trước (ví dụ admin@apt.edu.vn), sau đó lấy id Admin điền vào created_by của các lô seed. Mỗi lô seed ghi source = IMPORTED, status = DONE, requested_count = NULL, name = tên bộ nguồn (một lô cho mỗi bộ: CEFR-J, CLOTH, đề GV tự soạn); câu nạp vào gán batch_id đúng lô. Migration cho dữ liệu cũ: gán batch_id của các câu chưa có lô vào lô seed tương ứng rồi mới đặt NOT NULL. Lô seed không chạy C1/C2/C3 và không có giao việc.
 
@@ -553,7 +554,7 @@ CREATE TABLE review_notice_outbox (
 -- GV B chung lấy từ item_batches.confirmer_id; items.confirmer_id legacy (nếu có trong backend) không phải nguồn sự thật.
 -- audit cấp batch: batch_id và actor_id bắt buộc; item_id nullable.
 -- Trạng thái lô chuẩn có PARTIALLY_IMPORTED; PARTIAL là trạng thái sinh thiếu riêng biệt, chỉ dùng ở [KL] (Q-06 B4); TL giữ enum để không migration nhưng không đặt giá trị này.
--- Outbox Đợt 1 (review_notice_outbox) chỉ áp dụng cho thông báo đổi GV B; giữ 18 migration trong nhánh chore/sync-prisma-schema-q1-q8.
+-- Outbox Đợt 1 (review_notice_outbox) chỉ áp dụng cho thông báo đổi GV B (18 migration nền tại 28/11/2026 trên nhánh chore/sync-prisma-schema-q1-q8; hiện 19 migration sau 20261128030000_roster_import_events).
 
 CREATE TABLE item_embeddings (
     item_id         UUID PRIMARY KEY REFERENCES items(id),
@@ -564,13 +565,14 @@ CREATE TABLE item_embeddings (
 );
 
 CREATE TABLE item_check_results (
-    id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    item_id         UUID NOT NULL REFERENCES items(id),
-    checkpoint      VARCHAR(2) NOT NULL,            -- C1 | C2 | C3
-    content_hash    VARCHAR(64) NOT NULL,           -- kết quả gắn với hash: hash không đổi thì tái sử dụng
-    level           VARCHAR(4) NOT NULL,            -- PASS | SOFT | HARD
-    reason_codes    TEXT[],                         -- ItemCheckReasonCode (6 mã chuẩn hóa tại @apt/shared-types v3.1.0)
-    checked_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    id                     UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    item_id                UUID NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+    checkpoint             VARCHAR(2) NOT NULL,            -- C1 | C2 | C3
+    content_hash           VARCHAR(64) NOT NULL,           -- kết quả gắn với hash: hash không đổi thì tái sử dụng
+    level                  VARCHAR(4) NOT NULL,            -- PASS | SOFT | HARD
+    reason_codes           TEXT[],                         -- ItemCheckReasonCode (6 mã chuẩn hóa tại @apt/shared-types v3.1.0)
+    suspected_duplicate_id UUID REFERENCES items(id) ON DELETE SET NULL, -- Nullable có chủ đích: chỉ có khi lý do là nghi trùng (T1/T2/T3)
+    checked_at             TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE item_review_events (
@@ -630,7 +632,7 @@ Trong ngữ cảnh CAT, "huấn luyện mô hình" (Training) chính là quá tr
   },
 
   "cefr_level": "A2",
-  "cefr_confidence": "medium",
+  "cefr_confidence": "high",
 
   "boundary_effect": false,
 
@@ -1236,6 +1238,10 @@ Không có số so sánh với kỳ trước, không có nút xuất báo cáo t
 ## X. API CONTRACT
 
 ```
+HEALTH
+  GET    /api/v1/health                               # Liveness probe {status, uptime, timestamp}
+  GET    /api/v1/ready                                # Readiness probe (kiểm tra PostgreSQL & Redis; 200 ok / 503 degraded)
+
 AUTH
   POST   /api/v1/auth/login
   GET    /api/v1/auth/me                              # Người dùng hiện tại {sub, email, role, mustChangePassword}; FE (BFF) gọi phía server
@@ -1305,6 +1311,7 @@ GV DUYỆT CÂU (UCGV14–15 — chỉ @Roles(TEACHER), Đăng phụ trách)
 
 REPORTING
   GET    /api/v1/reports/class-distribution  # ?examRoundId= (TEACHER, ADMIN; distinct: ['studentId'] hồ sơ mới nhất mỗi SV)
+  GET    /api/v1/reports/distribution        # Alias của /api/v1/reports/class-distribution (TEACHER, ADMIN)
   GET    /api/v1/reports/error-patterns      # ?examRoundId= (TEACHER, ADMIN; distinct: ['studentId'])
   GET    /api/v1/reports/exam-rounds         # Danh sách kỳ thi cho bộ lọc báo cáo (TEACHER, ADMIN)
   GET    /api/v1/reports/export-csv          # ?examRoundId= Xuất CSV hồ sơ mới nhất mỗi SV (PRE_A1 -> 'Pre-A1', chống CSV injection)
@@ -1333,7 +1340,7 @@ KỲ THI  [đề xuất]
   POST   /api/v1/exam-rounds/:id/participants/import/upload             # ADMIN, lưới tạm
   GET    /api/v1/exam-rounds/:id/participants/import/template           # ADMIN, tải mẫu Excel
   GET    /api/v1/exam-rounds/:id/participants/import/grid
-  DELETE /api/v1/exam-rounds/:id/participants/import/grid[/:rowKey]
+  DELETE /api/v1/exam-rounds/:id/participants/import/grid[/:studentId]
   POST   /api/v1/exam-rounds/:id/participants/import/save
   GET    /api/v1/exam-rounds/:id/participants                           # theo dõi dự thi (UCADM17)
   POST   /api/v1/exam-rounds/:id/participants                           # ADMIN: thêm lẻ thí sinh theo {studentCode, note?} khi kỳ chưa CLOSED (DEF-028)
@@ -1630,6 +1637,7 @@ Hiện tại (TL): 1 trường duy nhất. Muốn đa trường ⇒ Khóa luận
 | v3.0 (audit 11/12) | 11/12/2026 | Nhóm (soạn có hỗ trợ AI — cần thành viên rà soát) | `D-01`: guard import `DRAFT`/`FIRST_APPROVED`; `D-02`: T1 tại C3; `D-03`: G5/T3 fail-closed, gateway lai; `D-04`: 3 role tài khoản, `EDUZ_SERVICE` chỉ là actor API Key; `D-05`: khóa lưới EAP 41 điểm. |
 | v3.0 (hậu kiểm audit 11/12) | 11/12/2026 | Nhóm (soạn có hỗ trợ AI — cần thành viên rà soát) | Đồng bộ quyết định `Q-06` B4/B5 (10/12) vào F-23, F-24, 6.1, 6.2b, 9b.10–9b.12: TL sinh đúng N, không sinh dư/bù thiếu/`PARTIAL`; import bắt buộc có lời giải (`EXPLANATION_REQUIRED`). Mục 4.3: TL không dùng MLE fallback, mô tả sàn SE 0.1. Mục 4.4: kỹ năng đến lượt hết câu ⇒ chuyển kỹ năng còn lại. Mục X: thêm `GET /auth/me`, ghi chú gỡ `POST /items/generate-explanation`, `GET /sessions/:id/result` chỉ STUDENT chủ phiên. Mô tả EAP là tổng đều trên lưới (Riemann) (P3); bỏ ghi chú nợ tên trạng thái ở 4.4 (M5). `.docx` đồng bộ cùng ngày (bản cũ: `_ARCHIVE_20261211/SRS_TLCN_v3.0_truoc_hau_kiem_audit_Q1-Q6.docx`). |
 | v3.0 (đổi tên đề tài 12/12) | 12/12/2026 | Phương (yêu cầu trong phiên Claude Code 12/12) | Đổi tên đề tài theo phiếu đăng ký (trước: “Kiến trúc hệ thống chẩn đoán năng lực ngôn ngữ toàn diện (Placement Test) tích hợp AI tự thích ứng”); không đổi nội dung kỹ thuật. Bản cũ ở `_ARCHIVE_20261212/`. |
+| v3.0 (đồng bộ pre-release 13/12) | 13/12/2026 | Nhóm | Đồng bộ tiền phát hành với `schema.prisma`, `openapi.json` và mã BE: đánh dấu `[RESERVED / KL – chưa migrate]` cho `exposure_rate`/`p_value`/`item_fit_mnsq`; bổ sung `suspected_duplicate_id` vào `item_check_results`; sửa `cefr_confidence: "high"` ở ví dụ JSON §VII; bổ sung module `health/` (`GET /health`, `GET /ready`), alias `GET /reports/distribution`, sửa `DELETE .../participants/import/grid[/:studentId]`, cập nhật mô tả `ai-explainer` giữ chỗ. |
 
 *SRS v2.5 — 10/09/2026 | Bản nhận xét GVHD được tích hợp đầy đủ. Changelog v2.4: (1) Viết đầy đủ thuật toán Randomized Top-5 tại Mục 4.4 kèm bảng ước lượng exposure rate; (2) Viết đầy đủ Outlier Early Stop tại Mục 4.5 kèm pseudocode phát hiện deadlock; (3) Sửa NFR 15.2: "near-zero loss" thay vì "0% tuyệt đối", giải thích rõ điều kiện Redis AOF; (4) Bổ sung State Machine Recovery sau reconstruct từ PostgreSQL tại Mục 15.5; (5) Điều chỉnh Risk R5 về 🟡 TB (Randomized Top-5 giảm nhưng không triệt tiêu exposure); (6) Thêm R11 (SRS spec vượt trước implementation); (7) Bảng phân tầng Must-Have TL vs Spec KL.*
 

@@ -1,3 +1,5 @@
+> **Ghi chú:** Tài liệu kế hoạch lịch sử / đã hoàn thành (tham chiếu hiện trạng thực tế tại `SRS_TLCN_v3.0.md`, `CAU_TRUC_BACKEND_FRONTEND.md` và `CLAUDE.md`).
+
 # Kế hoạch Tuần 5: Chốt nghiệp vụ Import danh sách sinh viên & Kỳ thi, nâng đặc tả lên v3.0, bổ sung sơ đồ thiết kế, danh sách màn hình theo role
 
 > **Ngày lập:** 2026-10-12 (cuối Tuần 4/12; kế hoạch này chạy Tuần 5–6). **Vai trò người lập:** Senior Software Developer + PM.

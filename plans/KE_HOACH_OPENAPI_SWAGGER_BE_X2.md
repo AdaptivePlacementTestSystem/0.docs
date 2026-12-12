@@ -1,3 +1,5 @@
+> **Ghi chú:** Tài liệu kế hoạch lịch sử / đã hoàn thành (tham chiếu hiện trạng thực tế tại `SRS_TLCN_v3.0.md`, `CAU_TRUC_BACKEND_FRONTEND.md` và `CLAUDE.md`).
+
 # Kế hoạch OpenAPI/Swagger cho backend và sinh kiểu cho frontend (BE-X2)
 
 - Slug: `be-x2-openapi`

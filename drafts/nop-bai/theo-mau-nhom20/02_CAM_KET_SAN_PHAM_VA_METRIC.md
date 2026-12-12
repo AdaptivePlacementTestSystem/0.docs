@@ -1,6 +1,6 @@
 # BẢN CAM KẾT SẢN PHẨM CUỐI CÙNG VÀ BỘ METRIC ĐÁNH GIÁ
 
-**Đề tài:** Kiến trúc hệ thống chẩn đoán năng lực ngôn ngữ toàn diện (Placement Test) tích hợp AI tự thích ứng
+**Đề tài:** Xây dựng hệ thống chẩn đoán năng lực ngôn ngữ toàn diện cho sinh viên tích hợp trí tuệ nhân tạo tự thích ứng
 **Hạn nộp:** 16:49 thứ Hai 23/11/2026 · **Cần GVHD xác nhận**
 **Trạng thái:** BẢN NHÁP, viết theo cấu trúc mẫu Nhom20_FinalProject. Con số ghi **[ĐỀ XUẤT]** do AI soạn từ SRS và rubric, nhóm và GVHD phải xác nhận hoặc đổi trước khi nộp. Chưa có số đo thực tế nào.
 
@@ -30,7 +30,7 @@ Hạng mục tùy chọn, làm nếu đủ thời gian: ghi bất đồng bộ q
 | # | Chỉ số | Cách đo | Mục tiêu | Căn cứ |
 |---|---|---|---|---|
 | M1 | Số câu trung bình đến khi dừng | Log `items_administered` | Trong khoảng 20–25 câu; trung bình **≤ 22** | Khoảng 20–25: SRS; 22: **[ĐỀ XUẤT]** |
-| M2 | Tỉ lệ phiên dừng do SE < 0,35 trước khi đủ 25 câu | Thống kê `stopping_reason` | **≥ 70%** | **[ĐỀ XUẤT]**, chốt sau Pre-test |
+| M2 | Tỉ lệ phiên dừng do SE < 0,45 trước khi đủ 25 câu | Thống kê `stopping_reason` | **≥ 70%** | **[ĐỀ XUẤT]**, chốt sau Pre-test |
 | M3 | Thời gian làm bài trung bình | `test_duration_seconds` | **≤ 20 phút** (trần 45 phút) | Trần: SRS; 20 phút: **[ĐỀ XUẤT]** |
 | M4 | Độ trễ API nộp câu và lấy câu tiếp | APM hoặc log | **< 300 ms** ở p95 | SRS 15.1 |
 | M5 | Thời gian tính EAP | Đo trong tiến trình | **< 50 ms** | SRS 15.1 |
@@ -51,7 +51,7 @@ Hạng mục tùy chọn, làm nếu đủ thời gian: ghi bất đồng bộ q
 
 - M2 và M3 chỉ đo được sau khi có dữ liệu Pre-test và hiệu chỉnh IRT (Tuần 9–10). Con số có thể điều chỉnh khi có dữ liệu, nhưng phải có xác nhận của GVHD.
 - S8 và S9 làm tăng phạm vi so với bản đầu. Nếu GVHD không xác nhận thì giảm khối lượng và ghi rõ lý do.
-- Các tham số CAT (θ₀ = −0,5; SE 0,35; tối đa 25 câu; tối thiểu 8 câu trước Early Stop) nằm trong cấu hình và có thể đổi sau hiệu chỉnh.
+- Các tham số CAT (θ₀ = −0,5; SE < 0,45; tối đa 25 câu; tối thiểu 8 câu trước Early Stop) nằm trong cấu hình và có thể đổi sau hiệu chỉnh.
 
 ## 5. KHỐI LƯỢNG VÀ PHÂN CÔNG
 

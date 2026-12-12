@@ -50,7 +50,7 @@ Nghiệm thu cuối ngày 12/12/2026 trên Staging `BE@44bd3d3`, `FE@855b4e8` (d
 | **C2** | Mức độ hoàn thiện chức năng | 100% năm phân hệ cho 3 vai trò; luồng đầu–cuối lô AI → C1 → giao A/B → duyệt → C3 → import → kỳ thi → thi CAT → kết quả/báo cáo; 0 Blocker/Critical | Luồng đầu–cuối chạy thật trên lô `M9 Final 1`; 11/11 defect `Verified`; 0 Blocker/Critical | `PASS` |
 | **C3** | Ngân hàng câu hỏi | ≥ 250 câu `FINAL_APPROVED` (`b ∈ [-4,+4]`, phủ `PRE_A1`–`C1_PLUS`), mỗi câu có lời giải; CAT chỉ chọn `FINAL_APPROVED`; payload lúc thi không lộ đáp án | 611 câu `FINAL_APPROVED`, 611/611 có lời giải, đủ 6 mức CEFR; payload thi không lộ đáp án (STU_027). Lưu ý: 34 câu dữ liệu giả có phương án lộ đáp án (`OBS-03`) | `PASS` |
 | **C4** | An toàn dữ liệu & kiểm toán | RBAC + quyền sở hữu ở server, argon2, OTP băm, rate-limit, M2M fail-closed, audit `item_review_events`; 0 secret | R-11 trên `44bd3d3`: 401/403/IDOR 403/404 đồng nhất/EduZ 401/429; gitleaks và CodeQL xanh. Ngoại lệ `DG-03`, `Q-04` | `PASS` |
-| **C5** | Hồ sơ đồng bộ & minh chứng | Code ↔ SRS ↔ sơ đồ ↔ OpenAPI ↔ test ↔ `AI_USAGE_LOG` ↔ báo cáo tuần; số liệu kèm SHA | Đồng bộ tracking và kiểm thử ngày 12/12; còn thiếu xác nhận GVHD cho G1/G2; tên đề tài trong SRS Final chưa đổi | `PARTIAL` |
+| **C5** | Hồ sơ đồng bộ & minh chứng | Code ↔ SRS ↔ sơ đồ ↔ OpenAPI ↔ test ↔ `AI_USAGE_LOG` ↔ báo cáo tuần; số liệu kèm SHA | Đồng bộ tracking, kiểm thử, SRS và tài liệu trước merge `main` (đợt Phương án 1B `13/12`: sửa `M1` `SESSION_ITEM_MISMATCH`, `B1` allowlist, kiểm chứng local `AUTH_013` bước 3–4); còn thiếu xác nhận GVHD cho G1/G2 | `PARTIAL` |
 
 ---
 
@@ -60,7 +60,7 @@ Nghiệm thu cuối ngày 12/12/2026 trên Staging `BE@44bd3d3`, `FE@855b4e8` (d
 |---|---|---|---|---|
 | **M1** | LCP 3 trang chính | p75 `< 2,5 s` (Lighthouse desktop, 1 lần làm nóng + 5 lần đo) | `/login` 400 ms; `/student/dashboard` 1159 ms; trang làm bài 734 ms (11/12) | `PASS` |
 | **M2** | Độ trễ API CAT & EAP | API p95 `< 300 ms`; EAP `< 50 ms` | `next-item` p95 176,32 ms; `responses` p95 241,24 ms; EAP p95 0,148 ms | `PASS` |
-| **M3** | Test tự động & lỗi tồn đọng | 100% pass CI cuối (`0 skipped` E2E BE); 0 Blocker/Critical; 101 TC đã thực thi; 11/11 defect `Verified` | CI `develop`: BE 771/771 unit + 59/59 E2E; FE 380/380 + 6/6 Playwright; 11/11 `Verified`; UAT 99 `Pass`, 2 `Suspended` (`STU_028` bước 1, `TCH_025` bước 4: thiếu SV chỉ có phiên bỏ dở) | `PARTIAL` |
+| **M3** | Test tự động & lỗi tồn đọng | 100% pass CI cuối (`0 skipped` E2E BE); 0 Blocker/Critical; 101 TC đã thực thi; 11/11 defect `Verified` | CI `develop`: BE 771/771 unit + 59/59 E2E; FE 380/380 + 6/6 Playwright; 11/11 `Verified`; UAT 101 TC: 99 `Pass` (gồm `AUTH_013` bước 1–2 Staging + bước 3–4 local `13/12`), 2 `Suspended` (`STU_028` bước 1, `TCH_025` bước 4: thiếu SV chỉ có phiên bỏ dở) | `PARTIAL` |
 | **M4** | Coverage module lõi BE | Lines `≥ 70%` cho từng module trong 7 module lõi (từ `lcov.info` CI) | Tổng 80,11%; thấp nhất `item-generation` 74,11%; 7/7 đạt (`48930929521`) | `PASS` |
 | **M5** | Uptime Staging | `≥ 99%` trong cửa sổ 72 h liên tục, probe 5 phút vào `/api/v1/ready` | Chưa bật monitor 72 h; chưa có số đo theo đúng điều kiện | `PARTIAL` |
 | **M6** | Số câu trung bình đến khi dừng | `≤ 20` câu (tối đa 25) | Mô phỏng N=200: 17,91 câu; phiên thật Staging: 13,80 câu (5 phiên) | `PASS` |
@@ -98,3 +98,4 @@ Nghiệm thu cuối ngày 12/12/2026 trên Staging `BE@44bd3d3`, `FE@855b4e8` (d
 | 2026-12-10 | v1.x (đồng bộ `04_CAM_KET_...docx`) | Sáu phân hệ; `M10` duyệt chéo bởi 2 thành viên | `_ARCHIVE_20261212/COMMITMENT_BASELINE_ban_20261210.md` |
 | 2026-12-11 | v2.0 (bản nháp) | Năm phân hệ; khóa điều kiện đo `M1`, `M4`, `M5`; model AI theo mã | `_ARCHIVE_20261212/20261211_CAM_KET_SAN_PHAM_VA_METRIC_v2.0.md` |
 | 2026-12-12 | **v2.1 chính thức** | `M9` tách `attempts = 1`; `M10` Cách 3; tên đề tài theo phiếu đăng ký; số đo nghiệm thu cuối trên `44bd3d3`/`855b4e8` | file này + `tracking/20261212_CAM_KET_SAN_PHAM_VA_METRIC.md` |
+| 2026-12-13 | v2.1 (đồng bộ Phương án 1B) | Đồng bộ trước merge `main`: sửa `M1` (`SESSION_ITEM_MISMATCH`), `B1` allowlist, kiểm chứng local `AUTH_013` bước 3–4 (`99 Pass`, `2 Suspended`), bỏ ghi chú lỗi thời ở `C5` | file này + `tracking/DECISIONS_LOG.md` |

@@ -1,5 +1,5 @@
 @startuml PlacementTestClassModel
-' Sinh tu dong tu TLCN.drawio.xml (3 trang, ban gon 26-27/10/2026) bang Tuan7/scripts/gen_uml.py. KHONG sua tay: sua drawio roi sinh lai.
+' Dong bo voi TLCN.drawio.xml (3 trang) va design/class/schema.prisma (19 migrations).
 ' Khong ve: ExamRoundParticipant, ItemEmbedding (bang luu tru, xem schema.prisma).
 hide circle
 skinparam classAttributeIconSize 0
@@ -137,7 +137,7 @@ class ErrorPattern <<value object>> {
 class TestMetadata <<value object>> {
   - itemsAdministered: int
   - testDurationSeconds: int
-  - algorithm: String = "EAP-41"
+  - algorithm: String = "CAT-Rasch-1PL"
   - stoppingReason: StoppingReason
 }
 

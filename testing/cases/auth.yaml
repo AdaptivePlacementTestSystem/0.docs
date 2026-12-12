@@ -12,8 +12,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Trình duyệt đang ở trạng thái chưa đăng nhập."
@@ -55,8 +55,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Đang mở trang đăng nhập (/login) ở trạng thái chưa đăng nhập."
@@ -99,8 +99,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Đang mở trang đăng nhập (/login)."
@@ -137,8 +137,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Tài khoản thử nghiệm đã bị Quản trị viên chuyển sang trạng thái 'Đã khóa'."
@@ -174,8 +174,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Tài khoản mới được Quản trị viên tạo (hoặc vừa bấm 'Gửi lại mật khẩu tạm') và chưa đổi mật khẩu lần đầu."
@@ -222,8 +222,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Người dùng đang mở màn hình Đổi mật khẩu (/change-password) hoặc hộp thoại 'Đổi mật khẩu'."
@@ -272,8 +272,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Có tài khoản đang ở trạng thái 'Hoạt động' và người kiểm thử truy cập được hộp thư email của tài khoản đó."
@@ -319,8 +319,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Có 1 email chưa tồn tại trong hệ thống và 1 tài khoản hợp lệ vừa yêu cầu mã xác nhận 6 chữ số."
@@ -367,8 +367,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Trình duyệt chưa đăng nhập; có sẵn tài khoản Sinh viên hoạt động."
@@ -409,8 +409,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Người dùng đang đăng nhập ở một trang nội bộ (VD: Sinh viên tại /student/dashboard hoặc Quản trị viên tại /admin/dashboard)."
@@ -446,8 +446,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Quản trị viên đã đăng nhập vào trang /admin/dashboard."
@@ -493,8 +493,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": ""
-    "date_tested": ""
+    "tester": "Phương"
+    "date_tested": "2026-12-09"
     "status": "Pass"
   "prerequisites":
   - "Đang mở trang đăng nhập (/login)."
@@ -530,8 +530,8 @@
   "spec_ref": ""
   "test_name": ""
   "qa_log":
-    "tester": "Đăng (kiểm định tự động Playwright trên Staging)"
-    "date_tested": "2026-12-12"
+    "tester": "Đăng (bước 1–2 Staging; bước 3–4 Playwright local)"
+    "date_tested": "2026-12-12 (bước 1–2) / 2026-12-13 (bước 3–4)"
     "status": "Pass"
   "prerequisites":
   - "Tài khoản Sinh viên, Giảng viên hoặc Quản trị viên mới được cấp mật khẩu tạm và bắt buộc đổi mật khẩu ở lần đăng nhập đầu tiên."
@@ -551,10 +551,10 @@
   - "step": 3
     "detail": "Nhập đúng mật khẩu tạm, mật khẩu mới hợp lệ (tối thiểu 8 ký tự gồm chữ thường, chữ hoa, chữ số và ký tự đặc biệt) rồi nhấn lưu đổi mật khẩu."
     "expected": "Hiển thị thông báo đổi mật khẩu thành công và chuyển hướng vào trang chủ đúng theo vai trò."
-    "actual": ""
-    "result": "Not executed"
+    "actual": "Kiểm chứng qua Playwright trên môi trường local full-stack (BE port 3001 + FE port 3000 + PostgreSQL local) với tài khoản SV tạm auth013.local.test@example.test (mustChangePassword=true): nhập đúng mật khẩu tạm và mật khẩu mới hợp lệ (NewLocal@2026!) rồi nhấn lưu → POST /api/auth/change-password trả HTTP 204, DB cập nhật mustChangePassword=false, hiển thị toast 'Đã đổi mật khẩu.' và chuyển hướng về /student/dashboard (bằng chứng testing/evidence/20261213-local-verify/AUTH_013_step3_change_password_success.png)."
+    "result": "Pass"
   - "step": 4
     "detail": "Truy cập lại đường dẫn nội bộ /teacher/students hoặc /admin/item-batches/generate theo đúng quyền của tài khoản."
     "expected": "Trang nội bộ hiển thị bình thường, không còn bị ép chuyển về trang đổi mật khẩu lần đầu."
-    "actual": ""
-    "result": "Not executed"
+    "actual": "Truy cập trực tiếp /student/history và /student/dashboard trên local sau khi đổi mật khẩu: trang nội bộ hiển thị bình thường ('Lịch sử bài thi' và trang chủ SV), không còn bị ép chuyển về /change-password?first=1; các API nội bộ (/api/proxy/placement-profiles/me, /api/proxy/exam-rounds/mine, /api/proxy/sessions/active, /api/proxy/placement-profiles/SV-AUTH013-TMP/history) đều trả HTTP 200 OK (bằng chứng testing/evidence/20261213-local-verify/AUTH_013_step4_internal_access_ok.png). Tài khoản test tạm đã được xóa sạch sau kiểm thử."
+    "result": "Pass"

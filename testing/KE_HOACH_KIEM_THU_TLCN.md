@@ -62,8 +62,8 @@ Xác minh tính đúng đắn nghiệp vụ, độ chính xác học thuật c�
 ### 3.3.1. Phân công nhân sự (2 thành viên — review chéo 100%)
 | Thành viên | Nhóm Test Case viết (`Created By`) | Nhóm Test Case rà soát (`Reviewed By`) | Trách nhiệm chính |
 |---|---|---|---|
-| **Phương** | `ADM_001..028` (Admin & `F-10`), 1/2 `AUTH`, `M2M`, `NFR` | `STU_001..016`, `TCH_001..012`, 1/2 `AUTH`, `M2M`, `NFR` | CI/CD, Admin/Exam/AI Generation, chạy `build_testcases_xlsx.py` & `export_defect_log.py` |
-| **Đăng** | `STU_001..016` (Student & CAT), `TCH_001..012` (Teacher Review), 1/2 `AUTH`, `M2M`, `NFR` | `ADM_001..028`, 1/2 `AUTH`, `M2M`, `NFR` | CAT Engine ($\Delta\text{SE} < 0.01$), Student/Teacher flows, đối chiếu Coverage & E2E |
+| **Phương** | `ADM_001..035` (Admin & `F-10`), `AUTH_001..012`, `M2M`, `NFR` | `STU_001..028`, `TCH_001..025`, `AUTH_013`, `M2M`, `NFR` | CI/CD, Admin/Exam/AI Generation, chạy `build_testcases_xlsx.py` & `export_defect_log.py` |
+| **Đăng** | `STU_001..028` (Student & CAT), `TCH_001..025` (Teacher Review), `AUTH_013`, `M2M`, `NFR` | `ADM_001..035`, `AUTH_001..012`, `M2M`, `NFR` | CAT Engine ($\Delta\text{SE} < 0.01$), Student/Teacher flows, đối chiếu Coverage & E2E |
 
 ### 3.3.2. Môi trường kiểm thử
 - **Local Docker:** PostgreSQL 16 + Redis 7 tách biệt cho test, Node.js 24, Python 3.10+ (`pyyaml`, `openpyxl`).
@@ -77,11 +77,11 @@ Xác minh tính đúng đắn nghiệp vụ, độ chính xác học thuật c�
 | Chặng | Nội dung chính | Hạn dự kiến | Tiêu chí hoàn thành |
 |---|---|---|---|
 | **B2** | Dựng `0.docs/testing/`, `_schema.yaml`, `build_testcases_xlsx.py`, `export_defect_log.py`, `defect.yml` | 2026-11-28 *(Hoàn thành)* | Sinh Excel 25×11 + `Summary` & xuất `DEFECT_LOG.md` thành công |
-| **B3** | Lập bảng `F-ID → AC-ID` (22 chức năng TL), viết `KE_HOACH_KIEM_THU_TLCN.md` & 6 file YAML (~68 TC) | 2026-11-28 *(Đang hoàn tất)* | `build_testcases_xlsx.py --strict` đạt 0 lỗi, `% Automation ≥ 70%` |
-| **B4** | Merge 3 nhánh (`feat/admin-exam-rounds` → `feat/admin-ai-review` → `feat/teacher-item-review`), sửa CAT $\Delta\text{SE} < 0.01$ & EduZ guard, bật `prisma migrate deploy` + `test:e2e` trên CI BE, đo NFR p95 & Pilot Smoke | `[Chốt với Đăng]` | CI BE & FE xanh; có log p95 + Pilot + SHA trong `testing/evidence/` |
-| **B5** | Bù Line coverage ≥ 70% cho toàn bộ core BE & FE (exclude `src/mocks/**`), dọn `features/items` legacy, hoàn thiện 4–5 luồng Playwright thật | `[Chốt với Đăng]` | 100% module core BE & FE đạt Line coverage ≥ 70%; xuất `BAO_CAO_DO_PHU_MA.md` |
-| **B6** | Thực thi bộ ~68 TC trên môi trường thật, quản lý Defect + Regression trên `0.docs`, chạy full regression CI cuối | `[Chốt với Đăng]` | `TLCN_TestCases.xlsx` 100% kết quả thật; `DEFECT_LOG.md` có 0 Blocker/Critical mở; CI cuối pass 100% |
-| **B7** | Cập nhật `TRACKING.md`, `evidence-checklist.md` (mục 8), `AI_USAGE_LOG.md`, `weekly-log`, đưa biểu đồ vào slide TC3 | `[Chốt với Đăng]` | Đủ 5/5 sản phẩm minh chứng TC2.5 sẵn sàng bảo vệ |
+| **B3** | Lập bảng `F-ID → AC-ID` (22 chức năng TL), viết `KE_HOACH_KIEM_THU_TLCN.md` & 4 file YAML (`101 TC`: `AUTH_001..013`, `ADM_001..035`, `STU_001..028`, `TCH_001..025`) | 2026-11-28 → 2026-12-10 *(Hoàn thành)* | `build_testcases_xlsx.py` sinh đủ 101 TC, 0 lỗi kiểm tra schema |
+| **B4** | Merge các nhánh tính năng & bản vá P0/Wave 3 (`develop`), sửa CAT $\Delta\text{SE} < 0.01$ & EduZ guard, bật `prisma migrate deploy` + `test:e2e` trên CI BE, đo NFR p95 & Pilot Smoke | 2026-12-12 *(Hoàn thành)* | CI BE & FE xanh (`backend#31`, `frontend#26`); có log p95 + Pilot + SHA trong `testing/evidence/` |
+| **B5** | Bù Line coverage ≥ 70% cho toàn bộ core BE & FE (exclude `src/mocks/**`), dọn `features/items` legacy, đưa Playwright `flows.spec.ts` vào CI | 2026-12-12 *(Hoàn thành)* | 7/7 module lõi BE ≥ 70% Lines (`80,11%` tổng); Playwright `flows.spec.ts` `6/6` pass trên CI |
+| **B6** | Thực thi bộ `101 TC` trên Staging/Local, quản lý 11 Defect + Regression trên `0.docs`, chạy full regression CI cuối | 2026-12-13 *(99 Pass, 2 Suspended)* | `TLCN_TestCases.xlsx` 101 TC (`99 Pass`, `2 Suspended`: `STU_028` bước 1, `TCH_025` bước 4; `AUTH_013` bước 3–4 pass local `13/12`); `DEFECT_LOG.md` `11/11 Verified`, `0` Blocker/Critical mở; CI cuối `771/771` unit + `59/59` E2E BE, `380/380` unit + `6/6` Playwright FE |
+| **B7** | Cập nhật `TRACKING.md`, `evidence-checklist.md` (mục 8), `AI_USAGE_LOG.md`, `weekly-log`, tổng hợp minh chứng bảo vệ | 2026-12-13 *(Đồng bộ xong)* | Đủ minh chứng TC2.5 sẵn sàng bảo vệ |
 
 ---
 

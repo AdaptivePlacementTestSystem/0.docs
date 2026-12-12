@@ -7,11 +7,15 @@
 
 ---
 
+> **Cập nhật đồng bộ hiện trạng (12/12/2026):** Đã đối chiếu trực tiếp với `backend/.github/workflows/pipeline.yml`, `frontend/.github/workflows/pipeline.yml`, `backend/deploy/docker-compose.yml` và `backend/deploy/deploy.sh`:
+> - Hạ tầng deploy dùng **Cloudflare Tunnel (`cloudflared`)**, **không publish port ra host**, không còn `nginx :8443` hay `vector` trong Compose stack.
+> - Compose stack gồm 5 service: `postgres`, `redis`, `backend`, `frontend`, `cloudflared`, dùng chung cho 2 môi trường (`staging` và `production`, cô lập bằng `COMPOSE_PROJECT_NAME` và `.env` tại `/opt/apt/<env>/`).
+> - `deploy-staging` kích hoạt thủ công bằng **`workflow_dispatch`** trên nhánh `develop`; `deploy-production` tự động kích hoạt khi **`push` vào nhánh `main`**.
+> - `deploy.sh` chạy `prisma migrate deploy` (với `19` migrations hiện hành) và kiểm tra sức khỏe container với smoke timeout **`60s`** (tự rollback về `PREV_IMAGE` nếu không đạt `healthy`).
+
 ## 1. Tóm tắt trong 30 giây
 
-Dự án có hai kho mã: **backend** (NestJS) và **frontend** (Next.js). Mỗi lần có thay đổi được gộp vào nhánh `develop`, GitHub **tự động** kiểm tra mã (build, lint, test, bảo mật, trùng lặp), đóng gói thành image Docker, đưa lên server **staging** và kiểm tra xem ứng dụng có chạy không. Một dịch vụ bên ngoài (Better Stack) theo dõi staging và gửi email nếu nó chết. Nếu bản mới hỏng có thể quay về bản cũ bằng một workflow.
-
-**Hiện trạng:** hạ tầng và mã cấu hình đã sẵn sàng và đã được chạy thử ở máy bằng Docker; **chưa đẩy mã lên GitHub nên pipeline chưa chạy lần nào trên GitHub, và staging chưa được khởi động**. Có một điểm chặn nghiêm trọng về cơ sở dữ liệu (Mục 7, Q1).
+Dự án có hai kho mã ứng dụng: **backend** (NestJS) và **frontend** (Next.js). Mỗi lần có PR/push vào `develop` hoặc `main`, GitHub **tự động** chạy CI (build, lint, test, bảo mật, trùng lặp; FE có thêm Playwright E2E) và đóng gói Docker image lên GHCR khi push/dispatch trên `develop`/`main`. Triển khai lên **staging** kích hoạt thủ công bằng `workflow_dispatch` trên `develop` (tiết kiệm RAM cho production); triển khai lên **production** tự động chạy khi push lên `main`, gọi `/opt/apt/scripts/deploy.sh` qua SSH để kéo image, chạy `prisma migrate deploy`, khởi động lại service và smoke test (timeout 60s). Nếu bản mới hỏng, `deploy.sh` tự rollback về image trước đó hoặc quay về tag cũ bằng workflow `rollback`.
 
 **Vì sao làm:** rubric đồ án (TC2.4 chất lượng mã, TC2.5 kiểm thử, TC2.6 CI/CD, và quy tắc chặn điểm G6/G8) yêu cầu có pipeline chạy được, deploy tự động, rollback và giám sát. Chi tiết đối chiếu ở Mục 8.
 
@@ -36,29 +40,28 @@ Dự án có hai kho mã: **backend** (NestJS) và **frontend** (Next.js). Mỗi
 ## 3. Kiến trúc tổng thể
 
 ```
- Máy lập trình viên          GitHub (Actions)                            Server staging
+ Máy lập trình viên          GitHub (Actions)                            VPS (Staging / Production)
  ──────────────────          ─────────────────                           ──────────────────────────────
-  commit + push     ──►  Pull Request vào develop                        Docker Compose gồm:
-  (hook cục bộ chặn          │  CI: build, lint, trùng lặp, test,            • nginx   (cổng 8443, HTTPS)
-   lỗi sơ đẳng)              │      bảo mật                                  • frontend (Next.js)
-                             ▼                                               • backend  (NestJS)
-                      Người kia review + approve                             • postgres, redis
-                             │ merge vào develop                             • vector (gửi log)
+  commit + push     ──►  PR / push vào develop hoặc main                 Docker Compose (5 services):
+  (hook cục bộ chặn          │  CI: build, lint, trùng lặp, test,            • cloudflared (Cloudflare Tunnel)
+   lỗi sơ đẳng)              │      bảo mật (+ E2E với FE)                   • frontend (Next.js :3000 nội bộ)
+                             ▼                                               • backend  (NestJS :3001 nội bộ)
+                      Review + merge (develop / main)                        • postgres, redis (nội bộ)
+                             │  push / workflow_dispatch                     (không publish port ra host, không Nginx/Vector)
                              ▼
                       CD: đóng gói Docker ──► GHCR (kho image)
                              │
+                             ├─► deploy-staging (workflow_dispatch trên develop)
+                             └─► deploy-production (push trên main)
+                             │
                              ▼
-                      deploy qua SSH ───────────────────────────────►  kéo image mới, migration, khởi động lại
-                             │                                          rồi smoke test
+                      deploy.sh qua SSH ──────────────────────────────►  pull image, prisma migrate deploy,
+                             │                                           smoke test (wait_for_healthy: 60s)
                              ▼
-                      (hỏng ⇒ job đỏ; quay lại bản cũ bằng workflow rollback)
-
- Giám sát ngoài: Better Stack gọi /api/health mỗi 5 phút ⇒ email cảnh báo; gom log của các container.
+                      (lỗi ⇒ rollback tự động về PREV_IMAGE hoặc dùng workflow rollback.yml)
 ```
 
-**Địa chỉ staging:** `https://staging.adaptiveplacementtest.id.vn:8443`.
-
-**Điểm đặc biệt cần hiểu:** server staging **dùng chung với một dự án khác đang chạy thật** (website `farmnongviet`). Vì vậy: (a) cổng 80/443 thuộc dự án kia nên ta dùng cổng **8443**; (b) ta **không được sửa** bất kỳ cấu hình nào của dự án kia; (c) staging chỉ được dùng phần RAM dư. Đây là nguồn gốc của nhiều ràng buộc dưới đây.
+> Lưu ý: Không còn cấu hình Nginx cổng `:8443` hay container `vector` trong `backend/deploy/docker-compose.yml`. Mọi truy cập từ Internet đi qua Cloudflare Tunnel (`cloudflared`). Mục 4–7 bên dưới giữ lại phần lịch sử thiết kế ban đầu (Tuần 4/10-2026) để tham chiếu.
 
 ---
 
@@ -74,10 +77,10 @@ Dự án có hai kho mã: **backend** (NestJS) và **frontend** (Next.js). Mỗi
 | 4 | Mở **Pull Request** vào `develop` | Thành viên | Kích hoạt CI |
 | 5 | **CI** chạy (xem 4.2) | GitHub Actions | Xanh hoặc đỏ |
 | 6 | Người còn lại **review và approve** | Thành viên khác | Quy tắc nhánh bắt buộc 1 approval |
-| 7 | **Squash merge** vào `develop` | Thành viên | Kích hoạt CD |
-| 8 | **Đóng gói**: build image, đẩy GHCR, gắn tag theo mã commit | GitHub Actions | Image `sha-xxxxxxx` |
-| 9 | **Deploy**: SSH vào server, chạy `deploy.sh` | GitHub Actions | Kéo image, migration (backend), khởi động lại đúng dịch vụ |
-| 10 | **Smoke test** | `deploy.sh` | Gọi health bên trong container; không khỏe sau 150 giây thì job đỏ |
+| 7 | **Merge** vào `develop` / `main` | Thành viên | Đóng gói image lên GHCR (`push` trên `develop`/`main` hoặc `workflow_dispatch`) |
+| 8 | **Đóng gói**: build image, đẩy GHCR, gắn tag `sha-xxxxxxx` & `<branch>` | GitHub Actions | Image `ghcr.io/adaptiveplacementtestsystem/...` |
+| 9 | **Deploy**: `workflow_dispatch` trên `develop` (Staging) hoặc `push` lên `main` (Production) → SSH gọi `/opt/apt/scripts/deploy.sh` | GitHub Actions | Kéo image, `prisma migrate deploy` (backend), khởi động lại service |
+| 10 | **Smoke test** | `deploy.sh` | Chờ Docker healthcheck `healthy` (timeout **60s**); lỗi tự rollback về `PREV_IMAGE` |
 | 11 | Ghi nhận lần deploy | GitHub Environment `staging` | Hiện ở mục Deployments (bằng chứng đếm số lần deploy) |
 | 12 | Phát hành: PR `develop → main`, gắn tag `vX.Y.Z` | Thành viên | GitHub Release dùng đúng image đã chạy ở staging |
 
