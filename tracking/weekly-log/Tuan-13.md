@@ -124,8 +124,8 @@
 - **Hậu kiểm audit `11/12` (`Q1`–`Q6`):** ~~2 file `.docx` và SD_02 chưa đồng bộ~~ **→ đã đồng bộ cùng ngày** (bản cũ ở `_ARCHIVE_20261211/`). Còn nợ: e2e PostgreSQL/Redis thật (P7) chưa chạy vì Docker Desktop tắt; ảnh SD_02 dựng bằng `render_sd.py`, chưa mở lại bằng EA.
 
 - **Sau nghiệm thu 12/12:**
-  - Tên đề tài trong SRS `.md`/`.docx` Final vẫn là tên cũ; hồ sơ cam kết đã dùng tên theo phiếu đăng ký. Chờ nhóm quyết định có sửa bản Final.
-  - GitHub Issues `#21..#29` vẫn mang nhãn `status:fixed`; `DEFECT_LOG.md` được cập nhật thủ công vì `export_defect_log.py --repo` sẽ làm mất `DEF-001..003` và trạng thái `Verified`.
+  - ~~Tên đề tài trong SRS Final còn tên cũ~~ → **đã đổi 12/12** trong `SRS_TLCN_v3.0.md`/`.docx` theo yêu cầu của Phương (bản cũ ở `_ARCHIVE_20261212/`). Còn tên cũ trong `requirements/SO_SANH_GIAI_PHAP_HIEN_CO.md` và các bản nháp `drafts/nop-bai/` (chưa đổi, chờ nhóm quyết định).
+  - ~~GitHub Issues còn nhãn `status:fixed`~~ → **đã xử lý 12/12**: 8 issue `status:verified`, đóng, có bình luận kèm ảnh. `DEFECT_LOG.md` vẫn cập nhật thủ công vì DEF-001..003 không có issue.
   - `STU_028` bước 1, `TCH_025` bước 4 cần một tài khoản SV chỉ có phiên bỏ dở.
 
 ## Cập nhật AI Usage Log tuần này?

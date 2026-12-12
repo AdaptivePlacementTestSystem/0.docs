@@ -415,3 +415,11 @@ Phương chốt giữ cơ chế thực tế: backend tạo và trả `operationI
   - Sự kiện: 567 câu lô `CLOTH Gold Pool (Seed)` và các câu lô `Dữ liệu giả để dev/test` được thêm lời giải thẳng vào bảng `explanations` (`generated_at = 2026-12-11 12:28:41 UTC`), không qua `llm-gateway` hay luồng import (`AI_USAGE_LOG.md`, dòng 11/12 "Một agent AI khác").
   - Kết quả kiểm: R-03 ngày 12/12 cho 611/611 câu `FINAL_APPROVED` có lời giải, 0 rỗng.
   - **Chưa xác định:** thành viên thực hiện, công cụ/model, prompt, script, và việc xóa 3 lô AI thử cùng đợt có chủ đích hay không. Liên quan `Q-06` B5 (sinh bù lời giải là `[KL]`). Cần thành viên thực hiện bổ sung các thông tin này; không suy đoán thay.
+
+## 2026-12-12 — Đổi tên đề tài trong SRS và đóng 8 GitHub Issues defect đã verify
+
+> Người quyết định: Huỳnh Hoài Phương (yêu cầu trong phiên Claude Code ngày 12/12/2026). Thay phần "SRS chưa đổi tên" và "chờ đổi nhãn GitHub" ở mục cùng ngày phía trên.
+
+- **SRS `requirements/SRS_TLCN_v3.0.md` và `.docx`:** đổi dòng "Tên đề tài" sang tên theo phiếu đăng ký, thêm dòng lịch sử phiên bản `v3.0 (đổi tên đề tài 12/12)`; không đổi nội dung kỹ thuật. Bản trước khi đổi ở `_ARCHIVE_20261212/SRS_TLCN_v3.0_ban_truoc_doi_ten_20261212.{md,docx}`. *(Phương án không chọn: giữ tên cũ trong SRS và chỉ đổi trong hồ sơ cam kết.)* Tên cũ còn trong `requirements/SO_SANH_GIAI_PHAP_HIEN_CO.md` và bản nháp `drafts/nop-bai/`; chưa đổi vì người dùng chỉ yêu cầu SRS.
+- **GitHub Issues `#21–#26`, `#28`, `#29` (0.docs):** thêm bình luận `### Resolution & Regression` mới (giữ Fix PR / Root Cause / Regression Test Ref của bình luận trước; cập nhật Verified By & Date, CI Run Link) kèm ảnh bằng chứng; đổi nhãn `status:fixed` → `status:verified`; **đóng issue** theo quy trình `testing/README.md` ("gắn `status:verified` và đóng Issue thủ công"). Issue `#28`, `#29` trước đó chưa có bình luận Resolution: Fix PR và Regression Test Ref lấy từ `DEFECT_LOG.md`; Root Cause `#29` lấy từ commit `frontend@ff5f312`; Root Cause `#28` ghi theo phạm vi bản sửa (thiếu endpoint `POST /exam-rounds/:id/participants` và nút thêm lẻ trên giao diện).
+- **Ảnh DEF-026:** thêm `DEF_026_theta_se_trajectory.png` (biểu đồ dựng từ kết quả truy vấn READ ONLY đã lưu) và `DEF_026_teacher_history_row.png` (ảnh chụp trang GV).

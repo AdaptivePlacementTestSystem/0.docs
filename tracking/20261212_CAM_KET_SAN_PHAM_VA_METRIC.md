@@ -2,6 +2,8 @@
 
 > **Trạng thái tài liệu:** ✅ **BẢN CHÍNH THỨC v2.1 (chốt ngày 12/12/2026).** Hai thành viên đã đồng thuận nội dung: Đăng soạn và chốt các điều chỉnh 12/12; Phương rà soát và đồng thuận ngày 12/12/2026, kèm kết quả nghiệm thu cuối trên Staging. Bản này thay bản nháp v2.0 (`20261211_...`) và bản `COMMITMENT_BASELINE.md` cũ; các bản cũ được chuyển vào `_ARCHIVE_20261212/`. `tracking/COMMITMENT_BASELINE.md` được đồng bộ theo bản này.
 >
+> **Gửi Đăng (cập nhật cuối 12/12/2026):** nhờ Đăng (1) approve PR `0.docs#39` (nghiệm thu cuối, `devkit-checks` đã xanh; `develop` bắt buộc 1 người duyệt khác tác giả) để Phương merge; (2) điền MSSV của mình ở Mục 1; (3) ký Mục 7. Phương đã xong: 8 GitHub Issues `#21–#26`, `#28`, `#29` chuyển `status:verified` và đóng, mỗi issue có bình luận `Resolution & Regression` kèm ảnh; SRS `.md`/`.docx` đã đổi sang tên đề tài theo phiếu đăng ký. Còn lại phía Phương: bật monitor 72 h cho `M5` (hướng dẫn ở Mục 6.2) và xin xác nhận GVHD.
+>
 > **Gate G1:** ⬜ **CHƯA CÓ XÁC NHẬN CỦA GVHD.** Nhóm đã đồng thuận nội dung, nhưng chữ ký hoặc xác nhận của GVHD chưa có. Tài liệu này không suy ra rằng G1 đã được ký.
 >
 > **Nguyên tắc số liệu:** mỗi số trong tài liệu đều ghi nguồn (run CI, lệnh đã chạy, tài liệu quyết định). Mục chưa có số đo ghi `chưa đo`. Số liệu chạy trên nhánh PR (chưa merge vào `develop`) được ghi rõ PR/SHA/run ID riêng, không gộp lẫn với `develop` đang chạy trên Staging.
@@ -35,7 +37,7 @@
 
 | Repo | Remote | SHA `develop` | CI trên SHA `develop` |
 |---|---|---|---|
-| Tài liệu | `AdaptivePlacementTestSystem/0.docs` | `9e5cab3` (merge `0.docs#38`) | `devkit-checks` ✅ |
+| Tài liệu | `AdaptivePlacementTestSystem/0.docs` | `9e5cab3` (merge `0.docs#38`); hồ sơ nghiệm thu cuối nằm ở PR `0.docs#39` (nhánh `docs/final-acceptance-20261212`, chờ approve) | `devkit-checks` ✅ (cả `develop` và PR #39, run `48941174685`) |
 | Backend | `AdaptivePlacementTestSystem/backend` | `44bd3d3` (merge `backend#31`) | ✅ `pipeline` `48930929521`: **771/771** unit, **59/59** E2E (`0 skipped`), coverage; `codeql` `48930929553` ✅; deploy `workflow_dispatch` `48935275284` ✅ |
 | Frontend | `AdaptivePlacementTestSystem/frontend` | `855b4e8` (merge `frontend#26`) | ✅ `pipeline` `48931041064`: **380/380** unit, **6/6** Playwright `e2e`; `codeql` `48931041096` ✅; deploy `workflow_dispatch` `48935278751` ✅ |
 
@@ -136,7 +138,7 @@ Năm phân hệ dưới đây được nhóm theo F-ID trong SRS Mục 8. Một 
 | **C2** | 100% năm phân hệ (Mục 2.2) cho 3 vai trò; EduZ chỉ là điểm mở rộng | Luồng đầu–cuối: tạo lô AI/import → C1/C2 → giao việc → GV A → GV B → C3 → import → mở kỳ → thi CAT → kết quả/báo cáo; 0 Blocker/Critical | **Luồng đầu–cuối chạy thật trên Staging `44bd3d3`/`855b4e8` ngày 12/12:** lô AI `M9 Final 1 (Vocab A2)` (10 câu, C1 xong) → giao GV A và GV B (chặn A = B: `409 CONFIRMER_IN_REVIEW_GROUP`) → GV A duyệt 10/10 (GV A mở trang GV B: `403 NOT_ASSIGNED`) → GV B xác nhận tất cả ở chế độ chỉ đọc → Admin kiểm cuối C3 (không còn cờ mềm) → import, lô `Hoàn tất`, ngân hàng 611 câu → kỳ thi `Đang mở` → SV thi 15 câu (`SE_THRESHOLD`, C1+) → S05/S06 → báo cáo S12 và CSV. F-10 (AI gán `topicTag`) xác nhận trên lô tạo bằng giao diện. **11/11 defect `Verified`, 0 Blocker/Critical** (`testing/evidence/20261212-final-acceptance/C2_*.png`, `testing/evidence/20261212-final-acceptance/README.md`) | — | **`PASS`** |
 | **C3** | ≥ 250 câu `FINAL_APPROVED` (`VOCABULARY`+`GRAMMAR`, `irt_b ∈ [-4,+4]`, phủ `PRE_A1`…`C1_PLUS`), mỗi câu có lời giải | CAT chỉ chọn `FINAL_APPROVED` (guard ở tầng Repository); payload lúc thi không lộ `correctAnswer`, `irtB` hay lời giải | **R-03 trên Staging ngày 12/12 sau khi import lô AI:** **611** câu `FINAL_APPROVED` (VOCABULARY 347, GRAMMAR 264), `irt_b` từ −4,00 đến +3,905, đủ 6 mức CEFR; **611/611 có lời giải**, 0 rỗng (`testing/evidence/20261212-final-acceptance/r03_final_after_import_readonly.out.txt`). STU_027 xác nhận payload `next-item` chỉ có `id, content, options, skill, cefrTarget` và `/review` bị chặn `400` khi phiên chưa xong. **Lưu ý:** phủ CEFR mỏng ở hai đầu (`PRE_A1` 6, `C1_PLUS` 6, GRAMMAR `B2` 9 câu); 34 câu lô "Dữ liệu giả để dev/test" còn trong ngân hàng và có phương án lộ đáp án (`OBS-03`) | Nhóm quyết định có gỡ 34 câu dữ liệu giả (thao tác ghi DB) | **`PASS`** (kèm lưu ý `OBS-03`) |
 | **C4** | RBAC và kiểm tra quyền sở hữu ở server, argon2, OTP băm trong Redis, rate-limit, M2M fail-closed, audit bất biến `item_review_events` | 0 secret (gitleaks, CodeQL); các ca `401`/`403`/IDOR/`429` bị chặn và có test | gitleaks và CodeQL xanh trên `develop` cuối (BE `48930929553`, FE `48931041096`). **R-11 chạy lại trên Staging `44bd3d3` ngày 12/12 (`testing/evidence/20261212-final-acceptance/r11_c4_security_44bd3d3.json`):** không token → `401`; GV gọi `/item-batches` → `403`; SV tạo kỳ thi → `403`; SV xem kết quả/review phiên của SV khác (IDOR) → `403`/`403`; GV gọi `/sessions/:id/result` (`Q2`) → `403`; SV xem hồ sơ MSSV khác (`QĐ #32`) → `404`; MSSV không tồn tại và sai định dạng → cùng `404`; EduZ không key/sai key (`Q-02`) → `401`/`401`; endpoint lời giải rời (`Q-01`) → `404`; đăng nhập sai liên tiếp → `429` ở lần thứ 6. Ngoại lệ `DG-03`, `Q-04` | — | **`PASS`** (kèm ngoại lệ đã chốt) |
-| **C5** | Đồng bộ code ↔ SRS `.md`/`.docx` ↔ sơ đồ ↔ OpenAPI ↔ test ↔ `AI_USAGE_LOG` ↔ báo cáo tuần trên `0.docs` | Số liệu nghiệm thu trích từ log chạy thật, ghi kèm SHA | Số đo cuối ghi kèm SHA `develop` và run ID. `COMMITMENT_BASELINE.md`, `TRACKING.md`, `DEFECT_LOG.md`, `cases/*.yaml`, `TLCN_TestCases.xlsx`, `DECISIONS_LOG`, weekly-log `Tuan-13` và `AI_USAGE_LOG` (G4: đã bổ sung tên thành viên/SHA có thể xác định từ git log) cập nhật ngày 12/12. **Còn mở:** chưa có xác nhận GVHD cho G1 và G2; tên đề tài trong SRS `.md`/`.docx` Final còn ghi tên cũ (chờ nhóm quyết định có sửa bản Final) | GVHD xác nhận G1 và báo cáo tuần (G2) | `PARTIAL` |
+| **C5** | Đồng bộ code ↔ SRS `.md`/`.docx` ↔ sơ đồ ↔ OpenAPI ↔ test ↔ `AI_USAGE_LOG` ↔ báo cáo tuần trên `0.docs` | Số liệu nghiệm thu trích từ log chạy thật, ghi kèm SHA | Số đo cuối ghi kèm SHA `develop` và run ID. `COMMITMENT_BASELINE.md`, `TRACKING.md`, `DEFECT_LOG.md`, `cases/*.yaml`, `TLCN_TestCases.xlsx`, `DECISIONS_LOG`, weekly-log `Tuan-13` và `AI_USAGE_LOG` (G4: đã bổ sung tên thành viên/SHA có thể xác định từ git log) cập nhật ngày 12/12. 8 GitHub Issues defect chuyển `status:verified`, đóng, có bình luận kèm ảnh (12/12). SRS `.md`/`.docx` đã đổi sang tên đề tài theo phiếu đăng ký (12/12, bản cũ ở `_ARCHIVE_20261212/`). **Còn mở:** chưa có xác nhận GVHD cho G1 và G2; PR `0.docs#39` chờ approve | GVHD xác nhận G1 và báo cáo tuần (G2) | `PARTIAL` |
 
 ---
 
@@ -352,13 +354,13 @@ WHERE s.status = 'COMPLETED' GROUP BY ROLLUP (s.stopping_reason);
 | 4 | SQL R-03 trên Staging, ghi quyết định đợt bổ sung lời giải seed, cân nhắc tăng câu ở mức CEFR mỏng & dọn 34 câu dữ liệu giả | C3 | Phương | ✅ `C3` `PASS` (`611/611`, 12/12). Quyết định đợt bổ sung lời giải seed ghi ở `DECISIONS_LOG`; ⬜ việc gỡ 34 câu dữ liệu giả chờ nhóm quyết định (`OBS-03`) |
 | 5 | Đo bổ sung ≥ 2 lô AI × 10 câu ở khung giờ ít nghẽn (`attempts = 1` cho `M9`, R-07) và chạy SQL `R-08` mới trên ≥ 3 lô (≥ 30 câu đã `CHECK`) cho `M10` | M9, M10 | Phương (Admin / DB Staging) | ✅ Xong 12/12: `M9` 4 lô `attempts = 1`, trung vị 7,39 s; `M10` 91,67% (60 câu, 6 lô) |
 | 6 | Chạy 1 luồng đầu–cuối đầy đủ trên Staging (Admin tạo lô → C1 → giao GV A & GV B → duyệt 2 vòng → C3 → import → mở kỳ thi `OPEN` → SV thi CAT → kết quả/báo cáo) và lưu ảnh/log vào `testing/evidence/` | C2 | Phương (Admin/GV B) + Đăng (GV A/SV) | ✅ Xong 12/12 (`testing/evidence/20261212-final-acceptance/`) |
-| 7 | Re-test 11 defect từ `Fixed` sang `Verified` trong `DEFECT_LOG.md`, chạy 7 TC hồi quy `Not executed` và xuất lại `TLCN_TestCases.xlsx` | C2, M3 | Phương (Admin) + Đăng (GV/SV) | ✅ 11/11 defect `Verified`; 6 TC đã chạy: 4 `Pass`, 2 `Suspended` (`STU_028` bước 1, `TCH_025` bước 4); xlsx đã xuất lại |
-| 8 | Bật monitor 72h liên tục trên `/api/v1/ready` (UptimeRobot/BetterStack) và xuất báo cáo PDF/CSV (R-06) | M5 | Phương | ⬜ Chưa bật monitor (`M5` giữ `PARTIAL`) |
+| 7 | Re-test 11 defect từ `Fixed` sang `Verified` trong `DEFECT_LOG.md`, chạy 7 TC hồi quy `Not executed` và xuất lại `TLCN_TestCases.xlsx` | C2, M3 | Phương (Admin) + Đăng (GV/SV) | ✅ 11/11 defect `Verified` (GitHub Issues `#21–#26`, `#28`, `#29`: `status:verified`, đã đóng, bình luận kèm ảnh); 6 TC đã chạy: 4 `Pass`, 2 `Suspended` (`STU_028` bước 1, `TCH_025` bước 4); xlsx đã xuất lại |
+| 8 | Bật monitor 72h liên tục trên `/api/v1/ready` (UptimeRobot/BetterStack) và xuất báo cáo PDF/CSV (R-06) | M5 | Phương | ⬜ Chưa bật monitor (`M5` giữ `PARTIAL`); hướng dẫn ở Mục 6.2 |
 | 9 | Đồng thuận điều chỉnh `M9` & `M10` (Cách 3), điền thông tin hành chính (MSSV, GVHD, ngày bắt đầu), ký Gate G1, lấy xác nhận báo cáo tuần (G2), rà `AI_USAGE_LOG` (G4), cập nhật `COMMITMENT_BASELINE.md` và `04_CAM_KET_...docx` | C5, G1 | Hai thành viên + GVHD | 🟡 Nhóm đã đồng thuận `M9`/`M10` Cách 3 và chốt v2.1 (12/12); `COMMITMENT_BASELINE.md`, `04_CAM_KET_...docx` đã đồng bộ; `AI_USAGE_LOG` đã rà (G4). ⬜ Còn MSSV, GVHD, ngày bắt đầu và xác nhận GVHD (G1, G2) |
 
 ### 6.1. Checklist bàn giao nhờ Phương (Admin / VPS Staging) thực hiện nốt
 
-> **Kết quả thực hiện (12/12/2026, Phương):** bước 1–4 đã xong; kết quả chi tiết ở Mục 3, Mục 4 và `testing/evidence/20261212-final-acceptance/README.md`. Bước 5 còn 2 việc con người phải làm: bật monitor 72 h cho `M5` và xin xác nhận GVHD cho G1/G2. Phần checklist gốc dưới đây giữ nguyên để đối chiếu.
+> **Kết quả thực hiện (12/12/2026, Phương):** bước 1–4 đã xong (kể cả đổi nhãn và đóng 8 GitHub Issues, bình luận kèm ảnh); kết quả chi tiết ở Mục 3, Mục 4 và `testing/evidence/20261212-final-acceptance/README.md`. Bước 5 còn 2 việc con người phải làm: bật monitor 72 h cho `M5` và xin xác nhận GVHD cho G1/G2. Phần checklist gốc dưới đây giữ nguyên để đối chiếu.
 
 > **Bối cảnh (12/12/2026):** Đăng đã hoàn tất phần kỹ thuật & kiểm định không cần quyền Admin:
 > - Đã xanh CI cả 3 PR (`backend#31`: **771/771 unit + 59/59 E2E `0 skipped`**, `frontend#26`: **380/380 unit + 6/6 Playwright `flows.spec.ts`**, `0.docs#38`: tracking + bằng chứng Staging `testing/evidence/20261212-staging-verify/`).
@@ -393,6 +395,24 @@ WHERE s.status = 'COMPLETED' GROUP BY ROLLUP (s.stopping_reason);
 5. **Hai mục tạm để `PARTIAL` (`M5`, `C5` — làm tiếp sau khi xong 4 bước trên):**
    - **`M5`:** Bật monitor 72h trên UptimeRobot/BetterStack ping `https://staging.adaptiveplacementtest.id.vn/api/v1/ready` mỗi 5 phút, xuất PDF/CSV.
    - **`C5` (Gate G1/G2/G4):** Điền MSSV, tên GVHD, ngày bắt đầu; chốt bản cam kết & xin xác nhận GVHD (G1), xác nhận báo cáo tuần (G2), rà tên/SHA còn trống ở `AI_USAGE_LOG.md` (G4), đồng bộ `COMMITMENT_BASELINE.md` và `04_CAM_KET_...docx`.
+
+---
+
+### 6.2. Hướng dẫn bật monitor 72 h cho `M5` (UptimeRobot, gói miễn phí)
+
+**Mục tiêu đo:** uptime **≥ 99%** trong **72 giờ liên tục**, probe 5 phút trên `/api/v1/ready` (endpoint kiểm cả PostgreSQL và Redis, khác `/health` chỉ báo tiến trình còn sống). 72 h × 12 lần/giờ = **864 lần kiểm**; 99% cho phép tối đa **≈ 43 phút** ngừng (tương đương 8 lần kiểm thất bại).
+
+1. **Chọn thời điểm:** cửa sổ 72 h phải bao trùm buổi thi thử hoặc ngày bảo vệ. Trong 72 h đó **không deploy**, không khởi động lại container; nếu buộc phải deploy thì ghi lại giờ và lý do.
+2. **Tạo tài khoản** tại `uptimerobot.com` (gói Free: probe tối thiểu 5 phút). Email nhận cảnh báo là email cá nhân, **không ghi vào repo**.
+3. **Kiểm thử trước:** mở `https://staging.adaptiveplacementtest.id.vn/api/v1/ready` trên trình duyệt, phải trả **HTTP 200**.
+4. **Tạo monitor:** *+ New monitor* → loại **HTTP(s)** → *Friendly name* `APT Staging /api/v1/ready` → URL ở bước 3 → *Monitoring interval* **5 minutes** → bật cảnh báo email → *Create monitor*.
+5. **Kiểm 15 phút đầu:** monitor phải hiện **Up**. Nếu báo `Down` với mã 403/503 trong khi trình duyệt mở được, có thể Cloudflare đang chặn bot: kiểm trong Cloudflare Dashboard → *Security → Events*, rồi cho phép User-Agent của UptimeRobot. Ghi giờ bắt đầu cửa sổ đo vào `TRACKING.md`.
+6. **(Tùy chọn) Status page:** *Status pages* → tạo trang công khai gắn monitor trên, để đưa link vào báo cáo.
+7. **Sau đủ 72 h, lưu bằng chứng** vào `testing/evidence/<ngày>-m5-uptime/`:
+   - ảnh trang chi tiết monitor có **Uptime %**, khoảng thời gian, số lần/ tổng thời gian Down;
+   - file log/sự kiện xuất từ UptimeRobot nếu gói đang dùng có nút *Export*; nếu không có, chụp danh sách sự kiện Up/Down;
+   - ghi giờ bắt đầu và kết thúc (GMT+7). Không đưa email, API key của UptimeRobot hay IP VPS vào file.
+8. **Cập nhật kết quả:** điền số đo vào dòng `M5` (Mục 4.1), Mục 4.4, `COMMITMENT_BASELINE.md`, `04_CAM_KET_...docx`, `TRACKING.md`. Đạt khi ≥ 99% thì chuyển `M5` từ `PARTIAL` sang `PASS`, không đạt thì ghi `FAIL` kèm nguyên nhân. Không điền số trước khi đủ 72 h.
 
 ---
 
