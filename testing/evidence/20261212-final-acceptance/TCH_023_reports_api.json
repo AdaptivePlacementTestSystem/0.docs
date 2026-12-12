@@ -1,0 +1,44 @@
+{
+ "all": {
+  "examRoundId": null,
+  "totalStudents": 2,
+  "cefrDistribution": {
+   "PRE_A1": 1,
+   "A1": 0,
+   "A2": 0,
+   "B1": 1,
+   "B2": 0,
+   "C1_PLUS": 0
+  },
+  "averageTheta": -0.9861,
+  "generatedAt": "2026-12-12T05:52:30.288Z"
+ },
+ "chinh": {
+  "examRoundId": "755d8ed4-e9db-4d49-acc1-8397127c9262",
+  "totalStudents": 1,
+  "cefrDistribution": {
+   "PRE_A1": 0,
+   "A1": 0,
+   "A2": 0,
+   "B1": 0,
+   "B2": 0,
+   "C1_PLUS": 1
+  },
+  "averageTheta": 3.3329,
+  "generatedAt": "2026-12-12T05:52:30.543Z"
+ },
+ "def022": {
+  "examRoundId": "0fcab44d-1c66-409f-8694-4db7f5369e88",
+  "totalStudents": 1,
+  "cefrDistribution": {
+   "PRE_A1": 1,
+   "A1": 0,
+   "A2": 0,
+   "B1": 0,
+   "B2": 0,
+   "C1_PLUS": 0
+  },
+  "averageTheta": -2.3022,
+  "generatedAt": "2026-12-12T05:52:30.699Z"
+ }
+}

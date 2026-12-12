@@ -56,14 +56,25 @@
   - Backend (`test/repro-cat-benchmark-and-ci-e2e` `2c480dd`): bổ sung `compute-eap.benchmark.spec.ts` (`avg ≈ 0,094–0,096 ms`, `p95 ≈ 0,148 ms < 50 ms`), `scripts/simulate-cat.ts` (`seed=20261211`, `N=200`, `avgItems=17,91 ≤ 20`, `SE_THRESHOLD=98,5% ≥ 85%`, `RMSE=0,4524`, `CEFR ±1=99,5%`, tất định tuyệt đối), và helper `test/support/{isolated-test-env.ts,stub-ai-provider-env.ts}` mở khóa 11 file E2E backend cho DB/Redis CI (`apt_admin_test`/`6379`). Đạt **122 files / 771 unit tests**, `lint` 0 lỗi/0 cảnh báo, `dup` 2,98%, `typecheck`/`format:check`/`build` PASS sau khi vá sạch 2 Major + 6 Minor từ Deep Audit.
   - Frontend (`chore/ci-playwright-e2e` `d6509c9`): bổ sung job `e2e` chạy Playwright `tests/e2e/flows.spec.ts` (`MOCK_API=1`, `6/6` pass cả local lẫn mô phỏng `CI=true`) vào `.github/workflows/pipeline.yml`, chặn `package` nếu E2E fail; `380/380` unit tests, `lint`/`dup`/`typecheck`/`format:check`/`build` PASS.
 
+- [x] **Nghiệm thu cuối trên Staging & chốt cam kết v2.1 (`2026-12-12`, Phương, có Claude Code hỗ trợ):**
+  - Merge squash 3 PR vào `develop`: `backend#31` → `44bd3d3`, `frontend#26` → `855b4e8`, `0.docs#38` → `9e5cab3`. CI `develop` xanh: BE `48930929521` (771/771 unit, 59/59 E2E `0 skipped`), FE `48931041064` (380/380 unit, 6/6 Playwright). Deploy Staging bằng `workflow_dispatch` (BE `48935275284`, FE `48935278751`); `/health` và `/ready` 200.
+  - Đo chốt: `M4` 80,11% Lines (7/7 module ≥ 70%); `M9` 4 lô `attempts = 1`, trung vị 7,39 s; `M10` Cách 3 55/60 = 91,67%, `missing_g5 = 0`; `C3`/`M11` 611/611 câu có lời giải; `R-10` 5 phiên thật, trung bình 13,80 câu; `C4` R-11 đủ 401/403/IDOR/404/429.
+  - Luồng đầu–cuối `C2` trên lô AI `M9 Final 1`: giao GV A/GV B → duyệt 10/10 → xác nhận tất cả → C3 → import → kỳ thi Đang mở → SV thi → S05/S06/S12.
+  - Verify 8 defect (`DEF-001..003`, `DEF-021`, `DEF-022`, `DEF-026`, `DEF-028`, `DEF-029`) → **11/11 `Verified`**. Chạy 6 TC: `TCH_024`, `STU_026`, `STU_027`, `TCH_023` `Pass`; `STU_028`, `TCH_025` `Suspended` (thiếu SV chỉ có phiên bỏ dở). Xuất lại `TLCN_TestCases.xlsx` (99 `Pass`, 2 `Suspended`).
+  - Chốt bản cam kết v2.1 chính thức: `COMMITMENT_BASELINE.md`, `tracking/20261212_CAM_KET_SAN_PHAM_VA_METRIC.md`, Word `04_CAM_KET_...docx`, `testing/BAO_CAO_NGHIEM_THU_CAM_KET.md` v2.0; bản cũ ở `_ARCHIVE_20261212/`. Tổng hợp: 13 `PASS`, 3 `PARTIAL` (`C5`, `M3`, `M5`), 0 `FAIL`.
+  - Bằng chứng: `testing/evidence/20261212-final-acceptance/` (SQL chỉ đọc `READ ONLY ... ROLLBACK`, ảnh, JSON; không có mật khẩu/token/IP).
+
 ## Đối chiếu với khối lượng cam kết (Bước 3 / `tracking/COMMITMENT_BASELINE.md`)
-- % hoàn thành tuần này so với kế hoạch: **N/A** — `COMMITMENT_BASELINE.md` vẫn chưa ký (`G1`) nên chưa có mốc cam kết định lượng để đối chiếu.
+- % hoàn thành so với cam kết v2.1 (nghiệm thu 12/12): **13/16 hạng mục `PASS`** (≈ 81%), 3 `PARTIAL` (`C5` chờ GVHD, `M3` còn 2 bước UAT, `M5` chưa bật monitor 72 h), 0 `FAIL`. Cam kết đã được hai thành viên đồng thuận nhưng chưa có xác nhận GVHD (`G1`).
 - Lệch kế hoạch (nếu có) & lý do: Toàn bộ mã nguồn Wave 2, Wave 3, `DEF-028`/`DEF-029`, BE zero-lint (`738/738` unit tests) và Wave 4 đồng bộ tài liệu text đã hoàn thành trên `develop`/nhánh Wave 4; còn tồn hạng mục chạy lại 7 TC hồi quy trên Staging (`T-W3-06`), xuất lại ảnh sơ đồ `.drawio`/`.png`, cập nhật 2 file `.docx` Final sau khi người dùng duyệt, và các gate hồ sơ `G1`/`G7`.
 
 ## Vướng mắc / rủi ro phát sinh
 - **Cảnh báo bảo mật của `Next.js 16.4.3`:** khi chạy `next build` xuất hiện cảnh báo lỗ hổng bảo mật đã biết (build pass 34/34 trang). Chờ quyết định có nâng cấp `next` ở PR riêng để tránh lỗi CI hay không.
 - **Gate còn đỏ / đang xử lý:** `G1` (cam kết Bước 3 `COMMITMENT_BASELINE.md` chưa có chữ ký GVHD) và `G7` (chưa có thực nghiệm người dùng thật) vẫn đang chờ phối hợp thực hiện.
 - **Tài liệu nhị phân:** ảnh `.png`/`.drawio` đã xuất lại `11/12`; 2 file `.docx` Final vẫn chờ người dùng xác nhận bảng đề xuất.
+
+- **Quan sát mới từ nghiệm thu 12/12 (`DEFECT_LOG.md` Mục 4, chưa mở defect):** `OBS-01` nhãn G5 PASS nằm dưới "Cảnh báo mềm"; `OBS-02` lô Pilot Batch 1 treo `GENERATING` dù job đã `FAILED`; `OBS-03` 34 câu dữ liệu giả có phương án lộ đáp án (gỡ khỏi ngân hàng là thao tác ghi DB, chờ nhóm quyết định); `OBS-04` trang Lịch sử hiện "Đang làm dở" vài giây trước khi phiên hết giờ được chốt; `OBS-05` trang báo cáo của GV gọi `/exam-rounds` bị 403.
+- **`M5`:** chưa bật monitor 72 h nên chưa có số đo; giữ `PARTIAL`.
 
 ## Thay đổi thiết kế (nếu có) & lý do
 > Bắt buộc điền nếu có đổi kiến trúc/thuật toán/schema so với SRS — đây là điều kiện Mức 5 của TC2.1.
@@ -79,7 +90,7 @@
 
 - **Hậu kiểm audit `11/12` (`Q1`–`Q6`, xem `DECISIONS_LOG.md` cùng ngày):** `GET /sessions/:id/result` chỉ STUDENT chủ phiên; kỹ năng đến lượt hết câu ⇒ chuyển kỹ năng còn lại (cả hai hết mới `ITEM_BANK_BOUNDARY`); gỡ `POST /items/generate-explanation`; SRS ghi rõ TL không dùng MLE fallback (sàn SE 0.1) và đưa `Q-06` B4/B5 vào F-23/F-24/9b.11–9b.12. *Lý do:* đóng các điểm lệch mã–tài liệu do audit phát hiện, giảm bề mặt tấn công và quota AI, tránh phiên dừng sớm khi mới < 8 câu.
 - **Hoàn thiện sau hậu kiểm (`11/12`):** BE khóa nguyên tử `next-item` (P1, có test 2 request đồng thời nhận cùng câu), gỡ `GeminiFlashProvider`, ghi P4/P5 vào `TECH_DEBT.md` (`[KL]`); FE xóa 3 trang thừa + `review-queue.tsx` (giữ `/admin/students`); tài liệu: P3 (tổng Riemann), P8, M4–M7, `GEMINI.md` = `AGENTS.md`, SD_02 (P1 + Q4), đồng bộ 2 file `.docx`. Đo thật: BE `nest build` OK, `tsc` sạch, `oxlint` exit 0, `vitest` 120 file/757 test pass; FE `typecheck` OK, `eslint` 0 lỗi/2 cảnh báo cũ, `vitest` 52 file/380 test pass, `next build` OK (lần đầu dừng do cảnh báo bảo mật Next.js 16.4.3, chạy lại thì pass). e2e: **chưa chạy** (Docker tắt).
-- **Phụ lục B Mục 2–3 (`12/12` — Đăng chốt, chờ Phương đồng thuận phần `M9`/`M10` qua PR):** (1) Tách điều kiện đo `M9` thành `≤ 30 s` cho các lô thành công ở lần thử đầu không bị lỗi 503 free-tier (`attempts = 1`), ghi nhận riêng số liệu retry/fallback. (2) Đổi định nghĩa `M10` sang **Cách 3** (kiểm định kỹ thuật tự động tầng `C1`: schema + không loại cứng `T1`/`T2` + `G5` `level = 'PASS'` giải độc lập 2 lượt trên Groq `openai/gpt-oss-20b` đạt `≥ 80%` trên `≥ 30` câu từ `≥ 3` lô, đo bằng SQL `R-08`; chuyển thẩm định sư phạm chuyên ngành Ngôn ngữ Anh sang `[KL]` do 2 thành viên là SV CNPM). (3) Mở khóa điều kiện `safe` cho 11 file E2E backend chấp nhận DB cục bộ `apt_admin_test` / `apt_ai_review_<8 hex>` và Redis `6379`/`63657` qua helper `test/support/isolated-test-env.ts` (CI `backend#31` `48853531205` đã xanh **771/771 unit + 59/59 E2E `0 skipped`**, CI `frontend#26` `48853544882` đã xanh **380/380 unit + 6/6 Playwright `flows.spec.ts`**). (4) Xuất bản nháp cam kết mới `NopBai/CAMKET/20261212_CAM_KET_SAN_PHAM_VA_METRIC.md` v2.1.
+- **Phụ lục B Mục 2–3 (`12/12` — Đăng chốt; **Phương đồng thuận ngày 12/12/2026**, ghi ở `DECISIONS_LOG.md` cùng ngày):** (1) Tách điều kiện đo `M9` thành `≤ 30 s` cho các lô thành công ở lần thử đầu không bị lỗi 503 free-tier (`attempts = 1`), ghi nhận riêng số liệu retry/fallback. (2) Đổi định nghĩa `M10` sang **Cách 3** (kiểm định kỹ thuật tự động tầng `C1`: schema + không loại cứng `T1`/`T2` + `G5` `level = 'PASS'` giải độc lập 2 lượt trên Groq `openai/gpt-oss-20b` đạt `≥ 80%` trên `≥ 30` câu từ `≥ 3` lô, đo bằng SQL `R-08`; chuyển thẩm định sư phạm chuyên ngành Ngôn ngữ Anh sang `[KL]` do 2 thành viên là SV CNPM). (3) Mở khóa điều kiện `safe` cho 11 file E2E backend chấp nhận DB cục bộ `apt_admin_test` / `apt_ai_review_<8 hex>` và Redis `6379`/`63657` qua helper `test/support/isolated-test-env.ts` (CI `backend#31` `48853531205` đã xanh **771/771 unit + 59/59 E2E `0 skipped`**, CI `frontend#26` `48853544882` đã xanh **380/380 unit + 6/6 Playwright `flows.spec.ts`**). (4) Xuất bản nháp cam kết mới `NopBai/CAMKET/20261212_CAM_KET_SAN_PHAM_VA_METRIC.md` v2.1.
 
 ## Bảng đề xuất cập nhật 2 file `.docx` Final (chờ người dùng xác nhận theo `rubric-tracker` Mục 4b)
 
@@ -112,6 +123,11 @@
 
 - **Hậu kiểm audit `11/12` (`Q1`–`Q6`):** ~~2 file `.docx` và SD_02 chưa đồng bộ~~ **→ đã đồng bộ cùng ngày** (bản cũ ở `_ARCHIVE_20261211/`). Còn nợ: e2e PostgreSQL/Redis thật (P7) chưa chạy vì Docker Desktop tắt; ảnh SD_02 dựng bằng `render_sd.py`, chưa mở lại bằng EA.
 
+- **Sau nghiệm thu 12/12:**
+  - ~~Tên đề tài trong SRS Final còn tên cũ~~ → **đã đổi 12/12** trong `SRS_TLCN_v3.0.md`/`.docx` theo yêu cầu của Phương (bản cũ ở `_ARCHIVE_20261212/`). Còn tên cũ trong `requirements/SO_SANH_GIAI_PHAP_HIEN_CO.md` và các bản nháp `drafts/nop-bai/` (chưa đổi, chờ nhóm quyết định).
+  - ~~GitHub Issues còn nhãn `status:fixed`~~ → **đã xử lý 12/12**: 8 issue `status:verified`, đóng, có bình luận kèm ảnh. `DEFECT_LOG.md` vẫn cập nhật thủ công vì DEF-001..003 không có issue.
+  - `STU_028` bước 1, `TCH_025` bước 4 cần một tài khoản SV chỉ có phiên bỏ dở.
+
 ## Cập nhật AI Usage Log tuần này?
 - [x] Đã cập nhật `tracking/AI_USAGE_LOG.md` cho mọi phần có AI hỗ trợ tuần này
 - Tóm tắt phạm vi AI hỗ trợ tuần này: Hỗ trợ lập Feature Plan và triển khai Wave 2 (`P0-1..P0-6`), Wave 3 (`EduZ v1`, `ProfileAccessGuard`, reporting `distinct`, T2 edit check, Student/Teacher UX), dọn sạch lint BE (`738/738` tests), lập `SO_SANH_GIAI_PHAP_HIEN_CO.md` (`TC1`), dọn `DEFECT_LOG.md`, thêm 7 TC hồi quy (`101` TC), và đồng bộ Wave 4 bộ tài liệu text/sơ đồ/UI/skill/`f04`, `f05`, `f06-f07`, `f10` (log Wave 4 đã được ghi đầy đủ vào `tracking/AI_USAGE_LOG.md`).
@@ -119,7 +135,8 @@
 ## Kế hoạch tuần tiếp theo
 - [x] **Hoàn tất nhánh Wave 2, Wave 3, `DEF-028`/`DEF-029`, Gate `G4`/`TC1`, zero-lint BE và Wave 4 đồng bộ tài liệu text/sơ đồ/UI/skill/feature-plans.**
 - [x] Xuất lại các ảnh sơ đồ `.drawio`/`.png` và 7 Sequence Diagram (`11/12`). Còn: áp dụng bảng đề xuất vào 2 file `.docx` Final sau khi được duyệt.
-- Thực hiện `T-W3-06` (chạy 7 TC hồi quy mới trên Staging), `T-W4-04` (`TRACKING.md`, `evidence-checklist.md`), `T-W4-06` (tập dượt vấn đáp Gate `G10`) và chốt Gate `G1`/`G7` với GVHD.
+- [x] `T-W3-06` (chạy 7 TC hồi quy trên Staging; 5 `Pass`, 2 `Suspended`) và `T-W4-04` (`TRACKING.md`, `evidence-checklist.md` cập nhật 12/12).
+- Bật monitor 72 h cho `M5`; xin GVHD xác nhận bản cam kết v2.1 (`G1`) và báo cáo tuần (`G2`); chạy 2 bước UAT còn lại; `T-W4-06` tập dượt vấn đáp (`G10`); `G7` thực nghiệm người dùng thật.
 
 ## Xác nhận
 - Sinh viên: _____________ Ngày: _______

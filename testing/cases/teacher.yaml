@@ -931,9 +931,9 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
+    tester: "Phương"
+    date_tested: "2026-12-12"
+    status: "Pass"
   prerequisites:
     - "Giảng viên đã đăng nhập; hệ thống có ít nhất 1 sinh viên đã hoàn thành bài thi ở từ 2 kỳ thi khác nhau trở lên."
   test_data:
@@ -942,23 +942,23 @@
     - step: 1
       detail: "Mở trang 'Tra cứu sinh viên' (/teacher/students), nhập MSSV không tồn tại 'KHONGTONTAI999' và nhấn 'Tìm'."
       expected: "Giao diện hiển thị thông báo không tìm thấy sinh viên đồng nhất."
-      actual: ""
-      result: "Not executed"
+      actual: "GV 23110289@student.hcmute.edu.vn tra 'KHONGTONTAI999': 'Không tìm thấy sinh viên hoặc bạn không có quyền xem.' (testing/evidence/20261212-final-acceptance/TCH_023_step1_notfound.png)."
+      result: "Pass"
     - step: 2
       detail: "Nhập chuỗi MSSV sai định dạng '@@@' (hoặc mở trực tiếp đường dẫn hồ sơ bằng mã không tồn tại) rồi nhấn 'Tìm'."
       expected: "Hệ thống vẫn trả về cùng một thông báo không tìm thấy đồng nhất, không làm rò rỉ thông tin phân biệt định dạng hay cho phép dò MSSV."
-      actual: ""
-      result: "Not executed"
+      actual: "Tra '@@@': cùng thông báo và cùng 404 như mã không tồn tại; R-11 xác nhận 404/404 (testing/evidence/20261212-final-acceptance/TCH_023_step2_badformat.png, testing/evidence/20261212-final-acceptance/r11_c4_security_44bd3d3.json)."
+      result: "Pass"
     - step: 3
       detail: "Chuyển sang trang 'Báo cáo & Thống kê' (/teacher/reports) với bộ lọc 'Tất cả kỳ thi'."
       expected: "Tổng số sinh viên và biểu đồ phân phối CEFR chỉ tính mỗi sinh viên đúng 1 lần theo hồ sơ kết quả mới nhất, không cộng dồn trùng lặp khi một sinh viên thi qua nhiều kỳ."
-      actual: ""
-      result: "Not executed"
+      actual: "'Tất cả kỳ thi': 2 thí sinh (Pre-A1: 1, B1: 1). SV 23110289 đã hoàn thành 4 kỳ (A2, C1+, Pre-A1, Pre-A1) nhưng chỉ được tính 1 lần theo hồ sơ mới nhất (Pre-A1) (testing/evidence/20261212-final-acceptance/TCH_023_step3_reports_all_rounds.png, testing/evidence/20261212-final-acceptance/TCH_023_reports_api.json)."
+      result: "Pass"
     - step: 4
       detail: "Mở bộ lọc chọn riêng từng kỳ thi mà sinh viên đó đã hoàn thành và kiểm tra lại số liệu."
       expected: "Số liệu thống kê khớp đúng với số sinh viên duy nhất đã hoàn thành trong từng kỳ được chọn."
-      actual: ""
-      result: "Not executed"
+      actual: "Lọc từng kỳ: kỳ C2 chính 1 SV (C1+ 100%), DEF-022 1 SV (Pre-A1), DEF-026 1 SV (Pre-A1); kỳ STU_026 (chỉ có phiên bỏ dở) hiện 'Chưa có sinh viên nào hoàn thành bài thi trong kỳ này.' (testing/evidence/20261212-final-acceptance/TCH_023_step4_reports_round_DEF022.png, testing/evidence/20261212-final-acceptance/TCH_023_step4_round_no_completed.png)."
+      result: "Pass"
 
 - id: TCH_024
   module: "Teacher"
@@ -974,9 +974,9 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
+    tester: "Phương"
+    date_tested: "2026-12-12"
+    status: "Pass"
   prerequisites:
     - "Giảng viên vai A đã đăng nhập và được giao lô câu hỏi có câu đang ở trạng thái chờ duyệt vòng 1."
     - "Trong ngân hàng câu hỏi đã có sẵn một câu mẫu để đối chiếu mức độ tương đồng nội dung."
@@ -986,23 +986,23 @@
     - step: 1
       detail: "Mở chi tiết lô cần duyệt tại /teacher/tasks/reviews/[batchId], chọn 1 câu đang chờ duyệt và sửa nội dung gần như trùng hoàn toàn với một câu đã tồn tại (chỉ khác vài từ nối hoặc dấu câu), rồi nhấn 'Lưu sửa'."
       expected: "Hệ thống từ chối lưu và hiển thị thông báo lỗi nội dung sau khi sửa bị trùng với câu đã có."
-      actual: ""
-      result: "Not executed"
+      actual: "GV A sửa câu 7a669144 (lô M9 Final 1) thành bản gần trùng (T2 = 0,875 với 0106e30a...) → 422 DUPLICATE_AFTER_EDIT, giao diện báo 'Nội dung sau khi sửa bị trùng với câu đã có.' (testing/evidence/20261212-final-acceptance/DEF_021_TCH_024_api_results.json)."
+      result: "Pass"
     - step: 2
       detail: "Sửa lại câu hỏi sao cho độ giống với câu đã có chỉ ở mức nghi trùng trung bình (giữ cấu trúc tương đồng, thay đổi ngữ cảnh) rồi nhấn 'Lưu sửa'."
       expected: "Hệ thống cho phép lưu thay đổi thành công và hiển thị huy hiệu/cờ cảnh báo mềm nghi trùng nội dung ngay trên thẻ câu hỏi."
-      actual: ""
-      result: "Not executed"
+      actual: "Sửa thành bản nghi trùng trung bình (T2 = 0,767): lưu 200, thẻ câu hiện cờ mềm DUPLICATE_NEAR_SUSPECT kèm mã câu nghi trùng (testing/evidence/20261212-final-acceptance/TCH_024_soft_near_duplicate_flag.png)."
+      result: "Pass"
     - step: 3
       detail: "Tiếp tục chỉnh sửa câu hỏi đó thành một nội dung hoàn toàn khác biệt, không còn tương đồng với câu đã có, rồi nhấn 'Lưu sửa'."
       expected: "Hệ thống lưu thành công và tự động xóa cờ cảnh báo mềm nghi trùng khỏi thẻ câu hỏi."
-      actual: ""
-      result: "Not executed"
+      actual: "Khôi phục nội dung gốc, khác hẳn câu đã có: lưu 200, cờ nghi trùng tự xóa (testing/evidence/20261212-final-acceptance/TCH_024_flag_cleared_after_restore.png)."
+      result: "Pass"
     - step: 4
       detail: "Nhấn nút 'Duyệt câu hỏi' sau khi câu hỏi đã hết cờ cảnh báo trùng."
       expected: "Câu hỏi được chuyển sang trạng thái đã duyệt vòng 1 mà không còn cảnh báo nghi trùng."
-      actual: ""
-      result: "Not executed"
+      actual: "Bấm duyệt: câu chuyển FIRST_APPROVED (sự kiện APPROVE 05:31:36Z), không còn cờ; sau đó GV B xác nhận và Admin import, câu đạt FINAL_APPROVED, không cờ (truy vấn chỉ đọc) (testing/evidence/20261212-final-acceptance/C2_GV_A_approve_item1.png)."
+      result: "Pass"
 
 - id: TCH_025
   module: "Teacher"
@@ -1018,9 +1018,9 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
+    tester: "Phương"
+    date_tested: "2026-12-12"
+    status: "Suspended"
   prerequisites:
     - "Giảng viên đã đăng nhập; hệ thống có ít nhất 1 sinh viên đạt mức Pre-A1."
     - "Hệ thống có 1 sinh viên mới chỉ có phiên thi bỏ dở (chưa có bài thi hoàn thành hay hồ sơ CEFR mới nhất)."
@@ -1030,20 +1030,20 @@
     - step: 1
       detail: "Mở trang 'Báo cáo & Thống kê' (/teacher/reports), mở menu 'Xuất CSV' và chọn 'Phân phối mức CEFR'."
       expected: "File CSV tải về mở được với tiếng Việt không lỗi font; cột mức độ hiển thị đúng nhãn chuẩn 'Pre-A1' (không hiển thị mã thô 'PRE_A1')."
-      actual: ""
-      result: "Not executed"
+      actual: "Xuất 'Phân phối mức CEFR': CSV UTF-8 đọc được, cột mức ghi 'Pre-A1', 'C1+' (không có PRE_A1/C1_PLUS) (testing/evidence/20261212-final-acceptance/TCH_025_export_distribution.csv)."
+      result: "Pass"
     - step: 2
       detail: "Mở lại menu 'Xuất CSV' trên /teacher/reports, chọn tiếp 'Hồ sơ từng sinh viên' và mở tệp tải về."
       expected: "Dữ liệu sinh viên đạt mức dưới A1 hiển thị cột mức CEFR là 'Pre-A1' (không hiển thị 'PRE_A1')."
-      actual: ""
-      result: "Not executed"
+      actual: "Xuất 'Hồ sơ từng sinh viên' qua giao diện: dòng SV 23110289 có CEFRLevel 'Pre-A1' (email đã che trong bằng chứng) (testing/evidence/20261212-final-acceptance/TCH_025_ui_placement-test-report-toan-he-thong-profiles-20261212.csv)."
+      result: "Pass"
     - step: 3
       detail: "Mở hồ sơ chi tiết (/teacher/students/[studentId]) của sinh viên đạt mức dưới A1 và kiểm tra nhãn CEFR hiển thị trên giao diện."
       expected: "Giao diện hiển thị thống nhất nhãn 'Pre-A1' (không hiện mã thô 'PRE_A1')."
-      actual: ""
-      result: "Not executed"
+      actual: "/teacher/students/23110289 hiện 'Pre-A1', θ −3,31; không có chuỗi PRE_A1 trên trang (testing/evidence/20261212-final-acceptance/TCH_025_step3_profile_pre_a1.png)."
+      result: "Pass"
     - step: 4
       detail: "Mở trang hồ sơ chi tiết (/teacher/students/[studentId]) của sinh viên mới chỉ có phiên thi bỏ dở (chưa có hồ sơ CEFR hoàn thành nào) và quan sát khu vực lịch sử thi."
       expected: "Phần kết quả gần nhất hiển thị thông báo chưa có hồ sơ hoàn thành, nhưng bảng lịch sử các phiên thi CAT vẫn hiển thị đầy đủ (không bị ẩn mất bảng) với trạng thái 'Đã bỏ dở'."
-      actual: ""
+      actual: "Chưa thực thi đúng điều kiện: không có SV chỉ có phiên bỏ dở (xem STU_028 bước 1). Bằng chứng gần nhất: hồ sơ SV-DEMO-002 (chưa có phiên) hiện 'Chưa có' và vẫn giữ bảng lịch sử (testing/evidence/20261212-staging-verify/TCH_025_student_no_completed_history.png); hồ sơ 23110289 có dòng 'Đã bỏ dở' trong bảng lịch sử (testing/evidence/20261212-final-acceptance/TCH_025_step4_partial_history_with_abandoned.png)."
       result: "Not executed"

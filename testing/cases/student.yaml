@@ -1034,9 +1034,9 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
+    tester: "Phương"
+    date_tested: "2026-12-12"
+    status: "Pass"
   prerequisites:
     - "Sinh viên thuộc danh sách của một kỳ thi đang mở có thời lượng làm bài ngắn để kiểm tra hết giờ."
   test_data:
@@ -1045,23 +1045,23 @@
     - step: 1
       detail: "Đăng nhập tài khoản Sinh viên, mở kỳ thi đang mở và nhấn 'Tôi đã hiểu, bắt đầu làm bài'."
       expected: "Vào màn hình làm bài thi; đồng hồ đếm ngược hiển thị thời gian còn lại."
-      actual: ""
-      result: "Not executed"
+      actual: "Kỳ '[UAT 12/12] STU_026 het gio < 8 cau' (5 phút), SV 23110289 bấm bắt đầu: vào màn làm bài, đồng hồ đếm ngược 04:5x (testing/evidence/20261212-final-acceptance/STU_026_step1_start.png)."
+      result: "Pass"
     - step: 2
       detail: "Chọn đáp án và nộp liên tiếp dưới 8 câu hỏi (VD: 3 câu), sau đó dừng thao tác và chờ đồng hồ đếm ngược về 00:00."
       expected: "Đã ghi nhận dưới 8 câu trả lời; không thể nộp thêm câu khi đồng hồ chạm 00:00 (trong khoảng ân hạn 60 giây chờ chốt phiên, thẻ kỳ thi trên Trang chủ hiển thị nút khóa 'Hết giờ · Đang cập nhật kết quả')."
-      actual: ""
-      result: "Not executed"
+      actual: "Nộp 3 câu rồi dừng; tại 00:00 hiện thông báo 'hết giờ khi chưa đủ 8 câu nên được ghi nhận là bỏ dở và chưa tính kết quả.'; trong ân hạn thẻ kỳ trên Trang chủ hiện nút khóa 'Hết giờ · Đang cập nhật kết quả' (testing/evidence/20261212-final-acceptance/STU_026_step3_redirect_dashboard.png)."
+      result: "Pass"
     - step: 3
       detail: "Quan sát chuyển hướng màn hình khi hết thời gian làm bài."
       expected: "Hệ thống tự động đưa thí sinh về Trang chủ Sinh viên (/student/dashboard) kèm thông báo bài thi đã kết thúc ở trạng thái bỏ dở (do chưa đủ tối thiểu 8 câu), không hiện màn hình lỗi."
-      actual: ""
-      result: "Not executed"
+      actual: "Hết giờ (05:54:07Z) hệ thống tự đưa về /student/dashboard, không có màn lỗi (testing/evidence/20261212-final-acceptance/STU_026_step3_redirect_dashboard.png)."
+      result: "Pass"
     - step: 4
       detail: "Chờ qua khoảng thời gian ân hạn 60 giây (~1 phút sau khi hết giờ), tải lại trang 'Lịch sử bài thi' (/student/history) và Trang chủ (/student/dashboard) để kiểm tra trạng thái cuối cùng."
       expected: "Trên /student/history, phiên vừa kết thúc hiển thị nhãn 'Hết giờ (hủy)', không tạo hồ sơ năng lực hay mức CEFR; trên /student/dashboard không còn banner tiếp tục làm bài dở (chỉ hiện trong 60 giây ân hạn với nút khóa 'Hết giờ · Đang cập nhật kết quả') và nếu kỳ thi vẫn còn mở, sinh viên có thể bắt đầu lượt thi mới."
-      actual: ""
-      result: "Not executed"
+      actual: "Sau khi phiên aa75e148 được chốt ABANDONED + TIMEOUT (completed_at 05:55:25Z, 0 LanguageProfile, truy vấn chỉ đọc), /student/history hiện 'Hết giờ (hủy)', không có CEFR; Trang chủ hiện 'Đã kết thúc', không còn nút tiếp tục (testing/evidence/20261212-final-acceptance/STU_026_step4_history_after_finalize.png, testing/evidence/20261212-final-acceptance/STU_026_step4_dashboard_after_finalize_STU_028_step2.png). Ghi chú OBS-04: lúc 05:55:20Z (ngay sau 60 s ân hạn, trước khi chốt lười) trang Lịch sử vẫn hiện 'Đang làm dở' + nút 'Tiếp tục' (testing/evidence/20261212-final-acceptance/STU_026_step4_history.png)."
+      result: "Pass"
 
 - id: STU_027
   module: "Student"
@@ -1077,9 +1077,9 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
+    tester: "Phương"
+    date_tested: "2026-12-12"
+    status: "Pass"
   prerequisites:
     - "Sinh viên đang có một phiên thi ở trạng thái 'Đang làm dở' trong kỳ thi đang mở."
   test_data:
@@ -1088,23 +1088,23 @@
     - step: 1
       detail: "Đăng nhập tài khoản Sinh viên, vào màn hình làm bài (/student/exams/[roundId]/take) và quan sát giao diện câu hỏi đang hiển thị."
       expected: "Màn hình chỉ hiển thị nội dung câu hỏi và 4 phương án A/B/C/D; tuyệt đối không hiển thị đáp án đúng hay lời giải chi tiết."
-      actual: ""
-      result: "Not executed"
+      actual: "Payload next-item chỉ có id, content, options, skill, cefrTarget; màn làm bài chỉ hiện câu hỏi và 4 phương án (testing/evidence/20261212-final-acceptance/STU_027_step1_question_no_answer.png). Lưu ý OBS-03: một câu thuộc lô dữ liệu giả có phương án tự ghi lộ đáp án ('Correct choice B ...'), là lỗi dữ liệu seed, không phải lỗi hiển thị."
+      result: "Pass"
     - step: 2
       detail: "Chọn đáp án, nhấn nộp câu trả lời để sang câu tiếp theo và quan sát phản hồi giao diện."
       expected: "Hệ thống chuyển sang câu kế tiếp mà không tiết lộ câu vừa nộp là đúng hay sai, không hiển thị đáp án hay lời giải."
-      actual: ""
-      result: "Not executed"
+      actual: "Suốt 15 câu, phản hồi nộp bài không chứa correctAnswer/irtB/explanation/isCorrect; giao diện chuyển câu kế tiếp không báo đúng/sai (testing/evidence/20261212-final-acceptance/STU_027_step2_after_submit_no_feedback.png)."
+      result: "Pass"
     - step: 3
       detail: "Khi phiên thi vẫn chưa kết thúc, mở trực tiếp đường dẫn /student/results/[sessionId]/review của chính phiên đang làm dở."
       expected: "Hệ thống chặn xem, thông báo phiên làm bài chưa hoàn thành và không hiển thị đáp án hay lời giải nào."
-      actual: ""
-      result: "Not executed"
+      actual: "Mở /review khi phiên còn dở: API 400 'Chỉ có thể xem lại bài thi sau khi đã hoàn thành', giao diện hiện thông báo + nút 'Thử lại', không lộ đáp án; /result cũng 400 (testing/evidence/20261212-final-acceptance/STU_027_step3_review_blocked.png)."
+      result: "Pass"
     - step: 4
       detail: "Hoàn thành trọn vẹn bài thi đến trang Kết quả và nhấn 'Xem giải thích chi tiết đáp án'."
       expected: "Mở trang /student/results/[sessionId]/review hiển thị đầy đủ đáp án đã chọn, đáp án đúng và giải thích AI cho từng câu đã làm."
-      actual: ""
-      result: "Not executed"
+      actual: "Hoàn thành phiên 84c5a685 (15 câu, SE_THRESHOLD): trang review hiện đủ 15 câu với đáp án đã chọn, đáp án đúng và lời giải (testing/evidence/20261212-final-acceptance/C2_S06_review_all.png)."
+      result: "Pass"
 
 - id: STU_028
   module: "Student"
@@ -1120,9 +1120,9 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
-    status: "Not executed"
+    tester: "Phương"
+    date_tested: "2026-12-12"
+    status: "Suspended"
   prerequisites:
     - "Sinh viên A mới chỉ có bài thi ở trạng thái 'Bỏ dở' (chưa có bài hoàn thành)."
     - "Sinh viên B có 1 kỳ thi đã đóng, 1 kỳ thi đã hoàn thành và 1 bài thi trả lời đúng 100% số câu."
@@ -1132,20 +1132,20 @@
     - step: 1
       detail: "Đăng nhập Sinh viên A (chưa có bài hoàn thành nào, chỉ có phiên bỏ dở) và mở trang 'Lịch sử bài thi' (/student/history)."
       expected: "Bảng lịch sử vẫn hiển thị đầy đủ dòng phiên bỏ dở (không bị ẩn mất bảng) cùng nhãn trạng thái 'Bỏ dở' hoặc 'Hết giờ (hủy)'."
-      actual: ""
+      actual: "Chưa thực thi được trên Staging 12/12: không có SV nào chỉ có phiên bỏ dở (SV-DEMO-002/003 chưa có phiên, không có mật khẩu để tạo; SV 23110289 đã có phiên hoàn thành). Phần hiển thị dòng bỏ dở trong bảng lịch sử đã thấy ở STU_026 bước 4 ('Hết giờ (hủy)')."
       result: "Not executed"
     - step: 2
       detail: "Đăng nhập Sinh viên B và quan sát danh sách kỳ thi trên Trang chủ (/student/dashboard)."
       expected: "Kỳ thi đã kết thúc thời gian mở hiển thị nhãn 'Đã đóng' và nút khóa 'Đã kết thúc' (không cho bắt đầu làm bài); kỳ thi đã thi xong hiển thị nút 'Chi tiết' thay vì nút làm bài."
-      actual: ""
-      result: "Not executed"
+      actual: "Kỳ '[UAT 12/12] STU_028 ky da dong (khong thi)' (đã đóng, SV chưa thi) hiện nhãn 'Đã đóng' và nút khóa 'Đã kết thúc'; các kỳ đã thi hiện 'Đã thi • CEFR ...' và nút 'Chi tiết' (testing/evidence/20261212-final-acceptance/STU_026_step4_dashboard_after_finalize_STU_028_step2.png)."
+      result: "Pass"
     - step: 3
       detail: "Mở trang Kết quả của bài thi mà Sinh viên B trả lời đúng toàn bộ câu hỏi, rồi nhấn nút 'Xem giải thích chi tiết đáp án'."
       expected: "Mở trang xem lại đáp án (/student/results/[sessionId]/review) hiển thị tất cả các câu ở tab mặc định."
-      actual: ""
-      result: "Not executed"
+      actual: "Phiên 84c5a685 trả lời đúng 15/15: nút 'Xem giải thích chi tiết đáp án' mở /student/results/84c5a685.../review, tab mặc định hiện đủ 15 câu (testing/evidence/20261212-final-acceptance/C2_S06_review_all.png)."
+      result: "Pass"
     - step: 4
       detail: "Nhấn chọn tab bộ lọc 'Chỉ câu sai' trên trang xem lại đáp án."
       expected: "Không hiển thị câu hỏi nào kèm thông báo rõ ràng rằng thí sinh không có câu trả lời sai nào trong bài thi này."
-      actual: ""
-      result: "Not executed"
+      actual: "Tab 'Chỉ câu sai (0)' không hiện câu nào, thông báo 'Bạn không có câu sai nào trong bài thi này.' (testing/evidence/20261212-final-acceptance/STU_028_step3_4_wrong_only_100pct.png)."
+      result: "Pass"
