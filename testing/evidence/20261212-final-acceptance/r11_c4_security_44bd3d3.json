@@ -1,0 +1,25 @@
+{
+ "target": "staging BE@44bd3d3 FE@855b4e8",
+ "at": "2026-12-12T06:02:36.743Z",
+ "unauth_me": 401,
+ "unauth_itembatches": 401,
+ "teacher_admin_route_item_batches": 403,
+ "student_admin_route_exam_rounds_create": 403,
+ "student_idor_other_session_result": 403,
+ "student_idor_other_session_review": 403,
+ "teacher_session_result_Q2": 403,
+ "student_other_profile_QD32": 404,
+ "teacher_profile_notfound": 404,
+ "teacher_profile_badformat": 404,
+ "eduz_no_key": 401,
+ "eduz_wrong_key": 401,
+ "removed_explanation_endpoint_Q01": 404,
+ "login_wrong_repeated": [
+  401,
+  401,
+  401,
+  401,
+  401,
+  429
+ ]
+}

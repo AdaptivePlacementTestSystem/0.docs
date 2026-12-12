@@ -1,0 +1,14 @@
+BEGIN
+== R-07 jobs
+                  id                  |             name              |   skill    | cefr_target |  batch_status   | requested_count |   kind   | status | attempts |    last_error     | seconds |         created_at         
+--------------------------------------+-------------------------------+------------+-------------+-----------------+-----------------+----------+--------+----------+-------------------+---------+----------------------------
+ 9cec7605-4832-498d-83c1-6d5bcc0b2361 | Pilot M9 Batch 1 (Vocab B1)   | VOCABULARY | B1          | GENERATING      |              10 | GENERATE | FAILED |        3 | PROCESSING_FAILED |   78.47 | 2026-12-11 16:00:35.34+00
+ 7a824886-7088-4242-a605-6c7c9327aaf5 | Pilot M9 Batch 2 (Grammar A2) | GRAMMAR    | A2          | READY_TO_ASSIGN |              10 | GENERATE | DONE   |        1 |                   |    7.88 | 2026-12-11 16:03:05.575+00
+ 7a824886-7088-4242-a605-6c7c9327aaf5 | Pilot M9 Batch 2 (Grammar A2) | GRAMMAR    | A2          | READY_TO_ASSIGN |              10 | CHECK    | DONE   |        1 |                   |   15.11 | 2026-12-11 16:03:13.45+00
+ 5bb47554-94ea-4493-862c-7e111494cd8c | Pilot M9 Batch 3 (Vocab B2)   | VOCABULARY | B2          | READY_TO_ASSIGN |              10 | GENERATE | DONE   |        2 |                   |   50.08 | 2026-12-11 16:03:30.715+00
+ 5bb47554-94ea-4493-862c-7e111494cd8c | Pilot M9 Batch 3 (Vocab B2)   | VOCABULARY | B2          | READY_TO_ASSIGN |              10 | CHECK    | DONE   |        1 |                   |   18.18 | 2026-12-11 16:04:20.79+00
+ 8c199dc7-85c8-4733-bc61-71a9b0f51573 | Pilot M9 Batch 4 (Grammar B1) | GRAMMAR    | B1          | READY_TO_ASSIGN |              10 | GENERATE | DONE   |        3 |                   |   79.90 | 2026-12-11 16:05:24.953+00
+ 8c199dc7-85c8-4733-bc61-71a9b0f51573 | Pilot M9 Batch 4 (Grammar B1) | GRAMMAR    | B1          | READY_TO_ASSIGN |              10 | CHECK    | DONE   |        1 |                   |   14.78 | 2026-12-11 16:06:44.849+00
+(7 rows)
+
+ROLLBACK

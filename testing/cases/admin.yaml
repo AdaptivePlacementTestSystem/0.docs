@@ -1263,9 +1263,9 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: "2026-12-06"
-    status: "Fail"
+    tester: "Phương"
+    date_tested: "2026-12-12"
+    status: "Pass"
   prerequisites:
     - "Có 1 lô ở trạng thái 'Chờ kiểm tra cuối' (tất cả câu đã hoàn tất vòng A & vòng B), trong đó có ít nhất 1 câu sạch và 1 câu phát sinh cờ cảnh báo mềm."
   test_data:
@@ -1274,8 +1274,8 @@
     - step: 1
       detail: "Mở chi tiết lô 'Chờ kiểm tra cuối' (/admin/item-batches/[batchId] hoặc /final-check), nhấn nút 'Kiểm tra cuối' rồi mở 'Xem chi tiết' trên câu sạch và câu có cờ."
       expected: "Hệ thống chuyển lô sang trạng thái 'Đã kiểm tra cuối'; kết quả kiểm tra hiển thị bằng tiếng Việt dễ hiểu không lặp dòng (như 'Kiểm tra sau sinh AI: AI đã kiểm tra đáp án độc lập (đạt)', 'Nghi trùng nội dung với câu hỏi khác', 'Nghi trùng ngữ nghĩa với câu hỏi khác', 'AI nghi ngờ đáp án hoặc lời giải chưa khớp'), không hiển thị mã kỹ thuật tiếng Anh thô."
-      actual: "Khi mở 'Xem chi tiết' câu hỏi trong lô, kết quả kiểm tra vẫn hiển thị mã kỹ thuật tiếng Anh thô và bị lặp nhiều dòng (VD: 'C1: DUPLICATE_NEAR_SUSPECT · câu nghi trùng a0728b96-9e09-458b-9ebc-a9bc691171bd', 'C1: INDEPENDENT_ANSWER_CHECKED' lặp lại nhiều lần), chưa hiển thị nhãn tiếng Việt khử lặp."
-      result: "Fail"
+      actual: "Re-test DEF-029 trên Staging BE@44bd3d3/FE@855b4e8: Admin chạy 'Kiểm tra cuối' lô M9 Final 1 → lô sang 'Đã kiểm tra cuối'; 'Xem chi tiết' hiện nhãn tiếng Việt, không lặp, dòng mismatch hiện 'AI nghi ngờ đáp án hoặc lời giải chưa khớp' (testing/evidence/20261212-final-acceptance/DEF_029_batch_detail_expanded.png, testing/evidence/20261212-final-acceptance/C2_admin_final_check_result.png)."
+      result: "Pass"
     - step: 2
       detail: "Trên 1 câu có cờ cảnh báo mềm muốn giữ lại, nhấn nút 'Chấp nhận cờ'."
       expected: "Câu được đánh dấu đã chấp nhận cờ mềm và đủ điều kiện nhập ngân hàng."
@@ -1536,9 +1536,9 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: "2026-12-05"
-    status: "Fail"
+    tester: "Phương"
+    date_tested: "2026-12-12"
+    status: "Pass"
   prerequisites:
     - "Quản trị viên đã đăng nhập thành công."
     - "Hệ thống có sẵn ít nhất 1 kỳ thi đang ở trạng thái 'Bản nháp'."
@@ -1560,15 +1560,15 @@
     - step: 3
       detail: "Quan sát thanh nút thao tác ở đầu trang và khu vực 'Theo dõi thí sinh' để tìm nút thêm lẻ từng sinh viên vào kỳ thi."
       expected: "Hiển thị nút thêm lẻ từng sinh viên (ví dụ 'Thêm thí sinh' / 'Thêm sinh viên') bên cạnh nút 'Nhập danh sách thi' để Quản trị viên bổ sung trực tiếp một sinh viên mà không cần tạo file Excel."
-      actual: "Trang chi tiết kỳ thi ở trạng thái 'Bản nháp' chỉ hiển thị các nút 'Sửa kỳ thi', 'Nhập danh sách thi', 'Công bố', 'Hủy kỳ'; không có nút hay giao diện nào cho phép thêm lẻ từng sinh viên, chỉ hỗ trợ thêm qua luồng Import file Excel."
-      result: "Fail"
+      actual: "Re-test DEF-028 trên Staging BE@44bd3d3/FE@855b4e8: kỳ Bản nháp '[UAT 12/12] Kỳ thi nghiệm thu C2 (chính)' có nút 'Thêm thí sinh' (testing/evidence/20261212-final-acceptance/DEF_028_draft_round_detail.png)."
+      result: "Pass"
     - step: 4
       detail: "Nhấn nút thêm lẻ từng sinh viên, nhập hoặc chọn 1 MSSV hợp lệ chưa thuộc kỳ thi rồi nhấn nút xác nhận thêm."
       expected: "Hộp thoại đóng lại, hiển thị thông báo thêm thí sinh thành công và sinh viên mới xuất hiện ngay trong bảng 'Theo dõi thí sinh' với trạng thái 'Chưa thi'."
-      actual: "Không thể thực hiện do giao diện không có nút/chức năng thêm lẻ từng sinh viên ở bước 3."
-      result: "Fail"
+      actual: "Nhập MSSV 23110289, xác nhận: hộp thoại đóng, báo thành công, SV hiện trong bảng 'Theo dõi thí sinh' (testing/evidence/20261212-final-acceptance/DEF_028_add_participant_dialog.png, testing/evidence/20261212-final-acceptance/DEF_028_participant_added.png)."
+      result: "Pass"
     - step: 5
       detail: "Tải lại trang chi tiết kỳ thi và kiểm tra lại bảng 'Theo dõi thí sinh'."
       expected: "Sinh viên vừa thêm lẻ vẫn được lưu và hiển thị đúng trong bảng 'Theo dõi thí sinh' với trạng thái 'Chưa thi'."
-      actual: "Không thể thực hiện do bước 3 và bước 4 thất bại."
-      result: "Fail"
+      actual: "Tải lại trang: SV vẫn có trong danh sách; sau khi công bố, SV thi được kỳ này (phiên 84c5a685)."
+      result: "Pass"
