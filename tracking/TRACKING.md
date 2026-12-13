@@ -2,7 +2,7 @@
 
 > Ngưỡng lấy từ Mục 5 (Bộ metric đo lường) của rubric. Cập nhật cột "Hiện tại" mỗi tuần khi có số liệu mới (thủ công hoặc nhờ Claude Code cập nhật khi được hỏi "cập nhật tracking").
 
-Lần cập nhật gần nhất: 2026-12-12 (Tuần 13) — nghiệm thu cuối trên Staging `BE@44bd3d3`/`FE@855b4e8` (bằng chứng `testing/evidence/20261212-final-acceptance/`). Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
+Lần cập nhật gần nhất: 2026-12-13 (Tuần 13) — đồng bộ Phương án 1B trước merge `main` (kiểm chứng local `AUTH_013` bước 3–4, số liệu CI/duplication mới nhất); nghiệm thu cuối trên Staging `BE@44bd3d3`/`FE@855b4e8` (bằng chứng `testing/evidence/20261212-final-acceptance/`). Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
 
 ## TC1 — Tính thực tiễn
 
@@ -25,7 +25,7 @@ Lần cập nhật gần nhất: 2026-12-12 (Tuần 13) — nghiệm thu cuối 
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| Tỉ lệ chức năng cốt lõi hoạt động | ≥70% | ≥85% | 100% | Luồng đầu–cuối của 5/5 phân hệ chạy thật trên Staging ngày 12/12 (`C2` `PASS`); UAT 101 TC: 99 `Pass`, 2 `Suspended` |
+| Tỉ lệ chức năng cốt lõi hoạt động | ≥70% | ≥85% | 100% | Luồng đầu–cuối của 5/5 phân hệ chạy thật trên Staging ngày 12/12 (`C2` `PASS`); UAT 101 TC: 99 `Pass` (gồm `AUTH_013` bước 1–2 Staging `12/12` + bước 3–4 local `13/12`), 2 `Suspended` |
 | Số lỗi chặn khi demo | ≤2 | ≤1 | 0 | N/A |
 | Môi trường đang chạy | Local | Staging công khai | Production có người dùng thật | Staging công khai (Cloudflare Tunnel) chạy `develop` `backend@44bd3d3`, `frontend@855b4e8`; `/health` và `/ready` 200 (12/12) |
 | Tỉ lệ khối lượng vs cam kết Bước 3 | ≥70% | ≥90% | ≥100% | 13/16 hạng mục cam kết `PASS` (≈ 81%), 3 `PARTIAL` (`C5`, `M3`, `M5`), 0 `FAIL` (nghiệm thu 12/12, `BAO_CAO_NGHIEM_THU_CAM_KET.md` v2.0) |
@@ -34,17 +34,17 @@ Lần cập nhật gần nhất: 2026-12-12 (Tuần 13) — nghiệm thu cuối 
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| AI Usage Log | Có, sơ lược | Đủ các mục | Đủ + đối chiếu commit | Đủ các mục; 379 dòng nhật ký (09/09 → 11/12), đã hợp nhất log máy Phương (`ISS-006`); nhiều dòng còn thiếu tên thành viên và Commit SHA (Gate `G4`) |
+| AI Usage Log | Có, sơ lược | Đủ các mục | Đủ + đối chiếu commit | Đủ các mục; **388** dòng nhật ký thực tế (`09/09 → 12/12`: 198 dòng mẫu cũ Tuần 1–10 + 190 dòng Tuần 11+), đã hợp nhất log máy Phương (`ISS-006`); một số dòng cũ còn thiếu tên thành viên/Commit SHA (Gate `G4`) |
 | Tỉ lệ vị trí AI-code giải thích đúng (vấn đáp thử) | ≥60% | ≥80% | 100% | chưa đo |
-| Số lỗi AI đã phát hiện & sửa | ≥1 | ≥3 | ≥5 kèm phân tích | 29 dòng trong bảng "Lỗi/ảo giác" của `AI_USAGE_LOG.md` (một số nguyên nhân là suy luận cần thành viên xác nhận) |
+| Số lỗi AI đã phát hiện & sửa | ≥1 | ≥3 | ≥5 kèm phân tích | **31** dòng trong bảng "Lỗi / ảo giác AI đã tự phát hiện" của `AI_USAGE_LOG.md` |
 
 ## TC2.4 — Chất lượng mã nguồn
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| Lỗi lint / 1000 dòng | ≤20 | ≤5 | 0 | BE: 0 oxlint error / 0 warning (`backend#27` `9b22cfe`; nhánh hậu kiểm 11/12 `oxlint` exit 0); FE: `eslint` 0 error / 2 warning `no-page-custom-font` (đo 11/12 trên nhánh hậu kiểm, chưa merge) |
-| Issue Blocker/Critical | ≤5 | ≤2 | 0 | N/A |
-| Trùng lặp mã | ≤10% | ≤5% | ≤3% | N/A |
+| Lỗi lint / 1000 dòng | ≤20 | ≤5 | 0 | BE: `oxlint` 0 error / 0 warning (`backend@44bd3d3`, run `48930929521`); FE: `eslint` 0 error / 2 warning `no-page-custom-font` (`frontend@855b4e8`, run `48931041064`) |
+| Issue Blocker/Critical | ≤5 | ≤2 | 0 | 0 (CodeQL & gitleaks xanh trên `develop` BE/FE) |
+| Trùng lặp mã | ≤10% | ≤5% | ≤3% | BE: **2,98%** (`jscpd`, ≤ 3%); FE: **2,80%** (`jscpd`, ≤ 3%) |
 | Tỉ lệ tuần có commit | ≥50% | ≥75% | ≥90% | Chưa tính tỉ lệ. `backend`, `frontend`, `0.docs`, `shared-types` đều là repo Git trên GitHub `AdaptivePlacementTestSystem` (nhánh `develop`) — bản ghi cũ "chưa `git init`" đã lỗi thời |
 | Tỉ lệ PR có review | ≥30% | ≥60% | ≥90% | N/A |
 | Secret lộ | ≤2 | ≤1 | 0 | N/A |
@@ -55,7 +55,7 @@ Lần cập nhật gần nhất: 2026-12-12 (Tuần 13) — nghiệm thu cuối 
 |---|---|---|---|---|
 | Coverage module core | ≥30% | ≥50% | ≥70% | Artifact CI `48930929521` (`backend@44bd3d3`): tổng Lines 80,11%; 7/7 module lõi ≥ 70% Lines, thấp nhất `item-generation` 74,11% (`testing/evidence/20261212-final-acceptance/m4_coverage_develop_44bd3d3.txt`) |
 | Tỉ lệ test tự động hóa | ≥20% | ≥50% | ≥70% | N/A |
-| Tỉ lệ test pass (CI cuối) | ≥80% | ≥95% | 100% | 100% trên CI `develop`: BE 771/771 unit + 59/59 E2E (`0 skipped`, run `48930929521`); FE 380/380 unit + 6/6 Playwright (run `48931041064`). UAT thủ công 101 TC: 99 `Pass`, 2 `Suspended` (`STU_028`, `TCH_025`) |
+| Tỉ lệ test pass (CI cuối) | ≥80% | ≥95% | 100% | 100% trên CI `develop`: BE **122 file / 771 unit** + **59/59 E2E** (`0 skipped`, run `48930929521`, `0` oxlint warning); FE **52 file / 380 unit** + **6/6 Playwright** (run `48931041064`). UAT 101 TC: **99 `Pass`, 2 `Suspended`** (`AUTH_013` bước 3–4 pass local `13/12`; `STU_028` bước 1, `TCH_025` bước 4) |
 | Defect Critical/Blocker còn tồn | ≤3 | ≤1 | 0 | 0 (`testing/DEFECT_LOG.md`: 11 defect, **11/11 `Verified`** trên Staging 12/12; thêm 5 quan sát `OBS-01..05` chưa mở defect) |
 | Số tầng kiểm thử | ≥1 | ≥2 | ≥4 | 4: unit (BE/FE), integration/E2E BE trên Postgres + Redis thật trong CI, Playwright E2E FE trong CI, UAT thủ công trên Staging |
 
@@ -95,6 +95,6 @@ BE nhánh `feat/admin-ai-review` `9c9f59d`: 411/411 unit, E2E tuần tự 58/58;
 
 BE nhánh `fix/admin-gemini-model` (chưa commit sau `@976038a`): **94/94 file, 497/497 unit tests PASS**; tổng Lines **69,13%** / Statements **67,92%** / Branches **56,31%** (`lint` 0 lỗi, `typecheck` 0 lỗi). Lines theo module: `user-admin` **98,2%**, `reporting` **91,9%**, `mail` **91,2%**, `user-import` **89,0%**, `cat-engine` **86,0%**, `llm-gateway` **83,0%**, `exam-round` **77,7%** (tăng từ 40,2%), `item-generation` **73,0%** (tăng từ 63,9%), `item-bank` 66,9%, `test-session` 59,4%, `auth` 50,3%. Số đo local, chờ chạy CI sau khi commit/PR.
 
-### Bộ test case và defect (cập nhật 12/12/2026)
+### Bộ test case và defect (cập nhật 13/12/2026)
 
-`testing/cases/*.yaml`: **101 TC** (Admin 35, Auth 13, Student 28, Teacher 25) → `testing/output/TLCN_TestCases.xlsx` (thay cho số 93/94 cũ). Kết quả 12/12: 99 `Pass`, 2 `Suspended` (`STU_028` bước 1 và `TCH_025` bước 4 cần SV chỉ có phiên bỏ dở). `testing/DEFECT_LOG.md`: 11 defect `DEF-001..003`, `DEF-021..026`, `DEF-028`, `DEF-029` đều `Verified` trên Staging (`DEF-023..025` do Đăng, 8 defect còn lại do Phương ngày 12/12); 5 quan sát mới `OBS-01..05` ở Mục 4 của `DEFECT_LOG.md`.
+`testing/cases/*.yaml`: **101 TC** (Admin 35, Auth 13, Student 28, Teacher 25) → `testing/output/TLCN_TestCases.xlsx` (đã điền đầy đủ `tester`/`date_tested` cho 101/101 TC). Kết quả 12–13/12: **99 `Pass`, 2 `Suspended`** (`AUTH_013` bước 1–2 Staging `12/12` + bước 3–4 Playwright local `13/12` đạt `4/4` bước; `STU_028` bước 1 và `TCH_025` bước 4 cần SV chỉ có phiên bỏ dở). `testing/DEFECT_LOG.md`: 11 defect `DEF-001..003`, `DEF-021..026`, `DEF-028`, `DEF-029` đều `Verified` trên Staging (`DEF-023..025` do Đăng, 8 defect còn lại do Phương ngày 12/12); 5 quan sát mới `OBS-01..05` ở Mục 4 của `DEFECT_LOG.md`.

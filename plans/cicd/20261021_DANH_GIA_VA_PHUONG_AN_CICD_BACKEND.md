@@ -1,3 +1,5 @@
+> **Ghi chú lịch sử:** Đây là tài liệu đánh giá phương án lịch sử (lập ngày 21/10/2026, thời điểm trước khi tách repo và chuyển sang Cloudflare Tunnel); hiện trạng thực tế xem tại `plans/cicd/MO_TA_CI_CD_VA_DIEM_CHAN.md` và `plans/cicd/README.md`.
+
 # Đánh giá CI/CD backend và các phương án cần chốt
 
 > Ngày: 21/10/2026 (Tuần 5/12). Phạm vi: repo `backend` (NestJS) và phần dùng chung với `frontend`.

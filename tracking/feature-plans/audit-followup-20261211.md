@@ -45,6 +45,6 @@
 - [x] Đang lên kế hoạch (mọi câu hỏi Mục 3 đã chốt qua `AskUserQuestion`)
 - [x] Đang code
 - [x] Test pass (đợt cuối 11/12: BE build, tsc, oxlint, vitest 120 file/757 test; FE typecheck, eslint 0 lỗi, vitest 52 file/380 test, next build — chưa chạy e2e Postgres/Redis thật vì Docker tắt)
-- [ ] Đã merge — commit/PR:
+- [x] Đã merge vào `develop` — `backend#30` (`50eebc2`), `frontend#25` (`b836cd8`), `0.docs@db8b202` (`2026-12-11`)
 - [x] Đã cập nhật `tracking/AI_USAGE_LOG.md`
 - [x] Đã nhắc trong `tracking/weekly-log/Tuan-13.md`

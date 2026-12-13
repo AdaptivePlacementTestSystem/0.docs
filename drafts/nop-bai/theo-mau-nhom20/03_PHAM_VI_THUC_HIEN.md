@@ -1,6 +1,6 @@
 # PHẠM VI THỰC HIỆN CỦA ĐỀ TÀI
 
-**Đề tài:** Kiến trúc hệ thống chẩn đoán năng lực ngôn ngữ toàn diện (Placement Test) tích hợp AI tự thích ứng
+**Đề tài:** Xây dựng hệ thống chẩn đoán năng lực ngôn ngữ toàn diện cho sinh viên tích hợp trí tuệ nhân tạo tự thích ứng
 **Hạn nộp:** 16:46 thứ Sáu 27/11/2026 · **Cần GVHD xác nhận**
 **Trạng thái:** BẢN NHÁP, viết theo mục "Đối tượng và phạm vi nghiên cứu" của mẫu Nhom20_FinalProject. Phạm vi phải khớp với mục tiêu và bản cam kết. Nguồn: SRS v3.0 Mục I, IX, IXb, XII, XVI.
 

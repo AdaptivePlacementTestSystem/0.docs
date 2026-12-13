@@ -63,6 +63,6 @@
 - [x] Test pass & Deep Audit (Neon) đã vá sạch 2 Major + 7 Minor:
   - Backend: `npm test` **122 files / 771 tests PASS** (gồm `compute-eap.benchmark.spec.ts` `avg ≈ 0.094–0.096 ms`, `p95 ≈ 0.148 ms < 50 ms`; `isolated-test-env.spec.ts` 13/13), `npm run simulate:cat` tất định (`seed=20261211`, `avgItems=17.91 ≤ 20`, `pctSeThreshold=98.5% ≥ 85%`, `pctOutlierEarlyStop=1.5%`, `pctMaxItems=0%`, `rmse=0.4524`, `cefrWithin1=99.5%`), `lint` 0 lỗi/0 cảnh báo, `dup` 2.98% (≤ 3%), `typecheck`/`format:check`/`build` PASS. *(E2E Postgres/Redis chưa chạy local do máy không bật Docker test — chờ chạy thật trên CI của PR.)*
   - Frontend: `npm test` **52 files / 380 tests PASS**, `npx playwright test tests/e2e/flows.spec.ts` **6/6 PASS** (cả local lẫn mô phỏng `CI=true`), `lint` 0 lỗi, `dup` 2.80% (≤ 3%), `typecheck`/`format:check`/`build` PASS.
-- [ ] Đã merge — commit/PR: BE `2c480dd`, FE `d6509c9`, `0.docs@docs/appendix-b-repro-and-ci-e2e` *(đã mở PR vào `develop`, chờ Phương review)*
+- [x] Đã merge vào `develop` (`2026-12-12`) — `backend#31` (`44bd3d3`, CI `48930929521`), `frontend#26` (`855b4e8`, CI `48931041064`), `0.docs#38` (`9e5cab3`)
 - [x] Đã cập nhật `tracking/AI_USAGE_LOG.md`
 - [x] Đã nhắc trong `tracking/weekly-log/Tuan-13.md` và `tracking/DECISIONS_LOG.md`

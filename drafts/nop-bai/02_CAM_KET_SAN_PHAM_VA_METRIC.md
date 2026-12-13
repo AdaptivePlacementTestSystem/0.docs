@@ -25,7 +25,7 @@ Hạng mục tùy chọn (làm nếu đủ thời gian): ghi bất đồng bộ 
 | # | Metric | Cách đo | Mục tiêu | Nguồn mục tiêu |
 |---|---|---|---|---|
 | M1 | Số câu trung bình đến khi dừng | Log `items_administered` | ≤ 25 và trong khoảng 20–25 câu; trung bình mục tiêu **≤ 22** | Giới hạn 25 và 20–25 theo SRS; con số 22 **[ĐỀ XUẤT]** |
-| M2 | Tỉ lệ phiên dừng do SE < 0,35 (trước khi chạm 25 câu) | Thống kê `stopping_reason` | **≥ 70%** | **[ĐỀ XUẤT]**, chốt sau Pre-test |
+| M2 | Tỉ lệ phiên dừng do SE < 0,45 (trước khi chạm 25 câu) | Thống kê `stopping_reason` | **≥ 70%** | **[ĐỀ XUẤT]**, chốt sau Pre-test |
 | M3 | Thời gian làm bài trung bình | `test_duration_seconds` | **≤ 20 phút** (trần 45 phút) | Trần theo SRS; 20 phút **[ĐỀ XUẤT]** |
 | M4 | Độ trễ API submit và lấy câu tiếp | APM hoặc log | **< 300 ms p95** | SRS 15.1 |
 | M5 | Thời gian tính EAP | Đo trong tiến trình | **< 50 ms** | SRS 15.1 |

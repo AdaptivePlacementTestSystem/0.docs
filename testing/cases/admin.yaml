@@ -12,8 +12,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đã đăng nhập thành công."
@@ -56,8 +56,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đã đăng nhập tại /admin/dashboard; hệ thống có ít nhất 1 lô câu hỏi cần xử lý và 1 kỳ thi đang mở."
@@ -99,8 +99,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đã đăng nhập."
@@ -143,8 +143,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đang ở trang 'Tài khoản' (/admin/users/students và /admin/users/teachers)."
@@ -193,8 +193,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Tab 'Sinh viên' (/admin/users/students) có nhiều hơn 20 tài khoản để kiểm tra phân trang."
@@ -241,8 +241,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đang ở trang /admin/users/students; có 1 tài khoản sinh viên đang 'Hoạt động' và đã đổi mật khẩu ('Rồi')."
@@ -289,8 +289,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đang ở tab 'Giảng viên' (/admin/users/teachers)."
@@ -338,8 +338,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đã đăng nhập; đang ở trang 'Import tài khoản' (/admin/users/import)."
@@ -386,8 +386,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đang mở trang 'Import tài khoản' (/admin/users/import)."
@@ -429,8 +429,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đang ở trang 'Quản lý kỳ thi khảo thí' (/admin/exam-rounds)."
@@ -474,8 +474,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 kỳ thi ở trạng thái 'Bản nháp' và đã có ít nhất 2 tài khoản Sinh viên tồn tại trong hệ thống."
@@ -522,8 +522,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đang ở trang 'Nhập danh sách thí sinh' (/admin/exam-rounds/[roundId]/import) và đã tải lên ít nhất 2 MSSV hợp lệ vào lưới tạm."
@@ -560,8 +560,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 kỳ thi 'Bản nháp' chưa có thí sinh nào và 1 kỳ thi 'Bản nháp' đã có ít nhất 1 thí sinh với Thời gian mở ở tương lai."
@@ -603,8 +603,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Hệ thống có sẵn các kỳ thi ở 4 trạng thái: 'Bản nháp', 'Đã lên lịch', 'Đang mở' và 'Đã đóng'."
@@ -651,8 +651,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 kỳ 'Đang mở' chứa ít nhất 1 sinh viên 'Chưa thi' và 1 sinh viên 'Đang thi' hoặc 'Hoàn thành'."
@@ -695,8 +695,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 kỳ thi có nhiều thí sinh ở các trạng thái khác nhau ('Chưa thi', 'Đang thi', 'Hoàn thành', 'Bỏ thi')."
@@ -738,8 +738,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 kỳ thi đang ở trạng thái 'Đang mở' với ít nhất 1 sinh viên đang làm bài dở."
@@ -781,8 +781,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đã đăng nhập; Ngân hàng câu hỏi đã có ít nhất 3 câu 'Đã vào ngân hàng' cùng kỹ năng và mức CEFR."
@@ -830,8 +830,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đang ở màn hình 'Tạo lô câu hỏi bằng AI' (/admin/item-batches/generate); ngân hàng đã có đủ câu mẫu cho các tổ hợp đã chọn."
@@ -873,8 +873,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đã đăng nhập."
@@ -921,8 +921,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đang ở màn hình 'Nhập lô câu hỏi từ Excel' (/admin/item-batches/import)."
@@ -959,8 +959,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Hệ thống có nhiều lô câu hỏi thuộc cả 2 nguồn ('Do AI sinh' và 'Nhập từ file') ở các trạng thái khác nhau."
@@ -1002,8 +1002,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 lô ở trạng thái 'Chờ giao việc' với ít nhất 2 câu hỏi chờ duyệt."
@@ -1046,8 +1046,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đang ở màn hình 'Giao việc thẩm định lô câu hỏi' (/admin/item-batches/[batchId]/assign) của 1 lô 'Chờ giao việc'."
@@ -1089,8 +1089,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 lô đang ở trạng thái 'Đang duyệt', trong đó GV A1 còn ít nhất 1 câu ở trạng thái 'Chờ duyệt vòng 1' và có 1 câu đã 'Đã duyệt vòng 1'."
@@ -1133,8 +1133,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 lô đang ở trạng thái 'Đang duyệt' đang gán GV B1."
@@ -1177,8 +1177,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 lô đang ở trạng thái 'Đang duyệt'."
@@ -1220,8 +1220,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 lô đang ở trạng thái 'Đang duyệt' vừa có câu đã 'Đã xác nhận vòng 2', vừa có câu còn 'Chờ duyệt vòng 1' hoặc 'Đã duyệt vòng 1'."
@@ -1311,8 +1311,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 lô đã chạy 'Kiểm tra cuối' ('Đã kiểm tra cuối') có ít nhất 1 câu sạch và 1 câu còn cờ cảnh báo mềm chưa quyết định."
@@ -1354,8 +1354,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Có 1 lô gặp trạng thái 'Thất bại' (hoặc lỗi kiểm tra chất lượng) trên /admin/item-batches/[batchId]."
@@ -1397,8 +1397,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đã đăng nhập; Ngân hàng câu hỏi đã có nhiều câu hỏi (hơn 1 trang) ở các trạng thái và kỹ năng khác nhau."
@@ -1445,8 +1445,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đã đăng nhập; hệ thống có ít nhất 1 câu hỏi bị AI loại."
@@ -1488,8 +1488,8 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: ""
-    date_tested: ""
+    tester: "Phương"
+    date_tested: "2026-12-09"
     status: "Pass"
   prerequisites:
     - "Quản trị viên đã đăng nhập; hệ thống có ít nhất 1 sinh viên đã hoàn thành bài thi trong một kỳ thi."

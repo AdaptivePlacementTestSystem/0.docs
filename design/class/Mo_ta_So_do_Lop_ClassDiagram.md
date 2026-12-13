@@ -1,6 +1,6 @@
 # MÔ TẢ SƠ ĐỒ LỚP (CLASS DIAGRAM) — HỆ THỐNG PLACEMENT TEST THÍCH ỨNG
 
-> **Thiết kế đã chốt nhóm (28/11/2026):** Đã đồng bộ theo `decisions/20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md`, `schema.prisma` và 18 migration trên nhánh `chore/sync-prisma-schema-q1-q8`:
+> **Thiết kế đã chốt nhóm (28/11/2026):** Đã đồng bộ theo `decisions/20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md`, `schema.prisma` và 19 migrations trên `develop`/`backend`:
 > - `ReviewAction` chuẩn hóa **12 giá trị** (bổ sung `REASSIGN_CONFIRMER` và `CANCEL_PENDING`; bỏ `EDIT`, `EXTEND`, `FORCE_SEND`).
 > - `ItemBatch` bổ sung `failureReason`, `aiCallCount`, `aiCallLimit` (`250`), `importOperationId`, `importGroupId`, `importPart`.
 > - Bổ sung bảng/lớp **`ItemBatchJob`** (hàng đợi PostgreSQL có lease cho `GENERATE`/`CHECK`) và **`ReviewNoticeOutbox`** (`review_notice_outbox` — transactional outbox cho thông báo đổi GV B, có `leaseToken`, `leaseUntil`, `lastError`, `sentAt`, trạng thái `DEAD`), cùng `Item.generatedFromRefIds`. `batchRevision` tính SHA-256 động theo canonical JSON, không thêm cột DB.
@@ -26,7 +26,7 @@
 | 2026-11-03 | Theo họp GVHD: bỏ `ItemPackage`, `PackageStatus`; thêm `Item.reviewerId/confirmerId` (cột khóa ngoại) và `Item.firstReview/secondReview` (JSON, kiểu `FirstReviewDetail`/`SecondReviewDetail`); `originalSnapshot` chuyển vào `FirstReviewDetail`; `ReviewAction` bỏ `EXTEND`/`FORCE_SEND`, thêm `ASSIGN`; `Teacher` có `reviewItem`/`confirmItem`, bỏ `submitPackage`; `ExamRound ◆ TestSession` (Composition); `schema.prisma` bỏ ba model giao việc/gói; sinh lại `ClassDiagram.puml/.mmd` |
 | 2026-11-27 | Theo quyết định Q1–Q8: nguồn GV B duy nhất là `ItemBatch.confirmerId` (không còn `Item.confirmerId` trong mô hình chuẩn); `ItemBatchStatus` thêm `PARTIALLY_IMPORTED`; `ReviewAction` có `UPDATE_DUE_DATE`; audit batch bắt buộc `batchId`, `actorId`, `itemId` nullable cho CONFIRM_ALL/UPDATE_DUE_DATE. DDL thực tế được đối chiếu theo `backend/prisma/schema.prisma`, chưa xác nhận migration ở production. |
 | 2026-11-27 (bổ sung) | Đồng bộ theo `20261127_BO_SUNG_Q1_Q8_VONG_DOI_LO_VA_API.md`: thêm `ReviewAction.CANCEL_PENDING`; audit cấp lô (`itemId = null`) cho `CONFIRM_ALL`, `UPDATE_DUE_DATE`, `CANCEL_PENDING` và `REASSIGN` (đổi GV B); comment bắt buộc sau trim khi A `REJECT`, B `REMOVE`, Admin soft-reject hoặc `cancel-pending`; C3/import chặn khi còn `DRAFT`/`FIRST_APPROVED` (quá hạn không tự mở C3); `PARTIALLY_IMPORTED`/`DONE`/`FAILED` theo trạng thái kết thúc và lỗi; `batchRevision` và transactional outbox là thiết kế đích chưa có migration ở backend. |
-| 2026-11-28 | Chốt nhóm (`20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md`): `ReviewAction` chốt 12 giá trị (thêm `REASSIGN_CONFIRMER` cho đổi GV B cấp lô, bỏ `EDIT` vì đã có `originalSnapshot`); `ItemBatch` thêm `failureReason`, `aiCallCount/aiCallLimit`, `importOperationId`, `importGroupId/importPart`; bổ sung `ItemBatchJob`, `ReviewNoticeOutbox` (có lease/lastError/sentAt/DEAD) và `Item.generatedFromRefIds`; `schema.prisma` khớp 100% nhánh `chore/sync-prisma-schema-q1-q8` (18 migrations). |
+| 2026-11-28 | Chốt nhóm (`20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md`): `ReviewAction` chốt 12 giá trị (thêm `REASSIGN_CONFIRMER` cho đổi GV B cấp lô, bỏ `EDIT` vì đã có `originalSnapshot`); `ItemBatch` thêm `failureReason`, `aiCallCount/aiCallLimit`, `importOperationId`, `importGroupId/importPart`; bổ sung `ItemBatchJob`, `ReviewNoticeOutbox` (có lease/lastError/sentAt/DEAD) và `Item.generatedFromRefIds`; `schema.prisma` khớp 100% nhánh `chore/sync-prisma-schema-q1-q8` (sau bổ sung migration #19 `roster_import_events` thành 19 migrations). |
 | 2026-12-11 | Đồng bộ Wave 4 (`develop`): bổ sung `RosterImportEvent` (và quan hệ từ `ExamRound`, `User`) vào `schema.prisma`, `ClassDiagram.puml/.mmd` và tài liệu mô tả; cập nhật `TestSession` (`sessionStatus`, luật K5 `< 8` câu `ABANDONED`), `CATEngine` (`SE < 0.45`, `CEFRConfidence.MEDIUM < 0.60`, `priorSD = 1.0`, phục hồi `lastSkillPicked`), `LanguageProfile.exportForEduZ()` (`cefrEstimate: null`, `PRE_A1` → `'Pre-A1'`) và `Explanation` (xóa endpoint `/explanations/items/:itemId` theo `Q-01` PA-B). |
 | 2026-12-11 (audit) | Đồng bộ sau audit (`D-01`..`D-05`): làm rõ `UserRole` chỉ 3 role tài khoản, `EDUZ_SERVICE` là actor API Key (giữ enum DB, chặn tạo user); lưới EAP 41 điểm là hằng số bất biến, không cấu hình qua env (`CATEngine.computeEAP`); C3 bắt buộc T1 trên nội dung hiện tại; import cuối chặn khi còn câu `DRAFT`/`FIRST_APPROVED`. Không đổi `schema.prisma`/sơ đồ lớp. |
 
@@ -46,7 +46,7 @@
 | Loại | Class Diagram mức **toàn hệ thống** (miền nghiệp vụ) | Class Diagram **miền thi thích ứng** | Class Diagram **miền soạn–duyệt câu hỏi** |
 | Thể hiện | Mọi lớp chính của TL trên một trang, để thấy hai miền nối nhau ở lớp `Item` | Sinh viên thi trong kỳ thi → phiên thi → chọn câu, ước lượng năng lực (CAT-Rasch) → hồ sơ năng lực | Câu hỏi được tạo theo **lô**, AI kiểm, giao GV duyệt hai chặng, Admin import cuối → mới được dùng để thi |
 | Dành cho | Giới thiệu, báo cáo | Giải thích thuật toán CAT, phiên thi, hồ sơ xuất cho EduZ | Giải thích quy trình sinh–duyệt đề (F-23…F-28) |
-| Số lớp / enum | 20 / 15 *(ảnh draw.io mốc cũ; bản text `ClassDiagram.puml/.mmd` hiện hành đã cập nhật lên `25 lớp / 14 enum`)* | 16 / 8 | 8 / 7 |
+| Số lớp / enum | 23 / 14 *(đồng bộ trên `TLCN.drawio.xml` và `ClassDiagram.puml/.mmd`: 25 lớp nếu tính `FirstReviewDetail`/`SecondReviewDetail` vẽ ở Trang 3)* | 17 / 8 | 11 / 6 |
 
 **Hai miền gặp nhau ở `Item`**: miền soạn–duyệt *sản xuất* câu hỏi; miền thi *tiêu thụ* câu hỏi, và chỉ lấy câu `FINAL_APPROVED`.
 
@@ -225,7 +225,7 @@ Kết quả cuối của một phiên, là dữ liệu xuất cho EduZ (JSON Pro
 | Lớp | Thuộc tính |
 |---|---|
 | `SkillProfile` | `skill` (kỹ năng); `scorePercent` (% đúng); `cefrEstimate` (nullable — luôn xuất `null` trong JSON EduZ v1 vì Rasch 1PL chỉ có một θ chung, `Q-05`/`Q-D`); `itemsAdministered` (số câu đã ra); `correctCount` (số câu đúng) |
-| `TestMetadata` | `itemsAdministered` (số câu đã ra); `testDurationSeconds` (thời gian làm bài, giây); `algorithm = "EAP-41"` (thuật toán ước lượng, lưới 41 điểm); `stoppingReason` (vì sao dừng: đủ 25 câu, SE < 0,45, biên ngân hàng hoặc hết giờ). Gắn vào `LanguageProfile` để EduZ biết bài thi dừng vì lý do gì. Lưu ở cột JSON `test_metadata` |
+| `TestMetadata` | `itemsAdministered` (số câu đã ra); `testDurationSeconds` (thời gian làm bài, giây); `algorithm = "CAT-Rasch-1PL"` (thuật toán ước lượng, lưới 41 điểm); `stoppingReason` (vì sao dừng: đủ 25 câu, SE < 0,45, biên ngân hàng hoặc hết giờ). Gắn vào `LanguageProfile` để EduZ biết bài thi dừng vì lý do gì. Lưu ở cột JSON `test_metadata` |
 | `ErrorPattern` | `topicTag` (chủ đề, vd. past_simple); `skill`; `itemsAttempted`; `correctCount`; `accuracyRate` (= đúng/đã làm); `/severity` (mức nghiêm trọng, **suy ra** từ `accuracyRate`) |
 
 ### 2.9 Enum miền thi
@@ -363,7 +363,7 @@ Mỗi thao tác duyệt/giao việc để lại một dòng (truy vết, phục 
 ## 4. Trang 1 — Lược đồ tổng thể
 
 **Thể hiện:** toàn bộ miền nghiệp vụ TL trên một trang: người dùng, kỳ thi, phiên thi + CAT, hồ sơ năng lực, ngân hàng câu hỏi và quy trình soạn–duyệt.
-**Thực thể (20 lớp trên `TLCN.drawio.xml` mốc cũ; bản text `ClassDiagram.puml`/`.mmd` hiện hành đã cập nhật lên `25 lớp / 14 enum` — bổ sung `RosterImportEvent`, `FirstReviewDetail`, `SecondReviewDetail`, `ItemBatchJob`, `ReviewNoticeOutbox`, đang nằm trong nợ xuất lại ảnh):** User, Student, Teacher, Admin, ExamRound, TestSession, SessionResponse, SessionCacheState, EAPComputationState, CATEngine, AbilityEstimate, LanguageProfile, SkillProfile, ErrorPattern, TestMetadata, Item, Explanation, ItemCheckResult, ItemBatch, ItemReviewEvent. **14 enum** nằm cạnh lớp dùng chúng (không vẽ mũi tên từ lớp tới enum; kiểu thuộc tính đã cho biết).
+**Thực thể (đã đồng bộ `TLCN.drawio.xml` với `ClassDiagram.puml`/`.mmd` — bổ sung `RosterImportEvent`, `ItemBatchJob`, `ReviewNoticeOutbox`; còn `FirstReviewDetail`, `SecondReviewDetail` vẽ chi tiết ở Trang 3):** User, Student, Teacher, Admin, ExamRound, RosterImportEvent, TestSession, SessionResponse, SessionCacheState, EAPComputationState, CATEngine, AbilityEstimate, LanguageProfile, SkillProfile, ErrorPattern, TestMetadata, Item, Explanation, ItemCheckResult, ItemBatch, ItemBatchJob, ReviewNoticeOutbox, ItemReviewEvent. **14 enum** nằm cạnh lớp dùng chúng (không vẽ mũi tên từ lớp tới enum; kiểu thuộc tính đã cho biết).
 
 | Quan hệ | Loại / bội số | Ý nghĩa |
 |---|---|---|
@@ -422,7 +422,7 @@ Ghi chú trên trang: `ExamRoundParticipant` là bảng lưu trữ của quan h�
 ## 6. Trang 3 — `Item_Authoring_Review_Workflow`: soạn và duyệt câu hỏi
 
 **Thể hiện:** vòng đời một câu hỏi từ khi sinh/import đến khi dùng được: Admin tạo **lô** (AI sinh hoặc import file) → AI kiểm C1/C2 → Admin giao việc **từng câu** cho GV A và GV B (mỗi vòng có hạn riêng) → A duyệt/sửa (ghi vào `firstReview`) → B xác nhận hoặc loại (ghi vào `secondReview`) → Admin kiểm C3 và import cuối (`FINAL_APPROVED`). Mọi thao tác ghi vào nhật ký.
-**Thực thể (9 lớp):** Item, Explanation, ItemCheckResult, ItemBatch, FirstReviewDetail, SecondReviewDetail, ItemReviewEvent, Admin, Teacher. **6 enum**: ItemStatus, CheckPoint, CheckLevel, ItemBatchSource, ItemBatchStatus, ReviewAction.
+**Thực thể (11 lớp):** Item, Explanation, ItemCheckResult, ItemBatch, ItemBatchJob, ReviewNoticeOutbox, FirstReviewDetail, SecondReviewDetail, ItemReviewEvent, Admin, Teacher. **6 enum**: ItemStatus, CheckPoint, CheckLevel, ItemBatchSource, ItemBatchStatus, ReviewAction.
 
 | Quan hệ | Bội số | Ý nghĩa |
 |---|---|---|
@@ -509,8 +509,8 @@ Lược đồ gọn là tập con của schema (quyết định #128, #130, #132
 | | `skill`, `cefrTarget`, `topicTag`, `requestedCount`, `aiCallCount`, `aiCallLimit` | Đích, số lượng yêu cầu và hạn mức 250 lượt gọi AI / lô; `importOperationId`, `importGroupId`, `importPart` hỗ trợ idempotency và tách lô 50 câu |
 | | `createdAt`, `updatedAt` | Mốc kiểm toán |
 | | `batchRevision` *(tính động)* | Tính SHA-256 động theo canonical JSON, không tạo cột DB |
-| `ItemBatchJob` (`item_batch_jobs`) | cả bảng (chưa vẽ draw.io) | Hàng đợi PostgreSQL có lease (`leaseToken`, `leaseUntil`, `lastError`) cho job `GENERATE`/`CHECK` |
-| `ReviewNoticeOutbox` (`review_notice_outbox`) | cả bảng (chưa vẽ draw.io) | Transactional outbox Đợt 1 cho thông báo đổi GV B (`leaseToken`, `leaseUntil`, `lastError`, `sentAt`, trạng thái `PENDING\|PROCESSING\|SENT\|CANCELLED\|DEAD`) |
+| `ItemBatchJob` (`item_batch_jobs`) | đã vẽ trên `TLCN.drawio.xml` trang 1 & 3 | Hàng đợi PostgreSQL có lease (`leaseToken`, `leaseUntil`, `lastError`) cho job `GENERATE`/`CHECK` |
+| `ReviewNoticeOutbox` (`review_notice_outbox`) | đã vẽ trên `TLCN.drawio.xml` trang 1 & 3 | Transactional outbox Đợt 1 cho thông báo đổi GV B (`leaseToken`, `leaseUntil`, `lastError`, `sentAt`, trạng thái `PENDING\|PROCESSING\|SENT\|CANCELLED\|DEAD`) |
 | `ItemReviewEvent` (`item_review_events`) | `details` (`Json?`) | Ngữ cảnh audit (`itemIds`, `counts`, hạn cũ/mới, người cũ/mới, `reason`); không còn cột `packageId` |
 
 ## 10. Dữ liệu minh họa
@@ -520,7 +520,7 @@ Các giá trị dưới đây **chỉ để minh họa cách đọc**, không ph
 `TestMetadata` (lưu ở cột JSON `test_metadata`):
 
 ```json
-{ "itemsAdministered": 18, "testDurationSeconds": 1260, "algorithm": "EAP-41", "stoppingReason": "SE_THRESHOLD" }
+{ "itemsAdministered": 18, "testDurationSeconds": 1260, "algorithm": "CAT-Rasch-1PL", "stoppingReason": "SE_THRESHOLD" }
 ```
 
 `Item.topicTag` của bộ câu CLOTH đã gán (Mục 10 của `_data/README.md`, gán theo luật loại từ/chức năng của từ đáp án, chưa phải chủ đề ngữ nghĩa):
@@ -553,7 +553,7 @@ Tên module theo `CLAUDE.md`; các tên đánh dấu *(chờ duyệt)* là đề
 |---|---|
 | `TLCN.drawio.xml` | **Nguồn chính**, 3 trang. Sửa ở đây trước |
 | `TLCN-Trang-1.png`…`TLCN-Trang-3.png` | Ảnh xem trước dựng bằng script (đường thẳng, có chỗ cắt qua hộp); cần xuất lại từ draw.io |
-| `ClassDiagram.puml`, `ClassDiagram.mmd` | Bản text UML đồng bộ từ `TLCN.drawio.xml` + cập nhật Wave 4 (`RosterImportEvent` và quan hệ tới `ExamRound`/`User`, `SkillProfile.cefrEstimate {nullable}`). `TLCN.drawio.xml` đã thêm `RosterImportEvent` (quan hệ tới `ExamRound`, `User`) và `SkillProfile.cefrEstimate {nullable}` ở trang 1–2; `TLCN-Trang-1.png`, `TLCN-Trang-2.png` xuất lại bằng draw.io desktop CLI ngày 11/12/2026 (trang 3 không đổi). `ItemBatchJob`, `ReviewNoticeOutbox` vẫn chưa vẽ trên draw.io |
+| `ClassDiagram.puml`, `ClassDiagram.mmd` | Bản text UML đồng bộ với `TLCN.drawio.xml` (25 lớp / 14 enum, `algorithm = "CAT-Rasch-1PL"`, `RosterImportEvent`, `ItemBatchJob`, `ReviewNoticeOutbox`, `SkillProfile.cefrEstimate {nullable}`); ảnh `TLCN-Trang-1.png`…`TLCN-Trang-3.png` xuất lại từ draw.io CLI |
 | `schema.prisma` | Bản tham chiếu của schema; khớp 100% với `backend/prisma/schema.prisma` |
 
 Sinh lại: `python -I Tuan7/scripts/gen_uml.py docs-repo/design/class/TLCN.drawio.xml docs-repo/design/class/ClassDiagram.puml docs-repo/design/class/ClassDiagram.mmd`.

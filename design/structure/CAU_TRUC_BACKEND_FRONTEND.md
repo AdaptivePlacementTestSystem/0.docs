@@ -1,138 +1,150 @@
-# Sơ đồ cấu trúc `backend/backend` và `frontend`
+# Sơ đồ cấu trúc `backend` và `frontend`
 
-Cập nhật: 2026-10-19 (sau đợt đồng bộ với thiết kế v3.0 — xem `0.docs/tracking/feature-plans/dong-bo-code-voi-thiet-ke-v3.md`).
-Chú thích trạng thái: ✅ đã có mã · 🟡 có nhưng còn theo mô hình cũ / chưa đủ · ⬜ module rỗng (`@Module({})`) · 🗄️ giữ làm tham khảo, không biên dịch.
+Cập nhật: 2026-12-13 (đối chiếu trực tiếp mã nguồn hiện hành tại `AdaptivePlacementTestSystem/backend` và `AdaptivePlacementTestSystem/frontend`, đồng bộ với `app.module.ts`, `frontend/src/app` và SRS v3.0).
+Chú thích trạng thái: ✅ đã triển khai · 🟡 giữ chỗ / đang hoàn thiện có chủ đích · 🗄️ giữ tham khảo nội bộ (`_legacy`), không gắn route public.
 
 ---
 
-## 1. Backend — `D:\TLCN\backend\backend` (NestJS, Clean Architecture)
+## 1. Backend — `AdaptivePlacementTestSystem/backend` (NestJS, Clean Architecture)
+
+> Hệ thống đã tách repo độc lập (`backend/`, `frontend/`, `shared-types/`, `0.docs/`), **không còn** thư mục lồng `backend/backend`.
 
 ### 1.1 Gốc
 
 | Đường dẫn | Vai trò |
 |---|---|
-| `prisma/schema.prisma` | Nguồn chân lý DB (v3.0: lô và duyệt đề theo từng câu (không còn gói), kỳ thi, 6 trạng thái Item) |
-| `prisma/custom_migrations.sql` | Partial index, CHECK (FINAL_APPROVED, kỳ thi 5–180 phút, giao việc ≥ 1 ngày, `content_hash`) |
-| `prisma/seed.ts` | Dữ liệu giả: Admin/GV/SV, kỳ thi mẫu, lô seed, 30 câu (mật khẩu từ env, argon2) |
-| `src/main.ts`, `src/app.module.ts` | Khởi động, prefix `api/v1`, ValidationPipe, filter, nối module |
-| `src/config/` | `configuration.ts` (tham số CAT đọc từ env), `validation.schema.ts` (Joi) |
-| `src/shared/` | `decorators` (`@CurrentUser`, `@Roles`), `guards` (JWT, Roles), `filters`, `prisma` (global), `interceptors` (trống) |
-| `test/` | `app.e2e-spec.ts`, thư mục `e2e/`, `integration/` (trống) |
-| `.env`, `.env.example`, `package.json`, `tsconfig*.json`, `vitest.config*.ts`, `nest-cli.json`, `.oxlintrc.json` | Cấu hình dự án |
-| `TRACKING_BACKEND_SCAFFOLD.md` | Lịch sử scaffold (theo SRS v2.6, đã lỗi thời) |
-| `dist/`, `node_modules/` | Sinh tự động |
+| `prisma/schema.prisma` | Nguồn chân lý DB (`19` migrations trong `prisma/migrations/`: `20261024000000_init` → `20261128030000_roster_import_events`, gồm `ItemBatchJob`, `ReviewNoticeOutbox`, `RosterImportEvent`) |
+| `prisma/custom_migrations.sql` | Partial index, CHECK (`FINAL_APPROVED`, kỳ thi 5–180 phút, `content_hash`) |
+| `prisma/seed.ts` | Dữ liệu mẫu: Admin/GV/SV, kỳ thi mẫu, lô seed, câu hỏi (mật khẩu từ env, argon2) |
+| `src/main.ts`, `src/app.module.ts` | Khởi động, prefix `api/v1`, `ValidationPipe`, filter, nạp đủ **14 module** nghiệp vụ + `PrismaModule` + `ConfigModule` |
+| `src/config/` | `configuration.ts`, `validation.schema.ts` (Joi, fail-closed cho bí mật và tham số CAT/LLM) |
+| `src/shared/` | `decorators` (`@CurrentUser`, `@Roles`), `guards` (JWT, Roles), `filters`, `prisma` (global), `utils/` |
+| `src/openapi/` | Công cụ xuất `openapi.json` (BE-X2) |
+| `deploy/` | `docker-compose.yml`, `deploy.sh`, `backup-postgres.sh`, `staging-ctl.sh`, `.env.example` (dùng `cloudflared`, không Nginx/Vector) |
+| `test/` | `app.e2e-spec.ts`, `e2e/`, `integration/` |
+| `openapi*.json`, `OPENAPI.md`, `TECH_DEBT.md`, `package.json`, `tsconfig*.json`, `vitest.config*.ts`, `Dockerfile` | Hợp đồng OpenAPI, cấu hình kiểm thử/build/container |
 
-### 1.2 Module nghiệp vụ `src/modules/*`
+### 1.2 14 Module nghiệp vụ `src/modules/*` (khớp `app.module.ts`)
 
-| Module | Presentation | Application | Domain | Infrastructure | Trạng thái |
-|---|---|---|---|---|---|
-| `auth` | `auth.controller` (`POST /auth/login`, `GET /auth/me`) | `login`, `verify-token` use case; `login.dto` | `user.entity`, enum `UserRole`, `AuthProviderType`; `IUserRepository` | `prisma-user.repository`, `jwt.provider`, `jwt.strategy` | ✅ argon2, `isActive`, `mustChangePassword`; ⬜ chưa có đổi/quên mật khẩu |
-| `item-bank` | `item-bank.controller` (chỉ `GET /items`, `GET /items/:id`, `POST /items/generate-explanation`) | `item.service` (facade), `list-items`, `get-item`, `generate-explanation` | `item.entity`; enum `ItemStatus` (6), `ItemBatchSource`, `Skill`, `CEFRLevel`; `IItemRepository` | `prisma-item.repository` (CAT lọc `FINAL_APPROVED`) | ✅ chỉ xem |
-| `item-bank/…/_legacy` | — | `create/update/delete/clone/approve/reject-item`, `item-lifecycle.spec`, `item-source.enum` | — | — | 🗄️ CRUD form đã bỏ (DC-32) |
-| `cat-engine` | — | `cat-engine.service` (facade); use case `pick-next-skill`, `select-next-item`, `compute-eap`, `check-stopping-criterion`; `cat-engine.service.spec` | `ability-estimate`, `eap-computation-state`; `cat-engine.domain-service` | (trống) | ✅ timeout theo `expiresAt` |
-| `test-session` | `test-session.controller` (`POST /sessions` nhận `examRoundId`, `GET active`, `next-item`, `responses`, `resume`, `result`, `review`) | `start-session`, `submit-response`, `resume-session`, `get-active-session`, `get-session-result`, `get-session-review`, `compute-result` | `test-session.entity` (`examRoundId`, `expiresAt`), `session-response.entity` | `prisma-test-session.repository`, `redis-session-cache.service` | ✅ gắn kỳ thi |
-| `language-profile` | `language-profile.controller`; guard `profile-access`, `eduz-api-key` | `get-profile`, `export-for-eduz` | `language-profile.entity`, `profile-access.policy` | `prisma-language-profile.repository`, `prisma-profile-target.lookup` | ✅ đơn trường |
-| `reporting` | `reporting.controller` (`GET /reports/class-distribution`, `/export-csv`, lọc `?examRoundId=`) | `generate-class-report`, `export-csv` | `class-report.entity` | (trống) | 🟡 chưa có `error-patterns` |
-| `ai-explainer` | `ai-explainer.controller` (`GET /explanations/items/:itemId`) | `explain-item` | `explanation.entity` | `gemini-flash.provider` | 🟡 vẫn sinh theo yêu cầu, chưa chuyển sang sinh cùng lô |
-| `exam-round` | — | — | — | — | ⬜ rỗng |
-| `user-import` | — | — | — | — | ⬜ rỗng |
-| `user-admin` | — | — | — | — | ⬜ rỗng |
-| `mail` | — | — | — | — | ⬜ rỗng |
-| `item-generation` | — | — | — | — | ⬜ rỗng (lô, duyệt A/B theo từng câu, C1–C3) |
-| `llm-gateway` | — | — | — | — | ⬜ rỗng |
+| # | Module | Presentation | Application | Domain | Infrastructure | Trạng thái |
+|---|---|---|---|---|---|---|
+| 1 | `health` | `health.controller` (`GET /health`, `GET /ready`) | — | — | Kiểm tra PostgreSQL (`SELECT 1`) + Redis (`PING`) | ✅ |
+| 2 | `auth` | `auth.controller` (`POST /auth/login`, `GET /auth/me`, `POST /auth/change-password`, `POST /auth/forgot-password`, `POST /auth/reset-password`) | `login`, `verify-token`, `change-password`, `forgot-password`, `reset-password`, `password-policy` | `user.entity`, enum `UserRole`, `AuthProviderType`, `account-role.policy`, `IUserRepository`, `IOtpCacheRepository` | `prisma-user.repository`, `redis-otp-cache.service`, `jwt.provider`, `jwt.strategy`, `throttling/` | ✅ |
+| 3 | `user-import` | `user-import.controller` (`/users/import/template`, `/upload`, `/grid[/:rowKey]`, `/save`) | `download-import-template`, `upload-import-file`, `import-grid.use-cases`, `save-import`, `import-save-worker` | `import-file.error`, `import.types`, `ports` | `exceljs-account-spreadsheet`, `redis-import-state.store` | ✅ |
+| 4 | `user-admin` | `user-admin.controller`, `account-actions.controller` (`/students`, `/teachers`, `/users/:id/lock\|unlock\|resend-temporary-password\|role`) | `list-accounts`, `create-account`, `update-account`, `set-account-active`, `resend-temporary-password`, `change-account-role` | `temporary-password-generator.port` | `crypto-temporary-password.generator` | ✅ |
+| 5 | `exam-round` | `exam-round.controller`, `roster-grid.controller` (`/exam-rounds/*`, `.../participants`, `.../participants/export`, `.../participants/import/*`) | `admin-exam-rounds`, `get-exam-round-detail`, `get-student-exam-rounds`, `list-exam-rounds`, `list-round-participants`, `roster-grid` | `effective-status` | `excel-roster.parser`, `redis-roster-grid.store` | ✅ |
+| 6 | `mail` | — | — | `mail.port`, `mail-queue.port` | `smtp-mail.adapter` (Brevo SMTP), `in-process-mail-queue` (không BullMQ) | ✅ |
+| 7 | `item-bank` | `item-bank.controller` (`GET /items`, `GET /items/:id` — chỉ xem; **không còn** `/items/generate-explanation`), `teacher-review.controller` (`/teacher/tasks/reviews*`, `/teacher/tasks/confirms*`, `/teacher/items/:id*`) | `item.service`, `teacher-item-access`, `list-items`, `get-item`, `review/*` (`edit-item`, `review-item`, `confirm-item`, `confirm-all-items`, `get-teacher-review-tasks`, `get-teacher-confirm-tasks`...) | `item.entity`, enum `ItemStatus` (6), `Skill`, `CEFRLevel`, `IItemRepository`, `item-duplicate-detector.interface` | `prisma-item.repository` (CAT lọc `FINAL_APPROVED`), `pg-trgm-duplicate-detector` | ✅ (`_legacy/` giữ tham khảo nội bộ) |
+| 8 | `item-generation` | `create-ai-batch.controller`, `import-question-batches.controller`, `admin-item-batches.controller`, `assign-batch.controller`, `retry-batch-checks.controller`, `finalize-batch.controller` | `create-ai-batch`, `process-ai-batch`, `generate-candidates`, `parse-question-spreadsheet`, `question-grid`, `save-question-import`, `run-batch-checks`, `item-check-worker`, `check-*-duplicates`, `check-independent-answer`, `assign-batch`, `assignment-preview`, `reassign-batch`, `reassign-confirmer`, `update-batch-deadlines`, `cancel-pending`, `final-check-batch`, `decide-flag`, `import-batch`, `review-notifications.service`, `review-notice-outbox.worker` | `candidate-validation` (`EXPLANATION_REQUIRED`), `check-generated-batch`, `content-fingerprint`, `text-similarity`, `duplicate-config`, `assignment-preview` | `ai-batch-spec.store`, `ai-budget`, `item-batch-job.store`, `job-lease`, `redis-question-grid.store` | ✅ (PG lease queue + outbox) |
+| 9 | `llm-gateway` | — | — | `llm-client`, `embedding-client` | `litellm-client` (Gemini + Groq G5 `openai/gpt-oss-20b` fail-closed), `litellm-embedding-client` (`gemini-embedding-001`), `openai-compatible-url`, `ai-error-logger` | ✅ |
+| 10 | `cat-engine` | — | `cat-engine.service`, `pick-next-skill`, `select-next-item`, `compute-eap`, `check-stopping-criterion` | `ability-estimate`, `eap-computation-state`, `cat-engine.domain-service` | (tham số đọc từ `ConfigService`) | ✅ |
+| 11 | `test-session` | `test-session.controller` (`POST /sessions`, `GET active`, `next-item`, `responses`, `resume`, `result`, `review`) | `start-session`, `submit-response`, `resume-session`, `get-active-session`, `get-current-round-session`, `get-session-result`, `get-session-review`, `compute-result`, `session-cleanup.service` | `test-session.entity`, `session-response.entity` | `prisma-test-session.repository`, `redis-session-cache.service` (Dual-Write + tái dựng từ DB) | ✅ |
+| 12 | `language-profile` | `language-profile.controller` (`GET /placement-profiles/:code`, `.../history`, `.../eduz-export`) + guards `profile-access`, `eduz-api-key` | `get-profile`, `get-student-history`, `export-for-eduz`, `eduz-profile.mapper` | `language-profile.entity`, `profile-access.policy` | `prisma-language-profile.repository`, `prisma-profile-target.lookup` | ✅ |
+| 13 | `ai-explainer` | — | — | — | — | 🟡 Module giữ chỗ (`@Module({})`); `GeminiFlashProvider` và `/explanations/items/:itemId` đã gỡ (`Q-01` PA-B, Q5); lời giải sinh cùng câu hỏi trong `item-generation` |
+| 14 | `reporting` | `reporting.controller` (`GET /reports/overview`, `/class-distribution`, `/error-patterns`, `/exam-rounds`, `/export-csv`) | `get-system-overview`, `generate-class-report`, `get-class-error-patterns`, `list-report-exam-rounds`, `export-csv`, `latest-profile.query` | `class-report.entity`, `system-overview.entity` | (truy vấn qua `PrismaService`) | ✅ |
 
 ### 1.3 Cây rút gọn
 
 ```text
-backend/backend
-├─ prisma/            schema.prisma · custom_migrations.sql · seed.ts
+AdaptivePlacementTestSystem/backend
+├─ prisma/            schema.prisma · custom_migrations.sql · seed.ts · migrations/ (19)
+├─ deploy/            docker-compose.yml · deploy.sh · backup-postgres.sh · staging-ctl.sh
 ├─ src/
 │  ├─ main.ts · app.module.ts
 │  ├─ config/         configuration.ts · validation.schema.ts
-│  ├─ shared/         decorators · guards · filters · interceptors · prisma
-│  └─ modules/
-│     ├─ auth/ · item-bank/ (+ _legacy) · cat-engine/ · test-session/
-│     ├─ language-profile/ · reporting/ · ai-explainer/
-│     └─ exam-round/ · user-import/ · user-admin/ · mail/ · item-generation/ · llm-gateway/   (rỗng)
+│  ├─ openapi/        export OpenAPI spec
+│  ├─ shared/         decorators · guards · filters · prisma · utils
+│  └─ modules/        (14 modules)
+│     ├─ health/ · auth/ · user-import/ · user-admin/ · exam-round/ · mail/
+│     ├─ item-bank/ · item-generation/ · llm-gateway/
+│     └─ cat-engine/ · test-session/ · language-profile/ · ai-explainer/ (@Module({})) · reporting/
 └─ test/              app.e2e-spec.ts · e2e/ · integration/
 ```
 
-Mỗi module đầy đủ theo 4 tầng: `presentation/` → `application/` (use-cases, services, dto) → `domain/` (entities, enums, repositories, services, policies) → `infrastructure/` (persistence, providers, cache).
-
 ---
 
-## 2. Frontend — `D:\TLCN\frontend` (Next.js App Router, TypeScript)
+## 2. Frontend — `AdaptivePlacementTestSystem/frontend` (Next.js App Router, TypeScript)
+
+> Đã xóa bản sao `frontend/frontend` cũ. Toàn bộ mã nguồn nằm tại `AdaptivePlacementTestSystem/frontend`.
 
 ### 2.1 Gốc
 
 | Đường dẫn | Vai trò |
 |---|---|
-| `src/` | Mã nguồn (xem 2.2) |
-| `tests/` | `unit/` (button, env, health-route, lib, messages, mock-api), `e2e/flows.spec.ts` (Playwright), `setup.ts` |
-| `public/` | Tài nguyên tĩnh |
-| `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `vitest.config.mts`, `playwright.config.ts`, `components.json` | Cấu hình |
-| `Dockerfile`, `.dockerignore`, `.github/`, `sonar-project.properties`, `.jscpd.json` | CI/CD, chất lượng mã |
-| `README.md`, `AGENTS.md`, `CODING_CONVENTION.md`, `TECH_DEBT.md` | Tài liệu dự án |
-| `frontend/` | ⚠️ Bản sao cũ của cả frontend (còn `institutionId`, `PENDING_REVIEW`); nên xóa |
-| `.next/`, `coverage/`, `playwright-report/`, `reports/`, `test-results/`, `node_modules/` | Sinh tự động |
+| `src/` | Mã nguồn ứng dụng (App Router, `features/`, `components/`, `lib/`, `messages/`, `mocks/`) |
+| `tests/` | `unit/` (Vitest), `e2e/` (Playwright specs), `openapi-types.contract.ts`, `setup.ts` |
+| `scripts/` | Kiểm tra độ phủ type OpenAPI (`check-api-types.cjs`, `api-type-debt.json`, `merge-admin-exam-spec.cjs`) |
+| `public/` | Tài nguyên tĩnh và file mẫu Excel import |
+| `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `vitest.config.mts`, `playwright*.config.ts`, `components.json` | Cấu hình build, lint và kiểm thử |
+| `Dockerfile`, `.dockerignore`, `.github/`, `sonar-project.properties`, `.jscpd.json`, `openapi.json`, `OPENAPI.md`, `TECH_DEBT.md` | CI/CD, chất lượng mã, hợp đồng OpenAPI |
 
-### 2.2 Route `src/app` (App Router)
+### 2.2 Route `src/app` (43 `page.tsx`, 5 route groups + root/error, và 8 BFF routes)
 
-| Nhóm | Route | File | Màn hình (theo `DANH_SACH_MAN_HINH_THEO_ROLE.md`) | Trạng thái |
+> Đã xóa 3 route cũ của mô hình trước (`teacher/items/new`, `teacher/items/[id]/edit`, `teacher/review-queue`).
+
+| Nhóm / Thư mục | URL Route | File trong `src/app/` | Màn hình (`DANH_SACH_MAN_HINH_THEO_ROLE.md`) | Trạng thái |
 |---|---|---|---|---|
-| `(auth)` | `/login` | `login/page.tsx` | S01 Đăng nhập | ✅ (đã có link Quên mật khẩu; chuyển từ `(public)` ngày 29/10/2026) |
-| `(student)` | `/` | `page.tsx` | S02 Trang chủ SV | 🟡 chưa có "Kỳ thi của tôi", chưa gửi `examRoundId` |
-| `(student)` | `/history` | `history/page.tsx` | S07 Lịch sử | ✅ |
-| `(student)` | `/results/[sessionId]` | `results/[sessionId]/page.tsx` | S05 Kết quả | ✅ |
-| `(student)` | `/results/[sessionId]/review` | `…/review/page.tsx` | S06 Xem lại đáp án | ✅ |
-| `(exam)` | `/exam/[sessionId]` | `exam/[sessionId]/page.tsx` | S04 Làm bài | 🟡 route cũ (đích: theo `roundId`) |
-| `(teacher)` | `/teacher` | `teacher/page.tsx` | Trang chủ GV | ✅ |
-| `(teacher)` | `/teacher/items`, `/teacher/items/[id]` | `items/page.tsx`, `items/[id]/page.tsx` | S08, S10 (chỉ xem) | 🟡 route cũ (đích: `/teacher/item-bank`) |
-| `(teacher)` | `/teacher/items/new`, `/teacher/items/[id]/edit` | `new/page.tsx`, `edit/page.tsx` | S09 (đã bỏ) | 🗄️ chỉ redirect |
-| `(teacher)` | `/teacher/review-queue` | `review-queue/page.tsx` | S11 (cũ) | 🟡 chỉ xem, chờ làm Hộp việc A/B |
-| `(teacher)` | `/teacher/reports` | `reports/page.tsx` | S12 Báo cáo lớp | ✅ (chưa có bộ lọc kỳ trên UI) |
-| `(teacher)` | `/teacher/students` | `students/page.tsx` | S13 Tìm SV | ✅ |
-| (gốc) | `/403`, `error.tsx`, `not-found.tsx` | — | S15 Lỗi chung | ✅ |
-| `api/` | `/api/auth/login`, `/api/auth/logout`, `/api/proxy/[...path]`, `/api/health`, `/api/health/live` | `route.ts` | BFF: đặt cookie JWT, proxy sang backend | ✅ |
-| — | `/admin/*`, `/change-password`, `/forgot-password`, `/reset-password`, `/teacher/tasks/*`, `/teacher/students/[studentId]` | — | S14, S16–S24, S26–S36 | ⬜ chưa có |
+| (gốc) | `/` | `page.tsx` | Điều hướng theo role | ✅ |
+| (gốc) | `/403`, lỗi hệ thống | `403/page.tsx`, `error.tsx`, `not-found.tsx` | S15 Lỗi chung | ✅ |
+| `(auth)` *(4)* | `/login` | `(auth)/login/page.tsx` | S01 Đăng nhập | ✅ |
+| `(auth)` | `/change-password` | `(auth)/change-password/page.tsx` | S16 Đổi mật khẩu | ✅ |
+| `(auth)` | `/forgot-password` | `(auth)/forgot-password/page.tsx` | S17 Quên mật khẩu | ✅ |
+| `(auth)` | `/reset-password` | `(auth)/reset-password/page.tsx` | S18 Đặt lại mật khẩu | ✅ |
+| `(student)` *(5)* | `/student/dashboard` | `(student)/student/dashboard/page.tsx` | S02 Trang chủ SV | ✅ |
+| `(student)` | `/student/exams/[roundId]` | `(student)/student/exams/[roundId]/page.tsx` | S03 Giới thiệu bài thi | ✅ |
+| `(student)` | `/student/results/[sessionId]` | `(student)/student/results/[sessionId]/page.tsx` | S05 Kết quả | ✅ |
+| `(student)` | `/student/results/[sessionId]/review` | `(student)/student/results/[sessionId]/review/page.tsx` | S06 Xem lại đáp án | ✅ |
+| `(student)` | `/student/history` | `(student)/student/history/page.tsx` | S07 Lịch sử | ✅ |
+| `(exam)` *(1)* | `/student/exams/[roundId]/take` | `(exam)/student/exams/[roundId]/take/page.tsx` | S04 Làm bài (focus layout) | ✅ |
+| `(teacher)` *(10)* | `/teacher` | `(teacher)/teacher/page.tsx` | Trang điều hướng GV | ✅ |
+| `(teacher)` | `/teacher/items`, `/teacher/items/[id]` | `(teacher)/teacher/items/page.tsx`, `[id]/page.tsx` | S08, S10 Ngân hàng câu hỏi (chỉ xem câu được giao) | ✅ |
+| `(teacher)` | `/teacher/tasks/reviews`, `/teacher/tasks/reviews/[batchId]` | `(teacher)/teacher/tasks/reviews/page.tsx`, `[batchId]/page.tsx` | S33 Hộp việc GV A, S11 Duyệt từng câu | ✅ |
+| `(teacher)` | `/teacher/tasks/confirms`, `/teacher/tasks/confirms/[batchId]` | `(teacher)/teacher/tasks/confirms/page.tsx`, `[batchId]/page.tsx` | S34 Hộp việc GV B, S35 Xác nhận từng câu | ✅ |
+| `(teacher)` | `/teacher/reports` | `(teacher)/teacher/reports/page.tsx` | S12 Báo cáo lớp | ✅ |
+| `(teacher)` | `/teacher/students`, `/teacher/students/[studentId]` | `(teacher)/teacher/students/page.tsx`, `[studentId]/page.tsx` | S13 Tìm SV, S14 Hồ sơ SV | ✅ |
+| `(admin)` *(21)* | `/admin/dashboard` | `(admin)/admin/dashboard/page.tsx` | S36 Tổng quan hệ thống | ✅ |
+| `(admin)` | `/admin/item-bank`, `/admin/item-bank/[id]` | `(admin)/admin/item-bank/page.tsx`, `[id]/page.tsx` | S08, S10 Ngân hàng câu hỏi (Admin, chỉ xem) | ✅ |
+| `(admin)` | `/admin/item-batches` | `(admin)/admin/item-batches/page.tsx` | S28 Danh sách lô | ✅ |
+| `(admin)` | `/admin/item-batches/generate` | `(admin)/admin/item-batches/generate/page.tsx` | S26 Tạo lô bằng AI | ✅ |
+| `(admin)` | `/admin/item-batches/import` | `(admin)/admin/item-batches/import/page.tsx` | S27 Import đề từ file (lưới tạm) | ✅ |
+| `(admin)` | `/admin/item-batches/rejected` | `(admin)/admin/item-batches/rejected/page.tsx` | Thống kê câu AI đã loại | ✅ |
+| `(admin)` | `/admin/item-batches/[batchId]` | `(admin)/admin/item-batches/[batchId]/page.tsx` | S29 Chi tiết lô (+ S31 chỉnh hạn) | ✅ |
+| `(admin)` | `/admin/item-batches/[batchId]/assign` | `(admin)/admin/item-batches/[batchId]/assign/page.tsx` | S30 Giao việc & giao lại | ✅ |
+| `(admin)` | `/admin/item-batches/[batchId]/final-check` | `(admin)/admin/item-batches/[batchId]/final-check/page.tsx` | S32 Kiểm tra C3 & Import cuối | ✅ |
+| `(admin)` | `/admin/exam-rounds` | `(admin)/admin/exam-rounds/page.tsx` | S20 Danh sách kỳ thi | ✅ |
+| `(admin)` | `/admin/exam-rounds/new`, `/admin/exam-rounds/[roundId]/edit` | `(admin)/admin/exam-rounds/new/page.tsx`, `[roundId]/edit/page.tsx` | S21 Tạo / sửa kỳ thi | ✅ |
+| `(admin)` | `/admin/exam-rounds/[roundId]` | `(admin)/admin/exam-rounds/[roundId]/page.tsx` | S22 Chi tiết kỳ thi / Theo dõi dự thi | ✅ |
+| `(admin)` | `/admin/exam-rounds/[roundId]/import` | `(admin)/admin/exam-rounds/[roundId]/import/page.tsx` | S23 Import danh sách thi (lưới tạm) | ✅ |
+| `(admin)` | `/admin/users/import` | `(admin)/admin/users/import/page.tsx` | S19 Import tài khoản SV/GV (lưới tạm) | ✅ |
+| `(admin)` | `/admin/users/students`, `/admin/users/teachers` | `(admin)/admin/users/students/page.tsx`, `teachers/page.tsx` | S24 Quản lý tài khoản SV & GV | ✅ |
+| `(admin)` | `/admin/reports` | `(admin)/admin/reports/page.tsx` | S12 Báo cáo lớp (Admin) | ✅ |
+| `(admin)` | `/admin/students`, `/admin/students/[studentId]` | `(admin)/admin/students/page.tsx`, `[studentId]/page.tsx` | S13, S14 Tra cứu & Hồ sơ SV (Admin) | ✅ |
+| `api/` *(8 BFF routes)* | `/api/auth/login`, `/logout`, `/change-password`, `/forgot-password`, `/reset-password`, `/api/health`, `/api/health/live`, `/api/proxy/[...path]` | `api/*/route.ts` | BFF cookie `httpOnly`, proxy REST sang backend, healthcheck | ✅ |
 
 ### 2.3 Phần còn lại của `src`
 
 | Thư mục | Nội dung |
 |---|---|
-| `features/auth` | `login-form.tsx` |
-| `features/exam` | `exam-runner.tsx`, `student-home.tsx`, `use-countdown.ts` |
-| `features/result` | `result-card.tsx`, `result-view.tsx`, `review-view.tsx` |
-| `features/history` | `history-view.tsx` |
-| `features/items` | `item-list.tsx`, `item-detail.tsx`, `review-queue.tsx`, (đã xóa `item-form.tsx` cùng `createItem`/`updateItem`/`generateExplanation` ở FE — F-07 PA-A, 11/12/2026) |
-| `features/reports` | `reports-view.tsx`, `student-lookup.tsx` |
-| `components/layout` | `app-header`, `confirm-dialog`, `logout-button`, `native-select`, `states` |
-| `components/ui` | shadcn/ui: alert, badge, button, card, dialog, input, label, radio-group, select, skeleton, sonner, table, tabs, textarea |
-| `components/providers.tsx` | React Query, theme, toaster |
-| `lib/api` | `client`, `endpoints` (một nơi liệt kê route API), `types`, `normalize`, `errors`, `error-message`, `proxy-policy` |
-| `lib/auth` | `jwt`, `session`, `user`, `roles` (điều hướng theo role) |
-| `lib/` khác | ~~`enums.ts`~~ (đã xóa 20/10, dùng `@apt/shared-types`), `env.ts`, `env-schema.ts`, `explanation.ts`, `utils.ts` |
+| `features/` (11 thư mục) | `auth`, `exam`, `result`, `history`, `items`, `reports`, `admin-overview`, `admin-exam-rounds`, `admin-import`, `admin-item-batches`, `admin-users` |
+| `components/` | `layout/` (sidebar Student/Teacher/Admin, header, confirm-dialog, states), `ui/` (shadcn/ui), `providers.tsx` |
+| `lib/` | `api/` (`client`, `endpoints`, `schema.d.ts` sinh từ `openapi.json`, `normalize`, `errors`, `proxy-policy`), `auth/` (`jwt`, `session`, `user`, `roles`), `env.ts`, `env-schema.ts`, `explanation.ts`, `utils.ts` |
 | `messages/vi.ts` | Chuỗi giao diện tiếng Việt |
 | `mocks/` | `db.ts`, `handlers.ts`, `server.ts` (MSW), `fixtures/` |
-| `proxy.ts`, `instrumentation.ts` | Middleware điều hướng/xác thực, khởi tạo |
+| `proxy.ts`, `instrumentation.ts` | Middleware điều hướng/xác thực theo role, khởi tạo ứng dụng |
 
 ### 2.4 Cây rút gọn
 
 ```text
-frontend
+AdaptivePlacementTestSystem/frontend
 ├─ src/
-│  ├─ app/           (auth) · (student) · (exam) · (teacher)/teacher · api/ · 403 · error · not-found
-│  ├─ features/      auth · exam · result · history · items · reports
+│  ├─ app/           page.tsx · 403/ · error.tsx · not-found.tsx
+│  │                 (auth)/ (4) · (student)/ (5) · (exam)/ (1) · (teacher)/ (10) · (admin)/ (21) · api/ (8 BFF)
+│  ├─ features/      admin-exam-rounds · admin-import · admin-item-batches · admin-overview · admin-users
+│  │                 auth · exam · history · items · reports · result
 │  ├─ components/    layout · ui · providers.tsx
-│  ├─ lib/           api · auth · env*.ts · utils.ts
+│  ├─ lib/           api · auth · env*.ts · explanation.ts · utils.ts
 │  ├─ messages/vi.ts · mocks/ · proxy.ts · instrumentation.ts
-├─ tests/            unit/ · e2e/ · setup.ts
-├─ public/ · .github/ · Dockerfile · cấu hình
-└─ frontend/         (bản sao cũ — nên xóa)
+├─ tests/            unit/ · e2e/ · openapi-types.contract.ts · setup.ts
+├─ scripts/          check-api-types*.cjs · api-type-debt.json
+└─ public/ · .github/ · Dockerfile · cấu hình
 ```
-
----
-
-## 3. Đối chiếu nhanh với cấu trúc đích
-
-Cấu trúc đích: `Update/KE_HOACH_CAU_TRUC_DU_AN.md`. Phần còn thiếu so với đích: các module backend rỗng (mục 1.2), toàn bộ nhóm route `/admin/*`, Hộp việc GV A/B, đổi/quên mật khẩu, và route làm bài theo `roundId` ở frontend.

@@ -1,3 +1,5 @@
+> **Ghi chú:** Tài liệu kế hoạch lịch sử (Tuần 1–4). Cấu trúc hiện hành sau khi tách 4 repo và bỏ BullMQ/Nginx xem tại [`CAU_TRUC_BACKEND_FRONTEND.md`](./CAU_TRUC_BACKEND_FRONTEND.md) và `CLAUDE.md`.
+
 # Kế hoạch chốt cấu trúc dự án (NestJS + Next.js + PostgreSQL) — v3.0
 
 - Phạm vi: Tiểu luận (TL) — Hệ thống Adaptive Placement Test (CAT-Rasch) tích hợp AI

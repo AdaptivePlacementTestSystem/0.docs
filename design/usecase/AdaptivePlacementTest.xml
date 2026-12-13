@@ -135,7 +135,7 @@
 								<UML:TaggedValue tag="lineStyle" value="0"/>
 								<UML:TaggedValue tag="ea_localid" value="42"/>
 								<UML:TaggedValue tag="ea_sourceName" value="Admin"/>
-								<UML:TaggedValue tag="ea_targetName" value="Manage user accounts (UCADM02)"/>
+								<UML:TaggedValue tag="ea_targetName" value="[KL / Out of TL Scope] Manage user accounts (UCADM02)"/>
 								<UML:TaggedValue tag="ea_sourceType" value="Actor"/>
 								<UML:TaggedValue tag="ea_targetType" value="UseCase"/>
 								<UML:TaggedValue tag="ea_sourceID" value="43"/>
@@ -171,7 +171,7 @@
 								<UML:TaggedValue tag="lineStyle" value="0"/>
 								<UML:TaggedValue tag="ea_localid" value="41"/>
 								<UML:TaggedValue tag="ea_sourceName" value="Admin"/>
-								<UML:TaggedValue tag="ea_targetName" value="Assign user roles (UCADM03)"/>
+								<UML:TaggedValue tag="ea_targetName" value="[KL / Out of TL Scope] Assign user roles (UCADM03)"/>
 								<UML:TaggedValue tag="ea_sourceType" value="Actor"/>
 								<UML:TaggedValue tag="ea_targetType" value="UseCase"/>
 								<UML:TaggedValue tag="ea_sourceID" value="43"/>
@@ -279,7 +279,7 @@
 								<UML:TaggedValue tag="lineStyle" value="0"/>
 								<UML:TaggedValue tag="ea_localid" value="38"/>
 								<UML:TaggedValue tag="ea_sourceName" value="Admin"/>
-								<UML:TaggedValue tag="ea_targetName" value="Manage entire item bank (UCADM06)"/>
+								<UML:TaggedValue tag="ea_targetName" value="View entire item bank (read-only) (UCADM06)"/>
 								<UML:TaggedValue tag="ea_sourceType" value="Actor"/>
 								<UML:TaggedValue tag="ea_targetType" value="UseCase"/>
 								<UML:TaggedValue tag="ea_sourceID" value="43"/>
@@ -315,7 +315,7 @@
 								<UML:TaggedValue tag="lineStyle" value="0"/>
 								<UML:TaggedValue tag="ea_localid" value="37"/>
 								<UML:TaggedValue tag="ea_sourceName" value="Admin"/>
-								<UML:TaggedValue tag="ea_targetName" value="Configure system parameters (UCADM07)"/>
+								<UML:TaggedValue tag="ea_targetName" value="[KL / Out of TL Scope] Configure system parameters (UCADM07)"/>
 								<UML:TaggedValue tag="ea_sourceType" value="Actor"/>
 								<UML:TaggedValue tag="ea_targetType" value="UseCase"/>
 								<UML:TaggedValue tag="ea_sourceID" value="43"/>
@@ -481,7 +481,7 @@
 								<UML:TaggedValue tag="lineStyle" value="0"/>
 								<UML:TaggedValue tag="ea_localid" value="48"/>
 								<UML:TaggedValue tag="ea_sourceName" value="Admin"/>
-								<UML:TaggedValue tag="ea_targetName" value="Delete an item from item bank (UCGV06)"/>
+								<UML:TaggedValue tag="ea_targetName" value="[KL / Out of TL Scope] Delete an item from item bank (UCGV06)"/>
 								<UML:TaggedValue tag="ea_sourceType" value="Actor"/>
 								<UML:TaggedValue tag="ea_targetType" value="UseCase"/>
 								<UML:TaggedValue tag="ea_sourceID" value="43"/>
@@ -837,7 +837,7 @@
 								<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
 							</UML:ModelElement.taggedValue>
 						</UML:UseCase>
-						<UML:UseCase name="Manage user accounts (UCADM02)" xmi.id="EAID_UC_ADM02_44445555DA1B2" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
+						<UML:UseCase name="[KL / Out of TL Scope] Manage user accounts (UCADM02)" xmi.id="EAID_UC_ADM02_44445555DA1B2" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
 							<UML:ModelElement.taggedValue>
 								<UML:TaggedValue tag="isSpecification" value="false"/>
 								<UML:TaggedValue tag="ea_stype" value="UseCase"/>
@@ -860,7 +860,7 @@
 								<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
 							</UML:ModelElement.taggedValue>
 						</UML:UseCase>
-						<UML:UseCase name="Assign user roles (UCADM03)" xmi.id="EAID_UC_ADM03_55556666DB2C3" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
+						<UML:UseCase name="[KL / Out of TL Scope] Assign user roles (UCADM03)" xmi.id="EAID_UC_ADM03_55556666DB2C3" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
 							<UML:ModelElement.taggedValue>
 								<UML:TaggedValue tag="isSpecification" value="false"/>
 								<UML:TaggedValue tag="ea_stype" value="UseCase"/>
@@ -929,7 +929,7 @@
 								<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
 							</UML:ModelElement.taggedValue>
 						</UML:UseCase>
-						<UML:UseCase name="Manage entire item bank (UCADM06)" xmi.id="EAID_UC_ADM06_88889999DE5F6" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
+						<UML:UseCase name="View entire item bank (read-only) (UCADM06)" xmi.id="EAID_UC_ADM06_88889999DE5F6" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
 							<UML:ModelElement.taggedValue>
 								<UML:TaggedValue tag="isSpecification" value="false"/>
 								<UML:TaggedValue tag="ea_stype" value="UseCase"/>
@@ -952,7 +952,7 @@
 								<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
 							</UML:ModelElement.taggedValue>
 						</UML:UseCase>
-						<UML:UseCase name="Configure system parameters (UCADM07)" xmi.id="EAID_UC_ADM07_9999AAAADDF6A1" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
+						<UML:UseCase name="[KL / Out of TL Scope] Configure system parameters (UCADM07)" xmi.id="EAID_UC_ADM07_9999AAAADDF6A1" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
 							<UML:ModelElement.taggedValue>
 								<UML:TaggedValue tag="isSpecification" value="false"/>
 								<UML:TaggedValue tag="ea_stype" value="UseCase"/>
@@ -1044,7 +1044,7 @@
 								<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
 							</UML:ModelElement.taggedValue>
 						</UML:UseCase>
-						<UML:UseCase name="Delete an item from item bank (UCGV06)" xmi.id="EAID_UC_GV06_DDDDDDDDDA1B2" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
+						<UML:UseCase name="[KL / Out of TL Scope] Delete an item from item bank (UCGV06)" xmi.id="EAID_UC_GV06_DDDDDDDDDA1B2" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
 							<UML:ModelElement.taggedValue>
 								<UML:TaggedValue tag="isSpecification" value="false"/>
 								<UML:TaggedValue tag="ea_stype" value="UseCase"/>
@@ -1067,7 +1067,7 @@
 								<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
 							</UML:ModelElement.taggedValue>
 						</UML:UseCase>
-						<UML:UseCase name="Auto-tag item topic with AI (UCGV10)" xmi.id="EAID_UC_GV07_EEEEEEEEDB2C3" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
+						<UML:UseCase name="[KL / Out of TL Scope] Auto-tag item topic with AI (UCGV10)" xmi.id="EAID_UC_GV07_EEEEEEEEDB2C3" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
 							<UML:ModelElement.taggedValue>
 								<UML:TaggedValue tag="isSpecification" value="false"/>
 								<UML:TaggedValue tag="ea_stype" value="UseCase"/>
@@ -1175,7 +1175,7 @@
 								<UML:TaggedValue tag="headStyle" value="0"/>
 								<UML:TaggedValue tag="lineStyle" value="0"/>
 								<UML:TaggedValue tag="ea_localid" value="69"/>
-								<UML:TaggedValue tag="ea_sourceName" value="Auto-tag item topic with AI (UCGV10)"/>
+								<UML:TaggedValue tag="ea_sourceName" value="[KL / Out of TL Scope] Auto-tag item topic with AI (UCGV10)"/>
 								<UML:TaggedValue tag="ea_targetName" value="Edit assigned item (UCGV04)"/>
 								<UML:TaggedValue tag="ea_sourceType" value="UseCase"/>
 								<UML:TaggedValue tag="ea_targetType" value="UseCase"/>

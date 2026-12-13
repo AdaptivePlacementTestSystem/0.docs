@@ -1,7 +1,7 @@
 # ĐỐI CHIẾU & SO SÁNH CÁC GIẢI PHÁP THI XẾP LỚP HIỆN CÓ (TC1)
 
 - **Tài liệu:** Khảo sát hiện trạng & phân tích lựa chọn giải pháp (`T-W1-06` — tiêu chí Rubric `TC1`)
-- **Đề tài:** Kiến trúc hệ thống chẩn đoán năng lực ngôn ngữ toàn diện (Placement Test) tích hợp AI tự thích ứng (*Adaptive Placement Test System*)
+- **Đề tài:** Xây dựng hệ thống chẩn đoán năng lực ngôn ngữ toàn diện cho sinh viên tích hợp trí tuệ nhân tạo tự thích ứng (*Adaptive Placement Test System*)
 - **Ngữ cảnh áp dụng:** Trường Cao đẳng đơn trường (50–500 sinh viên/đợt, 5–20 giảng viên & quản trị viên), tích hợp Plug-and-Play với hệ sinh thái giáo dục số **EduZ**
 - **Căn cứ đối chiếu:** [SRS_TLCN_v3.0.md](./SRS_TLCN_v3.0.md), [DECISIONS_LOG.md](../tracking/DECISIONS_LOG.md), [20261203_QUYET_DINH_CHOT_NGUONG_SE_045.md](../decisions/20261203_QUYET_DINH_CHOT_NGUONG_SE_045.md)
 

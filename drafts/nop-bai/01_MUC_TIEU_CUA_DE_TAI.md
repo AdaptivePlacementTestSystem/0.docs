@@ -5,7 +5,7 @@
 
 ## 1. Tên đề tài
 
-Kiến trúc hệ thống chẩn đoán năng lực ngôn ngữ toàn diện (Placement Test) tích hợp AI tự thích ứng.
+Xây dựng hệ thống chẩn đoán năng lực ngôn ngữ toàn diện cho sinh viên tích hợp trí tuệ nhân tạo tự thích ứng.
 
 ## 2. Vấn đề thực tiễn
 
@@ -25,7 +25,7 @@ Phạm vi kỹ năng của Tiểu luận: **Vocabulary và Grammar**. Hệ thố
 
 | # | Mục tiêu cụ thể | Cách kiểm chứng |
 |---|---|---|
-| MT1 | Chẩn đoán năng lực bằng CAT-Rasch: ước lượng θ bằng EAP (lưới 41 điểm), chọn câu bằng Randomized Top-5 b-matching, dừng khi SE < 0,35 hoặc đủ 25 câu | Chạy test tự động, log `test_metadata` mỗi phiên |
+| MT1 | Chẩn đoán năng lực bằng CAT-Rasch: ước lượng θ bằng EAP (lưới 41 điểm), chọn câu bằng Randomized Top-5 b-matching, dừng khi SE < 0,45 hoặc đủ 25 câu | Chạy test tự động, log `test_metadata` mỗi phiên |
 | MT2 | Rút ngắn bài kiểm tra so với đề cố định 40–50 câu | Số câu trung bình mỗi phiên (`items_administered`) |
 | MT3 | Giải thích đúng/sai bằng AI sau bài thi, dùng chung cho mọi sinh viên | Mọi câu `FINAL_APPROVED` đều có giải thích trong bảng `explanations` |
 | MT4 | Xuất Language Profile JSON chuẩn hóa qua API cho EduZ | Gọi `GET /api/v1/placement-profiles/{student_id}` và so với schema v1 |

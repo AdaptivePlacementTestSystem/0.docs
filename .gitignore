@@ -46,7 +46,9 @@ out.txt
 .serena/
 .playwright-mcp/
 
-# --- Rác hệ điều hành / editor ---
+# --- Rác hệ điều hành / editor / Python ---
+__pycache__/
+*.pyc
 Thumbs.db
 Desktop.ini
 .DS_Store

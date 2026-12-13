@@ -1,6 +1,6 @@
 # devkit — chặn push sai chuẩn rubric
 
-Bộ file dùng chung cho cả 3 repo (`backend`, `frontend`, `docs`). Nguồn quyết định: Quyết định #36 (log thật lưu máy của nhóm). Chuẩn đối chiếu: rubric TC2.4 (Git, secret, chất lượng) và TC2.6 (CI), `tracking/GIT_CONVENTIONS.md`.
+Bộ file dùng chung cho các repo (`backend`, `frontend`, `0.docs`). Nguồn quyết định: Quyết định #36 (tracking đã đồng bộ trực tiếp trên `0.docs` từ 09/12/2026). Chuẩn đối chiếu: rubric TC2.4 (Git, secret, chất lượng) và TC2.6 (CI), `tracking/GIT_CONVENTIONS.md`.
 
 ## Mô hình nhánh
 
@@ -49,9 +49,11 @@ git update-index --chmod=+x .githooks/*
 bash devkit/tests/test-hooks.sh     # 22 ca: chặn và cho phép, trên repo tạm
 ```
 
-## Chưa kiểm chứng (cần thử trên GitHub thật)
+## Trạng thái kiểm chứng (cập nhật 13/12/2026)
 
-- Workflow `devkit-checks.yml` mới chỉ kiểm cú pháp YAML, chưa chạy trên GitHub Actions.
-- Ruleset JSON chưa import thật. Tham số `allowed_merge_methods` và việc gói Free áp ruleset cho repo public cần xác nhận khi chạy `apply-rulesets.sh`.
-- `GITLEAKS_VERSION` 8.18.4 và tên file tải về chưa kiểm tra lại với trang release.
-- Chưa có gitleaks trên máy phát triển nên nhánh quét secret của hook chưa được chạy.
+- **Đã kiểm chứng trên GitHub Actions thật:**
+  - `devkit-checks.yml` đã chạy và pass trên các PR của `0.docs`, `backend`, `frontend` (ví dụ `0.docs` run `48941174685`).
+  - `pipeline.yml` và `codeql.yml` đã chạy và pass đầy đủ trên `develop` của `backend` (`48930929521` / `48930929553`: 771/771 unit + 59/59 E2E Postgres/Redis `0 skipped`) và `frontend` (`48931041064` / `48931041096`: 380/380 unit + 6/6 Playwright `flows.spec.ts`).
+  - Ruleset `branch-policy` đã áp dụng trên các repo của tổ chức `AdaptivePlacementTestSystem` (chặn force push, yêu cầu PR + review + status checks).
+- **Lưu ý còn lại trên máy cá nhân:**
+  - Thành viên mới clone repo cần chạy `bash devkit/install.sh` (hoặc cài `gitleaks`) để kích hoạt `core.hooksPath = .githooks` và quét secret cục bộ.
