@@ -1,6 +1,6 @@
 # BÁO CÁO KẾT QUẢ KIỂM CHỨNG & ĐỐI CHIẾU CAM KẾT SẢN PHẨM (METRIC) — v2.0 (nghiệm thu cuối)
 
-- **Ngày cập nhật:** `2026-12-13` *(đồng bộ Phương án 1B trước merge `main`: sửa `M1` `SESSION_ITEM_MISMATCH`, `B1` allowlist, kiểm chứng local `AUTH_013` bước 3–4 và đồng bộ hồ sơ; nghiệm thu cuối trên Staging: `2026-12-12` v2.0. Bản v1.2: `_ARCHIVE_20261212/BAO_CAO_NGHIEM_THU_CAM_KET_v1.2.md`)*
+- **Ngày cập nhật:** `2026-12-13` *(đồng bộ Phương án 1B, hoàn tất kiểm chứng local `AUTH_013` bước 3–4, `STU_028` bước 1 và `TCH_025` bước 4 → `101/101 Pass`, merge `develop → main` trên 4 repo; nghiệm thu cuối trên Staging: `2026-12-12` v2.0. Bản v1.2: `_ARCHIVE_20261212/BAO_CAO_NGHIEM_THU_CAM_KET_v1.2.md`)*
 - **Tài liệu cam kết đối chiếu:** bản v2.1 chính thức `0.docs/tracking/20261212_CAM_KET_SAN_PHAM_VA_METRIC.md`, `0.docs/tracking/COMMITMENT_BASELINE.md` và bản Word `04_CAM_KET_SAN_PHAM_VA_METRIC_THEO_DOI_KIEM_CHUNG.docx`. *Gate G1: nhóm đã đồng thuận nội dung; ⬜ chưa có xác nhận của GVHD.*
 - **Tên đề tài (theo phiếu đăng ký):** Xây dựng hệ thống chẩn đoán năng lực ngôn ngữ toàn diện cho sinh viên tích hợp trí tuệ nhân tạo tự thích ứng.
 - **Baseline `develop` cuối (đang chạy Staging):**
@@ -17,10 +17,9 @@
 
 ## 1. TỔNG HỢP TRẠNG THÁI 16 HẠNG MỤC (`5 CAM KẾT` & `11 METRIC`)
 
-- **Đạt hoàn toàn (`PASS` — 13/16):** `C1`, `C2`, `C3`, `C4`, `M1`, `M2`, `M4`, `M6`, `M7`, `M8`, `M9`, `M10`, `M11`.
-- **Đạt một phần (`PARTIAL` — 3/16):**
+- **Đạt hoàn toàn (`PASS` — 14/16):** `C1`, `C2`, `C3`, `C4`, `M1`, `M2`, `M3`, `M4`, `M6`, `M7`, `M8`, `M9`, `M10`, `M11`.
+- **Đạt một phần (`PARTIAL` — 2/16):**
   - `C5`: chưa có xác nhận GVHD cho G1/G2.
-  - `M3`: CI 100% và 11/11 defect `Verified`, nhưng UAT còn 2 TC `Suspended` (`99 Pass`, `2 Suspended` trên `101` TC; `AUTH_013` bước 3–4 đã kiểm chứng `Pass` trên local `13/12`).
   - `M5`: chưa bật monitor 72 h, nên chưa có số đo.
 - **Không đạt (`FAIL`) / Bị chặn (`BLOCKED`):** 0/16.
 
@@ -44,7 +43,7 @@
 |---|---|---|---|---|
 | **M1** | LCP 3 trang chính | `< 2,5 s` (p75) | `PASS` | Đo 11/12 (1 lần làm nóng + 5 lần đo): `/login` 400 ms, `/student/dashboard` 1159 ms, trang làm bài 734 ms (`testing/evidence/m1/`) |
 | **M2** | Độ trễ API CAT & EAP | API `< 300 ms` (p95); EAP `< 50 ms` | `PASS` | `next-item` p95 176,32 ms; `responses` p95 241,24 ms (11/12); EAP p95 0,148 ms (benchmark trong repo) |
-| **M3** | CI cuối & lỗi tồn đọng | 100% pass CI; 0 Blocker/Critical; 101 TC đã thực thi; 11/11 `Verified` | `PARTIAL` | CI `develop`: BE 771/771 unit + 59/59 E2E (`0 skipped`), FE 380/380 unit + 6/6 Playwright. 11/11 defect `Verified`. UAT (101 TC): 99 `Pass` (gồm `AUTH_013` bước 1–2 Staging + bước 3–4 local `13/12`), 2 `Suspended` (`STU_028` bước 1, `TCH_025` bước 4: thiếu SV chỉ có phiên bỏ dở) |
+| **M3** | CI cuối & lỗi tồn đọng | 100% pass CI; 0 Blocker/Critical; 101 TC đã thực thi; 11/11 `Verified` | `PASS` | CI `develop`/`main` xanh: BE 771/771 unit + 59/59 E2E (`0 skipped`, `main` run `49069681150`), FE 380/380 unit + 6/6 Playwright (`main` run `49070268622`). 11/11 defect `Verified`. UAT (101 TC): **101/101 `Pass`** (Staging `12/12` + kiểm chứng Playwright local `13/12` cho `AUTH_013` bước 3–4, `STU_028` bước 1 và `TCH_025` bước 4; bằng chứng `testing/evidence/20261213-local-verify/`) |
 | **M4** | Coverage 7 module lõi BE | Lines `≥ 70%` từng module | `PASS` | Artifact `48930929521` (`44bd3d3`): tổng 80,11%; thấp nhất `item-generation` 74,11% |
 | **M5** | Uptime Staging | `≥ 99%` trong cửa sổ 72 h | `PARTIAL` | Chưa bật monitor 72 h. Đợt 30/11 chỉ có 22,17 h |
 | **M6** | Số câu TB đến khi dừng | `≤ 20` câu | `PASS` | Mô phỏng N=200: 17,91 câu; 5 phiên thật trên Staging: 13,80 câu, tối đa 17 |
@@ -60,5 +59,4 @@
 
 1. **`M5`:** bật UptimeRobot (hoặc BetterStack) probe 5 phút vào `https://staging.adaptiveplacementtest.id.vn/api/v1/ready`. Chờ đủ 72 h liên tục bao trùm buổi thi thử hoặc bảo vệ, rồi xuất báo cáo. Trước khi có số đo, không ghi `PASS`.
 2. **Gate G1/G2:** điền MSSV, họ tên GVHD, ngày bắt đầu. Xin GVHD xác nhận bản cam kết v2.1 và các báo cáo tuần (chữ ký, email trả lời hoặc comment trên tài liệu).
-3. **`M3`:** chạy `STU_028` bước 1 và `TCH_025` bước 4. Cách làm: dùng tài khoản `student2`/`student3@example.test` (cần mật khẩu) hoặc một tài khoản SV mới, chỉ làm một phiên bỏ dở.
-4. **Quan sát mới `OBS-01..05`** (`testing/DEFECT_LOG.md` Mục 4): nhóm quyết định có mở defect không. Riêng `OBS-03` (gỡ 34 câu dữ liệu giả) là thao tác ghi DB, cần đồng ý rõ.
+3. **Quan sát mới `OBS-01..05`** (`testing/DEFECT_LOG.md` Mục 4): nhóm quyết định có mở defect không. Riêng `OBS-03` (gỡ 34 câu dữ liệu giả) là thao tác ghi DB, cần đồng ý rõ.
