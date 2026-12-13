@@ -64,14 +64,15 @@
   - Chốt bản cam kết v2.1 chính thức: `COMMITMENT_BASELINE.md`, `tracking/20261212_CAM_KET_SAN_PHAM_VA_METRIC.md`, Word `04_CAM_KET_...docx`, `testing/BAO_CAO_NGHIEM_THU_CAM_KET.md` v2.0; bản cũ ở `_ARCHIVE_20261212/`. Tổng hợp: 13 `PASS`, 3 `PARTIAL` (`C5`, `M3`, `M5`), 0 `FAIL`.
   - Bằng chứng: `testing/evidence/20261212-final-acceptance/` (SQL chỉ đọc `READ ONLY ... ROLLBACK`, ảnh, JSON; không có mật khẩu/token/IP).
 
-- [x] **Đợt đồng bộ Phương án 1B trước khi merge `develop → main` (`2026-12-13`):**
-  - Chốt **Phương án 1B** (`tracking/DECISIONS_LOG.md`): sửa rủi ro thấp `M1` (`SubmitResponseUseCase` trả `code: ErrorCode.SESSION_ITEM_MISMATCH`), `B1` (`check-openapi-breaking.cjs` bổ sung allowlist `POST /api/v1/items/generate-explanation: operation removed`), bổ sung `shared-types/README.md`, cập nhật `README.md`/`TECH_DEBT.md` BE/FE; **đóng băng có chủ đích** `M2` (`next@16.4.3`, hoãn nâng `16.5.1` hậu tiểu luận) và `OBS-02` (ghi vào `backend/TECH_DEBT.md`) để bảo toàn UAT Staging; quy tắc Production (`OBS-03`): chỉ chạy `db:seed:admin`, không nạp lô seed dev/test.
-  - Kiểm thử local thật qua Playwright cho `AUTH_013` bước 3–4 (BE 3001 + FE 3000 + PostgreSQL local; tài khoản test tạm đã xóa sau chạy, server đã dừng; bằng chứng `testing/evidence/20261213-local-verify/`). Điền đủ `tester`/`date_tested` cho `auth.yaml`/`admin.yaml` và tái sinh `testing/output/TLCN_TestCases.xlsx` (`101` TC: `99 Pass`, `2 Suspended`).
+- [x] **Đợt đồng bộ Phương án 1B, merge `develop → main` 4 repo & hoàn tất `101/101` TC (`2026-12-13`):**
+  - Chốt **Phương án 1B** (`tracking/DECISIONS_LOG.md`): sửa rủi ro thấp `M1` (`SubmitResponseUseCase` trả `code: ErrorCode.SESSION_ITEM_MISMATCH`), `B1` (`check-openapi-breaking.cjs` bổ sung allowlist `POST /api/v1/items/generate-explanation: operation removed`), bổ sung `shared-types/README.md`, cập nhật `README.md`/`TECH_DEBT.md` BE/FE (`backend#32` `0cd2966`, `frontend#27` `f63d4f9`, `shared-types#2` `2307aaf`, `0.docs#40` `dde8635`); **đóng băng có chủ đích** `M2` (`next@16.4.3`, hoãn nâng `16.5.1` hậu tiểu luận) và `OBS-02` (ghi vào `backend/TECH_DEBT.md`) để bảo toàn UAT Staging; quy tắc Production (`OBS-03`): chỉ chạy `db:seed:admin`, không nạp lô seed dev/test.
+  - **Merge `develop → main` thành công trên cả 4 repo (`13/12/2026`):** `0.docs@5254f6e`, `backend@1138825`, `frontend@6bec884`, `shared-types@9d8c316`. CI GitHub Actions trên `main` xanh toàn bộ và tự chạy **`deploy-production` thành công** cho cả BE (run `49069681150`, `codeql` `49069681157`) và FE (run `49070268622`, `codeql` `49070268621`), triển khai lên môi trường web Production riêng biệt với Staging.
+  - Kiểm thử local full-stack qua Playwright thật (BE `develop@0cd2966` port 3001 + FE `develop@f63d4f9` port 3000 + PostgreSQL 18 local; dữ liệu tạm đã xóa sạch sau chạy, server đã dừng; bằng chứng `testing/evidence/20261213-local-verify/`): hoàn tất **`AUTH_013` bước 3–4**, **`STU_028` bước 1** (`/student/history` chỉ có phiên bỏ dở vẫn hiện bảng với nhãn `'Hết giờ (hủy)'`) và **`TCH_025` bước 4** (`/teacher/students/SV-ABANDON-TMP` hiện `'Chưa có'` / `'Sinh viên chưa có hồ sơ năng lực.'` nhưng vẫn giữ bảng lịch sử với trạng thái `'Đã bỏ dở'`). Tái sinh `testing/output/TLCN_TestCases.xlsx`: đạt **`101/101 Pass`, `0 Suspended`** → nâng metric **`M3`** từ `PARTIAL` lên **`PASS`**.
   - Đồng bộ toàn bộ `0.docs`: `tracking/`, `testing/`, `devkit/README.md`, root docs (`AGENTS.md`, `CLAUDE.md`, `README.md`, `INDEX.md`, `.gitignore`), giữ nguyên `tracking/AI_USAGE_LOG.md`, `GEMINI.md` và các thư mục `_ARCHIVE_*`.
 
 ## Đối chiếu với khối lượng cam kết (Bước 3 / `tracking/COMMITMENT_BASELINE.md`)
-- % hoàn thành so với cam kết v2.1 (nghiệm thu 12–13/12): **13/16 hạng mục `PASS`** (≈ 81%), 3 `PARTIAL` (`C5` chờ GVHD, `M3` còn 2 bước UAT `STU_028`/`TCH_025`, `M5` chưa bật monitor 72 h), 0 `FAIL`. Cam kết đã được hai thành viên đồng thuận nhưng chưa có xác nhận GVHD (`G1`).
-- Lệch kế hoạch (nếu có) & lý do: Toàn bộ mã nguồn Wave 2, Wave 3, `DEF-028`/`DEF-029`, `D-01..05`, `Q1..Q6`, Phụ lục B, đợt đồng bộ Phương án 1B (`13/12`), 7 TC hồi quy (5 `Pass` gồm `AUTH_013` 4/4 bước sau local `13/12`, 2 `Suspended`), ảnh `.drawio`/`.png` và 2 file `.docx` Final đã được đồng bộ hoàn tất; hiện chỉ còn các hạng mục cần tác động bên ngoài/người thật (`M5` monitor 72 h, ký GVHD Gate `G1`/`G2`, thực nghiệm người dùng thật `G7`, 2 bước UAT thiếu tài khoản mẫu trên Staging).
+- % hoàn thành so với cam kết v2.1 (cập nhật 13/12): **14/16 hạng mục `PASS`** (**87,5%**), 2 `PARTIAL` (`C5` chờ GVHD, `M5` chưa bật monitor 72 h), 0 `FAIL`. Cam kết đã được hai thành viên đồng thuận nhưng chưa có xác nhận GVHD (`G1`).
+- Lệch kế hoạch (nếu có) & lý do: Toàn bộ mã nguồn Wave 2, Wave 3, `DEF-028`/`DEF-029`, `D-01..05`, `Q1..Q6`, Phụ lục B, đợt đồng bộ Phương án 1B (`13/12`), merge `develop → main` trên 4 repo (kèm `deploy-production` xanh), **101/101 TC `Pass`** (`AUTH_013` bước 3–4, `STU_028` bước 1, `TCH_025` bước 4 kiểm chứng Playwright local `13/12`), ảnh `.drawio`/`.png` và 2 file `.docx` Final đã hoàn tất; hiện chỉ còn các hạng mục cần tác động bên ngoài/người thật (`M5` monitor 72 h, ký GVHD Gate `G1`/`G2`, thực nghiệm người dùng thật `G7`).
 
 ## Vướng mắc / rủi ro phát sinh
 - **Cảnh báo bảo mật của `Next.js 16.4.3` (`M2` / `ISS-009`):** khi chạy `next build` xuất hiện cảnh báo lỗ hổng mức moderate đã biết (build pass 34/34 trang). Theo Phương án 1B (`13/12/2026`), nhóm **đóng băng có chủ đích** `next@16.4.3` để giữ nguyên bản đã UAT trên Staging, hoãn nâng lên `16.5.1` sang hậu tiểu luận.
@@ -122,7 +123,7 @@
 - **Các hạng mục đang chờ Staging / Phương / GVHD:**
   - `T-W1-01` & `T-W1-05`: ký `tracking/COMMITMENT_BASELINE.md` (Gate `G1`) và thực hiện thực nghiệm người dùng thật (Gate `G7`).
   - `T-W1-03` & `T-W1-04`: AI log đã hợp nhất (`388` dòng); còn rà lại các dòng cũ thiếu tên thành viên/SHA và xin xác nhận GVHD 12/12 tuần (`G2`).
-  - `T-W3-06`: **đã thực thi** — 5/7 TC hồi quy `Pass` (gồm `AUTH_013` bước 1–2 Staging `12/12` + bước 3–4 local `13/12`), còn `STU_028` bước 1 & `TCH_025` bước 4 `Suspended` do thiếu SV chỉ có phiên bỏ dở.
+  - `T-W3-06`: **đã hoàn tất** — **7/7 TC hồi quy `Pass`** (`101/101 Pass`: `AUTH_013` bước 3–4, `STU_028` bước 1 và `TCH_025` bước 4 kiểm chứng Playwright local `13/12`).
   - `T-W4-04`: đã cập nhật `TRACKING.md`/`evidence-checklist.md` (`12–13/12`); hoàn tất khi có `G1`, `G7`.
   - `T-W4-06`: tập dượt vấn đáp Gate `G10`.
 
@@ -131,17 +132,17 @@
 - **Sau nghiệm thu 12/12:**
   - **Tên đề tài trong SRS Final:** đã đổi 12/12 trong `SRS_TLCN_v3.0.md`/`.docx` (bản cũ ở `_ARCHIVE_20261212/`).
   - **GitHub Issues defect:** 8 issue `#21–#26`, `#28`, `#29` đã chuyển `status:verified`, đóng và bình luận kèm ảnh (`12/12`).
-  - `STU_028` bước 1, `TCH_025` bước 4 cần một tài khoản SV chỉ có phiên bỏ dở.
+  - `STU_028` bước 1 và `TCH_025` bước 4: đã hoàn tất kiểm chứng Playwright local ngày `13/12` (`101/101 Pass`, `M3` → `PASS`), đang mở nhánh cập nhật `0.docs` từ `develop` để PR vào `develop` và đồng bộ `main`.
 
 ## Cập nhật AI Usage Log tuần này?
 - [x] Đã cập nhật `tracking/AI_USAGE_LOG.md` cho mọi phần có AI hỗ trợ tuần này *(ghi chú: giữ nguyên `AI_USAGE_LOG.md` trong đợt đồng bộ Phương án 1B `13/12`)*
 - Tóm tắt phạm vi AI hỗ trợ tuần này: Hỗ trợ lập Feature Plan và triển khai Wave 2 (`P0-1..P0-6`), Wave 3 (`EduZ v1`, `ProfileAccessGuard`, reporting `distinct`, T2 edit check, Student/Teacher UX), `D-01..05`, `Q1..Q6`, Phụ lục B (`R-02b`, `R-09`, CI E2E), dọn sạch lint BE, lập `SO_SANH_GIAI_PHAP_HIEN_CO.md` (`TC1`), dọn `DEFECT_LOG.md`, thêm 7 TC hồi quy (`101` TC), đồng bộ Wave 4–5 và nghiệm thu cuối 12/12.
 
 ## Kế hoạch tuần tiếp theo
-- [x] **Hoàn tất các nhánh Wave 2, Wave 3, `DEF-028`/`DEF-029`, `D-01..05`, `Q1..Q6`, Phụ lục B, Wave 4–5, nghiệm thu cuối 12/12 và đợt đồng bộ Phương án 1B 13/12.**
+- [x] **Hoàn tất các nhánh Wave 2, Wave 3, `DEF-028`/`DEF-029`, `D-01..05`, `Q1..Q6`, Phụ lục B, Wave 4–5, nghiệm thu cuối 12/12, đợt đồng bộ Phương án 1B và merge `develop → main` trên cả 4 repo (13/12, `deploy-production` xanh).**
 - [x] Xuất lại các ảnh sơ đồ `.drawio`/`.png`, 7 Sequence Diagram và đồng bộ 2 file `.docx` Final (`11–13/12`).
-- [x] `T-W3-06` (`AUTH_013` 4/4 bước `Pass` sau local 13/12; tổng 99 `Pass`, 2 `Suspended`) và `T-W4-04` (`TRACKING.md` cập nhật 13/12).
-- Bật monitor 72 h cho `M5`; xin GVHD xác nhận bản cam kết v2.1 (`G1`) và báo cáo tuần (`G2`); chạy 2 bước UAT còn lại (`STU_028` bước 1, `TCH_025` bước 4); `T-W4-06` tập dượt vấn đáp (`G10`); `G7` thực nghiệm người dùng thật; merge `develop → main`.
+- [x] `T-W3-06` (**101/101 TC `Pass`** sau khi hoàn tất Playwright local cho `AUTH_013`, `STU_028` bước 1, `TCH_025` bước 4 ngày `13/12`) và `T-W4-04` (`TRACKING.md` cập nhật `13/12`).
+- Merge PR cập nhật kết quả kiểm thử `101/101` vào `0.docs` (`develop` → `main`); bật monitor 72 h cho `M5`; xin GVHD xác nhận bản cam kết v2.1 (`G1`) và báo cáo tuần (`G2`); tổ chức thực nghiệm người dùng thật (`G7`); tập dượt vấn đáp (`G10`) và hoàn thiện hồ sơ bảo vệ tiểu luận.
 
 ## Xác nhận
 - Sinh viên: _____________ Ngày: _______

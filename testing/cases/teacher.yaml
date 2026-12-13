@@ -1018,9 +1018,9 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: "Phương"
-    date_tested: "2026-12-12"
-    status: "Suspended"
+    tester: "Phương (bước 1–3 Staging) / Đăng (bước 4 Playwright local)"
+    date_tested: "2026-12-12 (bước 1–3) / 2026-12-13 (bước 4)"
+    status: "Pass"
   prerequisites:
     - "Giảng viên đã đăng nhập; hệ thống có ít nhất 1 sinh viên đạt mức Pre-A1."
     - "Hệ thống có 1 sinh viên mới chỉ có phiên thi bỏ dở (chưa có bài thi hoàn thành hay hồ sơ CEFR mới nhất)."
@@ -1045,5 +1045,5 @@
     - step: 4
       detail: "Mở trang hồ sơ chi tiết (/teacher/students/[studentId]) của sinh viên mới chỉ có phiên thi bỏ dở (chưa có hồ sơ CEFR hoàn thành nào) và quan sát khu vực lịch sử thi."
       expected: "Phần kết quả gần nhất hiển thị thông báo chưa có hồ sơ hoàn thành, nhưng bảng lịch sử các phiên thi CAT vẫn hiển thị đầy đủ (không bị ẩn mất bảng) với trạng thái 'Đã bỏ dở'."
-      actual: "Chưa thực thi đúng điều kiện: không có SV chỉ có phiên bỏ dở (xem STU_028 bước 1). Bằng chứng gần nhất: hồ sơ SV-DEMO-002 (chưa có phiên) hiện 'Chưa có' và vẫn giữ bảng lịch sử (testing/evidence/20261212-staging-verify/TCH_025_student_no_completed_history.png); hồ sơ 23110289 có dòng 'Đã bỏ dở' trong bảng lịch sử (testing/evidence/20261212-final-acceptance/TCH_025_step4_partial_history_with_abandoned.png)."
-      result: "Not executed"
+      actual: "Kiểm chứng qua Playwright trên môi trường local full-stack (BE develop@0cd2966 port 3001 + FE develop@f63d4f9 port 3000 + PostgreSQL local) khi GV mở /teacher/students/SV-ABANDON-TMP (SV chỉ có 1 phiên bỏ dở 3 câu, latest: null): giao diện hiển thị 'Trình độ CEFR gần nhất: Chưa có', thông báo 'Sinh viên chưa có hồ sơ năng lực.', đồng thời vẫn hiển thị đầy đủ bảng 'Lịch sử các lần khảo thí CAT' với trạng thái 'Đã bỏ dở' (testing/evidence/20261213-local-verify/TCH_025_step4_teacher_profile_abandoned_only.png). Dữ liệu tạm đã xóa sạch sau kiểm thử."
+      result: "Pass"

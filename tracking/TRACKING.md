@@ -2,7 +2,7 @@
 
 > Ngưỡng lấy từ Mục 5 (Bộ metric đo lường) của rubric. Cập nhật cột "Hiện tại" mỗi tuần khi có số liệu mới (thủ công hoặc nhờ Claude Code cập nhật khi được hỏi "cập nhật tracking").
 
-Lần cập nhật gần nhất: 2026-12-13 (Tuần 13) — đồng bộ Phương án 1B trước merge `main` (kiểm chứng local `AUTH_013` bước 3–4, số liệu CI/duplication mới nhất); nghiệm thu cuối trên Staging `BE@44bd3d3`/`FE@855b4e8` (bằng chứng `testing/evidence/20261212-final-acceptance/`). Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
+Lần cập nhật gần nhất: 2026-12-13 (Tuần 13) — đồng bộ Phương án 1B, merge `develop → main` trên cả 4 repo (CI `main` & `deploy-production` xanh), kiểm chứng Playwright local `AUTH_013` bước 3–4, `STU_028` bước 1 và `TCH_025` bước 4 (`101/101 Pass`); nghiệm thu cuối trên Staging `BE@44bd3d3`/`FE@855b4e8` (bằng chứng `testing/evidence/20261212-final-acceptance/`). Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
 
 ## TC1 — Tính thực tiễn
 
@@ -10,7 +10,7 @@ Lần cập nhật gần nhất: 2026-12-13 (Tuần 13) — đồng bộ Phươn
 |---|---|---|---|---|
 | Số bên liên quan đã khảo sát/phỏng vấn | ≥1 | ≥2 | ≥3 (hoặc ≥30 phiếu) | Chưa có minh chứng khảo sát lưu trong `0.docs` (cần bổ sung dữ liệu phiếu và kết quả) |
 | Số giải pháp hiện có đã so sánh | ≥1 | ≥2 | ≥3 | 4 (`requirements/SO_SANH_GIAI_PHAP_HIEN_CO.md`, PR `0.docs#34`) |
-| Số KPI định lượng đã chốt (Bước 3) | 1 | ≥3 | ≥5 | 11 KPI `M1–M11` trong bản cam kết v2.1 chính thức (`COMMITMENT_BASELINE.md`, 12/12, hai thành viên đồng thuận); nghiệm thu 12/12: 9/11 `PASS`, `M3`/`M5` `PARTIAL`; **chưa có xác nhận GVHD** (Gate `G1`) |
+| Số KPI định lượng đã chốt (Bước 3) | 1 | ≥3 | ≥5 | 11 KPI `M1–M11` trong bản cam kết v2.1 chính thức (`COMMITMENT_BASELINE.md`, 12/12, hai thành viên đồng thuận); đến 13/12: **10/11 `PASS`** (`M3` `PASS` sau kiểm chứng local `101/101`), `M5` `PARTIAL`; **chưa có xác nhận GVHD** (Gate `G1`) |
 
 ## TC2.1 — Phân tích & thiết kế
 
@@ -25,10 +25,10 @@ Lần cập nhật gần nhất: 2026-12-13 (Tuần 13) — đồng bộ Phươn
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| Tỉ lệ chức năng cốt lõi hoạt động | ≥70% | ≥85% | 100% | Luồng đầu–cuối của 5/5 phân hệ chạy thật trên Staging ngày 12/12 (`C2` `PASS`); UAT 101 TC: 99 `Pass` (gồm `AUTH_013` bước 1–2 Staging `12/12` + bước 3–4 local `13/12`), 2 `Suspended` |
+| Tỉ lệ chức năng cốt lõi hoạt động | ≥70% | ≥85% | 100% | Luồng đầu–cuối của 5/5 phân hệ chạy thật trên Staging ngày 12/12 (`C2` `PASS`); UAT 101 TC: **101/101 `Pass`** (Staging `12/12` + Playwright local `13/12` cho `AUTH_013` bước 3–4, `STU_028` bước 1, `TCH_025` bước 4) |
 | Số lỗi chặn khi demo | ≤2 | ≤1 | 0 | N/A |
-| Môi trường đang chạy | Local | Staging công khai | Production có người dùng thật | Staging công khai (Cloudflare Tunnel) chạy `develop` `backend@44bd3d3`, `frontend@855b4e8`; `/health` và `/ready` 200 (12/12) |
-| Tỉ lệ khối lượng vs cam kết Bước 3 | ≥70% | ≥90% | ≥100% | 13/16 hạng mục cam kết `PASS` (≈ 81%), 3 `PARTIAL` (`C5`, `M3`, `M5`), 0 `FAIL` (nghiệm thu 12/12, `BAO_CAO_NGHIEM_THU_CAM_KET.md` v2.0) |
+| Môi trường đang chạy | Local | Staging công khai | Production có người dùng thật | Staging công khai (Cloudflare Tunnel, bản nghiệm thu `12/12` `backend@44bd3d3`/`frontend@855b4e8`, `/health` và `/ready` 200) và Production đã tự động deploy khi merge `main` ngày `13/12` (`backend@1138825` run `49069681150`, `frontend@6bec884` run `49070268622`) |
+| Tỉ lệ khối lượng vs cam kết Bước 3 | ≥70% | ≥90% | ≥100% | **14/16** hạng mục cam kết `PASS` (**87,5%**), 2 `PARTIAL` (`C5`, `M5`), 0 `FAIL` (`BAO_CAO_NGHIEM_THU_CAM_KET.md` v2.0, cập nhật 13/12) |
 
 ## TC2.3 — Làm chủ AI
 
@@ -55,7 +55,7 @@ Lần cập nhật gần nhất: 2026-12-13 (Tuần 13) — đồng bộ Phươn
 |---|---|---|---|---|
 | Coverage module core | ≥30% | ≥50% | ≥70% | Artifact CI `48930929521` (`backend@44bd3d3`): tổng Lines 80,11%; 7/7 module lõi ≥ 70% Lines, thấp nhất `item-generation` 74,11% (`testing/evidence/20261212-final-acceptance/m4_coverage_develop_44bd3d3.txt`) |
 | Tỉ lệ test tự động hóa | ≥20% | ≥50% | ≥70% | N/A |
-| Tỉ lệ test pass (CI cuối) | ≥80% | ≥95% | 100% | 100% trên CI `develop`: BE **122 file / 771 unit** + **59/59 E2E** (`0 skipped`, run `48930929521`, `0` oxlint warning); FE **52 file / 380 unit** + **6/6 Playwright** (run `48931041064`). UAT 101 TC: **99 `Pass`, 2 `Suspended`** (`AUTH_013` bước 3–4 pass local `13/12`; `STU_028` bước 1, `TCH_025` bước 4) |
+| Tỉ lệ test pass (CI cuối) | ≥80% | ≥95% | 100% | 100% trên CI `develop`/`main`: BE **122 file / 771 unit** + **59/59 E2E** (`0 skipped`, `main` run `49069681150`, `0` oxlint warning); FE **52 file / 380 unit** + **6/6 Playwright** (`main` run `49070268622`). UAT 101 TC: **101/101 `Pass`** (`AUTH_013` bước 3–4, `STU_028` bước 1 và `TCH_025` bước 4 pass Playwright local `13/12`) |
 | Defect Critical/Blocker còn tồn | ≤3 | ≤1 | 0 | 0 (`testing/DEFECT_LOG.md`: 11 defect, **11/11 `Verified`** trên Staging 12/12; thêm 5 quan sát `OBS-01..05` chưa mở defect) |
 | Số tầng kiểm thử | ≥1 | ≥2 | ≥4 | 4: unit (BE/FE), integration/E2E BE trên Postgres + Redis thật trong CI, Playwright E2E FE trong CI, UAT thủ công trên Staging |
 
@@ -97,4 +97,4 @@ BE nhánh `fix/admin-gemini-model` (chưa commit sau `@976038a`): **94/94 file, 
 
 ### Bộ test case và defect (cập nhật 13/12/2026)
 
-`testing/cases/*.yaml`: **101 TC** (Admin 35, Auth 13, Student 28, Teacher 25) → `testing/output/TLCN_TestCases.xlsx` (đã điền đầy đủ `tester`/`date_tested` cho 101/101 TC). Kết quả 12–13/12: **99 `Pass`, 2 `Suspended`** (`AUTH_013` bước 1–2 Staging `12/12` + bước 3–4 Playwright local `13/12` đạt `4/4` bước; `STU_028` bước 1 và `TCH_025` bước 4 cần SV chỉ có phiên bỏ dở). `testing/DEFECT_LOG.md`: 11 defect `DEF-001..003`, `DEF-021..026`, `DEF-028`, `DEF-029` đều `Verified` trên Staging (`DEF-023..025` do Đăng, 8 defect còn lại do Phương ngày 12/12); 5 quan sát mới `OBS-01..05` ở Mục 4 của `DEFECT_LOG.md`.
+`testing/cases/*.yaml`: **101 TC** (Admin 35, Auth 13, Student 28, Teacher 25) → `testing/output/TLCN_TestCases.xlsx` (đã điền đầy đủ `tester`/`date_tested` cho 101/101 TC). Kết quả 12–13/12: **101/101 `Pass`, 0 `Suspended`** (`AUTH_013` bước 3–4, `STU_028` bước 1 và `TCH_025` bước 4 kiểm chứng Playwright local `13/12`, bằng chứng `testing/evidence/20261213-local-verify/`). `testing/DEFECT_LOG.md`: 11 defect `DEF-001..003`, `DEF-021..026`, `DEF-028`, `DEF-029` đều `Verified` trên Staging (`DEF-023..025` do Đăng, 8 defect còn lại do Phương ngày 12/12); 5 quan sát mới `OBS-01..05` ở Mục 4 của `DEFECT_LOG.md`.
