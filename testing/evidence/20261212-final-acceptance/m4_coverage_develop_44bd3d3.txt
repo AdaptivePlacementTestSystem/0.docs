@@ -1,0 +1,12 @@
+R-05 — M4 coverage theo module, artifact `coverage-backend` của CI run 48930929521 (pipeline, push develop@44bd3d3, 2026-12-12)
+module            Lines%   LH/LF       Branches%
+auth              92.98    331/356     88.05
+cat-engine        92.38    97/105      87.50
+exam-round        78.52    362/461     77.44
+item-generation   74.11    1125/1518   65.60
+test-session      97.55    596/611     81.51
+user-admin        98.16    160/163     90.79
+user-import       88.99    291/327     75.76
+(tham khảo) item-bank 74.46, language-profile 60.26, llm-gateway 88.20, mail 91.18, reporting 97.16, health 74.29
+TOTAL             80.11    4024/5023   71.22
+Kết luận: 7/7 module lõi >= 70% Lines -> PASS

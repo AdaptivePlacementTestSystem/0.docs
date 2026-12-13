@@ -1,0 +1,14 @@
+C1 — Deploy develop lên Staging (2026-12-12, kiểm qua SSH chỉ đọc `docker ps` + HTTPS công khai)
+- backend  develop@44bd3d3: pipeline push 48930929521 (success, deploy-staging skipped theo thiết kế) -> pipeline workflow_dispatch 48935275284: build-test/security/package/deploy-staging = success
+- frontend develop@855b4e8: pipeline push 48931041064 (success, gồm e2e Playwright) -> pipeline workflow_dispatch 48935278751: e2e/build-test/security/package/deploy-staging = success
+- docs     develop@9e5cab3 (merge 0.docs#38)
+Container sau deploy:
+  apt-staging-backend-1   backend:sha-44bd3d3   healthy
+  apt-staging-frontend-1  frontend:sha-855b4e8  healthy
+  apt-staging-postgres-1  postgres:16-alpine    healthy (không restart)
+  apt-staging-redis-1     redis:7-alpine        healthy (không restart)
+  apt-staging-cloudflared-1 cloudflared:latest  up
+HTTPS https://staging.adaptiveplacementtest.id.vn
+  GET /api/v1/health -> 200 (0.43 s) {"status":"ok"}
+  GET /api/v1/ready  -> 200 (0.25 s) {"database":"up","redis":"up"}
+Không có migration mới giữa 50eebc2..44bd3d3 (git diff --name-only không chạm prisma/).

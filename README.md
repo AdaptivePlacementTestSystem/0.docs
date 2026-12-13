@@ -9,11 +9,14 @@ Tài liệu thiết kế và hệ thống tracking của đồ án Tiểu luận
 ```
 docs/
 ├── README.md, INDEX.md, CLAUDE.md
-├── requirements/      SRS v2.6, đặc tả 24 Use Case
-├── design/            Class Diagram, luồng CAT Engine, Use Case Diagram (.xml), draw.io
-├── process/           Hướng dẫn rubric + tracking, playbook, quy trình nhóm
-├── tracking/          AI_USAGE_LOG (nhật ký dùng AI), mẫu và hướng dẫn: GIT_CONVENTIONS, template, evidence-checklist
-└── devkit/            Git hook + CI + ruleset chặn push sai chuẩn rubric (xem devkit/README.md)
+├── requirements/   SRS v3.0, đặc tả Use Case
+├── design/         usecase, class, sequence, component-deployment, structure, ui, catengine
+├── plans/          kế hoạch nghiệp vụ, cicd/, item-bank-data/
+├── decisions/      bản chốt quyết định
+├── process/        hướng dẫn rubric + tracking, playbook, quy trình nhóm
+├── tracking/       hệ thống tracking vận hành (DECISIONS_LOG, TRACKING, weekly-log, AI_USAGE_LOG, GIT_CONVENTIONS)
+├── drafts/         tài liệu chưa chốt
+└── devkit/         git hook + CI + ruleset
 ```
 
 ## Không nằm trong repo (có chủ ý)
@@ -24,9 +27,10 @@ docs/
 | `tracking/status-reports/*.docx` | Nhị phân nặng | Nộp qua kênh của Khoa |
 | `PROJECT_STATUS_REPORT_TEMPLATE.docx` (plugin) | Nhị phân 6 MB | Bản local của nhóm |
 | `_BACKUP_*` | Sao lưu tạm; git đã giữ lịch sử | — |
-| Log thật: `DECISIONS_LOG`, `COMMITMENT_BASELINE`, `TRACKING`, `weekly-log/Tuan-*`, `feature-plans/*` (trừ mẫu) | Chỉ lưu máy của nhóm (Quyết định #37), nộp riêng khi hội đồng cần | Bản local của nhóm |
 | `work/` (kế hoạch, phân tích, sequence diagram theo tuần) | Chỉ lưu máy | Bản local của nhóm |
 | `workspace-setup/` (plugin tlcn-devkit) | Công cụ cá nhân của nhóm | Bản local của nhóm |
+
+> *Ghi chú:* Quyết định #37 ("log thật chỉ lưu máy") đã được gỡ bỏ ngày `09/12/2026` (xem `.gitignore` và `tracking/DECISIONS_LOG.md`) để đồng bộ một nguồn sự thật trên `0.docs`.
 
 ## Quy ước
 

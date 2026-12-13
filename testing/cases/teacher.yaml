@@ -1,0 +1,1049 @@
+- id: TCH_001
+  module: "Teacher"
+  srs_ref: "F-09, BR-13, UCGV07–08, S12"
+  ac_ref: "AC-F09-01"
+  case_type: "positive"
+  description: "Xem báo cáo phân phối CEFR toàn lớp, chuyển đổi biểu đồ/bảng số liệu và lọc theo từng kỳ thi"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Giảng viên đã đăng nhập thành công."
+    - "Hệ thống có ít nhất 1 kỳ thi đã có sinh viên hoàn thành bài thi."
+  test_data:
+    - "Bộ lọc kỳ thi: 'Tất cả kỳ thi (Toàn hệ thống)' và 1 kỳ thi cụ thể đã có kết quả."
+  steps:
+    - step: 1
+      detail: "Mở mục \"Báo cáo thống kê\" (/teacher/reports) từ thanh điều hướng Giảng viên."
+      expected: "Hiển thị 3 thẻ chỉ số (\"Sinh viên đã hoàn thành\", \"Trình độ phổ biến nhất\", \"Điểm năng lực Rasch θ trung bình\"), khối \"Phân phối trình độ CEFR\" và bảng \"Phân tích chủ đề sai nhiều nhất\"."
+      actual: "Mở /teacher/reports thành công với bộ lọc mặc định 'Tất cả kỳ thi (Toàn hệ thống)'. Hiển thị đủ 3 thẻ chỉ số ('Sinh viên đã hoàn thành': 12 thí sinh, 'Trình độ phổ biến nhất': A2 - 3 thí sinh / 25.0%, 'Điểm năng lực Rasch θ trung bình': +0.27 logit), khối 'Phân phối trình độ CEFR' (6 bậc Pre-A1..C1+) và bảng 'Phân tích chủ đề sai nhiều nhất'. (Lưu ý kỹ thuật: có 1 request nền GET /api/proxy/exam-rounds trả 403 nhưng dropdown kỳ thi vẫn tải đủ dữ liệu)."
+      result: "Pass"
+    - step: 2
+      detail: "Bấm nút chuyển sang chế độ \"Bảng số liệu\"."
+      expected: "Khối phân phối CEFR chuyển từ biểu đồ sang dạng bảng số liệu tương ứng."
+      actual: "Bấm nút 'Bảng số liệu' chuyển khối Phân phối trình độ CEFR sang dạng bảng với các cột CẤP ĐỘ CEFR, SỐ LƯỢNG SINH VIÊN, TỈ LỆ CHIẾM, GHI CHÚ HỌC THUẬT tương ứng."
+      result: "Pass"
+    - step: 3
+      detail: "Bấm nút chuyển lại chế độ \"Biểu đồ\"."
+      expected: "Khối phân phối CEFR hiển thị lại dưới dạng biểu đồ."
+      actual: "Bấm nút 'Biểu đồ' chuyển khối Phân phối trình độ CEFR hiển thị lại dưới dạng biểu đồ cột (Pre-A1..C1+)."
+      result: "Pass"
+    - step: 4
+      detail: "Đổi bộ lọc kỳ thi từ \"Tất cả kỳ thi (Toàn hệ thống)\" sang 1 kỳ thi cụ thể đã có kết quả."
+      expected: "3 thẻ chỉ số, phân phối CEFR và bảng phân tích chủ đề sai cập nhật đúng theo kỳ thi đã chọn."
+      actual: "Chọn kỳ thi '[QA] Kỳ thi Báo cáo & CSV (TCH_001/002)' (id e4000000-0000-4000-8000-000000000011): 3 thẻ KPI cập nhật thành 2 thí sinh, A2 (1 thí sinh - 50.0%), +0.13 logit; phân phối CEFR cập nhật A2 50% và B1 50%; bảng chủ đề sai cập nhật còn 2 chủ đề Collocations (100%, 1 SV) và Conditionals (100%, 1 SV)."
+      result: "Pass"
+
+- id: TCH_002
+  module: "Teacher"
+  srs_ref: "F-09, SRS Mục 15.3, UCGV07, S12"
+  ac_ref: "AC-F09-03"
+  case_type: "positive"
+  description: "Xuất file CSV báo cáo hồ sơ từng sinh viên và phân phối CEFR mở trên Excel đúng tiếng Việt và không tự thực thi công thức với dữ liệu bắt đầu bằng =, +, -, @"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Giảng viên đang ở trang Báo cáo thống kê (/teacher/reports) có dữ liệu sinh viên đã hoàn thành."
+    - "Có dữ liệu sinh viên hoặc kỳ thi chứa ký tự đầu dòng '=', '+', '-', '@' để kiểm tra an toàn công thức Excel."
+  test_data:
+    - "2 tùy chọn xuất CSV: 'Hồ sơ từng sinh viên' và 'Phân phối mức CEFR'."
+    - "Dòng dữ liệu có giá trị bắt đầu bằng '=', '+', '-', '@'."
+  steps:
+    - step: 1
+      detail: "Trên /teacher/reports, chọn lọc 1 kỳ thi cụ thể rồi nhấn nút \"Xuất CSV\"."
+      expected: "Mở menu gồm 2 tùy chọn \"Hồ sơ từng sinh viên\" và \"Phân phối mức CEFR\"."
+      actual: "Đang lọc kỳ '[QA] Kỳ thi Báo cáo & CSV (TCH_001/002)' trên /teacher/reports, nhấn nút 'Xuất CSV' mở menu gồm đúng 2 tùy chọn 'Hồ sơ từng sinh viên' và 'Phân phối mức CEFR'."
+      result: "Pass"
+    - step: 2
+      detail: "Chọn \"Hồ sơ từng sinh viên\" và mở tệp .csv tải về bằng Excel."
+      expected: "Tải xuống tệp .csv mở trên Excel không lỗi font tiếng Việt, dữ liệu khớp đúng kỳ đang lọc."
+      actual: "Tải file 'placement-test-report-qa-ky-thi-bao-cao-csv-tch-001-002-profiles-20261204.csv'. Kiểm tra bytes thực tế có UTF-8 BOM (EF BB BF), tiếng Việt 'Nguyễn Văn An QA' hiển thị chuẩn không lỗi font, dữ liệu khớp đúng 2 SV (SVQA001, SVQA012) của kỳ đang lọc."
+      result: "Pass"
+    - step: 3
+      detail: "Nhấn \"Xuất CSV\", chọn \"Phân phối mức CEFR\" và mở tệp .csv tải về bằng Excel."
+      expected: "Tải xuống tệp .csv mở đúng tiếng Việt và khớp bảng phân phối CEFR của kỳ đang lọc."
+      actual: "Tải file 'placement-test-report-qa-ky-thi-bao-cao-csv-tch-001-002-distribution-20261204.csv'. Có UTF-8 BOM, nội dung khớp bảng phân phối CEFR của kỳ đang lọc (PRE_A1: 0, A1: 0, A2: 1/50.0%, B1: 1/50.0%, B2: 0, C1+: 0)."
+      result: "Pass"
+    - step: 4
+      detail: "Mở tệp .csv có dòng dữ liệu bắt đầu bằng '=', '+', '-', '@' trên Excel."
+      expected: "Các ô đó hiển thị dạng văn bản thường (có dấu nháy đơn vô hiệu hóa phía trước), Excel không tự thực thi công thức."
+      actual: "Kiểm tra dòng dữ liệu của SVQA012 trong file profiles CSV: giá trị tên được xuất thành \"'=SUM(1+1) +CSV -Test @QA\" (có dấu nháy đơn ' vô hiệu hóa công thức ở đầu), đảm bảo Excel không tự thực thi công thức."
+      result: "Pass"
+
+- id: TCH_003
+  module: "Teacher"
+  srs_ref: "F-02, UCGV09, S13–S14"
+  ac_ref: "AC-F02-01"
+  case_type: "positive"
+  description: "Tra cứu sinh viên theo MSSV: kiểm tra lỗi rỗng, không tồn tại và mở hồ sơ chi tiết sinh viên"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Giảng viên đã đăng nhập; tồn tại sinh viên đã hoàn thành bài thi."
+  test_data:
+    - "MSSV rỗng, MSSV không tồn tại (VD: SV9999999) và MSSV hợp lệ đã có bài thi (VD: SV2026001)."
+  steps:
+    - step: 1
+      detail: "Mở mục \"Tra cứu sinh viên\" (/teacher/students) từ thanh điều hướng Giảng viên."
+      expected: "Hiển thị ô nhập \"Mã số sinh viên\" và nút \"Tìm\"."
+      actual: "Mở /teacher/students hiển thị ô nhập 'Mã số sinh viên' (placeholder 'Ví dụ: SV20260012') và nút 'Tìm'."
+      result: "Pass"
+    - step: 2
+      detail: "Để trống ô \"Mã số sinh viên\", nhấn nút \"Tìm\"."
+      expected: "Hiển thị lỗi \"Vui lòng nhập mã số sinh viên.\"."
+      actual: "Để trống ô MSSV và nhấn 'Tìm', hiển thị thông báo lỗi 'Vui lòng nhập mã số sinh viên.'."
+      result: "Pass"
+    - step: 3
+      detail: "Nhập MSSV không tồn tại (VD: SV9999999), nhấn nút \"Tìm\"."
+      expected: "Hiển thị thông báo \"Không tìm thấy sinh viên hoặc bạn không có quyền xem.\"."
+      actual: "Nhập 'SV9999999' và nhấn 'Tìm', hiển thị thông báo 'Không tìm thấy sinh viên hoặc bạn không có quyền xem.' (API trả 404)."
+      result: "Pass"
+    - step: 4
+      detail: "Nhập MSSV hợp lệ đã có bài thi (VD: SV2026001), nhấn nút \"Tìm\"."
+      expected: "Hiển thị họ tên, MSSV, kết quả gần nhất và nút \"Xem chi tiết hồ sơ\"."
+      actual: "Nhập 'SVQA001' và nhấn 'Tìm', hiển thị họ tên 'Nguyễn Văn An QA', 'MSSV: SVQA001', kết quả gần nhất (B1, θ = +0.85 ± 0.40) và nút 'Xem chi tiết hồ sơ'."
+      result: "Pass"
+    - step: 5
+      detail: "Nhấn nút \"Xem chi tiết hồ sơ\"."
+      expected: "Mở trang /teacher/students/[studentId] hiển thị đầy đủ hồ sơ năng lực và bảng \"Lịch sử các lần khảo thí CAT\"."
+      actual: "Nhấn 'Xem chi tiết hồ sơ' điều hướng tới /teacher/students/SVQA001 hiển thị đầy đủ hồ sơ năng lực và bảng 'Lịch sử các lần khảo thí CAT' (6 phiên thi)."
+      result: "Pass"
+
+- id: TCH_004
+  module: "Teacher"
+  srs_ref: "F-26, UCGV14, S33"
+  ac_ref: "AC-F26-01"
+  case_type: "positive"
+  description: "Xem Hộp việc Giảng viên (tab Cần duyệt — vai A) hiển thị đúng các lô được giao kèm tiến độ và hạn xử lý"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Admin đã giao một số lô/câu hỏi cho Giảng viên A và có lô giao cho giảng viên khác."
+  test_data:
+    - "Tài khoản Giảng viên A được phân công duyệt."
+  steps:
+    - step: 1
+      detail: "Đăng nhập tài khoản Giảng viên A và nhấn mục \"Hộp việc\" trên thanh điều hướng."
+      expected: "Mở mặc định tab \"Cần duyệt\" (/teacher/tasks/reviews)."
+      actual: "Đăng nhập teacherA (qa.teacher.a@apt.test) và nhấn 'Hộp việc' trên thanh điều hướng: mở mặc định tab 'Cần duyệt' (/teacher/tasks/reviews)."
+      result: "Pass"
+    - step: 2
+      detail: "Kiểm tra huy hiệu tab và thông tin từng thẻ lô được giao."
+      expected: "Hiển thị huy hiệu số câu chờ ở tab \"Cần duyệt\", danh sách lô kèm tiến độ \"Đã quyết x / y\", huy hiệu hạn xử lý và nút \"Mở danh sách câu\"."
+      actual: "Tab 'Cần duyệt' hiển thị huy hiệu số lượng '8'; các thẻ lô hiển thị tiến độ 'Đã quyết x / y' (VD: Lô Duyệt Vòng 1 Chính 'Đã quyết 2 / 7', 29%), huy hiệu hạn xử lý ('Còn 5 ngày', 'Quá hạn', 'Hạn trong 24h') và nút 'Mở danh sách câu'."
+      result: "Pass"
+    - step: 3
+      detail: "Đối chiếu danh sách lô hiển thị với phạm vi phân công."
+      expected: "Chỉ hiển thị các lô/câu được giao cho Giảng viên A, không hiển thị lô giao cho giảng viên khác."
+      actual: "Chỉ hiển thị 8 lô được giao cho teacherA ở vai A; lô batches.other (e2000000-0000-4000-8000-000000000007) và batches.dual1 không xuất hiện."
+      result: "Pass"
+
+- id: TCH_005
+  module: "Teacher"
+  srs_ref: "F-26, UCGV14, S11"
+  ac_ref: "AC-F26-01"
+  case_type: "positive"
+  description: "GV vai A mở chi tiết lô và duyệt thông qua một câu hỏi hợp lệ chuyển sang GV vai B"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "GV vai A đang có ít nhất 1 câu ở trạng thái chưa quyết trong lô được giao; lô đã được phân công GV vai B."
+  test_data:
+    - "Tài khoản GV vai A, tài khoản GV vai B của lô và 1 câu hỏi hợp lệ đang ở trạng thái '• Chưa quyết'."
+  steps:
+    - step: 1
+      detail: "Tại tab \"Cần duyệt\" (/teacher/tasks/reviews), nhấn \"Mở danh sách câu\" vào /teacher/tasks/reviews/[batchId]."
+      expected: "Hiển thị danh sách câu bên trái và khung chi tiết bên phải gồm nội dung câu hỏi, 4 phương án A–D, đáp án đúng, giải thích cùng các nút \"Lưu sửa\", \"Từ chối\", \"Duyệt câu hỏi\"."
+      actual: "Mở /teacher/tasks/reviews/e2000000-0000-4000-8000-000000000002 hiển thị danh sách 7 câu bên trái và khung chi tiết bên phải gồm nội dung, 4 phương án A–D, đáp án đúng, giải thích cùng các nút 'Lưu sửa', 'Từ chối', 'Duyệt câu hỏi'."
+      result: "Pass"
+    - step: 2
+      detail: "Chọn 1 câu hỏi đang ở trạng thái \"• Chưa quyết\" ở danh sách bên trái."
+      expected: "Khung chi tiết hiển thị đầy đủ thông tin của câu đã chọn."
+      actual: "Chọn câu #1 ([QA-A1], status Chưa quyết '• Chưa quyết') ở danh sách bên trái, khung chi tiết hiển thị đầy đủ thông tin câu hỏi."
+      result: "Pass"
+    - step: 3
+      detail: "Nhấn nút \"Duyệt câu hỏi\"."
+      expected: "Hiện thông báo \"Đã duyệt câu hỏi.\", nhãn câu chuyển sang \"✓ Đã duyệt\" và tự chuyển sang câu chưa quyết kế tiếp."
+      actual: "Nhấn 'Duyệt câu hỏi': hiện thông báo toast 'Đã duyệt câu hỏi.', nhãn câu #1 đổi sang '✓ Đã duyệt' và hệ thống tự chuyển sang câu chưa quyết kế tiếp."
+      result: "Pass"
+    - step: 4
+      detail: "Đăng nhập bằng tài khoản GV vai B của lô đó và mở tab \"Cần xác nhận\" (/teacher/tasks/confirms)."
+      expected: "Câu vừa được GV A duyệt xuất hiện ngay trong hộp việc của GV vai B."
+      actual: "Đăng nhập tài khoản teacherB (qa.teacher.b@apt.test) mở /teacher/tasks/confirms: thấy ngay lô e2000000-0000-4000-8000-000000000002 và trong chi tiết lô có câu '[QA-A1] Please _______ the meeting agenda before noon.' chờ xác nhận."
+      result: "Pass"
+
+- id: TCH_006
+  module: "Teacher"
+  srs_ref: "F-26, UCGV04, S11"
+  ac_ref: "AC-F26-02"
+  case_type: "positive"
+  description: "GV vai A chỉnh sửa câu hỏi đang chờ duyệt, lưu bản sửa và đối chiếu với bản gốc"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "GV vai A đang xem 1 câu chờ duyệt vòng 1 trên /teacher/tasks/reviews/[batchId]."
+  test_data:
+    - "Nội dung câu hỏi, phương án hoặc giải thích sửa mới hợp lệ, không trùng với câu khác."
+  steps:
+    - step: 1
+      detail: "Trên /teacher/tasks/reviews/[batchId], chọn 1 câu chờ duyệt vòng 1 và chỉnh sửa nội dung câu hỏi, phương án hoặc giải thích."
+      expected: "Nút \"Lưu sửa\" bật sáng trong khi nút \"Duyệt câu hỏi\" bị tạm khóa do chưa lưu thay đổi."
+      actual: "Chọn câu #2 ([QA-A2]) ở trạng thái chờ duyệt vòng 1 và sửa nội dung thành '[QA-A2] The quarterly sales report was _______ by the finance team. (edited by QA)': nút 'Lưu sửa' bật sáng, nút 'Duyệt câu hỏi' bị tạm khóa (disabled)."
+      result: "Pass"
+    - step: 2
+      detail: "Nhấn nút \"Lưu sửa\"."
+      expected: "Hiện thông báo \"Đã lưu bản sửa.\", câu gắn nhãn \"đã sửa\" và xuất hiện nút \"Xem bản gốc\"."
+      actual: "Nhấn 'Lưu sửa': hiện thông báo 'Đã lưu bản sửa.', câu gắn nhãn 'đã sửa' ở danh sách bên trái và xuất hiện nút 'Xem bản gốc'."
+      result: "Pass"
+    - step: 3
+      detail: "Nhấn nút \"Xem bản gốc\"."
+      expected: "Mở hộp thoại \"So sánh với bản gốc (C-DIFF)\" đối chiếu 2 cột \"Bản gốc (Import / AI)\" và \"Bản GV A đã sửa\"."
+      actual: "Nhấn 'Xem bản gốc': mở hộp thoại 'So sánh với bản gốc (C-DIFF)' đối chiếu 2 cột 'Bản gốc (Import / AI)' và 'Bản GV A đã sửa' (đánh dấu [ĐÃ ĐỔI])."
+      result: "Pass"
+    - step: 4
+      detail: "Đóng hộp thoại so sánh và quan sát nút hành động."
+      expected: "Nút \"Duyệt câu hỏi\" đã được mở khóa trở lại để có thể duyệt."
+      actual: "Đóng hộp thoại so sánh: nút 'Duyệt câu hỏi' đã mở khóa trở lại (enabled)."
+      result: "Pass"
+
+- id: TCH_007
+  module: "Teacher"
+  srs_ref: "F-26, BR-27, UCGV04, S11"
+  ac_ref: "AC-F26-02"
+  case_type: "negative"
+  description: "Chặn GV vai A lưu sửa khi nội dung không hợp lệ hoặc bị trùng lặp với câu đã có"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "GV vai A đang xem 1 câu chờ duyệt vòng 1 trên /teacher/tasks/reviews/[batchId]."
+  test_data:
+    - "Nội dung câu hỏi rỗng; 1 phương án để trống; 2 phương án có nội dung giống hệt nhau; nội dung câu hỏi trùng hoàn toàn với một câu khác đã tồn tại."
+  steps:
+    - step: 1
+      detail: "Xóa trống nội dung câu hỏi rồi nhấn \"Lưu sửa\"."
+      expected: "Hiển thị khung lỗi \"Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.\", không cho lưu và khóa nút \"Duyệt câu hỏi\"."
+      actual: "Trên câu #3 ([QA-A3]), xóa trống nội dung câu hỏi và nhấn 'Lưu sửa': API trả 422, hiển thị khung lỗi 'Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.', không cho lưu và khóa nút 'Duyệt câu hỏi'."
+      result: "Pass"
+    - step: 2
+      detail: "Khôi phục nội dung câu hỏi, xóa trống 1 trong 4 phương án A–D rồi nhấn \"Lưu sửa\"."
+      expected: "Tiếp tục hiển thị lỗi \"Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.\", không cho lưu."
+      actual: "Khôi phục nội dung câu hỏi, xóa trống phương án A rồi nhấn 'Lưu sửa': API trả 422, hiển thị 'Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.', không cho lưu."
+      result: "Pass"
+    - step: 3
+      detail: "Nhập 2 phương án có nội dung giống hệt nhau rồi nhấn \"Lưu sửa\"."
+      expected: "Hiển thị lỗi \"Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.\", không cho lưu."
+      actual: "Đặt phương án A giống hệt phương án B ('rely') rồi nhấn 'Lưu sửa': API trả 422, hiển thị 'Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.', không cho lưu."
+      result: "Pass"
+    - step: 4
+      detail: "Sửa nội dung câu hỏi trùng hoàn toàn với một câu khác đã tồn tại rồi nhấn \"Lưu sửa\"."
+      expected: "Hiển thị lỗi \"Lỗi kiểm tra bản sửa: Nội dung sau khi sửa bị trùng với câu đã có.\", không lưu đè."
+      actual: "Đợt 1 phát hiện sửa trùng nội dung câu đã tồn tại vẫn trả 200 OK (Issue #21). Đã sửa trên nhánh backend fix/uat-student-teacher-bugs (e5fe8bf) và re-test đạt: sửa nội dung câu #3 trùng câu #1 rồi nhấn 'Lưu sửa' bị từ chối với HTTP 422, hiển thị khung lỗi 'Lỗi kiểm tra bản sửa: Nội dung sau khi sửa bị trùng với câu đã có.', không lưu đè và nút 'Duyệt câu hỏi' bị khóa."
+      result: "Pass"
+
+- id: TCH_008
+  module: "Teacher"
+  srs_ref: "F-26, Q1, UCGV14, S11"
+  ac_ref: "AC-F26-03"
+  case_type: "negative"
+  description: "GV vai A từ chối câu hỏi: bắt buộc nhập lý do hợp lệ và chuyển câu sang trạng thái Đã loại"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "GV vai A đang xem 1 câu chờ duyệt vòng 1 được giao trên /teacher/tasks/reviews/[batchId]."
+  test_data:
+    - "Lý do rỗng; chuỗi chỉ chứa khoảng trắng; lý do hợp lệ: 'Câu hỏi mơ hồ, có hai đáp án đúng'."
+  steps:
+    - step: 1
+      detail: "Tại /teacher/tasks/reviews/[batchId], nhấn nút \"Từ chối\" trên 1 câu chờ duyệt."
+      expected: "Mở hộp thoại \"Từ chối câu hỏi này?\" có ô \"Lý do từ chối *\"."
+      actual: "Trên câu #4 ([QA-A4]), nhấn nút 'Từ chối' mở hộp thoại 'Từ chối câu hỏi này?' có ô 'Lý do từ chối *'."
+      result: "Pass"
+    - step: 2
+      detail: "Để trống ô \"Lý do từ chối *\"."
+      expected: "Nút xác nhận \"Từ chối\" bị vô hiệu hóa kèm nhắc \"Vui lòng nhập nội dung lý do trước khi xác nhận từ chối.\"."
+      actual: "Để trống ô 'Lý do từ chối *': nút xác nhận 'Từ chối' bị vô hiệu hóa (disabled) kèm nhắc 'Vui lòng nhập nội dung lý do trước khi xác nhận từ chối.'."
+      result: "Pass"
+    - step: 3
+      detail: "Nhập toàn khoảng trắng vào ô \"Lý do từ chối *\"."
+      expected: "Nút xác nhận \"Từ chối\" vẫn bị vô hiệu hóa."
+      actual: "Nhập toàn khoảng trắng (' ') vào ô 'Lý do từ chối *': nút xác nhận 'Từ chối' vẫn bị vô hiệu hóa."
+      result: "Pass"
+    - step: 4
+      detail: "Nhập lý do hợp lệ (\"Câu hỏi mơ hồ, có hai đáp án đúng\") rồi nhấn \"Từ chối\"."
+      expected: "Hiện thông báo \"Đã từ chối câu hỏi.\", câu chuyển sang \"✕ Đã từ chối\" (\"Đã loại\") và lưu lại ghi chú lý do."
+      actual: "Nhập 'Câu hỏi mơ hồ, có hai đáp án đúng' và nhấn 'Từ chối': hiện thông báo 'Đã từ chối câu hỏi.', câu chuyển sang '✕ Đã từ chối' (Đã loại) và lưu ghi chú 'Ghi chú: Câu hỏi mơ hồ, có hai đáp án đúng'."
+      result: "Pass"
+
+- id: TCH_009
+  module: "Teacher"
+  srs_ref: "F-27, Q2, UCGV15, S34–S35"
+  ac_ref: "AC-F27-01"
+  case_type: "positive"
+  description: "GV vai B mở Hộp việc Cần xác nhận, xem đối chiếu bản sửa của GV A và xác nhận từng câu"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Admin đã giao GV B cho lô; GV A đã duyệt ít nhất 1 câu trong lô (bao gồm câu GV A từng chỉnh sửa) và vẫn còn câu khác chưa duyệt."
+  test_data:
+    - "Tài khoản Giảng viên B và lô có câu đã được GV A chỉnh sửa và duyệt."
+  steps:
+    - step: 1
+      detail: "Đăng nhập tài khoản GV vai B và mở \"Hộp việc\" → tab \"Cần xác nhận\" (/teacher/tasks/confirms)."
+      expected: "Thấy ngay lô có câu đã được GV A duyệt (ngay cả khi GV A vẫn còn câu khác chưa duyệt)."
+      actual: "Đăng nhập teacherB mở Hộp việc -> tab 'Cần xác nhận' (/teacher/tasks/confirms): thấy ngay các lô có câu GV A đã duyệt (kể cả lô e2000000-0000-4000-8000-000000000002 vẫn còn câu khác chưa duyệt ở vai A)."
+      result: "Pass"
+    - step: 2
+      detail: "Nhấn nút \"Thẩm định danh sách câu\" để mở /teacher/tasks/confirms/[batchId]."
+      expected: "Hiển thị danh sách câu chờ xác nhận bên trái và khung thẩm định chỉ đọc bên phải."
+      actual: "Mở chi tiết thẩm định lô: hiển thị danh sách câu chờ xác nhận bên trái và khung thẩm định chỉ đọc bên phải (0 ô input/textarea chỉnh sửa)."
+      result: "Pass"
+    - step: 3
+      detail: "Chọn một câu mà GV A từng chỉnh sửa và kiểm tra thông tin hiển thị."
+      expected: "Hiển thị \"GV duyệt: ...\", nhãn \"A đã sửa\", khối \"Bản so sánh đối chiếu C-DIFF (Bản gốc vs Bản A đã sửa):\" và không có ô chỉnh sửa nội dung."
+      actual: "Chọn câu đã được GV A sửa và duyệt ([QA-A2]): hiển thị 'GV duyệt (vòng 1): GV Duyệt Vòng 1 QA', nhãn 'A đã sửa', khối 'Bản so sánh đối chiếu C-DIFF (Bản gốc vs Bản A đã sửa):' (cột Bản gốc vs Bản GV A đã sửa) và không có ô sửa nội dung."
+      result: "Pass"
+    - step: 4
+      detail: "Nhấn nút \"Xác nhận câu hỏi\" (hoặc \"Xác nhận\" trên dòng)."
+      expected: "Hiện thông báo \"Đã xác nhận câu hỏi.\", nhãn chuyển sang \"✓ Đã xác nhận\" (\"Đã xác nhận vòng 2\")."
+      actual: "Nhấn 'Xác nhận câu hỏi': hiện thông báo 'Đã xác nhận câu hỏi.', nhãn câu chuyển sang '✓ Đã xác nhận' (Đã xác nhận vòng 2)."
+      result: "Pass"
+
+- id: TCH_010
+  module: "Teacher"
+  srs_ref: "F-27, Q3, UCGV15, S35"
+  ac_ref: "AC-F27-04"
+  case_type: "positive"
+  description: "GV vai B thực hiện 'Xác nhận tất cả câu còn lại' cho các câu đủ điều kiện trong lô"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Lô trên /teacher/tasks/confirms/[batchId] có nhiều câu đang ở trạng thái chờ xác nhận, đồng thời có câu chưa qua vòng A hoặc đã loại."
+  test_data:
+    - "Tài khoản Giảng viên B; nút 'Xác nhận tất cả câu còn lại (N)'."
+  steps:
+    - step: 1
+      detail: "Mở /teacher/tasks/confirms/[batchId] của lô đang có nhiều câu ở trạng thái \"• Chờ xác nhận\"."
+      expected: "Hiển thị đúng danh sách câu chờ và nút \"Xác nhận tất cả câu còn lại (N)\"."
+      actual: "Mở /teacher/tasks/confirms/e2000000-0000-4000-8000-000000000005 có 4 câu chờ xác nhận và nút 'Xác nhận tất cả câu còn lại (4)'."
+      result: "Pass"
+    - step: 2
+      detail: "Nhấn nút \"Xác nhận tất cả câu còn lại (N)\"."
+      expected: "Mở hộp thoại xác nhận hiển thị số câu sẽ được xác nhận cùng nút \"Xác nhận tất cả\"."
+      actual: "Nhấn 'Xác nhận tất cả câu còn lại (4)' mở hộp thoại xác nhận với nút 'Xác nhận tất cả'."
+      result: "Pass"
+    - step: 3
+      detail: "Nhấn nút \"Xác nhận tất cả\" trên hộp thoại."
+      expected: "Hiện thông báo \"Đã xác nhận tất cả các câu còn lại.\", toàn bộ câu đủ điều kiện chuyển sang \"✓ Đã xác nhận\" cùng lúc; các câu chưa qua vòng A hoặc đã loại không bị ảnh hưởng."
+      actual: "Nhấn 'Xác nhận tất cả': hiện toast 'Đã xác nhận tất cả các câu còn lại.', toàn bộ các câu Đã duyệt vòng 1 chuyển sang '✓ Đã xác nhận' (Đã xác nhận vòng 2), câu đã loại (#1) giữ nguyên '✕ Đã loại', đồng thời kiểm tra lại lô qua tài khoản teacherA & Admin cho thấy câu [QA-B6-STILL-Chưa quyết] vẫn ở Chưa quyết ('Chờ duyệt vòng 1') và [QA-B7-Đã loại] vẫn ở Đã loại ('Giảng viên đã loại')."
+      result: "Pass"
+
+- id: TCH_011
+  module: "Teacher"
+  srs_ref: "F-27, Q1, UCGV15, S35"
+  ac_ref: "AC-F27-03"
+  case_type: "negative"
+  description: "GV vai B loại bỏ câu hỏi không đạt: bắt buộc nhập lý do và chuyển thẳng sang Đã loại"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "GV vai B đang xem 1 câu đã duyệt vòng 1 trên /teacher/tasks/confirms/[batchId]."
+  test_data:
+    - "Lý do rỗng; chuỗi chỉ chứa khoảng trắng; lý do hợp lệ: 'Không đúng trình độ CEFR mục tiêu'."
+  steps:
+    - step: 1
+      detail: "Tại /teacher/tasks/confirms/[batchId], nhấn nút \"Loại bỏ câu hỏi\" (hoặc \"Loại bỏ\")."
+      expected: "Mở hộp thoại yêu cầu nhập \"Lý do loại bỏ *\"."
+      actual: "Tại /teacher/tasks/confirms/e2000000-0000-4000-8000-000000000005, nhấn 'Loại bỏ câu hỏi' mở hộp thoại yêu cầu nhập 'Lý do loại bỏ *'."
+      result: "Pass"
+    - step: 2
+      detail: "Để trống ô \"Lý do loại bỏ *\"."
+      expected: "Nút xác nhận \"Loại bỏ\" bị vô hiệu hóa kèm nhắc \"Vui lòng nhập nội dung lý do trước khi xác nhận loại bỏ.\"."
+      actual: "Để trống ô 'Lý do loại bỏ *': nút xác nhận 'Loại bỏ' bị vô hiệu hóa kèm nhắc 'Vui lòng nhập nội dung lý do trước khi xác nhận loại bỏ.'."
+      result: "Pass"
+    - step: 3
+      detail: "Nhập toàn khoảng trắng vào ô \"Lý do loại bỏ *\"."
+      expected: "Nút xác nhận \"Loại bỏ\" vẫn bị vô hiệu hóa."
+      actual: "Nhập toàn khoảng trắng (' '): nút xác nhận 'Loại bỏ' vẫn bị vô hiệu hóa."
+      result: "Pass"
+    - step: 4
+      detail: "Nhập lý do hợp lệ (\"Không đúng trình độ CEFR mục tiêu\") rồi nhấn \"Loại bỏ\"."
+      expected: "Hiện thông báo \"Đã loại bỏ câu hỏi.\", câu chuyển thẳng sang \"✕ Đã loại\" (\"Đã loại\"), không trả ngược về GV A."
+      actual: "Nhập 'Không đúng trình độ CEFR mục tiêu' và nhấn 'Loại bỏ': hiện thông báo 'Đã loại bỏ câu hỏi.', câu chuyển thẳng sang '✕ Đã loại' (Đã loại), không trả ngược về GV A."
+      result: "Pass"
+
+- id: TCH_012
+  module: "Teacher"
+  srs_ref: "F-26, F-27, Q2, Q3, S11 & S35"
+  ac_ref: "AC-F26-01"
+  case_type: "negative"
+  description: "Chặn Giảng viên truy cập trực tiếp lô không thuộc phân công hoặc sau khi bị Admin đổi GV vai B"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Có 1 lô giao cho giảng viên khác ở vai A, 1 lô giao cho GV vai B khác và 1 lô mà Admin vừa đổi GV vai B sang người khác."
+  test_data:
+    - "Đường dẫn /teacher/tasks/reviews/[batchId] và /teacher/tasks/confirms/[batchId] không thuộc phân công của GV đang đăng nhập."
+  steps:
+    - step: 1
+      detail: "Đăng nhập tài khoản Giảng viên và mở trực tiếp /teacher/tasks/reviews/[batchId] của lô giao cho giảng viên khác."
+      expected: "Hệ thống chặn truy cập và hiển thị \"Bạn không được giao xử lý mục này.\", không hiển thị danh sách câu hỏi."
+      actual: "Đăng nhập teacherA mở trực tiếp /teacher/tasks/reviews/e2000000-0000-4000-8000-000000000007: API trả 403, UI chặn và hiển thị 'Bạn không được giao xử lý mục này.', không hiển thị danh sách câu hỏi."
+      result: "Pass"
+    - step: 2
+      detail: "Vẫn bằng tài khoản đó, mở trực tiếp /teacher/tasks/confirms/[batchId] của lô giao cho GV vai B khác."
+      expected: "Hệ thống chặn truy cập với thông báo \"Bạn không được giao xử lý mục này.\"."
+      actual: "teacherA mở trực tiếp /teacher/tasks/confirms/e2000000-0000-4000-8000-000000000007: API trả 403, UI chặn và hiển thị 'Bạn không được giao xử lý mục này.'."
+      result: "Pass"
+    - step: 3
+      detail: "Sau khi Admin đổi GV vai B của một lô sang người khác, đăng nhập bằng tài khoản GV vai B cũ và mở lại /teacher/tasks/confirms/[batchId] của lô đó."
+      expected: "Hệ thống chặn truy cập ngay lập tức với thông báo \"Bạn không được giao xử lý mục này.\"."
+      actual: "Admin (qa.admin@apt.test) vào /admin/item-batches/e2000000-0000-4000-8000-000000000008 đổi GV B từ teacherOldB sang teacherB ('Đã đổi giảng viên B; thông báo đang chờ gửi.'). Ngay sau đó đăng nhập teacherOldB mở /teacher/tasks/confirms/e2000000-0000-4000-8000-000000000008 bị chặn ngay lập tức (403) với thông báo 'Bạn không được giao xử lý mục này.'."
+      result: "Pass"
+
+- id: TCH_013
+  module: "Teacher"
+  srs_ref: "F-26, UCGV14, S11"
+  ac_ref: "AC-F26-04"
+  case_type: "negative"
+  description: "Khóa chỉ đọc và chặn GV vai A sửa lại hoặc đổi quyết định câu đã duyệt/đã từ chối"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Trong lô của GV A có ít nhất 1 câu đã được quyết định trước đó (Đã duyệt và Đã từ chối)."
+  test_data:
+    - "Câu hỏi mang trạng thái '✓ Đã duyệt' và câu hỏi mang trạng thái '✕ Đã từ chối' trên /teacher/tasks/reviews/[batchId]."
+  steps:
+    - step: 1
+      detail: "Mở /teacher/tasks/reviews/[batchId] của lô có sẵn các câu đã được GV A quyết định trước đó."
+      expected: "Danh sách câu bên trái hiển thị rõ nhãn \"✓ Đã duyệt\" và \"✕ Đã từ chối\"."
+      actual: "Mở /teacher/tasks/reviews/e2000000-0000-4000-8000-000000000002: danh sách bên trái hiển thị rõ câu #6 với nhãn '✓ Đã duyệt' và câu #7 với nhãn '✕ Đã từ chối'."
+      result: "Pass"
+    - step: 2
+      detail: "Chọn một câu đã mang trạng thái \"✓ Đã duyệt\"."
+      expected: "Toàn bộ ô nội dung/phương án/giải thích bị khóa chỉ đọc, hiển thị huy hiệu \"Câu đã được quyết định (...)\", không cho sửa lại hay đổi quyết định."
+      actual: "Chọn câu #6 ([QA-A6-APPROVED]): toàn bộ 6 ô nội dung/phương án A–D/giải thích đều bị disabled, hiển thị huy hiệu 'Câu đã được quyết định (Đã duyệt vòng 1)', không có nút Lưu sửa/Từ chối/Duyệt câu hỏi."
+      result: "Pass"
+    - step: 3
+      detail: "Chọn một câu đã mang trạng thái \"✕ Đã từ chối\"."
+      expected: "Toàn bộ ô nhập bị khóa chỉ đọc, không thể sửa lại hoặc duyệt lại."
+      actual: "Chọn câu #7 ([QA-A7-Đã loại]): toàn bộ 6 ô nhập bị disabled, hiển thị 'Câu đã được quyết định (Đã loại)' và 'Ghi chú: Đã từ chối trước đó', không có nút sửa hay duyệt lại."
+      result: "Pass"
+
+- id: TCH_014
+  module: "Teacher"
+  srs_ref: "F-02, BR-16, DC-32, UCGV02, S08 & S10"
+  ac_ref: "AC-F26-01"
+  case_type: "positive"
+  description: "Giảng viên tra cứu Ngân hàng câu hỏi chỉ đọc theo đúng các câu được phân công"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Giảng viên đã đăng nhập và được phân công ít nhất một số câu hỏi trong ngân hàng (đủ nhiều trang)."
+  test_data:
+    - "Từ khóa tìm kiếm, bộ lọc Kỹ năng / CEFR / Trạng thái / Nguồn và nút phân trang 'Sau', 'Trước'."
+  steps:
+    - step: 1
+      detail: "Mở mục \"Ngân hàng câu hỏi\" (/teacher/items) từ thanh điều hướng Giảng viên."
+      expected: "Chỉ hiển thị danh sách các câu được phân công cho mình; không có các nút tạo lô AI, import đề hay thêm/xóa câu."
+      actual: "Mở /teacher/items hiển thị danh sách câu được phân công (10 dòng/trang, 4 trang), chỉ có nút 'Tra cứu', 'Xem', 'Trước', 'Sau'; không có nút tạo lô AI, import đề hay thêm/xóa câu."
+      result: "Pass"
+    - step: 2
+      detail: "Nhập từ khóa vào ô tìm kiếm rồi nhấn \"Tra cứu\"."
+      expected: "Danh sách lọc đúng các câu hỏi khớp từ khóa."
+      actual: "Tìm từ khóa 'phoenix_1' và nhấn 'Tra cứu': lọc đúng 10 câu hỏi khớp chuỗi 'phoenix_1' (phoenix_1, phoenix_10..phoenix_18)."
+      result: "Pass"
+    - step: 3
+      detail: "Chọn lần lượt bộ lọc Kỹ năng / CEFR / Trạng thái / Nguồn."
+      expected: "Danh sách cập nhật chính xác theo điều kiện lọc đã chọn."
+      actual: "Chọn lần lượt cả 4 bộ lọc Kỹ năng (Từ vựng -> 10 dòng), CEFR (A1 -> 5 dòng), Trạng thái (Chờ duyệt vòng 1 -> 8 dòng), Nguồn (Do AI sinh -> 10 dòng): danh sách cập nhật chính xác theo từng bộ lọc."
+      result: "Pass"
+    - step: 4
+      detail: "Nhấn nút phân trang \"Sau\" rồi nhấn \"Trước\"."
+      expected: "Danh sách chuyển trang chính xác, giữ nguyên bộ lọc đang chọn."
+      actual: "Đặt bộ lọc Trạng thái = 'Đã vào ngân hàng', nhấn 'Sau' chuyển từ '1 / 2' sang '2 / 2' và vẫn giữ nguyên bộ lọc đã chọn; nhấn 'Trước' quay lại '1 / 2'."
+      result: "Pass"
+    - step: 5
+      detail: "Nhấn nút \"Xem\" ở 1 câu hỏi để mở /teacher/items/[id]."
+      expected: "Hiển thị chi tiết chỉ đọc (nội dung, A–D có đánh dấu đáp án đúng, kỹ năng, CEFR, độ khó, chủ đề, giải thích) và không có nút Sửa/Xóa/Duyệt."
+      actual: "Nhấn 'Xem' mở /teacher/items/e3000000-0000-4000-8000-00000000013d: hiển thị chi tiết chỉ đọc (nội dung, A–D đánh dấu ✓ đáp án đúng, Ngữ pháp · A2 · b = 0.1 · PaginationQA, giải thích) và không có nút Sửa/Xóa/Duyệt."
+      result: "Pass"
+
+- id: TCH_015
+  module: "Teacher"
+  srs_ref: "BR-16, DC-32, UCGV02, S08–S10"
+  ac_ref: "AC-F26-01"
+  case_type: "negative"
+  description: "Chặn Giảng viên truy cập màn hình tạo/sửa cũ và chặn xem chi tiết câu hỏi không thuộc phân công"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Giảng viên đã đăng nhập; hệ thống có câu hỏi thuộc phân công của giảng viên khác."
+  test_data:
+    - "Đường dẫn /teacher/items/new, /teacher/items/[id]/edit và /teacher/items/[id] của câu không thuộc phân công."
+  steps:
+    - step: 1
+      detail: "Đăng nhập tài khoản Giảng viên và gõ trực tiếp /teacher/items/new trên thanh địa chỉ."
+      expected: "Hệ thống tự chuyển hướng về /teacher/items (chế độ chỉ đọc), không mở form tạo câu hỏi."
+      actual: "Truy cập trực tiếp /teacher/items/new: tự động chuyển hướng về /teacher/items (chế độ tra cứu chỉ đọc), không mở form tạo câu hỏi."
+      result: "Pass"
+    - step: 2
+      detail: "Gõ trực tiếp /teacher/items/[id]/edit trên thanh địa chỉ."
+      expected: "Hệ thống tự chuyển hướng về chế độ chỉ đọc (/teacher/items/[id]), không mở form chỉnh sửa."
+      actual: "Truy cập trực tiếp /teacher/items/e3000000-0000-4000-8000-0000000000c9/edit: tự động chuyển hướng về /teacher/items/e3000000-0000-4000-8000-0000000000c9 (chỉ đọc), không mở form chỉnh sửa."
+      result: "Pass"
+    - step: 3
+      detail: "Gõ trực tiếp /teacher/items/[id] của một câu hỏi không thuộc phân công của Giảng viên đang đăng nhập."
+      expected: "Hệ thống chặn truy cập và thông báo không có quyền xem."
+      actual: "Truy cập trực tiếp /teacher/items/e3000000-0000-4000-8000-0000000000f0 (câu thuộc phân công của GV khác): API trả 403, giao diện chặn và hiển thị 'Bạn không có quyền thực hiện thao tác này.'."
+      result: "Pass"
+
+- id: TCH_016
+  module: "Teacher"
+  srs_ref: "F-26, F-27, S33–S34"
+  ac_ref: "AC-F26-01"
+  case_type: "boundary"
+  description: "Kiểm tra trạng thái rỗng tại Hộp việc Giảng viên khi chưa được giao câu cần duyệt và cần xác nhận"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Tồn tại tài khoản Giảng viên chưa được giao bất kỳ lô/câu hỏi cần duyệt hoặc cần xác nhận nào."
+  test_data:
+    - "Tài khoản Giảng viên chưa được phân công việc trên Hộp việc."
+  steps:
+    - step: 1
+      detail: "Đăng nhập tài khoản Giảng viên chưa được giao việc và mở mục \"Hộp việc\" → tab \"Cần duyệt\" (/teacher/tasks/reviews)."
+      expected: "Hiển thị thông báo rỗng \"Bạn chưa có câu nào cần duyệt.\"."
+      actual: "Đăng nhập teacherEmpty (qa.teacher.empty@apt.test) mở /teacher/tasks/reviews: hiển thị đúng thông báo rỗng 'Bạn chưa có câu nào cần duyệt.'."
+      result: "Pass"
+    - step: 2
+      detail: "Nhấn chuyển sang tab \"Cần xác nhận\" (/teacher/tasks/confirms)."
+      expected: "Hiển thị thông báo rỗng \"Bạn chưa có câu nào cần xác nhận.\"."
+      actual: "Chuyển sang tab 'Cần xác nhận' (/teacher/tasks/confirms): hiển thị đúng thông báo rỗng 'Bạn chưa có câu nào cần xác nhận.'."
+      result: "Pass"
+    - step: 3
+      detail: "Kiểm tra huy hiệu đếm trên cả 2 tab \"Cần duyệt\" và \"Cần xác nhận\"."
+      expected: "Không hiển thị số lượng câu chờ tồn đọng."
+      actual: "Cả 2 tab 'Cần duyệt' và 'Cần xác nhận' không hiển thị huy hiệu số lượng câu chờ tồn đọng."
+      result: "Pass"
+
+- id: TCH_017
+  module: "Teacher"
+  srs_ref: "F-01, F-26, F-27, Q2, S15"
+  ac_ref: "AC-F26-01"
+  case_type: "negative"
+  description: "Phân quyền chéo vai trò: chặn Giảng viên vào trang Admin và chặn Admin vào Hộp việc Giảng viên"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Có tài khoản Giảng viên và tài khoản Quản trị viên hợp lệ."
+  test_data:
+    - "Các đường dẫn /admin/dashboard, /admin/item-batches, /teacher/tasks/reviews, /teacher/tasks/confirms."
+  steps:
+    - step: 1
+      detail: "Đăng nhập bằng tài khoản Giảng viên, gõ trực tiếp /admin/dashboard."
+      expected: "Hệ thống chuyển hướng về /403 (\"Không có quyền truy cập\")."
+      actual: "teacherA truy cập trực tiếp /admin/dashboard: chuyển hướng về /403 ('Không có quyền truy cập')."
+      result: "Pass"
+    - step: 2
+      detail: "Vẫn bằng tài khoản Giảng viên, gõ trực tiếp /admin/item-batches."
+      expected: "Hệ thống chuyển hướng về /403 (\"Không có quyền truy cập\")."
+      actual: "teacherA truy cập trực tiếp /admin/item-batches: chuyển hướng về /403 ('Không có quyền truy cập')."
+      result: "Pass"
+    - step: 3
+      detail: "Đăng nhập bằng tài khoản Quản trị viên và quan sát thanh điều hướng."
+      expected: "Thanh điều hướng không có mục \"Hộp việc\"."
+      actual: "Đăng nhập admin (qa.admin@apt.test): thanh điều hướng chỉ có Tổng quan, Ngân hàng câu hỏi, Lô câu hỏi, Kỳ thi, Tài khoản, Báo cáo thống kê, Hồ sơ sinh viên — không có mục 'Hộp việc'."
+      result: "Pass"
+    - step: 4
+      detail: "Vẫn bằng tài khoản Quản trị viên, gõ trực tiếp đường dẫn /teacher/tasks/reviews."
+      expected: "Hệ thống chuyển hướng về /403 (\"Không có quyền truy cập\")."
+      actual: "Admin truy cập trực tiếp /teacher/tasks/reviews: chuyển hướng về /403 ('Không có quyền truy cập')."
+      result: "Pass"
+    - step: 5
+      detail: "Vẫn bằng tài khoản Quản trị viên, gõ trực tiếp đường dẫn /teacher/tasks/confirms."
+      expected: "Hệ thống chuyển hướng về /403 (\"Không có quyền truy cập\")."
+      actual: "Admin truy cập trực tiếp /teacher/tasks/confirms: chuyển hướng về /403 ('Không có quyền truy cập')."
+      result: "Pass"
+
+- id: TCH_018
+  module: "Teacher"
+  srs_ref: "F-26, F-27, S11, S33–S35"
+  ac_ref: "AC-F26-01"
+  case_type: "boundary"
+  description: "Hiển thị đúng các mốc huy hiệu hạn xử lý lô và cảnh báo mềm gợi ý kiểm tra câu hỏi"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Trong Hộp việc có các lô ở 3 mốc hạn (đã quá hạn, trong vòng 24 giờ, còn nhiều ngày) và có câu hỏi gắn cờ cảnh báo mềm."
+  test_data:
+    - "Lô quá hạn, lô hạn trong 24h, lô còn N ngày; câu hỏi có cờ cảnh báo từ bước kiểm tra tự động."
+  steps:
+    - step: 1
+      detail: "Mở Hộp việc có các lô ở 3 mốc hạn (đã quá hạn, trong vòng 24 giờ, còn nhiều ngày)."
+      expected: "Hiển thị đúng 3 mốc huy hiệu hạn (\"Quá hạn\" màu đỏ, \"Hạn trong 24h\" màu vàng, \"Còn N ngày\")."
+      actual: "Trên /teacher/tasks/reviews hiển thị đúng 3 mốc huy hiệu hạn: 'Quá hạn' (màu đỏ bg-destructive/10 text-destructive), 'Hạn trong 24h' (màu vàng bg-amber-500 text-white) và 'Còn 5 ngày'."
+      result: "Pass"
+    - step: 2
+      detail: "Nhấn \"Mở danh sách câu\" vào chi tiết lô có câu hỏi gắn cờ cảnh báo mềm."
+      expected: "Danh sách câu bên trái hiển thị ký hiệu \"(!)\" cạnh các câu có cảnh báo."
+      actual: "Vào chi tiết batches.aWork: danh sách câu bên trái hiển thị ký hiệu '(!)' cạnh câu #5 ([QA-A5-FLAG])."
+      result: "Pass"
+    - step: 3
+      detail: "Chọn một câu có ký hiệu \"(!)\"."
+      expected: "Khung chi tiết hiển thị khối \"Cảnh báo mềm (Gợi ý kiểm tra)\" kèm lý do và mã câu nghi trùng để Giảng viên cân nhắc."
+      actual: "Chọn câu có ký hiệu '(!)' ([QA-A5-FLAG]): khung chi tiết hiển thị đầy đủ khối 'Cảnh báo mềm (Gợi ý kiểm tra)' kèm lý do '• Gần giống một câu trong ngân hàng' và huy hiệu 'Mã câu nghi trùng: e3000000...'."
+      result: "Pass"
+
+- id: TCH_019
+  module: "Teacher"
+  srs_ref: "F-27, Q4, Q5, UCGV15, S35"
+  ac_ref: "AC-F27-04"
+  case_type: "boundary"
+  description: "Tự động chuyển trạng thái lô khi xử lý hết câu cuối cùng và chặn thao tác trên tab cũ sau khi lô đã chốt giai đoạn"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "GV vai B được giao lô chỉ còn 1 câu chờ xác nhận cuối cùng tại /teacher/tasks/confirms/[batchId]."
+  test_data:
+    - "2 tab trình duyệt (Tab 1 và Tab 2) cùng mở /teacher/tasks/confirms/[batchId] của lô chỉ còn 1 câu chờ xác nhận."
+  steps:
+    - step: 1
+      detail: "Đăng nhập GV vai B và mở cùng một lô chỉ còn 1 câu chờ xác nhận trên Tab 1 và Tab 2 của trình duyệt (/teacher/tasks/confirms/[batchId])."
+      expected: "Cả hai tab đều hiển thị câu chờ xác nhận cuối cùng của lô."
+      actual: "Đăng nhập teacherB, mở /teacher/tasks/confirms/e2000000-0000-4000-8000-000000000006 đồng thời trên 2 tab: cả Tab 1 và Tab 2 đều hiển thị câu chờ xác nhận cuối cùng [QA-LAST-1] (Đã duyệt vòng 1)."
+      result: "Pass"
+    - step: 2
+      detail: "Trên Tab 1, nhấn \"Xác nhận câu hỏi\" cho câu chờ cuối cùng đó."
+      expected: "Hiển thị biểu ngữ \"✓ Đã xử lý hết các câu được giao.\" và lô tự chuyển sang trạng thái chờ kiểm tra cuối."
+      actual: "Trên Tab 1 nhấn 'Xác nhận câu hỏi': hiển thị toast 'Đã xác nhận câu hỏi.', biểu ngữ '✓ Đã xử lý hết các câu được giao.', câu chuyển sang Đã xác nhận vòng 2 và kiểm tra trang Admin xác nhận lô chuyển trạng thái sang 'Chờ kiểm tra cuối' (FINAL_CHECK)."
+      result: "Pass"
+    - step: 3
+      detail: "Chuyển sang Tab 2 (chưa tải lại trang), nhấn nút \"Xác nhận câu hỏi\"."
+      expected: "Hệ thống từ chối thao tác và báo lỗi \"Thao tác không thực hiện được ở trạng thái hiện tại.\"."
+      actual: "Chuyển sang Tab 2 (không reload) và nhấn 'Xác nhận câu hỏi': API trả 409 Conflict, UI từ chối thao tác và hiển thị lỗi 'Thao tác không thực hiện được ở trạng thái hiện tại.'."
+      result: "Pass"
+
+- id: TCH_020
+  module: "Teacher"
+  srs_ref: "F-02, UCGV09, S14"
+  ac_ref: "AC-F02-01"
+  case_type: "positive"
+  description: "Xem đầy đủ hồ sơ chi tiết sinh viên và kiểm tra các hành động Xuất phiếu báo, Gửi tư vấn học thuật, Quay lại tra cứu"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Giảng viên đã đăng nhập; tồn tại sinh viên đã có ít nhất 1 lần hoàn thành khảo thí CAT và có email."
+    - "Hệ thống đang chạy bản giao diện hồ sơ sinh viên đã gỡ khối ghi chú học thuật cục bộ."
+  test_data:
+    - "Đường dẫn /teacher/students/[studentId] của sinh viên đã hoàn thành khảo thí CAT và có địa chỉ email."
+  steps:
+    - step: 1
+      detail: "Mở /teacher/students/[studentId] của sinh viên đã thi và kiểm tra các khối hiển thị."
+      expected: "Hiển thị thông tin sinh viên, thẻ \"Kết quả khảo thí gần nhất\", bảng \"Lịch sử các lần khảo thí CAT\" cùng các nút \"Quay lại tra cứu\", \"Xuất phiếu báo\", \"Gửi tư vấn học thuật\" (không có khối ghi chú học thuật cục bộ)."
+      actual: "Mở /teacher/students/SVQA001: hiển thị đầy đủ thông tin sinh viên (Nguyễn Văn An QA, MSSV SVQA001, qa.student.main@apt.test, Lớp K2026-CNTT, Khoa CNTT), thẻ 'Kết quả khảo thí gần nhất', bảng 'Lịch sử các lần khảo thí CAT', cùng 3 nút 'Quay lại tra cứu', 'Xuất phiếu báo', 'Gửi tư vấn học thuật'; không có khối ghi chú học thuật cục bộ."
+      result: "Pass"
+    - step: 2
+      detail: "Nhấn nút \"Xuất phiếu báo\"."
+      expected: "Trình duyệt mở hộp thoại in phiếu báo kết quả khảo thí."
+      actual: "Override window.print và nhấn nút 'Xuất phiếu báo': xác nhận window.print() được gọi."
+      result: "Pass"
+    - step: 3
+      detail: "Đóng hộp thoại in và nhấn nút \"Gửi tư vấn học thuật\"."
+      expected: "Mở ứng dụng/liên kết soạn email tới địa chỉ email của sinh viên kèm tiêu đề \"Tư vấn học thuật bài thi CAT\"."
+      actual: "Nhấn nút 'Gửi tư vấn học thuật': kích hoạt điều hướng tới 'mailto:qa.student.main@apt.test?subject=T%C6%B0%20v%E1%BA%A5n%20h%E1%BB%8Dc%20thu%E1%BA%ADt%20b%C3%A0i%20thi%20CAT' (địa chỉ email SV kèm tiêu đề 'Tư vấn học thuật bài thi CAT')."
+      result: "Pass"
+    - step: 4
+      detail: "Nhấn liên kết \"Quay lại tra cứu\"."
+      expected: "Điều hướng trở về trang tra cứu sinh viên (/teacher/students)."
+      actual: "Nhấn liên kết 'Quay lại tra cứu': điều hướng trở về /teacher/students."
+      result: "Pass"
+
+- id: TCH_021
+  module: "Teacher"
+  srs_ref: "F-02, F-09, S12–S14"
+  ac_ref: "AC-F09-01"
+  case_type: "boundary"
+  description: "Kiểm tra trạng thái rỗng tại Báo cáo kỳ thi chưa có sinh viên thi và Hồ sơ sinh viên chưa thi lần nào"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Giảng viên đã đăng nhập; tồn tại 1 kỳ thi chưa có sinh viên nào hoàn thành và 1 sinh viên chưa thi lần nào."
+  test_data:
+    - "Kỳ thi chưa có sinh viên hoàn thành; MSSV của sinh viên chưa từng tham gia khảo thí."
+  steps:
+    - step: 1
+      detail: "Mở /teacher/reports và chọn bộ lọc sang 1 kỳ thi chưa có sinh viên nào hoàn thành."
+      expected: "Hiển thị thông báo \"Chưa có sinh viên nào hoàn thành bài thi trong kỳ này.\"."
+      actual: "Trên /teacher/reports chọn kỳ '[QA] Kỳ thi Chưa có SV thi (TCH_021)': hiển thị đúng thông báo 'Chưa có sinh viên nào hoàn thành bài thi trong kỳ này.'."
+      result: "Pass"
+    - step: 2
+      detail: "Mở /teacher/students, nhập MSSV của sinh viên chưa từng tham gia khảo thí và nhấn \"Tìm\"."
+      expected: "Hiển thị thông tin cơ bản kèm trạng thái chưa có kết quả khảo thí gần nhất."
+      actual: "Trên /teacher/students tìm MSSV 'SVQA010': hiển thị thông tin cơ bản (Ngô Chưa Có Kỳ Thi QA, MSSV: SVQA010) kèm thông báo 'Sinh viên chưa có hồ sơ năng lực.'."
+      result: "Pass"
+    - step: 3
+      detail: "Mở trang hồ sơ chi tiết /teacher/students/[studentId] của sinh viên chưa thi lần nào."
+      expected: "Hiển thị thông báo \"Sinh viên chưa có hồ sơ năng lực.\"."
+      actual: "Mở hồ sơ chi tiết /teacher/students/SVQA010: hiển thị '0 lần kiểm tra CAT', 'Đang chờ phân loại' và thông báo 'Sinh viên chưa có hồ sơ năng lực.'."
+      result: "Pass"
+
+- id: TCH_022
+  module: "Teacher"
+  srs_ref: "F-26, F-27, Q2, S33–S34"
+  ac_ref: "AC-F26-01"
+  case_type: "positive"
+  description: "Một tài khoản Giảng viên đồng thời đảm nhận vai A ở Lô 1 và vai B ở Lô 2 chuyển qua lại giữa hai tab Hộp việc"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Đăng"
+    date_tested: "2026-12-04"
+    status: "Pass"
+  prerequisites:
+    - "Một tài khoản Giảng viên được phân công vai A ở Lô 1 (đang có câu chờ duyệt) và vai B ở Lô 2 (đang có câu chờ xác nhận)."
+  test_data:
+    - "Tài khoản Giảng viên kiêm vai A (Lô 1) và vai B (Lô 2)."
+  steps:
+    - step: 1
+      detail: "Đăng nhập tài khoản Giảng viên được giao vai A ở Lô 1 và vai B ở Lô 2, nhấn mục \"Hộp việc\"."
+      expected: "Mở tab \"Cần duyệt\" (/teacher/tasks/reviews) hiển thị Lô 1, đồng thời cả 2 tab \"Cần duyệt\" và \"Cần xác nhận\" đều hiển thị huy hiệu số lượng câu chờ tương ứng."
+      actual: "Đăng nhập teacherDual (qa.teacher.dual@apt.test) mở 'Hộp việc': mặc định mở tab 'Cần duyệt' (/teacher/tasks/reviews) hiển thị Lô Dual 1 (batches.dual1), đồng thời cả 2 tab 'Cần duyệt' và 'Cần xác nhận' đều có huy hiệu '1'."
+      result: "Pass"
+    - step: 2
+      detail: "Nhấn \"Mở danh sách câu\" trên Lô 1."
+      expected: "Mở giao diện duyệt vai A (/teacher/tasks/reviews/[batchId]) có đủ các nút \"Lưu sửa\", \"Từ chối\", \"Duyệt câu hỏi\"."
+      actual: "Nhấn 'Mở danh sách câu' trên Lô Dual 1: mở /teacher/tasks/reviews/e2000000-0000-4000-8000-000000000009 với đầy đủ nút 'Lưu sửa', 'Từ chối', 'Duyệt câu hỏi'."
+      result: "Pass"
+    - step: 3
+      detail: "Quay lại Hộp việc và nhấn chuyển sang tab \"Cần xác nhận\" (/teacher/tasks/confirms)."
+      expected: "Hiển thị Lô 2 (không lẫn Lô 1) kèm nút \"Thẩm định danh sách câu\"."
+      actual: "Quay lại Hộp việc và chuyển sang tab 'Cần xác nhận' (/teacher/tasks/confirms): chỉ hiển thị Lô Dual 2 (batches.dual2, không lẫn Lô Dual 1) kèm nút 'Thẩm định danh sách câu'."
+      result: "Pass"
+    - step: 4
+      detail: "Nhấn \"Thẩm định danh sách câu\" trên Lô 2."
+      expected: "Mở giao diện thẩm định chỉ đọc vai B (/teacher/tasks/confirms/[batchId]) có nút \"Xác nhận câu hỏi\" và không có ô chỉnh sửa nội dung."
+      actual: "Nhấn 'Thẩm định danh sách câu' trên Lô Dual 2: mở /teacher/tasks/confirms/e2000000-0000-4000-8000-00000000000a giao diện thẩm định chỉ đọc (0 ô chỉnh sửa) với nút 'Xác nhận câu hỏi'."
+      result: "Pass"
+- id: TCH_023
+  module: "Teacher"
+  srs_ref: "F-02, F-08, F-09, UCGV07, UCGV08, S12, S13"
+  ac_ref: "AC-F08-02"
+  case_type: "negative"
+  description: "Tra cứu sinh viên theo MSSV không tồn tại trả thông báo đồng nhất chống dò MSSV và báo cáo lớp không đếm trùng sinh viên đã thi nhiều kỳ"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Phương"
+    date_tested: "2026-12-12"
+    status: "Pass"
+  prerequisites:
+    - "Giảng viên đã đăng nhập; hệ thống có ít nhất 1 sinh viên đã hoàn thành bài thi ở từ 2 kỳ thi khác nhau trở lên."
+  test_data:
+    - "Chuỗi MSSV không tồn tại (VD: 'KHONGTONTAI999') và chuỗi sai định dạng (VD: '@@@'); màn hình Báo cáo (/teacher/reports) chế độ 'Tất cả kỳ thi'."
+  steps:
+    - step: 1
+      detail: "Mở trang 'Tra cứu sinh viên' (/teacher/students), nhập MSSV không tồn tại 'KHONGTONTAI999' và nhấn 'Tìm'."
+      expected: "Giao diện hiển thị thông báo không tìm thấy sinh viên đồng nhất."
+      actual: "GV 23110289@student.hcmute.edu.vn tra 'KHONGTONTAI999': 'Không tìm thấy sinh viên hoặc bạn không có quyền xem.' (testing/evidence/20261212-final-acceptance/TCH_023_step1_notfound.png)."
+      result: "Pass"
+    - step: 2
+      detail: "Nhập chuỗi MSSV sai định dạng '@@@' (hoặc mở trực tiếp đường dẫn hồ sơ bằng mã không tồn tại) rồi nhấn 'Tìm'."
+      expected: "Hệ thống vẫn trả về cùng một thông báo không tìm thấy đồng nhất, không làm rò rỉ thông tin phân biệt định dạng hay cho phép dò MSSV."
+      actual: "Tra '@@@': cùng thông báo và cùng 404 như mã không tồn tại; R-11 xác nhận 404/404 (testing/evidence/20261212-final-acceptance/TCH_023_step2_badformat.png, testing/evidence/20261212-final-acceptance/r11_c4_security_44bd3d3.json)."
+      result: "Pass"
+    - step: 3
+      detail: "Chuyển sang trang 'Báo cáo & Thống kê' (/teacher/reports) với bộ lọc 'Tất cả kỳ thi'."
+      expected: "Tổng số sinh viên và biểu đồ phân phối CEFR chỉ tính mỗi sinh viên đúng 1 lần theo hồ sơ kết quả mới nhất, không cộng dồn trùng lặp khi một sinh viên thi qua nhiều kỳ."
+      actual: "'Tất cả kỳ thi': 2 thí sinh (Pre-A1: 1, B1: 1). SV 23110289 đã hoàn thành 4 kỳ (A2, C1+, Pre-A1, Pre-A1) nhưng chỉ được tính 1 lần theo hồ sơ mới nhất (Pre-A1) (testing/evidence/20261212-final-acceptance/TCH_023_step3_reports_all_rounds.png, testing/evidence/20261212-final-acceptance/TCH_023_reports_api.json)."
+      result: "Pass"
+    - step: 4
+      detail: "Mở bộ lọc chọn riêng từng kỳ thi mà sinh viên đó đã hoàn thành và kiểm tra lại số liệu."
+      expected: "Số liệu thống kê khớp đúng với số sinh viên duy nhất đã hoàn thành trong từng kỳ được chọn."
+      actual: "Lọc từng kỳ: kỳ C2 chính 1 SV (C1+ 100%), DEF-022 1 SV (Pre-A1), DEF-026 1 SV (Pre-A1); kỳ STU_026 (chỉ có phiên bỏ dở) hiện 'Chưa có sinh viên nào hoàn thành bài thi trong kỳ này.' (testing/evidence/20261212-final-acceptance/TCH_023_step4_reports_round_DEF022.png, testing/evidence/20261212-final-acceptance/TCH_023_step4_round_no_completed.png)."
+      result: "Pass"
+
+- id: TCH_024
+  module: "Teacher"
+  srs_ref: "F-26, BR-27, UCGV04, S11"
+  ac_ref: "AC-F26-02"
+  case_type: "boundary"
+  description: "Kiểm tra trùng gần khi Giảng viên vai A chỉnh sửa câu hỏi: chặn lưu khi trùng cao, gắn cờ cảnh báo khi nghi trùng trung bình và tự xóa cờ khi sửa hết trùng"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Phương"
+    date_tested: "2026-12-12"
+    status: "Pass"
+  prerequisites:
+    - "Giảng viên vai A đã đăng nhập và được giao lô câu hỏi có câu đang ở trạng thái chờ duyệt vòng 1."
+    - "Trong ngân hàng câu hỏi đã có sẵn một câu mẫu để đối chiếu mức độ tương đồng nội dung."
+  test_data:
+    - "Bản sửa gần như trùng hoàn toàn với câu đã có (mức trùng cao); bản sửa tương đồng một phần (mức nghi trùng trung bình); bản sửa hoàn toàn mới không trùng."
+  steps:
+    - step: 1
+      detail: "Mở chi tiết lô cần duyệt tại /teacher/tasks/reviews/[batchId], chọn 1 câu đang chờ duyệt và sửa nội dung gần như trùng hoàn toàn với một câu đã tồn tại (chỉ khác vài từ nối hoặc dấu câu), rồi nhấn 'Lưu sửa'."
+      expected: "Hệ thống từ chối lưu và hiển thị thông báo lỗi nội dung sau khi sửa bị trùng với câu đã có."
+      actual: "GV A sửa câu 7a669144 (lô M9 Final 1) thành bản gần trùng (T2 = 0,875 với 0106e30a...) → 422 DUPLICATE_AFTER_EDIT, giao diện báo 'Nội dung sau khi sửa bị trùng với câu đã có.' (testing/evidence/20261212-final-acceptance/DEF_021_TCH_024_api_results.json)."
+      result: "Pass"
+    - step: 2
+      detail: "Sửa lại câu hỏi sao cho độ giống với câu đã có chỉ ở mức nghi trùng trung bình (giữ cấu trúc tương đồng, thay đổi ngữ cảnh) rồi nhấn 'Lưu sửa'."
+      expected: "Hệ thống cho phép lưu thay đổi thành công và hiển thị huy hiệu/cờ cảnh báo mềm nghi trùng nội dung ngay trên thẻ câu hỏi."
+      actual: "Sửa thành bản nghi trùng trung bình (T2 = 0,767): lưu 200, thẻ câu hiện cờ mềm DUPLICATE_NEAR_SUSPECT kèm mã câu nghi trùng (testing/evidence/20261212-final-acceptance/TCH_024_soft_near_duplicate_flag.png)."
+      result: "Pass"
+    - step: 3
+      detail: "Tiếp tục chỉnh sửa câu hỏi đó thành một nội dung hoàn toàn khác biệt, không còn tương đồng với câu đã có, rồi nhấn 'Lưu sửa'."
+      expected: "Hệ thống lưu thành công và tự động xóa cờ cảnh báo mềm nghi trùng khỏi thẻ câu hỏi."
+      actual: "Khôi phục nội dung gốc, khác hẳn câu đã có: lưu 200, cờ nghi trùng tự xóa (testing/evidence/20261212-final-acceptance/TCH_024_flag_cleared_after_restore.png)."
+      result: "Pass"
+    - step: 4
+      detail: "Nhấn nút 'Duyệt câu hỏi' sau khi câu hỏi đã hết cờ cảnh báo trùng."
+      expected: "Câu hỏi được chuyển sang trạng thái đã duyệt vòng 1 mà không còn cảnh báo nghi trùng."
+      actual: "Bấm duyệt: câu chuyển FIRST_APPROVED (sự kiện APPROVE 05:31:36Z), không còn cờ; sau đó GV B xác nhận và Admin import, câu đạt FINAL_APPROVED, không cờ (truy vấn chỉ đọc) (testing/evidence/20261212-final-acceptance/C2_GV_A_approve_item1.png)."
+      result: "Pass"
+
+- id: TCH_025
+  module: "Teacher"
+  srs_ref: "F-08, F-09, UCGV07, UCGV08, S12, S14"
+  ac_ref: "AC-F09-02"
+  case_type: "positive"
+  description: "Xuất file CSV báo cáo phân phối mức CEFR và hồ sơ từng sinh viên hiển thị nhãn Pre-A1 chuẩn, đồng thời vẫn hiển thị bảng lịch sử thi khi sinh viên chưa có bài hoàn thành"
+  created_by: "Đăng"
+  reviewed_by: "Phương"
+  version: "1.0"
+  test_level: "e2e"
+  automation: "manual"
+  spec_ref: ""
+  test_name: ""
+  qa_log:
+    tester: "Phương"
+    date_tested: "2026-12-12"
+    status: "Suspended"
+  prerequisites:
+    - "Giảng viên đã đăng nhập; hệ thống có ít nhất 1 sinh viên đạt mức Pre-A1."
+    - "Hệ thống có 1 sinh viên mới chỉ có phiên thi bỏ dở (chưa có bài thi hoàn thành hay hồ sơ CEFR mới nhất)."
+  test_data:
+    - "Các tùy chọn xuất CSV trên /teacher/reports ('Phân phối mức CEFR' và 'Hồ sơ từng sinh viên') và trang hồ sơ chi tiết /teacher/students/[studentId] của sinh viên đạt Pre-A1 và sinh viên chỉ có phiên bỏ dở."
+  steps:
+    - step: 1
+      detail: "Mở trang 'Báo cáo & Thống kê' (/teacher/reports), mở menu 'Xuất CSV' và chọn 'Phân phối mức CEFR'."
+      expected: "File CSV tải về mở được với tiếng Việt không lỗi font; cột mức độ hiển thị đúng nhãn chuẩn 'Pre-A1' (không hiển thị mã thô 'PRE_A1')."
+      actual: "Xuất 'Phân phối mức CEFR': CSV UTF-8 đọc được, cột mức ghi 'Pre-A1', 'C1+' (không có PRE_A1/C1_PLUS) (testing/evidence/20261212-final-acceptance/TCH_025_export_distribution.csv)."
+      result: "Pass"
+    - step: 2
+      detail: "Mở lại menu 'Xuất CSV' trên /teacher/reports, chọn tiếp 'Hồ sơ từng sinh viên' và mở tệp tải về."
+      expected: "Dữ liệu sinh viên đạt mức dưới A1 hiển thị cột mức CEFR là 'Pre-A1' (không hiển thị 'PRE_A1')."
+      actual: "Xuất 'Hồ sơ từng sinh viên' qua giao diện: dòng SV 23110289 có CEFRLevel 'Pre-A1' (email đã che trong bằng chứng) (testing/evidence/20261212-final-acceptance/TCH_025_ui_placement-test-report-toan-he-thong-profiles-20261212.csv)."
+      result: "Pass"
+    - step: 3
+      detail: "Mở hồ sơ chi tiết (/teacher/students/[studentId]) của sinh viên đạt mức dưới A1 và kiểm tra nhãn CEFR hiển thị trên giao diện."
+      expected: "Giao diện hiển thị thống nhất nhãn 'Pre-A1' (không hiện mã thô 'PRE_A1')."
+      actual: "/teacher/students/23110289 hiện 'Pre-A1', θ −3,31; không có chuỗi PRE_A1 trên trang (testing/evidence/20261212-final-acceptance/TCH_025_step3_profile_pre_a1.png)."
+      result: "Pass"
+    - step: 4
+      detail: "Mở trang hồ sơ chi tiết (/teacher/students/[studentId]) của sinh viên mới chỉ có phiên thi bỏ dở (chưa có hồ sơ CEFR hoàn thành nào) và quan sát khu vực lịch sử thi."
+      expected: "Phần kết quả gần nhất hiển thị thông báo chưa có hồ sơ hoàn thành, nhưng bảng lịch sử các phiên thi CAT vẫn hiển thị đầy đủ (không bị ẩn mất bảng) với trạng thái 'Đã bỏ dở'."
+      actual: "Chưa thực thi đúng điều kiện: không có SV chỉ có phiên bỏ dở (xem STU_028 bước 1). Bằng chứng gần nhất: hồ sơ SV-DEMO-002 (chưa có phiên) hiện 'Chưa có' và vẫn giữ bảng lịch sử (testing/evidence/20261212-staging-verify/TCH_025_student_no_completed_history.png); hồ sơ 23110289 có dòng 'Đã bỏ dở' trong bảng lịch sử (testing/evidence/20261212-final-acceptance/TCH_025_step4_partial_history_with_abandoned.png)."
+      result: "Not executed"

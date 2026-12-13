@@ -1,0 +1,384 @@
+classDiagram
+  direction TB
+  %% Dong bo voi TLCN.drawio.xml (3 trang) va design/class/schema.prisma (19 migrations).
+  %% Khong ve: ExamRoundParticipant, ItemEmbedding (bang luu tru, xem schema.prisma).
+
+  %% ===== Người dùng & kỳ thi =====
+  class User {
+    <<abstract>>
+    - id: UUID
+    - email: String
+    - fullName: String
+    - role: UserRole
+    +hasRole(role: UserRole) boolean
+  }
+  class Student {
+    - studentCode: String
+    +getLatestProfile() LanguageProfile
+  }
+  class Teacher {
+    - teacherCode: String
+    +reviewItem(item, action, comment) void
+    +confirmItem(item, action, comment) void
+  }
+  class Admin {
+    +createItemBatch(src) ItemBatch
+    +importBatch(batch) void
+    +createExamRound() ExamRound
+  }
+  class ExamRound {
+    - id: UUID
+    - name: String
+    - durationMinutes: int = 45
+    - status: ExamRoundStatus
+    - opensAt: DateTime
+    - closesAt: DateTime
+    +isOpen(at: DateTime) boolean
+    +includesStudent(id: UUID) boolean
+    +registerStudent(s: Student) void
+  }
+  class RosterImportEvent {
+    - operationId: UUID
+    - roundId: UUID
+    - adminId: UUID
+    - addedCount: int
+    - createdAt: DateTime
+  }
+
+  %% ===== Phiên thi & CAT =====
+  class TestSession {
+    - id: UUID
+    - student: Student
+    - examRound: ExamRound
+    - status: SessionStatus
+    - responses: List<SessionResponse>
+    - thetaFinal: float
+    - seFinal: float
+    - stoppingReason: StoppingReason
+    - startedAt: DateTime
+    - completedAt: DateTime
+    - expiresAt: DateTime
+    +submitAnswer(itemId, ans) SessionResponse
+    +computeResult() LanguageProfile
+    +terminate(reason) void
+  }
+  class SessionResponse {
+    - id: UUID
+    - response: char
+    - isCorrect: boolean
+    - thetaAfter: float
+    - seAfter: float
+    - responseTimeMs: int
+    - answeredAt: DateTime
+  }
+  class SessionCacheState {
+    <<Redis>>
+    - state: SessionState
+    - currentItemId: UUID
+    - eapState: EAPComputationState
+    - lastSkillPicked: Skill
+    - itemsAdministered: UUID[]
+    - lastUpdated: DateTime
+    - ttlSeconds: int = 7200
+    +reconstructFromDB() void
+  }
+  class EAPComputationState {
+    <<value_object>>
+    - posteriorWeights: float[]
+    - theta: float
+    - standardError: float
+  }
+  class CATEngine {
+    <<service>>
+    +pickNextSkill(cache) Skill
+    +selectNextItem(cache, pool) Item
+    +computeEAP(responses[]) AbilityEstimate
+    +checkStoppingCriterion(cache) StoppingReason
+  }
+  class AbilityEstimate {
+    <<value_object>>
+    - theta: float
+    - standardError: float
+    - confidenceInterval95: float[]
+  }
+
+  %% ===== Hồ sơ năng lực =====
+  class LanguageProfile {
+    <<aggregate_root>>
+    - id: UUID
+    - abilityEstimate: AbilityEstimate
+    - completedAt: DateTime
+    - cefrLevel: CEFRLevel
+    - cefrConfidence: CEFRConfidence
+    - boundaryEffect: boolean
+    - skillProfiles: List
+    - errorPatterns: List
+    - aiRecommendations: String[]
+    +generateFromSession(s) void
+    +exportForEduZ() String
+  }
+  class SkillProfile {
+    <<value_object>>
+    - skill: Skill
+    - scorePercent: float
+    - cefrEstimate: CEFRLevel
+    - itemsAdministered: int
+    - correctCount: int
+  }
+  class ErrorPattern {
+    <<value_object>>
+    - topicTag: String
+    - skill: Skill
+    - itemsAttempted: int
+    - correctCount: int
+    - accuracyRate: float
+    - /severity: String
+  }
+  class TestMetadata {
+    <<value_object>>
+    - itemsAdministered: int
+    - testDurationSeconds: int
+    - algorithm: String = CAT-Rasch-1PL
+    - stoppingReason: StoppingReason
+  }
+
+  %% ===== Ngân hàng câu hỏi & duyệt =====
+  class Item {
+    - id: UUID
+    - content: String
+    - options: Json
+    - correctAnswer: char
+    - skill: Skill
+    - topicTag: String
+    - cefrTarget: CEFRLevel
+    - irtB: float
+    - irtA: float = 1.0
+    - status: ItemStatus
+    - reviewerId: UUID
+    - firstReview: FirstReviewDetail
+    - secondReview: SecondReviewDetail
+    - generatedFromRefIds: UUID[]
+    +probability(theta: float) float
+    +fisherInformation(theta) float
+    +transitionTo(next: ItemStatus) void
+    +isOverdue(round: int, at: DateTime) boolean
+  }
+  class Explanation {
+    - id: UUID
+    - generatedAt: DateTime
+    - content: String
+  }
+  class ItemCheckResult {
+    - checkpoint: CheckPoint
+    - level: CheckLevel
+    - checkedAt: DateTime
+    - suspectedDuplicateId: UUID
+    - reasonCodes: String[]
+    +isPassed() boolean
+  }
+  class ItemBatch {
+    - id: UUID
+    - name: String
+    - source: ItemBatchSource
+    - status: ItemBatchStatus
+    - confirmerId: UUID
+    - importOperationId: UUID
+    - importGroupId: UUID
+    - importPart: int
+    - aiCallCount: int = 0
+    - aiCallLimit: int = 250
+    - failureReason: String
+    +transitionTo(next) void
+    +canAssign() boolean
+    +canFinalize() boolean
+  }
+  class ItemBatchJob {
+    - id: UUID
+    - batchId: UUID
+    - kind: String
+    - status: String
+    - attempts: int
+    - availableAt: DateTime
+    - leaseToken: UUID
+    - leaseUntil: DateTime
+    - lastError: String
+  }
+  class ReviewNoticeOutbox {
+    - id: UUID
+    - batchId: UUID
+    - recipientId: UUID
+    - status: String
+    - attempts: int
+    - availableAt: DateTime
+    - leaseToken: UUID
+    - leaseUntil: DateTime
+    - lastError: String
+    - sentAt: DateTime
+  }
+  class FirstReviewDetail {
+    <<DataType>>
+    - dueAt: DateTime
+    - action: ReviewAction
+    - reviewedAt: DateTime
+    - comment: String
+    - originalSnapshot: Json
+  }
+  class SecondReviewDetail {
+    <<DataType>>
+    - dueAt: DateTime
+    - action: ReviewAction
+    - confirmedAt: DateTime
+    - comment: String
+  }
+  class ItemReviewEvent {
+    - id: UUID
+    - itemId: UUID
+    - batchId: UUID
+    - actorId: UUID
+    - action: ReviewAction
+    - createdAt: DateTime
+    - details: Json
+  }
+
+  %% ===== Enum =====
+  class CEFRConfidence {
+    <<enumeration>>
+    HIGH
+    MEDIUM
+    LOW
+  }
+  class CEFRLevel {
+    <<enumeration>>
+    PRE_A1
+    A1
+    A2
+    B1
+    B2
+    C1_PLUS
+  }
+  class CheckLevel {
+    <<enumeration>>
+    PASS
+    SOFT
+    HARD
+  }
+  class CheckPoint {
+    <<enumeration>>
+    C1
+    C2
+    C3
+  }
+  class ExamRoundStatus {
+    <<enumeration>>
+    DRAFT
+    SCHEDULED
+    OPEN
+    CLOSED
+  }
+  class ItemBatchSource {
+    <<enumeration>>
+    AI_GENERATED
+    IMPORTED
+  }
+  class ItemBatchStatus {
+    <<enumeration>>
+    GENERATING
+    IMPORTING
+    CHECKING
+    READY_TO_ASSIGN
+    IN_REVIEW
+    READY_TO_FINALIZE
+    FINAL_CHECKED
+    DONE
+    FAILED
+    PARTIAL
+    PARTIALLY_IMPORTED
+  }
+  class ItemStatus {
+    <<enumeration>>
+    DRAFT
+    FIRST_APPROVED
+    SECOND_APPROVED
+    FINAL_APPROVED
+    REJECTED
+    AI_REJECTED
+  }
+  class ReviewAction {
+    <<enumeration>>
+    APPROVE
+    REJECT
+    CONFIRM
+    REMOVE
+    CONFIRM_ALL
+    IMPORT
+    ASSIGN
+    REASSIGN
+    REASSIGN_CONFIRMER
+    ACCEPT_FLAG
+    UPDATE_DUE_DATE
+    CANCEL_PENDING
+  }
+  class SessionState {
+    <<enumeration>>
+    WAITING_FOR_ANSWER
+    READY_FOR_NEXT
+  }
+  class SessionStatus {
+    <<enumeration>>
+    IN_PROGRESS
+    COMPLETED
+    ABANDONED
+  }
+  class Skill {
+    <<enumeration>>
+    VOCABULARY
+    GRAMMAR
+  }
+  class StoppingReason {
+    <<enumeration>>
+    MAX_ITEMS_REACHED
+    SE_THRESHOLD
+    ITEM_BANK_BOUNDARY
+    TIMEOUT
+  }
+  class UserRole {
+    <<enumeration>>
+    STUDENT
+    TEACHER
+    ADMIN
+  }
+
+  %% ===== Quan he =====
+  User <|-- Student
+  User <|-- Teacher
+  User <|-- Admin
+  ExamRound "0..*" -- "0..*" Student : registered
+  ExamRound "1" --> "0..*" RosterImportEvent
+  RosterImportEvent "0..*" --> "1" User : admin
+  ExamRound "1" *-- "0..*" TestSession
+  Student "1" --> "0..*" TestSession
+  Admin --> ExamRound : creates
+  TestSession "1" *-- "1..*" SessionResponse
+  SessionResponse "0..*" --> "1" Item
+  TestSession ..> SessionCacheState : use
+  SessionCacheState "1" *-- "1" EAPComputationState
+  CATEngine ..> AbilityEstimate : compute
+  CATEngine ..> Item : select
+  CATEngine ..> SessionCacheState : use
+  TestSession "1" --> "0..1" LanguageProfile
+  Student "1" --> "0..*" LanguageProfile
+  LanguageProfile "1" *-- "1" AbilityEstimate
+  LanguageProfile "1" *-- "1..*" SkillProfile
+  LanguageProfile "1" *-- "0..*" ErrorPattern
+  LanguageProfile "1" *-- "1" TestMetadata
+  Item "1" *-- "0..1" Explanation
+  Item "1" *-- "0..*" ItemCheckResult
+  ItemBatch "1" *-- "1..*" Item
+  Item "1" *-- "0..1" FirstReviewDetail
+  Item "1" *-- "0..1" SecondReviewDetail
+  Item "0..1" --> "0..*" ItemReviewEvent
+  ItemBatch "1" *-- "0..*" ItemBatchJob
+  ItemBatch "1" *-- "0..*" ReviewNoticeOutbox
+  ReviewNoticeOutbox "0..*" --> "1" User : recipient
+  Admin --> ItemBatch : creates
+  Teacher --> Item : reviews / confirms

@@ -1,0 +1,64 @@
+BEGIN
+== R-07 tat ca job lo AI 10 cau
+               name                |   kind   | status | attempts |    last_error     | seconds 
+-----------------------------------+----------+--------+----------+-------------------+---------
+ Pilot M9 Batch 1 (Vocab B1)       | GENERATE | FAILED |        3 | PROCESSING_FAILED |   78.47
+ Pilot M9 Batch 2 (Grammar A2)     | GENERATE | DONE   |        1 |                   |    7.88
+ Pilot M9 Batch 2 (Grammar A2)     | CHECK    | DONE   |        1 |                   |   15.11
+ Pilot M9 Batch 3 (Vocab B2)       | GENERATE | DONE   |        2 |                   |   50.08
+ Pilot M9 Batch 3 (Vocab B2)       | CHECK    | DONE   |        1 |                   |   18.18
+ Pilot M9 Batch 4 (Grammar B1)     | GENERATE | DONE   |        3 |                   |   79.90
+ Pilot M9 Batch 4 (Grammar B1)     | CHECK    | DONE   |        1 |                   |   14.78
+ M9 Final 1 (Vocab A2)             | GENERATE | DONE   |        1 |                   |    4.65
+ M9 Final 1 (Vocab A2)             | CHECK    | DONE   |        1 |                   |   16.16
+ M9 Final 2 (Grammar B1)           | GENERATE | DONE   |        1 |                   |    6.90
+ M9 Final 2 (Grammar B1)           | CHECK    | DONE   |        1 |                   |   16.04
+ M9 Final 3 (UI DEF-003, Vocab B1) | GENERATE | DONE   |        1 |                   |   21.97
+ M9 Final 3 (UI DEF-003, Vocab B1) | CHECK    | DONE   |        1 |                   |   15.62
+(13 rows)
+
+== R-07 tong hop GENERATE DONE theo nhom j.attempts
+     nhom     | so_lo | trung_vi_s | min_s | max_s 
+--------------+-------+------------+-------+-------
+ j.attempts=1 |     4 |  7.3917555 |  4.65 | 21.97
+ j.attempts>1 |     2 |  64.989414 | 50.08 | 79.90
+(2 rows)
+
+== R-07 CHECK DONE
+ so_lo | trung_vi_s 
+-------+------------
+     6 | 15.8267475
+(1 row)
+
+== R-08 (1) tren 5 lo
+ so_lo | total_items | hard_rejected_t1_t2 | c1_g5_passed | g5_mismatch_soft | missing_g5 | pass_rate_pct 
+-------+-------------+---------------------+--------------+------------------+------------+---------------
+     6 |          60 |                   4 |           55 |                1 |          0 |         91.67
+(1 row)
+
+== R-08 theo lo / trang thai
+               name                |     status     | count 
+-----------------------------------+----------------+-------
+ M9 Final 1 (Vocab A2)             | FINAL_APPROVED |    10
+ M9 Final 2 (Grammar B1)           | DRAFT          |     9
+ M9 Final 2 (Grammar B1)           | AI_REJECTED    |     1
+ M9 Final 3 (UI DEF-003, Vocab B1) | DRAFT          |     8
+ M9 Final 3 (UI DEF-003, Vocab B1) | AI_REJECTED    |     2
+ Pilot M9 Batch 2 (Grammar A2)     | DRAFT          |    10
+ Pilot M9 Batch 3 (Vocab B2)       | DRAFT          |    10
+ Pilot M9 Batch 4 (Grammar B1)     | DRAFT          |     9
+ Pilot M9 Batch 4 (Grammar B1)     | AI_REJECTED    |     1
+(9 rows)
+
+== R-08 (2) phan bo co C1
+ checkpoint | level |         reason_code         | cnt 
+------------+-------+-----------------------------+-----
+ C1         | PASS  | INDEPENDENT_ANSWER_CHECKED  |  55
+ C1         | SOFT  | DUPLICATE_NEAR_SUSPECT      |   2
+ C1         | SOFT  | DUPLICATE_SEMANTIC_SUSPECT  |   2
+ C1         | SOFT  | INDEPENDENT_ANSWER_CHECKED  |   1
+ C1         | SOFT  | INDEPENDENT_ANSWER_MISMATCH |   1
+ C1         | HARD  | DUPLICATE_NEAR              |   4
+(6 rows)
+
+ROLLBACK

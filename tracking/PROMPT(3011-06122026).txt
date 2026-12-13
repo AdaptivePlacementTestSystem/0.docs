@@ -1,0 +1,65 @@
+PROMPT 1 (01–02/12/2026):
+- Thiết lập và đồng bộ GitHub Actions CI/CD kết nối triển khai tự động lên môi trường Staging và Production (VPS) trên cả Backend và Frontend:
+  + Backend: Cấu hình biến môi trường CI (`JWT_SECRET >= 32` ký tự, biến E2E PostgreSQL/Redis), vá lỗ hổng critical `cross-spawn` trong lockfile và kiểm chứng chạy ổn định bộ unit test (497/497 tests pass, Lines 69,13%, lint/typecheck 0 lỗi).
+  + Frontend: Đồng bộ pipeline CI deploy VPS (`PR #15`), gỡ bỏ khung "Ghi chú sư phạm" lưu giả ở state cục bộ trên `student-profile-view.tsx` (`DG-01`) để giao diện trung thực 100% theo SRS v3.0.
+- Rà soát và nối `ai-explainer` (`GeminiFlashProvider`) qua `llm-gateway` thật thay cho chuỗi stub cứng (`DG-02`), đồng bộ cấu hình model và ngưỡng lọc trùng T2 (`0.65`/`0.85`), T3 (`0.90`) đọc từ biến môi trường (`DG-04`).
+
+PROMPT 2 (03/12/2026):
+- Chuẩn hóa và hoàn thiện bộ Test Case kiểm thử hộp đen cho 2 luồng Auth (12 TC: `AUTH_001..AUTH_012`) và Admin (35 TC: `ADM_001..ADM_035`) trên nhánh `feat/auth-admin-testcases`:
+  + Tách bước thao tác nguyên tử 3–5 bước/TC, dùng đúng nhãn tiếng Việt trên giao diện web thật, bỏ các mã kỹ thuật/API thô, bổ sung đầy đủ luồng tạo lô AI (có/không chủ đề `F-10`, đa Kỹ năng/CEFR), quản lý lô, C3 và quản lý kỳ thi.
+  + Chạy `build_testcases_xlsx.py` xuất lại `TLCN_TestCases.xlsx` và thực thi kiểm thử UAT thực tế toàn bộ 47 TC Auth & Admin trên môi trường Staging (Auth đạt 12/12 Pass, Admin đạt 33/35 Pass, ghi nhận 2 TC Fail `ADM_029`, `ADM_035` tương ứng `DEF-004`, `DEF-005`).
+
+PROMPT 3 (03–04/12/2026):
+- Điều tra và xử lý triệt để các lỗi kết nối AI API khi sinh lô và kiểm tra chất lượng trên Staging (HTTP 401/404 với model `gemini-2.5-flash`, giới hạn chặt Free Tier RPM/RPD, lỗi 429 OTPM ở bước G5 và lỗi `EMBEDDING_INVALID_RESPONSE` do Gemini proto3 bỏ trường `index: 0`):
+  + Chốt và triển khai kiến trúc AI lai: dùng **Gemini** (`gemini-3.5-flash-lite` + `gemini-embedding-001`, chia chunk 10 câu/đợt, giãn nhịp `AI_GENERATION_DELAY_MS=4500`) cho sinh câu hỏi/giải thích/embedding T3, kết hợp bổ sung **Groq** (`GROQ_API_KEY`, `GROQ_MODEL=openai/gpt-oss-20b`, fallback gateway chung) cho kiểm tra độc lập G5 (C1/C2/C3).
+  + Tăng giới hạn sinh lô câu hỏi AI từ 20 lên **50 câu/lô** (`AI_GENERATION_MAX_ITEMS=50` ở Backend và `max={50}` ở Frontend), gom nhóm G5 tối đa 5 câu/lượt (giữ nguyên 2 pha độc lập), bổ sung cơ chế resume bỏ qua câu đã kiểm tra khi retry + giãn nhịp `AI_CHECK_DELAY_MS` và cơ chế ghi log lỗi API JSONL (`/tmp/ai-errors.jsonl`).
+  + Bổ sung dữ liệu seed mẫu `PRE_A1` và `C1_PLUS` (đủ ≥ 3 câu `FINAL_APPROVED`/cặp) và chuẩn hóa nhãn `skill`/`cefrTarget` trong `ProcessAiBatchUseCase`.
+
+PROMPT 4 (04–06/12/2026):
+- Hoàn thiện trải nghiệm quản lý lô câu hỏi và đối chiếu câu nghi trùng trên giao diện web theo phản hồi UAT:
+  + Frontend: Giảm phân trang danh sách câu trong chi tiết lô từ 20 xuống 10 câu/trang (`PR #17`); gom 4 form quản lý lô đang duyệt (`Giao lại câu chưa duyệt`, `Đổi giảng viên xác nhận B`, `Điều chỉnh hạn chung`, `Hủy câu chờ duyệt`) thành 4 nút mở popup modal; tạo `check-reason-labels.ts` dịch toàn bộ 20 mã kết quả kiểm tra C1/C2/C3 sang tiếng Việt dễ hiểu, gộp dòng trùng lặp; cập nhật `ADM_025..ADM_029` và xuất lại `TLCN_TestCases.xlsx`.
+  + Backend & Frontend (06/12): Tạo component dùng chung `DuplicateCompareModal` cho phép bấm trực tiếp mã câu nghi trùng để mở popup so sánh song song 2 câu hỏi cho cả Admin (Chi tiết lô) và Giảng viên (Duyệt vòng 1 & Xác nhận vòng 2); bổ sung ngoại lệ đọc chi tiết `suspectedDuplicateId` trong `TeacherItemAccess.assertAllowed` kèm 2 unit test mới nhưng vẫn giữ nguyên ràng buộc BR-16 tại `allowedIds`.
+
+PROMPT 5 (03/12/2026 — Đăng):
+- Kiểm chứng định lượng và tối ưu lại thuật toán thích ứng CAT–Rasch 1PL trong hệ thống:
+  + Thực hiện chứng minh toán học và mô phỏng `N = 200` thí sinh ảo (chiến lược Randomized Top-5, tối đa 25 câu): chứng minh trong mô hình Rasch 1PL ($I_{\max} = 0.25$), ngưỡng cũ `SE < 0.35` kích hoạt `0%` trong trần 25 câu (buộc hầu hết thí sinh thi đủ 25 câu, vi phạm cam kết `M6 ≤ 20` câu).
+  + Chốt quyết định kỹ thuật `DC-46` (`20261203_QUYET_DINH_CHOT_NGUONG_SE_045.md`, PR `#18` trên `0.docs`): điều chỉnh `CAT_SE_THRESHOLD` từ `0.35` lên `0.45` cho giai đoạn Tiểu luận (đạt trung bình 17,29–17,64 câu, 91,5%–96,5% dừng theo SE, 100% CEFR ±1; bảo toàn ngưỡng `0.35` cho Khóa luận IRT 2PL).
+  + Bổ sung điều kiện hội tụ `ΔSE < 0.01` trong 3 câu liên tiếp cho nhánh Outlier Early Stop trong `CheckStoppingCriterionUseCase` khớp SRS Mục 4.5 và đồng bộ hiển thị ngưỡng `SE < 0.45` trên Frontend (`S03`, `S05`).
+
+PROMPT 6 (03–04/12/2026 — Đăng):
+- Chuẩn hóa và thực thi kiểm thử UAT toàn bộ 47 Test Case của 2 phân hệ Student (25 TC: `STU_001..STU_025`) và Teacher (22 TC: `TCH_001..TCH_022`) trên trình duyệt thật:
+  + Tách bước chi tiết theo review, chạy UAT thực tế, cập nhật kết quả vào `student.yaml`/`teacher.yaml`, tái sinh `TLCN_TestCases.xlsx` và tổng hợp các defect phát sinh (`DEF-021..DEF-026`) vào `DEFECT_LOG.md` (PR `#19` trên `0.docs`).
+  + Khắc phục các lỗi phát hiện qua UAT trên Backend (`e5fe8bf`, `05bd5a4`: sửa lỗi trùng khi edit item, session timeout, bổ sung mã lỗi `403 NOT_IN_ROUND`, sửa Outlier Early Stop `STU_015` — 520/520 unit tests pass) và Frontend (`f6fd787`: đồng bộ `SE < 0.45`, chuyển nút "Xem giải thích chi tiết đáp án" sang Link điều hướng `/student/results/[sessionId]/review` — 326/326 unit tests pass).
+
+Phần AI đã sinh:
+1. Backend — CI/CD, AI Gateway lai Gemini + Groq & Nâng lô 50 câu (Phương):
+   - Cấu hình CI/CD & bảo mật: `caf73b7`, `3590718`; nối `GeminiFlashProvider` qua `LiteLlmClient` và test M4 (`bd8537d` / PR `#17`).
+   - Kiến trúc AI lai & tối ưu sinh/kiểm tra lô 50 câu: `stripJsonFences`, `resolveCheckGatewayConfig` (ưu tiên Groq `openai/gpt-oss-20b`), chia chunk `AI_GENERATION_CHUNK_SIZE=10`, gom nhóm G5 `AI_CHECK_BATCH_SIZE=5`, cơ chế resume câu đã check khi retry, `AI_GENERATION_DELAY_MS` / `AI_CHECK_DELAY_MS`, sửa `LiteLlmEmbeddingClient` fallback `index`, `ai-error-logger.ts` (`/tmp/ai-errors.jsonl`), seed mẫu `PRE_A1`/`C1_PLUS`, `normalizeCandidateLabels` (`d86c7d9` / PR `#18`, `e6b2f97` / PR `#19`, `1e4a5ca`).
+   - Ngoại lệ đọc câu nghi trùng trong `TeacherItemAccess.assertAllowed` kèm 2 unit test mới (12/12 unit tests `item-bank` pass, local 06/12).
+2. Frontend — CI/CD, Quản lý lô 50 câu, Popup & So sánh nghi trùng (Phương):
+   - Đồng bộ CI deploy VPS và gỡ khung Ghi chú sư phạm giả (`ce40c9f` / PR `#15`); nâng giới hạn tạo lô AI lên `max={50}` (`e98f266` / PR `#16`); phân trang chi tiết lô 10 câu/trang (`b2da8fc` / PR `#17`).
+   - Tạo `check-reason-labels.ts` dịch 20 mã kiểm tra + `formatCheckResults` gộp trùng, gom 4 form quản lý lô thành 4 popup modal (`b14d918`); tạo component `DuplicateCompareModal` và nối nút bấm mã câu nghi trùng cho cả Admin và GV A/B (`tsc --noEmit` và `eslint` 0 lỗi, local 06/12).
+3. Hạ tầng kiểm thử & Tài liệu Auth/Admin (Phương):
+   - Chuẩn hóa `auth.yaml` (12 TC) và `admin.yaml` (35 TC), cập nhật kết quả UAT 47 TC, tái sinh `TLCN_TestCases.xlsx` (`bc2be37`, `949ef4c`) và cập nhật `DECISIONS_LOG.md` (02/12, 04/12, 06/12), `Tuan-12.md`, `PROJECT_STATUS_REPORT_Tuan-12.docx`.
+4. Backend & Frontend — Tối ưu CAT `DC-46` & Sửa defect UAT Student/Teacher (Đăng):
+   - Backend (`e5fe8bf`, `05bd5a4`): cập nhật mặc định `CAT_SE_THRESHOLD = 0.45`, bổ sung điều kiện hội tụ `ΔSE < 0.01` trong 3 câu liên tiếp cho Outlier Early Stop kèm 19+3 unit tests mới, sửa trùng khi edit item, session timeout và mã lỗi `403 NOT_IN_ROUND` (nâng toàn bộ BE lên 520/520 unit tests pass).
+   - Frontend (`f6fd787`): đồng bộ hiển thị ngưỡng dừng `SE < 0.45` ở màn S03/S05 và chuyển nút "Xem giải thích chi tiết đáp án" thành Link điều hướng chuẩn sang `/student/results/[sessionId]/review` (326/326 unit tests pass).
+5. Kiểm thử & Tài liệu Student/Teacher và Quyết định CAT (Đăng):
+   - Ban hành quyết định `20261203_QUYET_DINH_CHOT_NGUONG_SE_045.md` (`DC-46`, PR `#18`), cập nhật kết quả UAT 47 TC Student & Teacher (`student.yaml`, `teacher.yaml`), `TLCN_TestCases.xlsx` và `DEFECT_LOG.md` cho `DEF-021..DEF-026` (`18a4607`, `ee5eaa7` / PR `#19`).
+
+Phần tôi đã phát hiện lỗi của AI để tự điều chỉnh và hoàn thiện:
+1. Phát hiện và gỡ bỏ mã giả/stub còn sót trước khi bảo vệ (`DG-01`, `DG-02`):
+   - Khi rà soát phân hệ Admin, phát hiện AI từng tạo khung "Ghi chú sư phạm" chỉ lưu state cục bộ (F5 là mất, ngoài phạm vi SRS) và để chuỗi stub `[Gemini ...]` trong `ai-explainer` thay vì gọi gateway thật.
+   - Chỉ đạo gỡ bỏ hoàn toàn khung ghi chú giả và nối `GeminiFlashProvider` đi qua `LiteLlmClient` theo đúng kiến trúc SRS.
+2. Phát hiện chuỗi lỗi thực tế khi gọi AI API trên Staging và điều chỉnh kiến trúc sang lai Gemini + Groq:
+   - Khi chạy sinh lô thật trên Staging, phát hiện 4 lỗi AI không lường trước: `gemini-2.5-flash` trả 404 trên tài khoản AI Studio mới, phản hồi JSON bọc markdown fence gây lỗi parse, payload Gemini embedding bỏ trường `index: 0` gây `EMBEDDING_INVALID_RESPONSE`, và giới hạn RPM/OTPM của Free Tier gây 429 khi chạy G5 từng câu lẻ cho lô lớn.
+   - Chỉ đạo chuyển sang kiến trúc lai Gemini (`gemini-3.5-flash-lite`) + Groq (`openai/gpt-oss-20b`), nâng lô lên 50 câu chia chunk 10, gom nhóm G5 (5 câu/lượt) kèm cơ chế resume khi retry và log lỗi JSONL để tự kiểm chứng runtime.
+3. Phát hiện vấn đề UX ở trang chi tiết lô và nhu cầu đối chiếu câu nghi trùng của Giảng viên:
+   - Qua UAT (`ADM_025..ADM_029`), phát hiện trang chi tiết lô hiển thị 4 form quản lý dài cồng kềnh và in mã kiểm tra tiếng Anh thô bị lặp nhiều dòng; đồng thời mã câu nghi trùng chưa bấm xem đối chiếu được và nếu mở cho Giảng viên dễ làm hở quyền BR-16.
+   - Yêu cầu gom 4 form vào popup modal, dịch 20 mã C1/C2/C3 sang tiếng Việt gộp trùng, và thiết kế `DuplicateCompareModal` dùng chung cho cả Admin và GV A/B với ngoại lệ đọc chặt trên `TeacherItemAccess.assertAllowed` (chỉ đọc đúng `suspectedDuplicateId` của câu được giao, giữ nguyên BR-16 ở danh sách).
+4. Phát hiện bất khả thi toán học của ngưỡng dừng `SE < 0.35` và lỗi thiếu điều kiện `ΔSE < 0.01` ở CAT Engine (`DC-46`, `DEF-026`):
+   - Khi Đăng mô phỏng và kiểm thử `STU_015`, phát hiện ngưỡng `SE < 0.35` không thể đạt được trong 25 câu với Rasch 1PL (kích hoạt 0%), đồng thời code AI viết cho Outlier Early Stop dừng ngay ở câu 8 mà bỏ quên điều kiện hội tụ `ΔSE < 0.01` trong 3 câu liên tiếp theo SRS Mục 4.5.
+   - Đăng chỉ đạo lập chứng minh toán học & mô phỏng 200 thí sinh ảo để chốt `DC-46` (`SE < 0.45`), sửa `CheckStoppingCriterionUseCase` bổ sung kiểm tra `seHistory` và kiểm chứng lại trực tiếp trên trình duyệt Chrome qua `STU_015`.
+5. Phát hiện các sai lệch hợp đồng API & điều hướng khi chạy UAT Student/Teacher (`DEF-023..DEF-025`):
+   - Qua chạy thật 47 TC Student/Teacher, Đăng phát hiện Backend thiếu mã lỗi `NOT_IN_ROUND` khi SV vào nhầm kỳ thi, UI S03/S05 vẫn ghi cứng chuỗi `SE < 0.35` sau khi đổi ngưỡng, và nút "Xem giải thích chi tiết đáp án" mở Dialog tại chỗ thay vì điều hướng sang `/student/results/[sessionId]/review`.
+   - Chỉ đạo sửa đồng bộ BE/FE, bổ sung unit test hồi quy cho từng Issue `#23`–`#26` và re-test đạt trên trình duyệt.

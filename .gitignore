@@ -13,15 +13,9 @@ secrets.*
 # Rubric gốc: giữ bản local, chỉ trỏ đường dẫn trong README
 Rubric_Do_An_Mon_Hoc_CNPM_sinhvien.docx
 
-# --- Log thật và file làm việc: CHỈ LƯU MÁY, không đưa lên repo (Quyết định #37) ---
-# Repo chỉ giữ mẫu (_template.md, *_TEMPLATE.md) và hướng dẫn. Log thật nộp riêng khi hội đồng cần.
-tracking/DECISIONS_LOG.md
-tracking/COMMITMENT_BASELINE.md
-tracking/TRACKING.md
-tracking/weekly-log/*
-!tracking/weekly-log/_template.md
-tracking/feature-plans/*
-!tracking/feature-plans/_template.md
+# --- Thư mục làm việc cục bộ: CHỈ LƯU MÁY, không đưa lên repo ---
+# (Đã gỡ bỏ Quyết định #37 cho tracking/DECISIONS_LOG.md, COMMITMENT_BASELINE.md,
+# TRACKING.md, weekly-log/*, feature-plans/* ngày 2026-12-09 để đồng bộ 1 nguồn sự thật trên 0.docs)
 work/
 workspace-setup/
 
@@ -34,6 +28,9 @@ workspace-setup/**/assets/*.docx
 *.zip
 *.7z
 *.rar
+
+# --- Bản nháp mới giữ tại máy; file đã theo dõi vẫn theo dõi ---
+/drafts/
 
 # --- Bản sao lưu và file tạm sinh ra khi AI/EA sửa file ---
 _BACKUP_*
@@ -49,7 +46,9 @@ out.txt
 .serena/
 .playwright-mcp/
 
-# --- Rác hệ điều hành / editor ---
+# --- Rác hệ điều hành / editor / Python ---
+__pycache__/
+*.pyc
 Thumbs.db
 Desktop.ini
 .DS_Store

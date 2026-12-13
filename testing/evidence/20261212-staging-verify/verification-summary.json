@@ -1,0 +1,160 @@
+{
+  "timestamp": "2026-12-11T19:24:51.177Z",
+  "target": "https://staging.adaptiveplacementtest.id.vn",
+  "checks": {
+    "DEF_023_api": {
+      "status": 403,
+      "code": "NOT_IN_ROUND",
+      "message": "Bạn không thuộc danh sách thi của kỳ này.",
+      "pass": true
+    },
+    "C4_spot": {
+      "unauth": 401,
+      "teacherAdminRoute": 403,
+      "s2IdorS1Result": 403,
+      "teacherS1Result": 403,
+      "eduzNoKey": 401,
+      "removedExplanationEndpoint": 404,
+      "pass": true
+    },
+    "TCH_023_api": {
+      "missingStatus": 404,
+      "missingMessage": "Không tìm thấy hồ sơ sinh viên",
+      "badFmtStatus": 404,
+      "badFmtMessage": "Không tìm thấy hồ sơ sinh viên",
+      "identical404": true,
+      "allRoundsTotalStudents": 2,
+      "perRoundDist": [
+        {
+          "id": "087b756c-9b90-45e0-994c-871e6b576241",
+          "name": "Kỳ thi Nghiệm thu Metric 2026-12-11 (v2)",
+          "status": 200,
+          "totalStudents": 1,
+          "cefr": {
+            "PRE_A1": 0,
+            "A1": 0,
+            "A2": 1,
+            "B1": 0,
+            "B2": 0,
+            "C1_PLUS": 0
+          }
+        },
+        {
+          "id": "85f3e944-8697-4134-8b5f-f2eb2d5ffff2",
+          "name": "Kỳ thi Nghiệm thu Metric 2026-12-11 (v2)",
+          "status": 200,
+          "totalStudents": 0,
+          "cefr": {
+            "PRE_A1": 0,
+            "A1": 0,
+            "A2": 0,
+            "B1": 0,
+            "B2": 0,
+            "C1_PLUS": 0
+          }
+        },
+        {
+          "id": "e3db06a0-3020-42c1-818e-c96a8cab07fa",
+          "name": "Kỳ thi Nghiệm thu Metric 2026-12-11",
+          "status": 200,
+          "totalStudents": 0,
+          "cefr": {
+            "PRE_A1": 0,
+            "A1": 0,
+            "A2": 0,
+            "B1": 0,
+            "B2": 0,
+            "C1_PLUS": 0
+          }
+        },
+        {
+          "id": "5b4d2d4e-36e1-41d1-877b-9030962e3a34",
+          "name": "Kỳ thi Xếp lớp Anh văn Đầu khóa K2026 - TEST",
+          "status": 200,
+          "totalStudents": 0,
+          "cefr": {
+            "PRE_A1": 0,
+            "A1": 0,
+            "A2": 0,
+            "B1": 0,
+            "B2": 0,
+            "C1_PLUS": 0
+          }
+        },
+        {
+          "id": "5f802512-d05b-481a-a057-a6bdb5562bab",
+          "name": "Kỳ thi Xếp lớp Anh văn Đầu khóa K2026 - Đợt 1",
+          "status": 200,
+          "totalStudents": 0,
+          "cefr": {
+            "PRE_A1": 0,
+            "A1": 0,
+            "A2": 0,
+            "B1": 0,
+            "B2": 0,
+            "C1_PLUS": 0
+          }
+        },
+        {
+          "id": "4ea18555-949c-4e5b-9634-208c0541dfaf",
+          "name": "Kỳ thi xếp lớp mẫu (dữ liệu giả)",
+          "status": 200,
+          "totalStudents": 1,
+          "cefr": {
+            "PRE_A1": 0,
+            "A1": 0,
+            "A2": 0,
+            "B1": 1,
+            "B2": 0,
+            "C1_PLUS": 0
+          }
+        }
+      ]
+    },
+    "TCH_025_csv_api": {
+      "distStatus": 200,
+      "distHasPreA1": true,
+      "distHasC1Plus": true,
+      "profilesStatus": 200,
+      "profilesNoRawEnum": true,
+      "distPreview": "CEFRLevel,StudentCount,Percentage\nPre-A1,0,0.0%\nA1,0,0.0%\nA2,1,50.0%\nB1,1,50.0%\nB2,0,0.0%\nC1+,0,0.0%",
+      "profilesRowCount": 2
+    },
+    "teacher_item_bank_api": {
+      "status": 200,
+      "total": 0,
+      "sampleCount": 0
+    },
+    "S1_result_review_api": {
+      "resultStatus": 200,
+      "cefrLevel": "B1",
+      "stoppingReason": "SE_THRESHOLD",
+      "reviewStatus": 200,
+      "reviewCount": 14
+    },
+    "AUTH_013_ui": {
+      "urlAfterLogin": "https://staging.adaptiveplacementtest.id.vn/change-password?first=1",
+      "urlAfterDashboard": "https://staging.adaptiveplacementtest.id.vn/change-password?first=1",
+      "urlAfterHistory": "https://staging.adaptiveplacementtest.id.vn/change-password?first=1",
+      "pass": true
+    },
+    "S1_ui": {
+      "dashboardHasCompletedState": false,
+      "DEF_023_uiMessageMatch": true,
+      "DEF_024_s05Has045": true,
+      "DEF_024_s05No035": true,
+      "DEF_025_reviewNavigated": true,
+      "DEF_025_hasFilterTabs": true,
+      "reviewUrl": "https://staging.adaptiveplacementtest.id.vn/student/results/76515888-a89c-4428-9b6f-21166a24ef45/review"
+    },
+    "S2_ui": {
+      "closedRoundNoStartBtn": false
+    },
+    "Teacher_ui": {
+      "itemsPageLoaded": true,
+      "reportsHasPreA1Label": true,
+      "searchNotFoundUniform": true,
+      "sv2ProfileHasHistorySection": true
+    }
+  }
+}

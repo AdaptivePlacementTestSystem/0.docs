@@ -1,0 +1,82 @@
+{
+ "batchId": "64e16265-0157-4a6a-95e0-575948786f56",
+ "itemId": "7a669144-db43-4ea2-bba9-1db3083820b1",
+ "teacherRole": "GV A",
+ "results": [
+  {
+   "step": "DEF-021/TCH_007 trung hoan toan (T1)",
+   "content": "People ____ it very much, and his new business grew rapidly.",
+   "status": 422,
+   "code": "DUPLICATE_AFTER_EDIT",
+   "message": "Nội dung câu hỏi sau khi chỉnh sửa bị trùng lặp với câu hỏi khác trong hệ thống.",
+   "flags_after": [
+    {
+     "level": "PASS",
+     "reasonCodes": [
+      "INDEPENDENT_ANSWER_CHECKED"
+     ],
+     "suspectedDuplicateId": null
+    }
+   ],
+   "content_after": "Jane was very tired yesterday evening, so she went to bed ____ than usual."
+  },
+  {
+   "step": "TCH_024 b1 gan trung cao (T2=0.875 HARD)",
+   "content": "People ____ it very much, so his new business grew very rapidly.",
+   "status": 422,
+   "code": "DUPLICATE_AFTER_EDIT",
+   "message": "Nội dung câu hỏi sau khi chỉnh sửa gần trùng với câu hỏi khác trong hệ thống (độ tương đồng cao).",
+   "details": {
+    "matchedItemId": "0106e30a-c61b-575b-ab83-83f3ad6c4a2f",
+    "similarity": 0.875
+   },
+   "flags_after": [
+    {
+     "level": "PASS",
+     "reasonCodes": [
+      "INDEPENDENT_ANSWER_CHECKED"
+     ],
+     "suspectedDuplicateId": null
+    }
+   ],
+   "content_after": "Jane was very tired yesterday evening, so she went to bed ____ than usual."
+  },
+  {
+   "step": "TCH_024 b2 nghi trung (T2=0.767 SOFT)",
+   "content": "People ____ it very much, and his new business grew quickly.",
+   "status": 200,
+   "flags_after": [
+    {
+     "level": "PASS",
+     "reasonCodes": [
+      "INDEPENDENT_ANSWER_CHECKED"
+     ],
+     "suspectedDuplicateId": null
+    },
+    {
+     "level": "SOFT",
+     "reasonCodes": [
+      "DUPLICATE_NEAR_SUSPECT"
+     ],
+     "suspectedDuplicateId": "0106e30a-c61b-575b-ab83-83f3ad6c4a2f"
+    }
+   ],
+   "content_after": "People ____ it very much, and his new business grew quickly."
+  },
+  {
+   "step": "TCH_024 b3 sua het trung (khoi phuc noi dung goc)",
+   "content": "Jane was very tired yesterday evening, so she went to bed ____ than usual.",
+   "status": 200,
+   "flags_after": [
+    {
+     "level": "PASS",
+     "reasonCodes": [
+      "INDEPENDENT_ANSWER_CHECKED"
+     ],
+     "suspectedDuplicateId": null
+    }
+   ],
+   "content_after": "Jane was very tired yesterday evening, so she went to bed ____ than usual."
+  }
+ ]
+}

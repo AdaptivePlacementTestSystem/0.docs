@@ -1,0 +1,24 @@
+BEGIN
+== R-10 M6/M7 tren phien that (COMPLETED)
+ stopping_reason | sessions | avg_items | max_items 
+-----------------+----------+-----------+-----------
+                 |        5 |     13.80 |        17
+ SE_THRESHOLD    |        4 |     15.25 |        17
+ TIMEOUT         |        1 |      8.00 |         8
+(3 rows)
+
+== Phan bo trang thai phien
+  status   | stopping_reason | count 
+-----------+-----------------+-------
+ COMPLETED | SE_THRESHOLD    |     4
+ COMPLETED | TIMEOUT         |     1
+ ABANDONED | TIMEOUT         |     1
+(3 rows)
+
+== Phien cua SV-DEMO-001 (dung cho IDOR R-11)
+                  id                  
+--------------------------------------
+ 76515888-a89c-4428-9b6f-21166a24ef45
+(1 row)
+
+ROLLBACK
