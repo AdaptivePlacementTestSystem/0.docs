@@ -60,7 +60,7 @@ Nghiệm thu cuối ngày 12/12/2026 trên Staging `BE@44bd3d3`, `FE@855b4e8` (d
 |---|---|---|---|---|
 | **M1** | LCP 3 trang chính | p75 `< 2,5 s` (Lighthouse desktop, 1 lần làm nóng + 5 lần đo) | `/login` 400 ms; `/student/dashboard` 1159 ms; trang làm bài 734 ms (11/12) | `PASS` |
 | **M2** | Độ trễ API CAT & EAP | API p95 `< 300 ms`; EAP `< 50 ms` | `next-item` p95 176,32 ms; `responses` p95 241,24 ms; EAP p95 0,148 ms | `PASS` |
-| **M3** | Test tự động & lỗi tồn đọng | 100% pass CI cuối (`0 skipped` E2E BE); 0 Blocker/Critical; 101 TC đã thực thi; 11/11 defect `Verified` | CI `develop`: BE 771/771 unit + 59/59 E2E; FE 380/380 + 6/6 Playwright; 11/11 `Verified`; UAT 101 TC: 99 `Pass` (gồm `AUTH_013` bước 1–2 Staging + bước 3–4 local `13/12`), 2 `Suspended` (`STU_028` bước 1, `TCH_025` bước 4: thiếu SV chỉ có phiên bỏ dở) | `PARTIAL` |
+| **M3** | Test tự động & lỗi tồn đọng | 100% pass CI cuối (`0 skipped` E2E BE); 0 Blocker/Critical; 101 TC đã thực thi; 11/11 defect `Verified` | CI `develop`/`main`: BE 771/771 unit + 59/59 E2E (`main` `49069681150`); FE 380/380 + 6/6 Playwright (`main` `49070268622`); 11/11 `Verified`; UAT 101 TC: **101/101 `Pass`** (Staging `12/12` + Playwright local `13/12` cho `AUTH_013` bước 3–4, `STU_028` bước 1, `TCH_025` bước 4) | `PASS` |
 | **M4** | Coverage module lõi BE | Lines `≥ 70%` cho từng module trong 7 module lõi (từ `lcov.info` CI) | Tổng 80,11%; thấp nhất `item-generation` 74,11%; 7/7 đạt (`48930929521`) | `PASS` |
 | **M5** | Uptime Staging | `≥ 99%` trong cửa sổ 72 h liên tục, probe 5 phút vào `/api/v1/ready` | Chưa bật monitor 72 h; chưa có số đo theo đúng điều kiện | `PARTIAL` |
 | **M6** | Số câu trung bình đến khi dừng | `≤ 20` câu (tối đa 25) | Mô phỏng N=200: 17,91 câu; phiên thật Staging: 13,80 câu (5 phiên) | `PASS` |
@@ -70,7 +70,7 @@ Nghiệm thu cuối ngày 12/12/2026 trên Staging `BE@44bd3d3`, `FE@855b4e8` (d
 | **M10** | Kiểm định kỹ thuật tự động tầng `C1` (Cách 3) | `≥ 80%` câu hợp lệ schema + không bị loại cứng T1/T2 + `G5 PASS`, trên ≥ 30 câu từ ≥ 3 lô; `missing_g5 = 0` | 55/60 câu (6 lô) = 91,67%; `missing_g5 = 0` | `PASS` |
 | **M11** | Độ phủ lời giải & độ trễ hồ sơ | 100% câu `FINAL_APPROVED` có lời giải; p95 `< 500 ms` | 611/611; `placement-profiles/me` p95 251,46 ms; `result` p95 116,99 ms | `PASS` |
 
-**Tổng hợp:** 13 `PASS` (C1–C4, M1, M2, M4, M6–M11); 3 `PARTIAL` (C5, M3, M5); 0 `BLOCKED`; 0 `FAIL`.
+**Tổng hợp:** 14 `PASS` (C1–C4, M1–M4, M6–M11); 2 `PARTIAL` (C5, M5); 0 `BLOCKED`; 0 `FAIL`.
 
 ---
 
@@ -98,4 +98,4 @@ Nghiệm thu cuối ngày 12/12/2026 trên Staging `BE@44bd3d3`, `FE@855b4e8` (d
 | 2026-12-10 | v1.x (đồng bộ `04_CAM_KET_...docx`) | Sáu phân hệ; `M10` duyệt chéo bởi 2 thành viên | `_ARCHIVE_20261212/COMMITMENT_BASELINE_ban_20261210.md` |
 | 2026-12-11 | v2.0 (bản nháp) | Năm phân hệ; khóa điều kiện đo `M1`, `M4`, `M5`; model AI theo mã | `_ARCHIVE_20261212/20261211_CAM_KET_SAN_PHAM_VA_METRIC_v2.0.md` |
 | 2026-12-12 | **v2.1 chính thức** | `M9` tách `attempts = 1`; `M10` Cách 3; tên đề tài theo phiếu đăng ký; số đo nghiệm thu cuối trên `44bd3d3`/`855b4e8` | file này + `tracking/20261212_CAM_KET_SAN_PHAM_VA_METRIC.md` |
-| 2026-12-13 | v2.1 (đồng bộ Phương án 1B) | Đồng bộ trước merge `main`: sửa `M1` (`SESSION_ITEM_MISMATCH`), `B1` allowlist, kiểm chứng local `AUTH_013` bước 3–4 (`99 Pass`, `2 Suspended`), bỏ ghi chú lỗi thời ở `C5` | file này + `tracking/DECISIONS_LOG.md` |
+| 2026-12-13 | v2.1 (đồng bộ Phương án 1B & 101/101 TC) | Đồng bộ Phương án 1B, merge `develop → main` 4 repo, kiểm chứng Playwright local `AUTH_013` bước 3–4, `STU_028` bước 1, `TCH_025` bước 4 (`101/101 Pass`, `M3` → `PASS`; tổng `14 PASS`, `2 PARTIAL`), bỏ ghi chú lỗi thời ở `C5` | file này + `tracking/DECISIONS_LOG.md` |

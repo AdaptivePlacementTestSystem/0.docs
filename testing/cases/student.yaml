@@ -1120,9 +1120,9 @@
   spec_ref: ""
   test_name: ""
   qa_log:
-    tester: "Phương"
-    date_tested: "2026-12-12"
-    status: "Suspended"
+    tester: "Phương (bước 2–4 Staging) / Đăng (bước 1 Playwright local)"
+    date_tested: "2026-12-12 (bước 2–4) / 2026-12-13 (bước 1)"
+    status: "Pass"
   prerequisites:
     - "Sinh viên A mới chỉ có bài thi ở trạng thái 'Bỏ dở' (chưa có bài hoàn thành)."
     - "Sinh viên B có 1 kỳ thi đã đóng, 1 kỳ thi đã hoàn thành và 1 bài thi trả lời đúng 100% số câu."
@@ -1132,8 +1132,8 @@
     - step: 1
       detail: "Đăng nhập Sinh viên A (chưa có bài hoàn thành nào, chỉ có phiên bỏ dở) và mở trang 'Lịch sử bài thi' (/student/history)."
       expected: "Bảng lịch sử vẫn hiển thị đầy đủ dòng phiên bỏ dở (không bị ẩn mất bảng) cùng nhãn trạng thái 'Bỏ dở' hoặc 'Hết giờ (hủy)'."
-      actual: "Chưa thực thi được trên Staging 12/12: không có SV nào chỉ có phiên bỏ dở (SV-DEMO-002/003 chưa có phiên, không có mật khẩu để tạo; SV 23110289 đã có phiên hoàn thành). Phần hiển thị dòng bỏ dở trong bảng lịch sử đã thấy ở STU_026 bước 4 ('Hết giờ (hủy)')."
-      result: "Not executed"
+      actual: "Kiểm chứng qua Playwright trên môi trường local full-stack (BE develop@0cd2966 port 3001 + FE develop@f63d4f9 port 3000 + PostgreSQL local) với tài khoản SV tạm SV-ABANDON-TMP chỉ có 1 phiên bỏ dở (3 câu, chưa có bài hoàn thành hay hồ sơ năng lực): GET /api/proxy/placement-profiles/SV-ABANDON-TMP/history trả 200; /student/history hiện 'Tổng số đợt thi: 1', 'Cấp độ hiện tại: Chưa xác định' và vẫn hiển thị đầy đủ bảng lịch sử với nhãn 'Hết giờ (hủy)' (không ẩn bảng sang trạng thái rỗng) (testing/evidence/20261213-local-verify/STU_028_step1_history_abandoned_only.png). Dữ liệu tạm đã xóa sạch sau kiểm thử."
+      result: "Pass"
     - step: 2
       detail: "Đăng nhập Sinh viên B và quan sát danh sách kỳ thi trên Trang chủ (/student/dashboard)."
       expected: "Kỳ thi đã kết thúc thời gian mở hiển thị nhãn 'Đã đóng' và nút khóa 'Đã kết thúc' (không cho bắt đầu làm bài); kỳ thi đã thi xong hiển thị nút 'Chi tiết' thay vì nút làm bài."

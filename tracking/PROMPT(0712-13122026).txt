@@ -1,0 +1,65 @@
+PROMPT 1 (10/12/2026 — Đăng):
+- Lập feature plan và triển khai đợt vá lỗi P0 (checkout từ `develop`, commit theo nhóm lỗi để dễ revert):
+  + Backend: `EduzApiKeyGuard` xóa secret fallback, fail-closed `503`/`401`; gỡ `GET /explanations/items/:itemId` (bề mặt lộ đáp án); luật K5 `TIMEOUT` khi `< cat.boundaryMinItems` → `ABANDONED` + `sessionStatus`; siết State Machine CAT, chống nộp trùng khi Redis miss, chỉ nhận item `FINAL_APPROVED`.
+  + Frontend: tái sinh `schema.d.ts`; `ExamRunner` đọc `sessionStatus` ở 3 điểm để đưa SV về `/student/dashboard`; map `mustChangePassword` + redirect sớm `/change-password?first=1`.
+- Bổ sung unit test cho từng nhóm lỗi, chạy Deep Audit độc lập trước khi mở PR.
+
+PROMPT 2 (10/12/2026 — Đăng):
+- Lập feature plan và triển khai Wave 3 (Student, Teacher, EduZ) trên 3 repo:
+  + `ExportForEduZUseCase` khớp 100% SRS Mục VII (`$schema`, `ability_estimate`, `skill_profiles` với `cefr_estimate: null`, `PRE_A1` → `'Pre-A1'`).
+  + `ProfileAccessGuard` trả `404` chống dò MSSV và `'me'` chỉ `STUDENT` (`403`); báo cáo dùng `distinct: ['studentId']`; kiểm trùng T2 khi sửa/duyệt theo `BR-27` (`≥ 0,85` → `422`, `0,65..<0,85` → cờ `SOFT`).
+  + Sửa UX Sinh viên/Giảng viên: bảng lịch sử khi `latest === null`, bỏ fallback giả, tab "Chỉ câu sai", khóa nút tư vấn khi thiếu email, bỏ mã lỗi nội bộ.
+- Ghi vào feature plan 2 ghi chú của Deep Audit (EduZ map ở read-path; `ItemCheckResult.checkpoint` chỉ `C1`/`C2`) và không tạo migration phá huỷ JSONB.
+
+PROMPT 3 (10–11/12/2026 — Đăng):
+- "Phương đã merge rồi. Kiểm tra và tiếp tục": kiểm chứng bản merge `DEF-028`/`DEF-029` (OpenAPI khớp từng byte), dọn sạch cảnh báo `oxlint` về 0 lỗi/0 cảnh báo.
+- Hoàn tất Gate G4 + TC1: sửa cấu trúc `AI_USAGE_LOG.md`, lập `SO_SANH_GIAI_PHAP_HIEN_CO.md`, dọn `DEFECT_LOG.md`, bổ sung 7 TC hồi quy (tổng 101 TC), tái sinh `TLCN_TestCases.xlsx`.
+- "Rà soát & So khớp Mã nguồn với Bộ Tài liệu Hệ thống — CHỈ ĐỌC VÀ BÁO CÁO": quét BE/FE trên `develop`, đối chiếu SRS v3.0, `DECISIONS_LOG`, Class Diagram và `SD_01..SD_15`, lập bảng điểm lệch kèm bằng chứng; chốt và code `Q1`–`Q6` (quyền xem kết quả chỉ STUDENT chủ phiên, chuyển kỹ năng khi hết câu, gỡ `generate-explanation`, không dùng MLE fallback), khóa nguyên tử `next-item` bằng `SET NX PX` + Lua.
+
+PROMPT 4 (11/12/2026 — Đăng và Phương):
+- Đồng bộ toàn diện tài liệu, sơ đồ, UI và skill (Wave 4–5): `SRS_TLCN_v3.0.md`, `schema.prisma` (0 dòng lệch), `ClassDiagram.puml/.mmd`, mô tả lớp (`RosterImportEvent`), component/deployment (Cloudflare Tunnel thay Nginx, bỏ `BullMQ`), luồng CAT Engine, `design/ui/*`, skill `rubric-tracker`, 4 Feature Plan còn thiếu.
+- Tuyệt đối không sửa `design/sequence/`: hoàn nguyên 7 file `SD_02/03/04/05/07/08/09.xml` về đúng `develop` (0 diff) và bàn giao checklist cho Phương, tránh xung đột merge.
+- Phương: cập nhật 7 SD `.xml`/`.png` đối chiếu mã `backend@develop` `679d70f`, sửa `.drawio` + xuất PNG bằng draw.io CLI, hợp nhất `AI_USAGE_LOG.md` (388 dòng), cập nhật `TRACKING.md`/`evidence-checklist.md`, xóa mục quyết định dán lạc cuối `Tuan-11.md`.
+- Điểm nào lệch giữa checklist và mã thật phải báo lại, không tự sửa cho khớp tài liệu.
+
+PROMPT 5 (12/12/2026 — Đăng):
+- Phụ lục B Mục 2–3: tái lập số liệu CAT (`R-02b`, `R-09`) và mở khóa E2E trên CI (`M3`):
+  + BE: `compute-eap.benchmark.spec.ts`, `scripts/simulate-cat.ts` (`seed=20261211`, `N=200`, tất định tuyệt đối), helper `isolated-test-env.ts` để 11 file E2E dùng được DB/Redis của CI.
+  + FE: thêm job `e2e` chạy Playwright `flows.spec.ts` vào `pipeline.yml`, chặn bước `package` nếu E2E fail.
+- Chạy Deep Audit trước khi mở PR, không bịa số đo.
+
+PROMPT 6 (12/12/2026 — Phương):
+- "Nhiệm vụ khẩn: hoàn tất Checklist bàn giao Mục 6.1 bản cam kết v2.1, nghiệm thu Staging, đồng bộ hồ sơ nộp" — SQL chỉ chạy trong `READ ONLY ... ROLLBACK`, không ghi mật khẩu/token/IP, không bịa số liệu.
+- Đo đủ 11 metric `M1–M11` + 5 cam kết `C1–C5`, verify 8 defect kèm ảnh/JSON bằng chứng, chạy 6 TC còn lại, xuất lại `TLCN_TestCases.xlsx`.
+
+PROMPT 7 (13/12/2026 — Đăng):
+- Chốt Phương án 1B trước khi merge `develop → main`: chỉ sửa rủi ro thấp (`M1` trả đúng `ErrorCode.SESSION_ITEM_MISMATCH`, `B1` bổ sung allowlist OpenAPI), **đóng băng có chủ đích** `M2` (`next@16.4.3`) và `OBS-02` vào `TECH_DEBT.md` để bảo toàn bản đã UAT; đồng bộ 4 repo và merge `develop → main`.
+- Kiểm thử local full-stack bằng Playwright thật (BE `3001` + FE `3000` + PostgreSQL 18 local) cho `AUTH_013` bước 3–4, `STU_028` bước 1 và `TCH_025` bước 4 → hoàn tất `101/101` TC `Pass`, tái sinh `TLCN_TestCases.xlsx`, đồng bộ `0.docs` (giữ nguyên `AI_USAGE_LOG.md` và `_ARCHIVE_*`).
+
+Phần AI đã sinh:
+1. Wave 2 vá lỗi P0 (Đăng): BE `dcfa92f`, `99223b6`, `73ddea6`, `ede798e`, `f9ec94b` (PR `#24` → `59f5e41`) — 662/662 tests, coverage `auth` 92,81%/`test-session` 96,71% lines; FE `b6057ca`, `9f460fb`, `466da0a`, `7d941a2`, `5004c50` (PR `#20` → `5ef7a2e`) — 361/361 tests.
+2. Wave 3 Student/Teacher/EduZ (Đăng): `backend #25` `1d8ece4`, `frontend #21` `bf92f2f`, `0.docs #33` `cb2d4b8`.
+3. Gate G4/TC1, 101 TC hồi quy, zero-lint (Đăng): `0.docs #34` `9f61f03`, `SO_SANH_GIAI_PHAP_HIEN_CO.md`; `backend #27` `9b22cfe` (0 oxlint error/warning, 738/738 tests), `0d1316d`, `c77785d`.
+4. Admin (Phương): `DEF-029` (`frontend #19` `ff5f312`); `DEF-028` — `POST /exam-rounds/:id/participants` (`backend #26` `0a801de`, `frontend #22` `ef59715`).
+5. Audit chéo Q1–Q6 + Wave 4–5 (Cả nhóm): khóa nguyên tử `next-item`, gỡ `GeminiFlashProvider`, xóa 3 trang FE thừa; SRS (`cbdf950`), `schema.prisma` 0 diff, 7 SD `.xml`/`.png`, `.drawio` + PNG, `1422802`, `5a222e6`, vá 5 Major + 4 Minor (`c12db26`, `423ef12`); merge `backend #29` `6be9317`/`#30` `50eebc2`, `frontend #24` `3d5378f`/`#25` `b836cd8`.
+6. Phụ lục B, nghiệm thu 12/12 & phát hành `main` 13/12: `backend` `2c480dd` (122 file/771 unit + 59/59 E2E, dup 2,98%), `frontend` `d6509c9` (380/380 + 6/6 Playwright), merge `#31` `44bd3d3`/`#26` `855b4e8`/`0.docs #38` `9e5cab3`; đo `M4` 80,11%, `M9` trung vị 7,39 s, `M10` 91,67% (`missing_g5 = 0`), `C3`/`M11` 611/611, `R-10` 13,80 câu; 11/11 defect `Verified`; đợt Phương án 1B (`backend #32` `0cd2966`, `frontend #27` `f63d4f9`, `shared-types #2` `2307aaf`, `0.docs #40` `dde8635`) và merge `develop → main` cả 4 repo (`backend@1138825`, `frontend@6bec884`, `shared-types@9d8c316`, `0.docs@5254f6e`) với CI `main` + `deploy-production` xanh (`49069681150`/`49070268622`); hoàn tất Playwright local `AUTH_013` bước 3–4, `STU_028` bước 1 và `TCH_025` bước 4 (`testing/evidence/20261213-local-verify/`) → `TLCN_TestCases.xlsx` **101/101 `Pass`**, cam kết v2.1: **14 `PASS`, 2 `PARTIAL` (`C5`, `M5`), 0 `FAIL`**.
+
+Phần tôi đã phát hiện lỗi của AI để tự điều chỉnh và hoàn thiện:
+1. Hai lỗi chặn lọt qua bộ test "xanh" ở Wave 2:
+   - AI vẫn cho nộp bài vào phiên đã `ABANDONED`, và `ExamRunner` để SV "bounce" quay lại trang làm bài trong 60 s grace period sau khi hết giờ.
+   - Phát hiện qua Deep Audit trên nhánh đã pass toàn bộ unit test; chỉ đạo sửa dứt điểm kèm test controller (`f9ec94b`) và test thời gian (`7d941a2`).
+2. Bác giả định sai về dữ liệu và thay đổi ngoài phạm vi:
+   - AI mặc định "UAT trên `develop` và local đều là dữ liệu thật"; thực tế cả hai là dữ liệu giả nên mọi kết luận "đã kiểm thử người thật" không có căn cứ.
+   - AI tự sửa `CLAUDE.md` ngoài phạm vi được giao — yêu cầu bỏ toàn bộ thay đổi đó.
+3. Hai lỗi Major trong `scripts/simulate-cat.ts`:
+   - `--seed 42` và `--seed=` bị ép âm thầm thành `0`, cờ sai chính tả bị bỏ qua không báo lỗi; import `dotenv` dù không khai báo trong `package.json` (chỉ ăn nhờ hoisting).
+   - Chỉ đạo viết lại `parseFlags()`/`parseInteger()`, dùng `process.loadEnvFile()` chuẩn Node 24 (`2c480dd`).
+4. Bác hai đề xuất làm sai lệch số liệu (`M9`, `M10`):
+   - AI định đổi `M9` sang `gemini-2.5-flash` cho khớp báo cáo, trong khi mã và quyết định `04/12` dùng `gemini-3.5-flash-lite` — giữ nguyên model thật, sửa lại báo cáo.
+   - AI định nghĩa `M10` là "thẩm định sư phạm chuyên ngành Ngôn ngữ Anh", việc nhóm SV CNPM không thể tự làm và không có minh chứng — chốt Cách 3: kiểm định kỹ thuật tự động tầng `C1` (`≥ 80%` trên `≥ 30` câu từ `≥ 3` lô, đo bằng `R-08`), phần sư phạm chuyển `[KL]`.
+5. Chặn over-engineering giai đoạn nước rút (`Q-01`, `Q-04`, `Q-06`):
+   - AI vẫn giữ endpoint `GET /explanations/items/:itemId` không có consumer thật và định code thêm refresh rotation cho `/auth/refresh`, `/auth/logout`.
+   - Chốt `Q-01` PA-B (xóa hẳn endpoint), `Q-04` PA-A (chuyển 2 endpoint sang `[KL]`), 6 mục Admin P1 ghi `[KL]`/`TECH_DEBT`.
+6. Không nâng cấp mù theo cảnh báo bảo mật (Phương án 1B):
+   - AI đề xuất nâng `next@16.5.1` sát ngày nộp, rủi ro làm lệch bản đã UAT trên Staging.
+   - Chốt đóng băng `next@16.4.3`, ghi nợ vào `backend/TECH_DEBT.md`, kèm quy tắc Production `OBS-03` (chỉ `db:seed:admin`, không nạp lô seed dev/test).
