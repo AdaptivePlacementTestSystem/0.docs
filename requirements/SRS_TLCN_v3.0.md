@@ -12,7 +12,7 @@
 
 **Lộ trình:** Tiểu luận chuyên ngành (3 tháng) → Khóa luận tốt nghiệp (3 tháng tiếp theo)
 
-**Nhóm:** 2 người | **Cập nhật:** 13/12/2026 (đồng bộ tài liệu tiền phát hành theo mã nguồn BE/OpenAPI/Prisma; lịch sử v3.0 từ 14/10/2026 — Hệ thống đơn trường; Admin tạo tài khoản SV và GV (từng người hoặc import); Kỳ thi; đăng nhập email + mật khẩu; đổi/quên mật khẩu qua OTP; vòng 3 (14/10/2026): Admin tạo lô câu hỏi bằng AI hoặc import file, AI check ba điểm, duyệt hai vòng GV A và GV B, Admin kiểm tra và import cuối)
+**Nhóm:** 2 người | **Cập nhật:** 16/12/2026 (đồng bộ tài liệu tiền phát hành theo mã nguồn BE/OpenAPI/Prisma; lịch sử v3.0 từ 14/10/2026 — Hệ thống đơn trường; Admin tạo tài khoản SV và GV (từng người hoặc import); Kỳ thi; đăng nhập email + mật khẩu; đổi/quên mật khẩu qua OTP; vòng 3 (14/10/2026): Admin tạo lô câu hỏi bằng AI hoặc import file, AI check ba điểm, duyệt hai vòng GV A và GV B, Admin kiểm tra và import cuối; cập nhật 16/12: nới lỏng BR-08 công bố kỳ nháp và bổ sung thêm nhiều thí sinh bằng dấu ',')
 
 **[NOTE]** **Changelog v2.3:** Bổ sung 4 bản vá kiến trúc theo Team Review vòng 2: (1) Tránh lộ đề với Randomized Top-5 b-matching; (2) Chuyển Async Write (BullMQ) chống nghẽn cổ chai PostgreSQL; (3) Thêm cơ chế Early-Stop chống Deadlock kịch trần; (4) Redis State Machine chống API Race Condition.
 
@@ -841,7 +841,7 @@ Lưới tạm và OTP chỉ nằm trong Redis, không có bảng PostgreSQL tư�
 | F-09 | Teacher Report | Phân phối CEFR & error pattern theo kỳ thi/toàn trường (`distinct: ['studentId']` lấy hồ sơ mới nhất mỗi SV), export CSV (GV thường và Admin xem) | P1 |
 | F-10 | AI Question Tagging | AI gán topic_tag tự động | P2 |
 | F-18 | Tạo tài khoản SV và GV (từng người hoặc import) | Admin tạo từng người bằng form (SV: MSSV, họ tên, email; GV: Mã GV, họ tên, email) hoặc tải một/nhiều file .xlsx (chọn loại SV/GV) vào lưới tạm rồi bấm Lưu; cả hai cách sinh mật khẩu tạm, mustChangePassword = true, gửi email sau khi lưu (UCADM08, UCADM09; DC-24) | P0 (đề xuất) |
-| F-19 | Quản lý kỳ thi | Admin tạo/sửa/công bố/đóng kỳ; durationMinutes; trạng thái DRAFT/SCHEDULED/OPEN/CLOSED; theo dõi dự thi; thêm lẻ thí sinh theo MSSV (`DEF-028`) và gỡ thí sinh chưa thi (UCADM15, UCADM17) | P0 (đề xuất) |
+| F-19 | Quản lý kỳ thi | Admin tạo/sửa/công bố/đóng kỳ; durationMinutes; trạng thái DRAFT/SCHEDULED/OPEN/CLOSED; theo dõi dự thi; thêm lẻ một hoặc nhiều thí sinh theo MSSV ngăn cách bởi dấu `,` (`DEF-028`, cập nhật 16/12) và gỡ thí sinh chưa thi (UCADM15, UCADM17) | P0 (đề xuất) |
 | F-20 | Import danh sách sinh viên thi | Admin tải file .xlsx MSSV vào lưới tạm của kỳ; bấm Lưu mới ghi (UCADM16) | P0 (đề xuất) |
 | F-21 | Đổi / Quên mật khẩu | POST change-password; mustChangePassword; quên mật khẩu bằng OTP 6 số qua email (UCSV08, UCSV09) | P0 (đề xuất) |
 | F-22 | Quản lý tài khoản SV & GV | Admin tạo từng tài khoản SV/GV, xem/sửa/khóa/mở khóa, gửi lại mật khẩu tạm; nâng/thu hồi quyền Admin (UCADM09) | P1 (đề xuất) |
@@ -952,7 +952,8 @@ Mật khẩu tạm (MD-10, áp dụng cho SV lẫn GV, cả tạo từng ngườ
 
 | **Từ** | **Sang** | **Điều kiện** |
 | --- | --- | --- |
-| DRAFT | SCHEDULED | Admin công bố; cần ít nhất 1 SV trong danh sách và opensAt còn ở tương lai. |
+| DRAFT | SCHEDULED | Admin công bố; cần ít nhất 1 SV trong danh sách và `opensAt > now`. |
+| DRAFT | OPEN | Admin công bố; cần ít nhất 1 SV trong danh sách và `opensAt <= now < closesAt` (mở ngay lập tức, cập nhật 16/12). |
 | SCHEDULED | OPEN | Tới opensAt (chuyển kiểu lazy) |
 | OPEN | CLOSED | Tới closesAt, hoặc Admin đóng thủ công |
 | DRAFT | CLOSED | Hủy kỳ |
@@ -970,7 +971,7 @@ Không quay lui trạng thái. Hàm effectiveStatus(round, now) là nguồn duy 
 | BR-05 | Tài khoản mới: role = STUDENT (file/form SV) hoặc TEACHER (file/form GV), authProvider = LOCAL, mustChangePassword = true. Email chỉ gửi sau khi bấm Lưu (import) hoặc sau khi tạo thành công (tạo từng người); gửi thất bại sau retry ⇒ ghi log ERROR ứng dụng/Better Stack (cấm ghi mật khẩu/OTP), không rollback tài khoản; hệ thống **không lưu** trạng thái gửi thư trên tài khoản (Quyết định #120, chốt lại 14/11/2026 & 28/11/2026), Admin xử lý bằng "Gửi lại mật khẩu tạm" từng tài khoản trên S24. |
 | BR-06 | Đổi mật khẩu: mật khẩu mới khác mật khẩu hiện tại; mật khẩu mới tối thiểu 8 ký tự, gồm chữ thường, chữ hoa, chữ số và ký tự đặc biệt (chốt 09/11/2026, Quyết định #134 D4; áp dụng cả khi đặt lại mật khẩu); sau thành công mustChangePassword = false và cấp lại token. |
 | BR-07 | Chỉ Admin tạo/sửa/công bố/đóng kỳ và import danh sách thi; GV thường chỉ xem kết quả (và xử lý các câu hỏi được giao, BR-21 đến BR-30). |
-| BR-08 | `opensAt < closesAt`; DRAFT sửa tự do. Chỉ công bố khi opensAt ở tương lai. Sau công bố chỉ sửa giờ: khi hiệu lực SCHEDULED và chưa mở, được sửa giờ mở/đóng, giờ mở mới phải ở tương lai và khoảng mở–đóng đủ durationMinutes; khi OPEN, giữ opensAt và chỉ kéo dài closesAt; CLOSED không sửa. expiresAt của phiên đã bắt đầu giữ nguyên. |
+| BR-08 | `opensAt < closesAt`; DRAFT sửa tự do. Công bố kỳ DRAFT yêu cầu `now < closesAt` (cập nhật 16/12): nếu `opensAt > now` thì chuyển `SCHEDULED`, nếu `opensAt <= now` thì chuyển thẳng sang `OPEN`. Sau công bố chỉ sửa giờ: khi hiệu lực SCHEDULED và chưa mở, được sửa giờ mở/đóng, giờ mở mới phải ở tương lai và khoảng mở–đóng đủ durationMinutes; khi OPEN, giữ opensAt và chỉ kéo dài closesAt; CLOSED không sửa. expiresAt của phiên đã bắt đầu giữ nguyên. |
 | BR-09 | Danh sách thi của một kỳ chỉ gồm tài khoản role = STUDENT đã tồn tại. |
 | BR-10 | Bắt đầu phiên chỉ hợp lệ khi: SV thuộc danh sách của kỳ được chọn; kỳ ở trạng thái hiệu lực OPEN tại thời điểm hiện tại; SV chưa có phiên IN_PROGRESS (409 theo #58); SV chưa có phiên COMPLETED trong kỳ đó. |
 | BR-11 | expires_at tính một lần lúc bắt đầu phiên theo DC-20. Quá expires_at ⇒ luật K5/#77 (≥ 8 câu ⇒ COMPLETED + TIMEOUT, sinh LanguageProfile; ít hơn 8 câu ⇒ ABANDONED, không tạo LanguageProfile). Hợp đồng phản hồi `SubmitResponse` / `FinishedSession` trả kèm `sessionStatus?: 'IN_PROGRESS' \| 'COMPLETED' \| 'ABANDONED'` (`Q-03` PA-A). |
@@ -1021,7 +1022,7 @@ Không quay lui trạng thái. Hàm effectiveStatus(round, now) là nguồn duy 
 
 - Q-3: định dạng sơ đồ thành phần/triển khai (Component/Deployment đã bổ sung ở `design/component-deployment/`).
 
-- BR-08 (chốt 27/11) & BR-18 (chốt 28/11): BR-08 khóa sửa tên sau công bố và quy định sửa giờ theo SCHEDULED/OPEN/CLOSED; BR-18 chặn thu hồi Admin cuối và giữ quyết định #136 hoãn bảng `audit_logs` DB sang Khóa luận (ghi log Pino có cấu trúc).
+- BR-08 (chốt 27/11, cập nhật công bố 16/12) & BR-18 (chốt 28/11): BR-08 cho phép công bố kỳ DRAFT khi `now < closesAt` (mở ngay `OPEN` nếu `opensAt <= now`), khóa sửa tên sau công bố và quy định sửa giờ theo SCHEDULED/OPEN/CLOSED; BR-18 chặn thu hồi Admin cuối và giữ quyết định #136 hoãn bảng `audit_logs` DB sang Khóa luận (ghi log Pino có cấu trúc).
 
 - Đề xuất vòng 2 (DC-24) đã chốt nghiệp vụ: UCADM08 mở rộng thành "Import tài khoản (SV, GV)"; tạo từng người gộp vào UCADM09; endpoint `POST /students`, `POST /teachers`, `kind=STUDENT|TEACHER`; trùng trả `409 CONFLICT` (`BR-20`).
 
@@ -1344,6 +1345,7 @@ KỲ THI  [đề xuất]
   POST   /api/v1/exam-rounds/:id/participants/import/save
   GET    /api/v1/exam-rounds/:id/participants                           # theo dõi dự thi (UCADM17)
   POST   /api/v1/exam-rounds/:id/participants                           # ADMIN: thêm lẻ thí sinh theo {studentCode, note?} khi kỳ chưa CLOSED (DEF-028)
+  POST   /api/v1/exam-rounds/:id/participants/bulk                      # ADMIN: thêm một hoặc nhiều thí sinh theo {studentCodes[], note?} (1..200 MSSV, partial success) khi kỳ chưa CLOSED (16/12)
   DELETE /api/v1/exam-rounds/:id/participants/:studentId                # gỡ SV khi kỳ chưa CLOSED
   GET    /api/v1/exam-rounds/:id/participants/export                    # ?format=csv|xlsx&status=&q=&studentIds=  xuất kết quả dự thi (ADMIN, đề xuất 18/10/2026)
   GET    /api/v1/exam-rounds/mine                                       # STUDENT: kỳ tôi thuộc + trạng thái hiệu lực
@@ -1638,6 +1640,7 @@ Hiện tại (TL): 1 trường duy nhất. Muốn đa trường ⇒ Khóa luận
 | v3.0 (hậu kiểm audit 11/12) | 11/12/2026 | Nhóm (soạn có hỗ trợ AI — cần thành viên rà soát) | Đồng bộ quyết định `Q-06` B4/B5 (10/12) vào F-23, F-24, 6.1, 6.2b, 9b.10–9b.12: TL sinh đúng N, không sinh dư/bù thiếu/`PARTIAL`; import bắt buộc có lời giải (`EXPLANATION_REQUIRED`). Mục 4.3: TL không dùng MLE fallback, mô tả sàn SE 0.1. Mục 4.4: kỹ năng đến lượt hết câu ⇒ chuyển kỹ năng còn lại. Mục X: thêm `GET /auth/me`, ghi chú gỡ `POST /items/generate-explanation`, `GET /sessions/:id/result` chỉ STUDENT chủ phiên. Mô tả EAP là tổng đều trên lưới (Riemann) (P3); bỏ ghi chú nợ tên trạng thái ở 4.4 (M5). `.docx` đồng bộ cùng ngày (bản cũ: `_ARCHIVE_20261211/SRS_TLCN_v3.0_truoc_hau_kiem_audit_Q1-Q6.docx`). |
 | v3.0 (đổi tên đề tài 12/12) | 12/12/2026 | Phương (yêu cầu trong phiên Claude Code 12/12) | Đổi tên đề tài theo phiếu đăng ký (trước: “Kiến trúc hệ thống chẩn đoán năng lực ngôn ngữ toàn diện (Placement Test) tích hợp AI tự thích ứng”); không đổi nội dung kỹ thuật. Bản cũ ở `_ARCHIVE_20261212/`. |
 | v3.0 (đồng bộ pre-release 13/12) | 13/12/2026 | Nhóm | Đồng bộ tiền phát hành với `schema.prisma`, `openapi.json` và mã BE: đánh dấu `[RESERVED / KL – chưa migrate]` cho `exposure_rate`/`p_value`/`item_fit_mnsq`; bổ sung `suspected_duplicate_id` vào `item_check_results`; sửa `cefr_confidence: "high"` ở ví dụ JSON §VII; bổ sung module `health/` (`GET /health`, `GET /ready`), alias `GET /reports/distribution`, sửa `DELETE .../participants/import/grid[/:studentId]`, cập nhật mô tả `ai-explainer` giữ chỗ. |
+| v3.0 (cập nhật 16/12) | 16/12/2026 | Phương (chốt trong phiên Antigravity) | Nới lỏng `BR-08` khi công bố kỳ thi nháp (`9b.5`, `BR-08`): cho phép công bố `DRAFT` khi `opensAt <= now < closesAt` (mở ngay sang `OPEN`); bổ sung `POST /api/v1/exam-rounds/:id/participants/bulk` (`F-19`, Mục `X`) thêm 1–200 MSSV theo cơ chế partial success; đã đồng bộ `.docx`, `UCADM15`/`UCADM16`, `SD_07` và tài liệu UI. |
 
 *SRS v2.5 — 10/09/2026 | Bản nhận xét GVHD được tích hợp đầy đủ. Changelog v2.4: (1) Viết đầy đủ thuật toán Randomized Top-5 tại Mục 4.4 kèm bảng ước lượng exposure rate; (2) Viết đầy đủ Outlier Early Stop tại Mục 4.5 kèm pseudocode phát hiện deadlock; (3) Sửa NFR 15.2: "near-zero loss" thay vì "0% tuyệt đối", giải thích rõ điều kiện Redis AOF; (4) Bổ sung State Machine Recovery sau reconstruct từ PostgreSQL tại Mục 15.5; (5) Điều chỉnh Risk R5 về 🟡 TB (Randomized Top-5 giảm nhưng không triệt tiêu exposure); (6) Thêm R11 (SRS spec vượt trước implementation); (7) Bảng phân tầng Must-Have TL vs Spec KL.*
 

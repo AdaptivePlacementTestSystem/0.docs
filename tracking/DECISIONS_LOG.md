@@ -439,3 +439,21 @@ Phương chốt giữ cơ chế thực tế: backend tạo và trả `operationI
   - **`OBS-02`:** giữ nguyên trạng thái code job `GENERATE` fail sau 3 lần thử nhưng lô giữ `GENERATING`; đã ghi nhận vào `backend/TECH_DEBT.md` để xử lý hậu tiểu luận.
 - **Quy tắc vận hành Production (`OBS-03`):** khi triển khai Production chỉ chạy `npm run db:seed:admin`, **tuyệt đối không** nạp lô seed dev/test `"Dữ liệu giả để dev/test"` (34 câu có phương án lộ đáp án) lên môi trường Production.
 - **Giữ nguyên minh chứng hiện có:** giữ nguyên `0.docs/packages/shared-types/`, `_ARCHIVE_20261211/`, `_ARCHIVE_20261212/` và giữ nguyên `tracking/AI_USAGE_LOG.md` trong đợt đồng bộ này.
+
+## 2026-12-16 — Nới lỏng BR-08 khi công bố kỳ thi nháp & nâng cấp thêm nhiều thí sinh bằng dấu ','
+
+> Người quyết định: Phương (chốt qua `ask_question` trong phiên Antigravity ngày `2026-12-16`). Bổ sung/điều chỉnh quyết định `2026-11-27 — Điều kiện thời gian bổ sung` và `2026-12-10/11 — DEF-028`.
+
+- **Vấn đề phát sinh:**
+  1. Khi Admin tạo kỳ thi nháp (`DRAFT`) có `opensAt` ở hiện tại/quá khứ gần (ví dụ tạo kỳ xong rồi mới thêm thí sinh và bấm **Công bố** vài phút sau đó), backend chặn theo BR-08 cũ (`opensAt <= now` → HTTP `409 ConflictException`) và frontend `errorMessage()` nuốt thông báo chi tiết của mã `CONFLICT` thành câu chung `"Thao tác không thực hiện được ở trạng thái hiện tại."`.
+  2. Hộp thoại **"Thêm thí sinh"** (`DEF-028`) chỉ nhận một MSSV mỗi lần (`maxLength = 50`), gây bất tiện khi Admin muốn bổ sung nhanh một nhóm sinh viên bằng danh sách ngăn cách bởi dấu `,`.
+- **Quyết định `A1` — Nới lỏng BR-08 khi công bố kỳ nháp & sửa hiển thị lỗi FE:**
+  - Cho phép công bố kỳ thi ở trạng thái `DRAFT` dù `opensAt` đã qua, **miễn là chưa quá thời gian đóng** (`now < closesAt`) và thỏa khung giờ/thời lượng/`count >= 1`: nếu `opensAt <= now` thì chuyển thẳng sang `OPEN` (mở ngay); nếu `opensAt > now` thì chuyển sang `SCHEDULED`.
+  - Giữ nguyên quy tắc sửa kỳ `SCHEDULED` (`opensAt` mới vẫn phải ở tương lai) và `OPEN` (chỉ kéo dài `closesAt`).
+  - Frontend `errorMessage()` ưu tiên thông báo cụ thể từ backend cho `VALIDATION_FAILED`, `CONFLICT`, `NOT_FOUND` (lọc các chuỗi mặc định chung như `"Conflict"`, `"Not Found"`, `"Cannot ..."`), đồng thời giữ nguyên thông báo chuẩn cho `FORBIDDEN`.
+  - *(Phương án bị loại: giữ nguyên BR-08 bắt buộc `opensAt > now` khi công bố và chỉ sửa FE cảnh báo dẫn sang màn hình Sửa kỳ thi — gây thêm bước thao tác thủ công cho kịch bản mở kỳ thi ngay sau khi tạo nháp.)*
+- **Quyết định `A2` — Thêm nhiều thí sinh ngăn cách bởi dấu `,` theo kiểu từng phần (partial success):**
+  - Bổ sung endpoint tương thích ngược `POST /api/v1/exam-rounds/:id/participants/bulk` (`@Roles(UserRole.ADMIN)`) nhận `{ studentCodes: string[], note?: string }` (1–200 MSSV, mỗi mã 1–50 ký tự) trong **1 transaction** (khóa dòng `ExamRound FOR UPDATE`, kiểm tra chưa `CLOSED`, `findMany` + `createMany`), xử lý **thêm từng phần**: thêm toàn bộ MSSV hợp lệ chưa có trong kỳ và trả về chi tiết `{ added, alreadyInRound, notFound }`. Giữ nguyên `POST /api/v1/exam-rounds/:id/participants` cũ.
+  - Trên giao diện chi tiết kỳ thi, cho phép nhập một hoặc nhiều MSSV ngăn cách bởi dấu `,` (hoặc xuống dòng), hiển thị số mã nhận diện, kiểm tra giới hạn 200 mã/50 ký tự và trình bày rõ danh sách đã thêm / đã có trong kỳ / không tìm thấy khi có mã bị bỏ qua.
+  - *(Phương án bị loại: (1) xử lý all-or-nothing khiến một mã gõ nhầm làm hỏng cả lượt; (2) chỉ tách dấu `,` ở FE và gọi tuần tự endpoint đơn lẻ làm tăng N request và dễ chạm rate-limit.)*
+- **Đồng bộ tài liệu:** Đã đồng bộ đầy đủ `requirements/SRS_TLCN_v3.0.md`, `requirements/SRS_TLCN_v3.0.docx`, `requirements/20261016_MoHinhHoaYeuCau.docx` (`UCADM15`, `UCADM16`), `design/sequence/SD_07_ImportDanhSachThi.xml/.png`, `design/ui/20261017_MO_TA_LUONG_ROLE_VA_MAN_HINH_CHI_TIET_CHO_AI_AGENT.md`, `design/ui/DANH_SACH_MAN_HINH_THEO_ROLE.md`, `tracking/feature-plans/f19-giao-dien-ky-thi.md`, `tracking/weekly-log/Tuan-14.md` và `tracking/AI_USAGE_LOG.md` (chỉ còn rà soát bố cục `.docx` trên Word nếu cần). Triển khai trên `backend#34` (`8686f98`) và `frontend#32` (`a2f7991`).
