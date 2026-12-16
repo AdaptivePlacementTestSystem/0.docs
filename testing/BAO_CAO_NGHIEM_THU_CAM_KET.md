@@ -46,8 +46,8 @@
 | **M3** | CI cuối & lỗi tồn đọng | 100% pass CI; 0 Blocker/Critical; 101 TC đã thực thi; 11/11 `Verified` | `PASS` | CI `main` xanh: BE 771/771 unit + 59/59 E2E (`0 skipped`, run `49069681150`), FE 384/384 unit + 6/6 Playwright (`main` run `49535314345`, `fix/eslint-font-warnings@19932a6` 0 cảnh báo lint). 11/11 defect `Verified`. UAT (101 TC): **101/101 `Pass`** |
 | **M4** | Coverage 7 module lõi BE | Lines `≥ 70%` từng module | `PASS` | Artifact `48930929521` (`44bd3d3`): tổng 80,11%; thấp nhất `item-generation` 74,11% |
 | **M5** | Uptime đo liên tục 72 h | `≥ 99%` trong cửa sổ ≥ 72 h | `PASS` | UptimeRobot kiểm `https://staging.adaptiveplacementtest.id.vn/api/v1/ready` mỗi 5 phút: liên tục **82,75 giờ** (`3 ngày 10 giờ 45 phút`), **100% Up**, `0` sự cố, phản hồi TB `959 ms` (`testing/evidence/20261212-final-acceptance/m5_uptimerobot_staging_72h_20261216.png`) |
-| **M6** | Số câu TB đến khi dừng | `≤ 20` câu | `PASS` | Mô phỏng N=200: 17,91 câu; 5 phiên thật trên Staging: 13,80 câu, tối đa 17 |
-| **M7** | Tỉ lệ dừng `SE` & ca SRS 4.3 | `≥ 85%` `SE_THRESHOLD`; 3/3 ca + Outlier | `PASS` | Mô phỏng 98,5%; unit test CI pass. Phiên thật 4/5 (phiên còn lại là phiên `TIMEOUT` cố ý tạo cho DEF-022). DEF-026 kiểm trên Staging: không dừng sớm sai, ngưỡng 0,45 |
+| **M6** | Số câu TB đến khi dừng | `≤ 20` câu | `PASS` | Mô phỏng N=200: 17,91 câu; 5 phiên thật Staging: 13,80 câu; **20 phiên thật Production (`14–16/12`): 18,10 câu** (`Kỳ thi thử lần 1`: 17,80; `Kỳ thi thử lần 2`: 18,40; min 15 – max 21) |
+| **M7** | Tỉ lệ dừng `SE` & ca SRS 4.3 | `≥ 85%` `SE_THRESHOLD`; 3/3 ca + Outlier | `PASS` | Mô phỏng 98,5%; unit test CI pass; Staging 4/5 (`TIMEOUT` DEF-022). Production (`14–16/12`, 20 phiên thật): **16/20 (`80,0%`) dừng `SE_THRESHOLD`** (SE TB 0,452), **4/20 dừng an toàn `ITEM_BANK_BOUNDARY`** (do B2 Ngữ pháp có 7 câu, chưa có C1–C2; 0 phiên bỏ dở/lỗi) |
 | **M8** | Phục hồi phiên & khóa `next-item` | 100% khôi phục; không cấp 2 câu | `PASS` | E2E recovery pass CI; 2 request đồng thời trả cùng `itemId` (11/12) |
 | **M9** | Thời gian sinh lô AI | Trung vị `≤ 30 s` trên ≥ 3 lô `attempts = 1` | `PASS` | 4 lô `attempts = 1`: 7,88 / 4,65 / 6,90 / 21,97 s, trung vị 7,39 s. Ghi riêng: 2 lô retry (trung vị 64,99 s); 1 lô `FAILED` treo trạng thái `GENERATING` (`OBS-02`) |
 | **M10** | Kiểm định kỹ thuật tầng `C1` (Cách 3) | `≥ 80%` trên ≥ 30 câu, ≥ 3 lô; `missing_g5 = 0` | `PASS` | 55/60 câu (6 lô) = 91,67%; `missing_g5 = 0`; 4 HARD `DUPLICATE_NEAR`, 1 G5 mismatch soft |
@@ -55,7 +55,11 @@
 
 ---
 
-## 4. VIỆC CÒN LẠI (NGOÀI 16 HẠNG MỤC CAM KẾT)
+## 4. ĐỐI CHIẾU SNAPSHOT CSDL PRODUCTION (`16/12/2026`) & VIỆC CÒN LẠI
 
-1. **Thực nghiệm người dùng `TC2.7` Vòng 2:** Đã xong Vòng 1 (`N=10`, SUS `83,75 ± 6,26`, task `100%`) và merge 5 cải tiến UX `I1–I5` (`frontend#29`); hoàn tất đo lại Vòng 2 và tổng hợp `BAO_CAO_THUC_NGHIEM_TC27.md` trong cuối ngày `16/12/2026`.
-2. **Báo cáo kiểm tra trùng lặp luận văn (Minh chứng `#11`):** Bổ sung kết quả quét đạo văn sau khi xuất bản in cuối từ Google Docs.
+- **Snapshot Production (`apt-production-postgres-1`, giao dịch `BEGIN READ ONLY; ... ROLLBACK;`):**
+  - Ngân hàng câu hỏi: **`577` câu `FINAL_APPROVED`** (`567` `CLOTH Gold Pool (Seed)` + `10` `M9 Final 1 (Vocab A2)`), **`577/577` (`100%`) có lời giải**, **`0` câu dữ liệu giả `OBS-03`**.
+  - Phiên thi thực nghiệm người dùng thật: **`20 / 20` phiên `COMPLETED` (`100%`)** của `10` sinh viên ghép cặp qua `Kỳ thi thử lần 1` (`10` phiên, TB `17,80` câu, TB `3,81` phút) và `Kỳ thi thử lần 2` (`10` phiên, TB `18,40` câu, TB `1,85` phút). Tổng hợp chi tiết lưu tại `tracking/user-testing/production_sessions_tc27_20261216.md`.
+- **Thực nghiệm người dùng `TC2.7` (đã hoàn tất Vòng 1 + cải tiến `I1–I5` + Vòng 2):** `N = 10` ghép cặp (`SV-01..SV-10`), hoàn thành `100%`, tỉ lệ dễ dàng tăng **`74,0% → 97,5%`**, điểm SUS tăng **`83,75 ± 6,26 → 85,00 ± 5,00`**, cảm nhận cải tiến **`4,50 / 5,00`** (`tracking/user-testing/BAO_CAO_THUC_NGHIEM_TC27.md`).
+- **Việc còn lại duy nhất (ngoài 16 hạng mục cam kết):**
+  1. **Báo cáo kiểm tra trùng lặp luận văn (Minh chứng `#11`):** Bổ sung kết quả quét đạo văn sau khi xuất bản in cuối từ Google Docs.

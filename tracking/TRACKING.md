@@ -2,7 +2,7 @@
 
 > Ngưỡng lấy từ Mục 5 (Bộ metric đo lường) của rubric. Cập nhật cột "Hiện tại" mỗi tuần khi có số liệu mới (thủ công hoặc nhờ Claude Code cập nhật khi được hỏi "cập nhật tracking").
 
-Lần cập nhật gần nhất: 2026-12-16 (Tuần 14) — hoàn tất làm sạch khảo sát (`N=36`, loại `R05`/`R22`), xác nhận GVHD cho `G1`/`G2`, xuất bằng chứng phân tích tĩnh/bảo mật `#7` (`testing/evidence/static-analysis/`), xử lý 2 cảnh báo font FE (`fix/eslint-font-warnings@19932a6` → `0 error / 0 warning`), đồng bộ 4 sơ đồ với mã nguồn `main`, kiểm chứng rollback Production (`49612369441`/`49612653000`), kiểm chứng Production DB `0` câu `OBS-03`, lưu ảnh UptimeRobot `82,75h` (`100%`) và tổng hợp thực nghiệm người dùng Vòng 1 (`N=10`, SUS `83,75 ± 6,26`). Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
+Lần cập nhật gần nhất: 2026-12-16 (Tuần 14) — hoàn tất làm sạch khảo sát (`N=36`, loại `R05`/`R22`), xác nhận GVHD cho `G1`/`G2`, xuất bằng chứng phân tích tĩnh/bảo mật `#7` (`testing/evidence/static-analysis/`), xử lý 2 cảnh báo font FE (`fix/eslint-font-warnings@19932a6` → `0 error / 0 warning`), đồng bộ 4 sơ đồ với mã nguồn `main`, kiểm chứng rollback Production (`49612369441`/`49612653000`), kiểm chứng Production DB (`577/577` câu `FINAL_APPROVED` sạch `0` `OBS-03`), lưu ảnh UptimeRobot `82,75h` (`100%`) và hoàn tất trọn vẹn 2 vòng thực nghiệm người dùng `TC2.7` trên Production (`N=10` ghép cặp, SUS `83,75 → 85,00`, dễ dàng `74,0% → 97,5%`, `20/20` phiên thật `COMPLETED`). Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
 
 ## TC1 — Tính thực tiễn
 
@@ -34,7 +34,7 @@ Lần cập nhật gần nhất: 2026-12-16 (Tuần 14) — hoàn tất làm s�
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| AI Usage Log | Có, sơ lược | Đủ các mục | Đủ + đối chiếu commit | Đủ các mục và đã đối chiếu commit SHA / thành viên (`395` dòng nhật ký chính + `32` dòng phân tích lỗi AI + cập nhật ngày `16/12`); một số phiên tiền-Git ghi rõ `Chưa khởi tạo git` (Gate `G4` đạt) |
+| AI Usage Log | Có, sơ lược | Đủ các mục | Đủ + đối chiếu commit | Đủ các mục và đã đối chiếu commit SHA / thành viên (`398` dòng nhật ký chính + `32` dòng phân tích lỗi AI + cập nhật ngày `16/12`); một số phiên tiền-Git ghi rõ `Chưa khởi tạo git` (Gate `G4` đạt) |
 | Tỉ lệ vị trí AI-code giải thích đúng (vấn đáp thử) | ≥60% | ≥80% | 100% | chưa đo (chờ vấn đáp trước hội đồng) |
 | Số lỗi AI đã phát hiện & sửa | ≥1 | ≥3 | ≥5 kèm phân tích | **32** dòng kèm phân tích nguyên nhân/cách phát hiện/commit sửa trong bảng "Lỗi / ảo giác AI đã tự phát hiện" của `AI_USAGE_LOG.md` |
 
@@ -81,10 +81,10 @@ Lần cập nhật gần nhất: 2026-12-16 (Tuần 14) — hoàn tất làm s�
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| Số người dùng thật | ≥3 | ≥5 | ≥10 | **10** sinh viên thật ngoài nhóm, đa ngành (`SV-01..SV-10`, Vòng 1 tại `tracking/user-testing/round1_responses.csv`) |
-| Task success rate | ≥60% | ≥80% | ≥90% | Vòng 1: **100,0%** (`50/50` lượt hoàn thành `T1–T5`; trong đó dễ dàng `74,0%`, lúng túng `26,0%`, thất bại `0%`) |
-| SUS score | ≥55 | ≥68 | ≥80 | Vòng 1: trung bình **83,75 ± 6,26** (trung vị `85,00`, min `72,5`, max `90,0`) |
-| Vòng cải tiến có đo lại trước-sau | 0 | ≥1 (chưa đo lại) | ≥1 có so sánh | Vòng 1 đã tổng hợp 5 cải tiến UX `I1–I5` và merge vào `frontend#29` (`f4a997d`); đang hoàn tất đo lại Vòng 2 cuối ngày `16/12/2026` |
+| Số người dùng thật | ≥3 | ≥5 | ≥10 | **10** sinh viên thật ngoài nhóm, đa ngành ghép cặp đủ cả 2 vòng (`SV-01..SV-10`: `round1_responses.csv`, `round2_responses.csv`) |
+| Task success rate | ≥60% | ≥80% | ≥90% | Vòng 1: **100,0%** (`50/50`; dễ dàng `74,0%`); Vòng 2: **100,0%** (`40/40`; dễ dàng tăng lên **`97,5%`**, `+23,5%` — thất bại `0%`) |
+| SUS score | ≥55 | ≥68 | ≥80 | Vòng 1: **`83,75 ± 6,26`**; Vòng 2: **`85,00 ± 5,00`** (`+1,25`, trung vị `85,00`, `7/10` tăng điểm); cảm nhận cải tiến `4,50/5` |
+| Vòng cải tiến có đo lại trước-sau | 0 | ≥1 (chưa đo lại) | ≥1 có so sánh | **Đã đo lại xong (PA-1, `16/12/2026`)**: Vòng 1 → 5 cải tiến `I1–I5` (`frontend#29`, `#30`) → Vòng 2 (`BAO_CAO_THUC_NGHIEM_TC27.md`) & đối chiếu **`20/20` phiên Production `COMPLETED`** (`18,10` câu TB, `production_sessions_tc27_20261216.md`; Gate `G7` đạt ✅) |
 
 
 ### Kết quả kiểm thử local 28/11/2026

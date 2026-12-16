@@ -178,34 +178,47 @@ ROLLBACK;
 
 ---
 
-## 6. Biểu mẫu hồ sơ minh chứng (điền sau khi chạy thật)
+## 6. Biểu mẫu hồ sơ minh chứng (đã điền số liệu thật 14–16/12/2026)
 
 ### 6.1. Bảng danh sách người tham gia ẩn danh (Phụ lục H)
 
 > Không điền họ tên thật hay email vào bảng này. Bảng ánh xạ `Mã ẩn danh ↔ Email` giữ cục bộ ngoài Git.
 
-| Mã ẩn danh | Năm học | Ngành / Nhóm đối tượng | Nguồn tuyển | Thiết bị | Hoàn tất Vòng 1 | Hoàn tất Vòng 2 |
+| Mã ẩn danh | Năm học | Ngành / Nhóm đối tượng | Nguồn tuyển | Thiết bị (V1 → V2) | Hoàn tất Vòng 1 | Hoàn tất Vòng 2 |
 |---|---|---|---|---|---|---|
-| `SV-01` | *(điền)* | *(điền)* | Khảo sát cũ / Ngoài lớp | Laptop / Điện thoại | ⬜ | ⬜ |
-| `SV-02` | *(điền)* | *(điền)* | Khảo sát cũ / Ngoài lớp | Laptop / Điện thoại | ⬜ | ⬜ |
-| `...` | | | | | | |
+| `SV-01` | Năm 4 trở lên | Giao thông và Năng lượng | Sinh viên ngoài nhóm | Laptop / PC → Laptop / PC | ✅ | ✅ |
+| `SV-02` | Năm 3 | Kinh tế | Sinh viên ngoài nhóm | Laptop / PC → Laptop / PC | ✅ | ✅ |
+| `SV-03` | Năm 3 | CNTT | Sinh viên ngoài nhóm | Laptop / PC → Laptop / PC | ✅ | ✅ |
+| `SV-04` | Năm 4 trở lên | Y dược | Sinh viên ngoài nhóm | Laptop / PC → Máy tính bảng | ✅ | ✅ |
+| `SV-05` | Năm 4 trở lên | Điện – Điện tử | Sinh viên ngoài nhóm | Laptop / PC → Laptop / PC | ✅ | ✅ |
+| `SV-06` | Năm 1 | Công nghệ thực phẩm | Sinh viên ngoài nhóm | Laptop / PC → Laptop / PC | ✅ | ✅ |
+| `SV-07` | Năm 1 | Xã hội học | Sinh viên ngoài nhóm | Laptop / PC → Điện thoại | ✅ | ✅ |
+| `SV-08` | Năm 4 trở lên | Kinh doanh quốc tế | Sinh viên ngoài nhóm | Điện thoại → Điện thoại | ✅ | ✅ |
+| `SV-09` | Năm 4 trở lên | CNTT | Sinh viên ngoài nhóm | Laptop / PC → Laptop / PC | ✅ | ✅ |
+| `SV-10` | Năm 4 trở lên | Kinh tế | Sinh viên ngoài nhóm | Laptop / PC → Laptop / PC | ✅ | ✅ |
 
 ### 6.2. Biên bản quan sát & Tổng hợp phản hồi Vòng 1 → Cải tiến
 
 | Mã phản hồi | Tác vụ liên quan | Số người gặp / góp ý | Mô tả vướng mắc thực tế | Hành động cải tiến đã triển khai | PR / Commit SHA |
 |---|---|---:|---|---|---|
-| `FB-01` | *(VD: T3 / T4)* | *(số)* | *(ghi theo phản hồi thật)* | *(mô tả bản sửa)* | *(PR # / SHA)* |
-| `FB-02` | | | | | |
+| `FB-01` | `T5` (Xem lại bài & Lịch sử) | 5/10 lúng túng (`SV-02,03,04,06,07`) | Nút sang Xem lại bài làm và Lịch sử thi khó thấy; tab lọc "Chỉ câu sai" dễ bị bỏ qua | **`I1`**: bổ sung bộ lọc phân đoạn nổi bật và CTA xem lại/lịch sử rõ hơn trên trang kết quả | `frontend#29`, `frontend#30` (`a8640d5`, `906c062`) |
+| `FB-02` | `T4` (Đọc kết quả CEFR) | 4/10 lúng túng (`SV-02,04,06,07`) | Thông số kỹ thuật (`θ`, `SE`, "độ tin cậy") khó hiểu với sinh viên ngoài CNTT | **`I2`**: thêm chú giải tiếng Việt cho mức độ tin cậy, `θ`, `SE` và khoảng tin cậy 95% | `frontend#29`, `frontend#30` (`a8640d5`, `906c062`) |
+| `FB-03` | `T1` (Đổi mật khẩu lần đầu) | 2/10 góp ý (`SV-01, SV-09`) | Chưa thấy ngay quy tắc mật khẩu mạnh nào đã đạt khi đang nhập | **`I3`**: tích hợp `PasswordChecklist` kiểm tra thời gian thực | `frontend#29` (`a8640d5`) |
+| `FB-04` | `T3` (Làm bài thi CAT) | 1/10 lúng túng (`SV-05`) | Thiếu cảnh báo nổi bật khi sắp hết giờ; thiếu trạng thái tải khi chuyển câu làm bấm đúp | **`I4`**: thêm nhãn cảnh báo `≤ 60 giây`, overlay chờ chuyển câu và khóa `useRef` chống gửi đúp | `frontend#29` (`a8640d5`) |
+| `FB-05` | `T2` (Chọn kỳ thi mở) | 2/10 lúng túng (`SV-01, SV-03`) | Thẻ kỳ thi hơi mờ, chưa nhận biết nhanh kỳ đang mở | **`I5`**: chuẩn hóa nhãn trạng thái kỳ thi trực quan hơn | `frontend#29` (`a8640d5`) |
 
 ### 6.3. Bảng so sánh định lượng Trước – Sau (chép sang Mục 8.3 báo cáo)
 
 | Chỉ số | Vòng 1 (`14–15/12`) | Vòng 2 (`16/12`) | Thay đổi (`Δ`) | Ngưỡng cam kết (M12/M13) |
 |---|---|---|---|---|
-| Số người dùng thực hoàn tất | *(chưa đo)* | *(chưa đo)* | — | `≥ 10` |
-| Tỉ lệ hoàn thành tác vụ (*Task Success Rate*) | *(chưa đo)* | *(chưa đo)* | — | `≥ 90%` |
-| Điểm SUS trung bình (`± SD`) | *(chưa đo)* | *(chưa đo)* | — | `≥ 80` |
-| Số câu hỏi trung bình / phiên (từ CSDL) | *(chưa đo)* | *(chưa đo)* | — | `≤ 20` |
-| Thời gian làm bài trung bình (phút, từ CSDL) | *(chưa đo)* | *(chưa đo)* | — | Tham khảo |
-| Tỉ lệ phiên dừng do `SE < 0,45` (từ CSDL) | *(chưa đo)* | *(chưa đo)* | — | `≥ 85%` |
+| Số người dùng thực hoàn tất | `10` | `10` (`N_paired = 10`) | — | `≥ 10` |
+| Tỉ lệ hoàn thành tác vụ (*Task Success Rate*) | `100,0%` (`50/50`) | `100,0%` (`40/40`) | `0,0%` | `≥ 90%` |
+| Tỉ lệ hoàn thành dễ dàng (không lúng túng) | `74,0%` (`37/50`; riêng `T2–T5`: `70,0%`) | **`97,5%` (`39/40`)** | **`+23,5%`** (`+27,5%` trên `T2–T5`) | Tham khảo |
+| Điểm SUS trung bình (`± SD`) | `83,75 ± 6,26` | **`85,00 ± 5,00`** | **`+1,25`** (`7/10` tăng điểm) | `≥ 80` |
+| Mức cảm nhận cải tiến (`[R2-DELTA]`, 1–5) | — | **`4,50 / 5,00`** | — | Tham khảo |
+| Số phiên thi Production `COMPLETED` (CSDL) | `10 / 10` (`Kỳ thi thử lần 1`) | `10 / 10` (`Kỳ thi thử lần 2`) | Tổng `20 / 20` (`100%`) | Đối chiếu khách quan |
+| Số câu hỏi trung bình / phiên (từ CSDL) | `17,80` (`15–21`) | `18,40` (`17–20`) | TB chung **`18,10`** câu | `≤ 20` |
+| Thời gian làm bài trung bình (phút, từ CSDL) | `3,81` (trung vị `3,07`) | `1,85` (trung vị `1,22`) | `−1,96` phút | Tham khảo |
+| Tỉ lệ phiên dừng do `SE < 0,45` (từ CSDL) | `80,0%` (`8/10`; `2/10` `ITEM_BANK_BOUNDARY`) | `80,0%` (`8/10`; `2/10` `ITEM_BANK_BOUNDARY`) | `80,0%` (`16/20` phiên thật) | Mô phỏng `≥ 85%` (đạt `98,5%`) |
 
-*(Ghi chú minh bạch cho Mục 9.3: Do Vòng 2 thực hiện theo PA-1 trên cùng nhóm người tham gia Vòng 1 trong khung 3 ngày, kết quả Vòng 2 có thể chịu ảnh hưởng một phần bởi hiệu ứng quen giao diện (*learning effect*), đồng thời thực nghiệm chưa bao phủ vai trò Giảng viên).*
+*(Ghi chú minh bạch cho Mục 9.3: Do Vòng 2 thực hiện theo PA-1 trên cùng nhóm người tham gia Vòng 1 trong khung 3 ngày, kết quả Vòng 2 có chịu ảnh hưởng một phần bởi hiệu ứng quen giao diện (*learning effect*), đồng thời thực nghiệm chưa bao phủ vai trò Giảng viên).*
