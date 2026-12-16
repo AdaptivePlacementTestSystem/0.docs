@@ -89,7 +89,7 @@ Quét secret: `gitleaks-action` cần license nếu repo thuộc tổ chức; n�
 
 ### Quyết định 4 — Phát hành trên máy chủ dùng chung (Q2, Q5)
 
-Báo cáo cũ đề xuất cấu hình Nginx của server và chạy `certbot` để dùng cổng 80/443 và tự gia hạn chứng chỉ. **Cách này trái Quyết định #71** (không sửa/reload Nginx host, không chạy certbot, không đổi UFW của `farmnongviet`), nên chỉ làm nếu chủ server đồng ý rõ ràng.
+Báo cáo cũ đề xuất cấu hình Nginx của server và chạy `certbot` để dùng cổng 80/443 và tự gia hạn chứng chỉ. **Cách này trái Quyết định #71** (không sửa/reload Nginx host, không chạy certbot, không đổi UFW của dịch vụ khác đang chạy trên host), nên chỉ làm nếu chủ server đồng ý rõ ràng.
 
 | Phương án | Lợi | Đánh đổi |
 |---|---|---|

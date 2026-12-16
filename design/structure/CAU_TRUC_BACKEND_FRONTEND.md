@@ -100,7 +100,7 @@ AdaptivePlacementTestSystem/backend
 | `(teacher)` | `/teacher/items`, `/teacher/items/[id]` | `(teacher)/teacher/items/page.tsx`, `[id]/page.tsx` | S08, S10 Ngân hàng câu hỏi (chỉ xem câu được giao) | ✅ |
 | `(teacher)` | `/teacher/tasks/reviews`, `/teacher/tasks/reviews/[batchId]` | `(teacher)/teacher/tasks/reviews/page.tsx`, `[batchId]/page.tsx` | S33 Hộp việc GV A, S11 Duyệt từng câu | ✅ |
 | `(teacher)` | `/teacher/tasks/confirms`, `/teacher/tasks/confirms/[batchId]` | `(teacher)/teacher/tasks/confirms/page.tsx`, `[batchId]/page.tsx` | S34 Hộp việc GV B, S35 Xác nhận từng câu | ✅ |
-| `(teacher)` | `/teacher/reports` | `(teacher)/teacher/reports/page.tsx` | S12 Báo cáo lớp | ✅ |
+| `(teacher)` | `/teacher/reports` | `(teacher)/teacher/reports/page.tsx` | S12 Báo cáo thống kê | ✅ |
 | `(teacher)` | `/teacher/students`, `/teacher/students/[studentId]` | `(teacher)/teacher/students/page.tsx`, `[studentId]/page.tsx` | S13 Tìm SV, S14 Hồ sơ SV | ✅ |
 | `(admin)` *(21)* | `/admin/dashboard` | `(admin)/admin/dashboard/page.tsx` | S36 Tổng quan hệ thống | ✅ |
 | `(admin)` | `/admin/item-bank`, `/admin/item-bank/[id]` | `(admin)/admin/item-bank/page.tsx`, `[id]/page.tsx` | S08, S10 Ngân hàng câu hỏi (Admin, chỉ xem) | ✅ |
@@ -117,7 +117,7 @@ AdaptivePlacementTestSystem/backend
 | `(admin)` | `/admin/exam-rounds/[roundId]/import` | `(admin)/admin/exam-rounds/[roundId]/import/page.tsx` | S23 Import danh sách thi (lưới tạm) | ✅ |
 | `(admin)` | `/admin/users/import` | `(admin)/admin/users/import/page.tsx` | S19 Import tài khoản SV/GV (lưới tạm) | ✅ |
 | `(admin)` | `/admin/users/students`, `/admin/users/teachers` | `(admin)/admin/users/students/page.tsx`, `teachers/page.tsx` | S24 Quản lý tài khoản SV & GV | ✅ |
-| `(admin)` | `/admin/reports` | `(admin)/admin/reports/page.tsx` | S12 Báo cáo lớp (Admin) | ✅ |
+| `(admin)` | `/admin/reports` | `(admin)/admin/reports/page.tsx` | S12 Báo cáo thống kê (Admin) | ✅ |
 | `(admin)` | `/admin/students`, `/admin/students/[studentId]` | `(admin)/admin/students/page.tsx`, `[studentId]/page.tsx` | S13, S14 Tra cứu & Hồ sơ SV (Admin) | ✅ |
 | `api/` *(8 BFF routes)* | `/api/auth/login`, `/logout`, `/change-password`, `/forgot-password`, `/reset-password`, `/api/health`, `/api/health/live`, `/api/proxy/[...path]` | `api/*/route.ts` | BFF cookie `httpOnly`, proxy REST sang backend, healthcheck | ✅ |
 

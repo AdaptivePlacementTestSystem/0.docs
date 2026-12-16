@@ -1,7 +1,7 @@
 # Kế hoạch triển khai: Wave 3 — Student, Teacher & EduZ (T-W3-02 / T-W3-04 / T-W3-05)
 
 - Slug: `wave3-student-teacher-and-eduz`
-- F-ID (SRS Mục IX): **F-07** (Language Profile / EduZ M2M), **F-08** (Student — xem kết quả & lịch sử), **F-09** (Teacher — tra cứu hồ sơ, báo cáo lớp), **F-26** (GV A duyệt/sửa/từ chối câu hỏi)
+- F-ID (SRS Mục IX): **F-07** (Language Profile / EduZ M2M), **F-08** (Student — xem kết quả & lịch sử), **F-09** (Teacher — tra cứu hồ sơ, báo cáo thống kê), **F-26** (GV A duyệt/sửa/từ chối câu hỏi)
 - Mã hạng mục nội bộ: `T-W3-02`, `T-W3-04`, `T-W3-05` (BE + FE Student/Teacher)
 - Phạm vi: ☑ Tiểu luận (TL) ☐ Đặc tả Khóa luận (KL) — đối chiếu bảng "Must-Have TL vs Spec KL", SRS Mục XIV
 - Ngày tạo kế hoạch: 2026-12-10

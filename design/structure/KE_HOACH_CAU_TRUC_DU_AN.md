@@ -39,7 +39,7 @@ Cấu trúc dự án được thiết kế tuân thủ nghiêm ngặt **Clean Ar
    - `Item.batchId` bắt buộc (NOT NULL). Câu seed thuộc các lô seed (`source = IMPORTED`, `status = DONE`, `created_by` = Admin hệ thống tạo trước trong script cài đặt); mỗi bộ nguồn một lô, phân biệt bằng `ItemBatch.name` (CEFR-J, CLOTH, GV tự soạn). Quyết định 16/10/2026.
 4. **Cấu trúc Frontend Next.js App Router hoàn chỉnh theo 3 vai trò:**
    - Sinh viên: Trang làm bài có đồng hồ đếm ngược theo `expiresAt`, xem giải thích AI theo từng câu.
-   - Giảng viên: Hộp việc duyệt câu hỏi (vai A) và hộp việc xác nhận câu hỏi được giao (vai B), tra cứu báo cáo lớp lọc theo kỳ thi.
+   - Giảng viên: Hộp việc duyệt câu hỏi (vai A) và hộp việc xác nhận câu hỏi được giao (vai B), tra cứu báo cáo thống kê lọc theo kỳ thi.
    - Quản trị viên: Bộ màn hình quản lý tài khoản, quản lý kỳ thi (kèm import danh sách thí sinh), và quản lý các lô câu hỏi AI.
 
 ---
@@ -280,7 +280,7 @@ adaptive-placement-test/
 │   │   │   │   │   ├── presentation/ai-explainer.controller.ts
 │   │   │   │   │   └── ai-explainer.module.ts
 │   │   │   │   │
-│   │   │   │   └── reporting/                  # UCGV07, UCGV08, UCADM05 — Báo cáo lớp & toàn trường
+│   │   │   │   └── reporting/                  # UCGV07, UCGV08, UCADM05 — Báo cáo thống kê & toàn trường
 │   │   │   │       ├── domain/entities/class-report.entity.ts
 │   │   │   │       ├── application/use-cases/{generate-class-report,export-class-csv}.use-case.ts # Lọc theo examRoundId
 │   │   │   │       ├── presentation/reporting.controller.ts
@@ -314,7 +314,7 @@ adaptive-placement-test/
 │       │   │
 │       │   ├── (teacher)/                      # Màn hình dành cho Giảng viên
 │       │   │   ├── dashboard/page.tsx          # Dashboard tổng quan
-│       │   │   ├── reports/page.tsx            # Báo cáo lớp học (bộ lọc theo kỳ thi examRoundId, xuất CSV)
+│       │   │   ├── reports/page.tsx            # Báo cáo thống kê (bộ lọc theo kỳ thi examRoundId, xuất CSV)
 │       │   │   ├── students/[studentId]/page.tsx # Tra cứu hồ sơ năng lực chi tiết sinh viên
 │       │   │   ├── item-bank/page.tsx          # UCGV02: Ngân hàng câu hỏi chế độ chỉ xem (câu được giao); chi tiết item-bank/[id]/page.tsx
 │       │   │   ├── tasks/
@@ -473,7 +473,7 @@ adaptive-placement-test/
 | F-03 | UCSV02, UCSV03, UCSV07 | Làm bài thi thích ứng (CAT) | Sinh viên | `src/modules/test-session/`, `cat-engine/` | `/student/exams/[roundId]/take` |
 | F-05 | UCSV04, UCGV09, UCADM04 | Xem kết quả & Hồ sơ năng lực | SV, GV, Admin | `src/modules/language-profile/` | `/student/results/[sessionId]`, `/teacher/students/[id]` |
 | F-06 | UCSV05 | Xem giải thích AI | Sinh viên | `src/modules/ai-explainer/` | `/student/results/[sessionId]/review` |
-| F-09 | UCGV07, UCGV08, UCADM05 | Báo cáo lớp học & Tổng thể (lọc kỳ) | GV, Admin | `src/modules/reporting/` | `/teacher/reports`, `/admin/dashboard` |
+| F-09 | UCGV07, UCGV08, UCADM05 | Báo cáo thống kê & Tổng thể (lọc kỳ) | GV, Admin | `src/modules/reporting/` | `/teacher/reports`, `/admin/dashboard` |
 | F-02 | UCGV02, UCADM06 | Xem ngân hàng câu hỏi (chỉ xem) | GV (câu liên quan), Admin (mọi câu) | `src/modules/item-bank/` | `/teacher/item-bank`, `/admin/item-bank` |
 | F-08 | UCSV06 | Xem lịch sử bài thi | Sinh viên | `src/modules/language-profile/` | `/student/history` |
 | F-26 | UCGV04 | Chỉnh sửa câu hỏi (bước con của UCGV14, chỉ GV vai A, câu DRAFT) | GV vai A | `src/modules/item-generation/` | `/teacher/tasks/reviews/[batchId]` |
