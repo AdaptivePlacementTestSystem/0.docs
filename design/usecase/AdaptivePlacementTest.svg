@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1200" viewBox="0 0 1280 1200" style="background:#f8fafc;font-family:'Segoe UI',Arial,sans-serif;">
+<defs>
+<marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.6"/></marker>
+</defs>
+<text x="32" y="34" font-size="22" font-weight="700" fill="#0f172a">Use Case Diagram</text>
+<text x="32" y="56" font-size="13" fill="#475569">Adaptive Placement Test (CAT-Rasch): 3 actors and 30 TL-scope use cases (excluding 5 [KL] UCs, synced with SRS v3.0 &amp; XMI).</text>
+<g transform="translate(32, 74)">
+  <circle cx="8" cy="8" r="6" fill="#e6f4ea" stroke="#1e7e34" stroke-width="1.8"/><text x="20" y="12" font-size="12" fill="#334155">Student</text>
+  <circle cx="96" cy="8" r="6" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.8"/><text x="108" y="12" font-size="12" fill="#334155">Teacher</text>
+  <circle cx="186" cy="8" r="6" fill="#fef3e2" stroke="#b45309" stroke-width="1.8"/><text x="198" y="12" font-size="12" fill="#334155">Admin</text>
+  <line x1="265" y1="8" x2="298" y2="8" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#openArrow)"/>
+  <text x="306" y="12" font-size="12" fill="#334155">&lt;&lt;extend&gt;&gt; / &lt;&lt;include&gt;&gt;</text>
+</g>
+<rect x="145" y="195" width="1080" height="925" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<text x="164" y="218" font-size="15" font-weight="700" fill="#1e293b">Adaptive Placement Test (TL Scope)</text>
+
+    <g stroke="#1e7e34" stroke-width="2" fill="none">
+      <circle cx="68" cy="523" r="13" fill="#ffffff"/>
+      <line x1="68" y1="536" x2="68" y2="563"/>
+      <line x1="50" y1="545" x2="86" y2="545"/>
+      <line x1="68" y1="563" x2="54" y2="585"/>
+      <line x1="68" y1="563" x2="82" y2="585"/>
+    </g>
+    <text x="68" y="603" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Student</text>
+    
+
+    <g stroke="#1a73e8" stroke-width="2" fill="none">
+      <circle cx="505" cy="102" r="13" fill="#ffffff"/>
+      <line x1="505" y1="115" x2="505" y2="142"/>
+      <line x1="487" y1="124" x2="523" y2="124"/>
+      <line x1="505" y1="142" x2="491" y2="164"/>
+      <line x1="505" y1="142" x2="519" y2="164"/>
+    </g>
+    <text x="505" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Teacher</text>
+    
+
+    <g stroke="#b45309" stroke-width="2" fill="none">
+      <circle cx="855" cy="102" r="13" fill="#ffffff"/>
+      <line x1="855" y1="115" x2="855" y2="142"/>
+      <line x1="837" y1="124" x2="873" y2="124"/>
+      <line x1="855" y1="142" x2="841" y2="164"/>
+      <line x1="855" y1="142" x2="869" y2="164"/>
+    </g>
+    <text x="855" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Admin</text>
+    
+<line x1="86" y1="545" x2="112" y2="545" stroke="#475569" stroke-width="1.4"/>
+<line x1="112" y1="355" x2="112" y2="1005" stroke="#475569" stroke-width="1.4"/>
+<line x1="112" y1="355" x2="175" y2="355" stroke="#475569" stroke-width="1.4"/>
+<line x1="112" y1="545" x2="175" y2="545" stroke="#475569" stroke-width="1.4"/>
+<line x1="112" y1="635" x2="175" y2="635" stroke="#475569" stroke-width="1.4"/>
+<line x1="112" y1="730" x2="175" y2="730" stroke="#475569" stroke-width="1.4"/>
+<line x1="112" y1="915" x2="175" y2="915" stroke="#475569" stroke-width="1.4"/>
+<line x1="112" y1="1005" x2="175" y2="1005" stroke="#475569" stroke-width="1.4"/>
+<line x1="505" y1="186" x2="505" y2="980" stroke="#475569" stroke-width="1.4"/>
+<line x1="505" y1="275" x2="535" y2="275" stroke="#475569" stroke-width="1.4"/>
+<line x1="505" y1="370" x2="535" y2="370" stroke="#475569" stroke-width="1.4"/>
+<line x1="505" y1="570" x2="535" y2="570" stroke="#475569" stroke-width="1.4"/>
+<line x1="505" y1="670" x2="535" y2="670" stroke="#475569" stroke-width="1.4"/>
+<line x1="505" y1="770" x2="535" y2="770" stroke="#475569" stroke-width="1.4"/>
+<line x1="505" y1="980" x2="535" y2="980" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="186" x2="855" y2="997" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="240" x2="895" y2="240" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="307" x2="895" y2="307" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="374" x2="895" y2="374" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="441" x2="895" y2="441" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="508" x2="895" y2="508" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="575" x2="895" y2="575" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="642" x2="895" y2="642" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="709" x2="895" y2="709" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="776" x2="895" y2="776" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="843" x2="895" y2="843" stroke="#475569" stroke-width="1.4"/>
+<line x1="855" y1="997" x2="895" y2="997" stroke="#475569" stroke-width="1.4"/>
+<line x1="300" y1="288" x2="300" y2="327" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#openArrow)"/>
+<rect x="262" y="299.5" width="76" height="16" fill="#ffffff" opacity="0.9"/>
+<text x="300" y="311.5" text-anchor="middle" font-size="11" font-style="italic" fill="#334155">&lt;&lt;extend&gt;&gt;</text>
+<line x1="300" y1="422" x2="300" y2="383" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#openArrow)"/>
+<rect x="262" y="394.5" width="76" height="16" fill="#ffffff" opacity="0.9"/>
+<text x="300" y="406.5" text-anchor="middle" font-size="11" font-style="italic" fill="#334155">&lt;&lt;extend&gt;&gt;</text>
+<line x1="300" y1="797" x2="300" y2="758" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#openArrow)"/>
+<rect x="262" y="769.5" width="76" height="16" fill="#ffffff" opacity="0.9"/>
+<text x="300" y="781.5" text-anchor="middle" font-size="11" font-style="italic" fill="#334155">&lt;&lt;extend&gt;&gt;</text>
+<line x1="660" y1="442" x2="660" y2="398" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#openArrow)"/>
+<rect x="622" y="412.0" width="76" height="16" fill="#ffffff" opacity="0.9"/>
+<text x="660" y="424.0" text-anchor="middle" font-size="11" font-style="italic" fill="#334155">&lt;&lt;extend&gt;&gt;</text>
+<line x1="660" y1="798" x2="660" y2="847" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#openArrow)"/>
+<rect x="622" y="814.5" width="76" height="16" fill="#ffffff" opacity="0.9"/>
+<text x="660" y="826.5" text-anchor="middle" font-size="11" font-style="italic" fill="#334155">&lt;&lt;include&gt;&gt;</text>
+<line x1="1020" y1="943" x2="1020" y2="969" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#openArrow)"/>
+<rect x="982" y="948.0" width="76" height="16" fill="#ffffff" opacity="0.9"/>
+<text x="1020" y="960.0" text-anchor="middle" font-size="11" font-style="italic" fill="#334155">&lt;&lt;extend&gt;&gt;</text>
+<line x1="1020" y1="1051" x2="1020" y2="1025" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#openArrow)"/>
+<rect x="982" y="1030.0" width="76" height="16" fill="#ffffff" opacity="0.9"/>
+<text x="1020" y="1042.0" text-anchor="middle" font-size="11" font-style="italic" fill="#334155">&lt;&lt;extend&gt;&gt;</text>
+<ellipse cx="300" cy="260" rx="125" ry="28" fill="#e6f4ea" stroke="#1e7e34" stroke-width="1.6"/>
+<text x="300" y="257" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Change password</text>
+<text x="300" y="273" text-anchor="middle" font-size="10.5" fill="#475569">UCSV08</text>
+<ellipse cx="300" cy="355" rx="125" ry="28" fill="#e6f4ea" stroke="#1e7e34" stroke-width="1.6"/>
+<text x="300" y="352" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Log in to the system</text>
+<text x="300" y="368" text-anchor="middle" font-size="10.5" fill="#475569">UCSV01</text>
+<ellipse cx="300" cy="450" rx="125" ry="28" fill="#e6f4ea" stroke="#1e7e34" stroke-width="1.6"/>
+<text x="300" y="441" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Reset forgotten password</text>
+<text x="300" y="454" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">with OTP</text>
+<text x="300" y="468" text-anchor="middle" font-size="10.5" fill="#475569">UCSV09</text>
+<ellipse cx="300" cy="545" rx="125" ry="28" fill="#e6f4ea" stroke="#1e7e34" stroke-width="1.6"/>
+<text x="300" y="536" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Start a placement test</text>
+<text x="300" y="549" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">session</text>
+<text x="300" y="563" text-anchor="middle" font-size="10.5" fill="#475569">UCSV02</text>
+<ellipse cx="300" cy="635" rx="125" ry="28" fill="#e6f4ea" stroke="#1e7e34" stroke-width="1.6"/>
+<text x="300" y="626" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Take the test (receive item</text>
+<text x="300" y="639" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">and submit answer)</text>
+<text x="300" y="653" text-anchor="middle" font-size="10.5" fill="#475569">UCSV03</text>
+<ellipse cx="300" cy="730" rx="125" ry="28" fill="#e6f4ea" stroke="#1e7e34" stroke-width="1.6"/>
+<text x="300" y="727" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">View test results</text>
+<text x="300" y="743" text-anchor="middle" font-size="10.5" fill="#475569">UCSV04</text>
+<ellipse cx="300" cy="825" rx="125" ry="28" fill="#e6f4ea" stroke="#1e7e34" stroke-width="1.6"/>
+<text x="300" y="822" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">View AI explanation</text>
+<text x="300" y="838" text-anchor="middle" font-size="10.5" fill="#475569">UCSV05</text>
+<ellipse cx="300" cy="915" rx="125" ry="28" fill="#e6f4ea" stroke="#1e7e34" stroke-width="1.6"/>
+<text x="300" y="912" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">View test history</text>
+<text x="300" y="928" text-anchor="middle" font-size="10.5" fill="#475569">UCSV06</text>
+<ellipse cx="300" cy="1005" rx="125" ry="28" fill="#e6f4ea" stroke="#1e7e34" stroke-width="1.6"/>
+<text x="300" y="996" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Resume an interrupted test</text>
+<text x="300" y="1009" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">session</text>
+<text x="300" y="1023" text-anchor="middle" font-size="10.5" fill="#475569">UCSV07</text>
+<ellipse cx="660" cy="275" rx="125" ry="28" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.6"/>
+<text x="660" y="272" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Log In to the System</text>
+<text x="660" y="288" text-anchor="middle" font-size="10.5" fill="#475569">UCGV01</text>
+<ellipse cx="660" cy="370" rx="125" ry="28" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.6"/>
+<text x="660" y="367" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">View class report</text>
+<text x="660" y="383" text-anchor="middle" font-size="10.5" fill="#475569">UCGV07</text>
+<ellipse cx="660" cy="470" rx="125" ry="28" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.6"/>
+<text x="660" y="467" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Export report as CSV</text>
+<text x="660" y="483" text-anchor="middle" font-size="10.5" fill="#475569">UCGV08</text>
+<ellipse cx="660" cy="570" rx="125" ry="28" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.6"/>
+<text x="660" y="567" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">View student language profile</text>
+<text x="660" y="583" text-anchor="middle" font-size="10.5" fill="#475569">UCGV09</text>
+<ellipse cx="660" cy="670" rx="125" ry="28" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.6"/>
+<text x="660" y="667" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Confirm assigned items</text>
+<text x="660" y="683" text-anchor="middle" font-size="10.5" fill="#475569">UCGV15</text>
+<ellipse cx="660" cy="770" rx="125" ry="28" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.6"/>
+<text x="660" y="767" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Review assigned items</text>
+<text x="660" y="783" text-anchor="middle" font-size="10.5" fill="#475569">UCGV14</text>
+<ellipse cx="660" cy="875" rx="125" ry="28" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.6"/>
+<text x="660" y="872" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Edit assigned item</text>
+<text x="660" y="888" text-anchor="middle" font-size="10.5" fill="#475569">UCGV04</text>
+<ellipse cx="660" cy="980" rx="125" ry="28" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.6"/>
+<text x="660" y="977" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Browse item bank</text>
+<text x="660" y="993" text-anchor="middle" font-size="10.5" fill="#475569">UCGV02</text>
+<ellipse cx="1020" cy="240" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="237" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Log In to the System</text>
+<text x="1020" y="253" text-anchor="middle" font-size="10.5" fill="#475569">UCADM01</text>
+<ellipse cx="1020" cy="307" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="298" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">View language profile</text>
+<text x="1020" y="311" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">system-wide</text>
+<text x="1020" y="325" text-anchor="middle" font-size="10.5" fill="#475569">UCADM04</text>
+<ellipse cx="1020" cy="374" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="371" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">View system-wide report</text>
+<text x="1020" y="387" text-anchor="middle" font-size="10.5" fill="#475569">UCADM05</text>
+<ellipse cx="1020" cy="441" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="432" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">View entire item bank</text>
+<text x="1020" y="445" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">(read-only)</text>
+<text x="1020" y="459" text-anchor="middle" font-size="10.5" fill="#475569">UCADM06</text>
+<ellipse cx="1020" cy="508" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="499" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Import student and teacher</text>
+<text x="1020" y="512" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">accounts</text>
+<text x="1020" y="526" text-anchor="middle" font-size="10.5" fill="#475569">UCADM08</text>
+<ellipse cx="1020" cy="575" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="566" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Create and manage student</text>
+<text x="1020" y="579" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">and teacher accounts</text>
+<text x="1020" y="593" text-anchor="middle" font-size="10.5" fill="#475569">UCADM09</text>
+<ellipse cx="1020" cy="642" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="639" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Generate item batch with AI</text>
+<text x="1020" y="655" text-anchor="middle" font-size="10.5" fill="#475569">UCADM11</text>
+<ellipse cx="1020" cy="709" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="700" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Import items from file via</text>
+<text x="1020" y="713" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">staging grid</text>
+<text x="1020" y="727" text-anchor="middle" font-size="10.5" fill="#475569">UCADM12</text>
+<ellipse cx="1020" cy="776" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="773" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Assign and track item review</text>
+<text x="1020" y="789" text-anchor="middle" font-size="10.5" fill="#475569">UCADM13</text>
+<ellipse cx="1020" cy="843" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="834" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Run final check and import</text>
+<text x="1020" y="847" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">items</text>
+<text x="1020" y="861" text-anchor="middle" font-size="10.5" fill="#475569">UCADM14</text>
+<ellipse cx="1020" cy="915" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="906" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Monitor exam round</text>
+<text x="1020" y="919" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">participation</text>
+<text x="1020" y="933" text-anchor="middle" font-size="10.5" fill="#475569">UCADM17</text>
+<ellipse cx="1020" cy="997" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="994" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Manage exam rounds</text>
+<text x="1020" y="1010" text-anchor="middle" font-size="10.5" fill="#475569">UCADM15</text>
+<ellipse cx="1020" cy="1079" rx="125" ry="28" fill="#fef3e2" stroke="#b45309" stroke-width="1.6"/>
+<text x="1020" y="1070" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Import student roster for</text>
+<text x="1020" y="1083" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">exam round</text>
+<text x="1020" y="1097" text-anchor="middle" font-size="10.5" fill="#475569">UCADM16</text>
+<text x="32" y="1148" font-size="11.5" fill="#475569">30 use cases within Tiểu luận scope (omits 5 [KL] UCs: UCADM02, UCADM03, UCADM07, UCGV06, UCGV10). External services (Gemini, Groq, SMTP) are depicted in Context Diagram (Hình 4.1).</text>
+<text x="32" y="1168" font-size="11.5" fill="#475569">Dashed arrows point from extension/base to target (&lt;&lt;extend&gt;&gt; optional -&gt; base; &lt;&lt;include&gt;&gt; base -&gt; included). English identifiers match SRS v3.0 &amp; XMI model.</text>
+</svg>

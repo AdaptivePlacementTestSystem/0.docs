@@ -1,0 +1,21 @@
+﻿# Frontend Local Verification (branch: fix/eslint-font-warnings, date: 2026-12-16)
+
+## npm run lint (exit=0)
+
+> frontend@0.1.0 lint
+> eslint
+
+
+
+## npm run typecheck (exit=0)
+
+> frontend@0.1.0 typecheck
+> cross-env API_BASE_URL=http://localhost:3001/api/v1 next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+
+## npm test summary
+Test Files  53 passed (53)
+      Tests  384 passed (384)

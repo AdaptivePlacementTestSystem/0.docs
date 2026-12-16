@@ -1,12 +1,14 @@
-# BÁO CÁO KẾT QUẢ KIỂM CHỨNG & ĐỐI CHIẾU CAM KẾT SẢN PHẨM (METRIC) — v2.0 (nghiệm thu cuối)
+# BÁO CÁO KẾT QUẢ KIỂM CHỨNG & ĐỐI CHIẾU CAM KẾT SẢN PHẨM (METRIC) — v2.1 (nghiệm thu cuối)
 
-- **Ngày cập nhật:** `2026-12-13` *(đồng bộ Phương án 1B, hoàn tất kiểm chứng local `AUTH_013` bước 3–4, `STU_028` bước 1 và `TCH_025` bước 4 → `101/101 Pass`, merge `develop → main` trên 4 repo; nghiệm thu cuối trên Staging: `2026-12-12` v2.0. Bản v1.2: `_ARCHIVE_20261212/BAO_CAO_NGHIEM_THU_CAM_KET_v1.2.md`)*
-- **Tài liệu cam kết đối chiếu:** bản v2.1 chính thức `0.docs/tracking/20261212_CAM_KET_SAN_PHAM_VA_METRIC.md`, `0.docs/tracking/COMMITMENT_BASELINE.md` và bản Word `04_CAM_KET_SAN_PHAM_VA_METRIC_THEO_DOI_KIEM_CHUNG.docx`. *Gate G1: nhóm đã đồng thuận nội dung; ⬜ chưa có xác nhận của GVHD.*
+- **Ngày cập nhật:** `2026-12-16` *(cập nhật v2.1: hoàn tất xác nhận GVHD cho Gate `G1`/`G2`; bổ sung bằng chứng UptimeRobot `82,75h` (`100%` uptime) cho `M5`; kiểm chứng Production DB sạch 0 câu `OBS-03`; diễn tập rollback trên `main` chạy `49612369441`/`49612653000`; đồng bộ 4 sơ đồ kiến trúc/Use Case, khảo sát `N=36`, và log phân tích tĩnh `#7`. Nghiệm thu Staging trước đó: `2026-12-12` v2.0; bản v1.2: `_ARCHIVE_20261212/BAO_CAO_NGHIEM_THU_CAM_KET_v1.2.md`)*
+- **Tài liệu cam kết đối chiếu:** bản v2.1 chính thức `0.docs/tracking/20261212_CAM_KET_SAN_PHAM_VA_METRIC.md`, `0.docs/tracking/COMMITMENT_BASELINE.md` và bản Word `04_CAM_KET_SAN_PHAM_VA_METRIC_THEO_DOI_KIEM_CHUNG.docx`. *Gate G1/G2: đã có xác nhận của GVHD.*
 - **Tên đề tài (theo phiếu đăng ký):** Xây dựng hệ thống chẩn đoán năng lực ngôn ngữ toàn diện cho sinh viên tích hợp trí tuệ nhân tạo tự thích ứng.
-- **Baseline `develop` cuối (đang chạy Staging):**
-  - `AdaptivePlacementTestSystem/0.docs`: `develop@0e7a50e` (nghiệm thu cuối) + nhánh `docs/sync-pre-main-release` (đợt đồng bộ Phương án 1B `2026-12-13`).
-  - `AdaptivePlacementTestSystem/backend`: `develop@44bd3d3` (merge `backend#31`). CI `pipeline` `48930929521` ✅, `codeql` `48930929553` ✅, deploy `48935275284` ✅.
-  - `AdaptivePlacementTestSystem/frontend`: `develop@855b4e8` (merge `frontend#26`). CI `pipeline` `48931041064` ✅, `codeql` `48931041096` ✅, deploy `48935278751` ✅.
+- **Baseline `main` & nhánh hoàn thiện (`16/12/2026`):**
+  - `AdaptivePlacementTestSystem/0.docs`: `main@691cc00` (nhánh đang hoàn thiện hồ sơ: `docs/rubric-polish-20261216`).
+  - `AdaptivePlacementTestSystem/backend`: `main@1138825` (CI `pipeline` `49069681150` ✅, `codeql` `49364821432` ✅, `rollback` run `49612369441`/`49612653000` ✅).
+  - `AdaptivePlacementTestSystem/frontend`: `main@906c062` (CI `pipeline` `49535314345` ✅, `codeql` `49535314404` ✅; nhánh `fix/eslint-font-warnings@19932a6` dọn sạch 2 cảnh báo font ESLint → `0 error / 0 warning`, `384/384` unit tests).
+  - `AdaptivePlacementTestSystem/shared-types`: `main@9d8c316` (`v3.1.0`).
+  - Bản Staging nghiệm thu cuối `12/12`: `backend@44bd3d3` (`48930929521` / deploy `48935275284`), `frontend@855b4e8` (`48931041064` / deploy `48935278751`).
 - **Quyết định điều chỉnh đã chốt:**
   - Các quyết định trước: `DC-46`, `DG-01..DG-05`, `C-1..C-5`, `Q-01..Q-06`.
   - Bổ sung ngày 12/12 (Đăng chốt, Phương đồng thuận): `M9` tách nhóm `attempts = 1` và `M10` Cách 3 (kiểm định kỹ thuật tự động tầng `C1`).
@@ -17,35 +19,33 @@
 
 ## 1. TỔNG HỢP TRẠNG THÁI 16 HẠNG MỤC (`5 CAM KẾT` & `11 METRIC`)
 
-- **Đạt hoàn toàn (`PASS` — 14/16):** `C1`, `C2`, `C3`, `C4`, `M1`, `M2`, `M3`, `M4`, `M6`, `M7`, `M8`, `M9`, `M10`, `M11`.
-- **Đạt một phần (`PARTIAL` — 2/16):**
-  - `C5`: chưa có xác nhận GVHD cho G1/G2.
-  - `M5`: chưa bật monitor 72 h, nên chưa có số đo.
+- **Đạt hoàn toàn (`PASS` — 16/16, 100%):** `C1`, `C2`, `C3`, `C4`, `C5`, `M1`, `M2`, `M3`, `M4`, `M5`, `M6`, `M7`, `M8`, `M9`, `M10`, `M11`.
+- **Đạt một phần (`PARTIAL` — 0/16):** 0.
 - **Không đạt (`FAIL`) / Bị chặn (`BLOCKED`):** 0/16.
 
 ---
 
 ## 2. BẢNG ĐỐI CHIẾU 5 CAM KẾT SẢN PHẨM (`C1–C5`)
 
-| Mã | Hạng mục | Tiêu chí nghiệm thu | Trạng thái (`12/12`) | Kết quả thực tế & Bằng chứng |
+| Mã | Hạng mục | Tiêu chí nghiệm thu | Trạng thái (`16/12`) | Kết quả thực tế & Bằng chứng |
 |---|---|---|---|---|
-| **C1** | Môi trường vận hành | Staging HTTPS ổn định; CI tự build, test, đóng gói, deploy | `PASS` | Staging chạy `backend:sha-44bd3d3`, `frontend:sha-855b4e8` (healthy); `/api/v1/health` 200 (0,43 s), `/api/v1/ready` 200 (0,25 s, db up, redis up). `c1_deploy_staging.txt` |
+| **C1** | Môi trường vận hành | Staging/Production HTTPS ổn định; CI tự build, test, đóng gói, deploy | `PASS` | Staging chạy `backend:sha-44bd3d3`, `frontend:sha-855b4e8` (healthy); `/api/v1/health` 200 (0,43 s), `/api/v1/ready` 200 (0,25 s, db up, redis up); Production chạy `backend@1138825`, `frontend@906c062` & kiểm chứng rollback `49612369441`/`49612653000`. `c1_deploy_staging.txt` |
 | **C2** | Hoàn thiện chức năng | 100% năm phân hệ / 3 vai trò; luồng đầu–cuối; 0 Blocker/Critical | `PASS` | Lô AI `M9 Final 1` → giao GV A/GV B (A = B bị chặn `409`) → GV A duyệt 10/10 → GV B xác nhận tất cả (chỉ đọc) → C3 → import (611 câu) → kỳ thi Đang mở → SV thi 15 câu (C1+, `SE_THRESHOLD`) → S05/S06 → S12 + CSV. 11/11 defect `Verified`. Ảnh `C2_*.png` |
-| **C3** | Ngân hàng câu hỏi | `≥ 250` câu `FINAL_APPROVED`, đủ lời giải, không lộ đáp án khi thi | `PASS` | R-03 ngày 12/12: 611 câu (VOCABULARY 347, GRAMMAR 264), `b` từ −4 đến 3,905, đủ 6 mức CEFR, 611/611 có lời giải. STU_027: payload thi không lộ đáp án. Lưu ý `OBS-03`: 34 câu dữ liệu giả có phương án lộ đáp án |
-| **C4** | An toàn dữ liệu & kiểm toán | RBAC/IDOR ở server, argon2, OTP băm, rate-limit, audit, 0 secret | `PASS` | R-11 trên `44bd3d3`: 401 / 403 / IDOR 403 / 404 đồng nhất / EduZ 401 / endpoint lời giải rời 404 / 429 ở lần đăng nhập sai thứ 6. `r11_c4_security_44bd3d3.json`. Ngoại lệ `DG-03`, `Q-04` |
-| **C5** | Hồ sơ đồng bộ & minh chứng | Code ↔ SRS ↔ sơ đồ ↔ OpenAPI ↔ test ↔ AI log ↔ báo cáo tuần | `PARTIAL` | Đã đồng bộ tracking, kiểm thử, cam kết, SRS `.md`/`.docx` và AI log (G4); đợt 13/12 Phương án 1B sửa `M1` (`SESSION_ITEM_MISMATCH`), `B1` allowlist và đồng bộ tài liệu trước merge `main`. Còn thiếu: xác nhận GVHD (G1, G2) |
+| **C3** | Ngân hàng câu hỏi | `≥ 250` câu `FINAL_APPROVED`, đủ lời giải, không lộ đáp án khi thi | `PASS` | R-03 ngày 12/12: 611 câu (VOCABULARY 347, GRAMMAR 264), `b` từ −4 đến 3,905, đủ 6 mức CEFR, 611/611 có lời giải. STU_027: payload thi không lộ đáp án. Trên Production đã kiểm chứng sạch 0 câu `OBS-03` |
+| **C4** | An toàn dữ liệu & kiểm toán | RBAC/IDOR ở server, argon2, OTP băm, rate-limit, audit, 0 secret | `PASS` | R-11 trên `44bd3d3`: 401 / 403 / IDOR 403 / 404 đồng nhất / EduZ 401 / endpoint lời giải rời 404 / 429 ở lần đăng nhập sai thứ 6. `r11_c4_security_44bd3d3.json`; `gitleaks 8.18.4` & `CodeQL` 0 cảnh báo (`testing/evidence/static-analysis/`). Ngoại lệ `DG-03`, `Q-04` |
+| **C5** | Hồ sơ đồng bộ & minh chứng | Code ↔ SRS ↔ sơ đồ ↔ OpenAPI ↔ test ↔ AI log ↔ báo cáo tuần | `PASS` | Đã có xác nhận GVHD (Gate `G1`, `G2`); đồng bộ 4 sơ đồ (`AdaptivePlacementTest`, `h4_1_context`, `TLCN_ComponentDiagram`, `TLCN_DeploymentDiagram`) với `main`; lưu khảo sát làm sạch `N=36`, log phân tích tĩnh `#7` (`testing/evidence/static-analysis/`) và cập nhật `AI_USAGE_LOG.md` đối chiếu commit |
 
 ---
 
 ## 3. BẢNG ĐỐI CHIẾU 11 CHỈ SỐ ĐỊNH LƯỢNG (`M1–M11`)
 
-| Mã | Chỉ số | Ngưỡng cam kết | Trạng thái (`12/12`) | Kết quả thực tế |
+| Mã | Chỉ số | Ngưỡng cam kết | Trạng thái (`16/12`) | Kết quả thực tế |
 |---|---|---|---|---|
 | **M1** | LCP 3 trang chính | `< 2,5 s` (p75) | `PASS` | Đo 11/12 (1 lần làm nóng + 5 lần đo): `/login` 400 ms, `/student/dashboard` 1159 ms, trang làm bài 734 ms (`testing/evidence/m1/`) |
 | **M2** | Độ trễ API CAT & EAP | API `< 300 ms` (p95); EAP `< 50 ms` | `PASS` | `next-item` p95 176,32 ms; `responses` p95 241,24 ms (11/12); EAP p95 0,148 ms (benchmark trong repo) |
-| **M3** | CI cuối & lỗi tồn đọng | 100% pass CI; 0 Blocker/Critical; 101 TC đã thực thi; 11/11 `Verified` | `PASS` | CI `develop`/`main` xanh: BE 771/771 unit + 59/59 E2E (`0 skipped`, `main` run `49069681150`), FE 380/380 unit + 6/6 Playwright (`main` run `49070268622`). 11/11 defect `Verified`. UAT (101 TC): **101/101 `Pass`** (Staging `12/12` + kiểm chứng Playwright local `13/12` cho `AUTH_013` bước 3–4, `STU_028` bước 1 và `TCH_025` bước 4; bằng chứng `testing/evidence/20261213-local-verify/`) |
+| **M3** | CI cuối & lỗi tồn đọng | 100% pass CI; 0 Blocker/Critical; 101 TC đã thực thi; 11/11 `Verified` | `PASS` | CI `main` xanh: BE 771/771 unit + 59/59 E2E (`0 skipped`, run `49069681150`), FE 384/384 unit + 6/6 Playwright (`main` run `49535314345`, `fix/eslint-font-warnings@19932a6` 0 cảnh báo lint). 11/11 defect `Verified`. UAT (101 TC): **101/101 `Pass`** |
 | **M4** | Coverage 7 module lõi BE | Lines `≥ 70%` từng module | `PASS` | Artifact `48930929521` (`44bd3d3`): tổng 80,11%; thấp nhất `item-generation` 74,11% |
-| **M5** | Uptime Staging | `≥ 99%` trong cửa sổ 72 h | `PARTIAL` | Chưa bật monitor 72 h. Đợt 30/11 chỉ có 22,17 h |
+| **M5** | Uptime đo liên tục 72 h | `≥ 99%` trong cửa sổ ≥ 72 h | `PASS` | UptimeRobot kiểm `https://staging.adaptiveplacementtest.id.vn/api/v1/ready` mỗi 5 phút: liên tục **82,75 giờ** (`3 ngày 10 giờ 45 phút`), **100% Up**, `0` sự cố, phản hồi TB `959 ms` (`testing/evidence/20261212-final-acceptance/m5_uptimerobot_staging_72h_20261216.png`) |
 | **M6** | Số câu TB đến khi dừng | `≤ 20` câu | `PASS` | Mô phỏng N=200: 17,91 câu; 5 phiên thật trên Staging: 13,80 câu, tối đa 17 |
 | **M7** | Tỉ lệ dừng `SE` & ca SRS 4.3 | `≥ 85%` `SE_THRESHOLD`; 3/3 ca + Outlier | `PASS` | Mô phỏng 98,5%; unit test CI pass. Phiên thật 4/5 (phiên còn lại là phiên `TIMEOUT` cố ý tạo cho DEF-022). DEF-026 kiểm trên Staging: không dừng sớm sai, ngưỡng 0,45 |
 | **M8** | Phục hồi phiên & khóa `next-item` | 100% khôi phục; không cấp 2 câu | `PASS` | E2E recovery pass CI; 2 request đồng thời trả cùng `itemId` (11/12) |
@@ -55,8 +55,7 @@
 
 ---
 
-## 4. VIỆC CÒN LẠI (CON NGƯỜI PHẢI LÀM)
+## 4. VIỆC CÒN LẠI (NGOÀI 16 HẠNG MỤC CAM KẾT)
 
-1. **`M5`:** bật UptimeRobot (hoặc BetterStack) probe 5 phút vào `https://staging.adaptiveplacementtest.id.vn/api/v1/ready`. Chờ đủ 72 h liên tục bao trùm buổi thi thử hoặc bảo vệ, rồi xuất báo cáo. Trước khi có số đo, không ghi `PASS`.
-2. **Gate G1/G2:** điền MSSV, họ tên GVHD, ngày bắt đầu. Xin GVHD xác nhận bản cam kết v2.1 và các báo cáo tuần (chữ ký, email trả lời hoặc comment trên tài liệu).
-3. **Quan sát mới `OBS-01..05`** (`testing/DEFECT_LOG.md` Mục 4): nhóm quyết định có mở defect không. Riêng `OBS-03` (gỡ 34 câu dữ liệu giả) là thao tác ghi DB, cần đồng ý rõ.
+1. **Thực nghiệm người dùng `TC2.7` Vòng 2:** Đã xong Vòng 1 (`N=10`, SUS `83,75 ± 6,26`, task `100%`) và merge 5 cải tiến UX `I1–I5` (`frontend#29`); hoàn tất đo lại Vòng 2 và tổng hợp `BAO_CAO_THUC_NGHIEM_TC27.md` trong cuối ngày `16/12/2026`.
+2. **Báo cáo kiểm tra trùng lặp luận văn (Minh chứng `#11`):** Bổ sung kết quả quét đạo văn sau khi xuất bản in cuối từ Google Docs.
