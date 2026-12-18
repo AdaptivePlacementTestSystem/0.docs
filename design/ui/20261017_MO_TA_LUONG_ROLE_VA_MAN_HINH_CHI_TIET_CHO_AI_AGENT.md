@@ -20,7 +20,7 @@
 > - Quá hạn `< 8` câu (`sessionStatus = 'ABANDONED'`, `Q-03` PA-A) chuyển thẳng về `/student/dashboard` kèm thông báo bỏ dở, không mở S05 (`P0-3`).
 > - S05/S07: hiển thị bảng lịch sử kể cả khi `latest === null`, bỏ fallback giả (`0.35`, `'B1'`, `'Cao'`) thay bằng `"Chưa có"`, chuẩn hóa nhãn `PRE_A1` (`Pre-A1` — `Vỡ lòng`) và `C1_PLUS` (`C1+` — `Cao cấp`), S06 tab `"Chỉ câu sai (0)"` có trạng thái rỗng, S02 khóa nút Bắt đầu khi kỳ đóng/đang thi/đã xong.
 > - GV (`S08`, `S10`, `S14`): gỡ ghi chú sư phạm/học bổng/lộ trình bịa (`DG-01`), thay bằng khoảng $\theta$ SRS 4.6; khóa nút `"Gửi tư vấn học thuật"` khi thiếu email; bộ lọc bổ sung `PRE_A1`/`C1_PLUS` và ẩn `AI_REJECTED` với GV; gỡ mã nội bộ (`C-DIFF`/`REJECTED`/`SECOND_APPROVED`) khỏi nhãn hiển thị người dùng.
-> - Admin (`S22`): bổ sung modal **"Thêm thí sinh"** lẻ theo MSSV ở kỳ chưa đóng (đặc biệt kỳ Nháp) (`POST /exam-rounds/:id/participants`, `DEF-028`) và hộp thoại kiểm tra tiếng Việt (`DEF-029`).
+> - Admin (`S22`): bổ sung modal **"Thêm thí sinh"** cho phép nhập một hoặc nhiều MSSV ngăn cách bởi dấu `,` ở kỳ chưa đóng (`POST /exam-rounds/:id/participants/bulk`, giữ tương thích ngược `POST /exam-rounds/:id/participants`, `DEF-028` & cập nhật `16/12/2026`) và hộp thoại kiểm tra tiếng Việt (`DEF-029`).
 
 ---
 
@@ -58,7 +58,7 @@ Mỗi màn có cùng khuôn: **(a) Thông tin chung** (route, file Next.js, guar
 | Role | Là ai | Làm được gì (tóm tắt) | Điều hướng |
 |---|---|---|---|
 | **STUDENT** | Sinh viên | Chỉ dữ liệu của chính mình; chỉ thi trong kỳ mình thuộc; xem kết quả, đáp án, lịch sử; đổi/quên mật khẩu | Thanh trên (ẩn khi đang làm bài) |
-| **TEACHER** (GV) | Giảng viên | **Luôn:** xem báo cáo lớp (lọc kỳ), tra cứu hồ sơ SV (nhập MSSV chính xác). **Khi Admin giao việc:** làm **GV A** (sửa, duyệt/từ chối câu được giao) và/hoặc **GV B** (xác nhận/loại bỏ câu được giao; không sửa; không trả về A). Xem ngân hàng câu hỏi **chỉ đọc** (câu được giao) | Thanh bên trái |
+| **TEACHER** (GV) | Giảng viên | **Luôn:** xem báo cáo thống kê (lọc kỳ), tra cứu hồ sơ SV (nhập MSSV chính xác). **Khi Admin giao việc:** làm **GV A** (sửa, duyệt/từ chối câu được giao) và/hoặc **GV B** (xác nhận/loại bỏ câu được giao; không sửa; không trả về A). Xem ngân hàng câu hỏi **chỉ đọc** (câu được giao) | Thanh bên trái |
 | **ADMIN** | Quản trị của trường (siêu tập của Teacher) | Tạo lô câu hỏi (AI sinh hoặc import file), giao việc từng câu/giao lại/chỉnh hạn, Kiểm tra (C3) + Import cuối, xem câu `AI_REJECTED` và thống kê; tạo/công bố/đóng kỳ thi, import danh sách thi, theo dõi dự thi; tạo + import + quản lý tài khoản SV và GV, nâng/thu hồi Admin; xem báo cáo, hồ sơ SV, ngân hàng (chỉ đọc). **Không sửa nội dung câu, không gõ câu bằng form, không duyệt nội dung.** | Thanh bên trái |
 | EduZ (M2M) | Hệ thống ngoài | Chỉ gọi API bằng API Key — **không có giao diện**. Không phải dòng trong bảng `users` | — |
 
@@ -69,7 +69,7 @@ Mỗi màn có cùng khuôn: **(a) Thông tin chung** (route, file Next.js, guar
 |---|---|---|---|---|---|
 | Đăng nhập / đổi / quên / đặt lại mật khẩu (S01, S16–S18) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Kỳ thi của tôi, làm bài, kết quả, đáp án, lịch sử (S02–S07) | ✅ (của mình) | ❌ 403 | ❌ | ❌ | ❌ 403 |
-| Báo cáo lớp, tra cứu/hồ sơ SV (S12–S14) | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Báo cáo thống kê, tra cứu/hồ sơ SV (S12–S14) | ❌ | ✅ | ✅ | ✅ | ✅ |
 | Ngân hàng câu hỏi chỉ đọc (S08, S10) | ❌ | ✅ chỉ câu **được giao** (có thể rỗng) | ✅ | ✅ | ✅ mọi câu (kể cả `AI_REJECTED` ở tab của lô) |
 | Hộp việc "Cần duyệt" + duyệt từng câu (S33, S11) | ❌ | ❌ | ✅ **đúng người** | ❌ | ❌ |
 | Hộp việc "Cần xác nhận" + màn xác nhận câu (S34, S35) | ❌ | ❌ | ❌ | ✅ **câu giao cho mình** | ❌ |
@@ -171,8 +171,8 @@ Mỗi màn có cùng khuôn: **(a) Thông tin chung** (route, file Next.js, guar
 
 | Role | Mục menu (thứ tự) → route |
 |---|---|
-| **TEACHER** | **Hộp việc** (huy hiệu số việc chưa xong = câu chưa quyết của vai A + câu chưa quyết của vai B) → `/teacher/tasks/reviews` · **Báo cáo lớp học** → `/teacher/reports` · **Hồ sơ sinh viên** → `/teacher/students` · **Ngân hàng câu hỏi** (chỉ xem; chốt 16/10, #116) → `/teacher/items` |
-| **ADMIN** | **Tổng quan** → `/admin/dashboard` · **Ngân hàng câu hỏi** → `/admin/item-bank` · **Lô câu hỏi** (chấm vàng = số lô cần xử lý) → `/admin/item-batches` · **Kỳ thi** → `/admin/exam-rounds` · **Tài khoản** → `/admin/users/students` · **Báo cáo lớp học** → `/admin/reports` · **Hồ sơ sinh viên** → `/admin/students`. **Không có "Hộp việc"** (Admin không làm A/B; `🔶 P25-1`) |
+| **TEACHER** | **Hộp việc** (huy hiệu số việc chưa xong = câu chưa quyết của vai A + câu chưa quyết của vai B) → `/teacher/tasks/reviews` · **Báo cáo thống kê** → `/teacher/reports` · **Hồ sơ sinh viên** → `/teacher/students` · **Ngân hàng câu hỏi** (chỉ xem; chốt 16/10, #116) → `/teacher/items` |
+| **ADMIN** | **Tổng quan** → `/admin/dashboard` · **Ngân hàng câu hỏi** → `/admin/item-bank` · **Lô câu hỏi** (chấm vàng = số lô cần xử lý) → `/admin/item-batches` · **Kỳ thi** → `/admin/exam-rounds` · **Tài khoản** → `/admin/users/students` · **Báo cáo thống kê** → `/admin/reports` · **Hồ sơ sinh viên** → `/admin/students`. **Không có "Hộp việc"** (Admin không làm A/B; `🔶 P25-1`) |
 
 - **Hộp việc có hai tab** hiển thị trên cả S33 và S34 (cùng khung tab ở đầu trang, mỗi tab là một route): "**Cần duyệt**" (`/teacher/tasks/reviews`) và "**Cần xác nhận**" (`/teacher/tasks/confirms`), kèm huy hiệu số. Tab không có việc: trạng thái rỗng "Bạn chưa có việc nào được giao." Mục "Hộp việc" ở menu mở tab "Cần duyệt" `⚠️ ĐX`.
 
@@ -281,7 +281,7 @@ Trang chủ theo role sau đăng nhập: STUDENT → `/student/dashboard`; TEACH
 | S32 | `/admin/item-batches/[batchId]/final-check` | `…/final-check/page.tsx` | `POST\|GET …/final-check`, `POST /item-batches/:id/items/:itemId/flag-decision`, `POST …/import` | UCADM14 |
 | S20 | `/admin/exam-rounds` | `exam-rounds/page.tsx` | `GET /exam-rounds` | UCADM15 |
 | S21 | `/admin/exam-rounds/new`, `/admin/exam-rounds/[roundId]/edit` | `exam-rounds/new/page.tsx`, `[roundId]/edit/page.tsx` | `POST /exam-rounds`, `PATCH /exam-rounds/:id` | UCADM15 |
-| S22 | `/admin/exam-rounds/[roundId]` | `[roundId]/page.tsx` | `GET /exam-rounds/:id`, `…/participants`, `POST …/publish\|close`, `DELETE …/participants/:studentId` | UCADM15, UCADM17 |
+| S22 | `/admin/exam-rounds/[roundId]` | `[roundId]/page.tsx` | `GET /exam-rounds/:id`, `…/participants`, `POST …/participants[/bulk]`, `POST …/publish\|close`, `DELETE …/participants/:studentId` | UCADM15, UCADM17 |
 | S23 | `/admin/exam-rounds/[roundId]/import` | `[roundId]/import/page.tsx` | `GET …/participants/import/template`, `…/participants/import/{upload,grid,save}` | UCADM16 |
 | S24 | `/admin/users/students`, `/admin/users/teachers` (hai tab = hai route) | `users/students/page.tsx`, `users/teachers/page.tsx` | `GET\|POST\|PATCH /students`, `/teachers`, `POST /students/:id/lock\|unlock\|resend-temporary-password`, `PATCH /users/:id/role` | UCADM09 |
 | S19 | `/admin/users/import` (tham số `?kind=STUDENT\|TEACHER`) | `users/import/page.tsx` | `/users/import/{upload,grid,save}?kind=` | UCADM08 |
@@ -341,7 +341,7 @@ Chỉ `FINAL_APPROVED` được CAT chọn; `FINAL_APPROVED` **cấm sửa**.
 8. **Lỗi chặn vào thi** hiện tại S02/S03: không thuộc kỳ, kỳ chưa mở/đã đóng, đã thi xong kỳ, có phiên dở (Mục 2.3).
 
 ### 4.4. Luồng Giảng viên (TEACHER)
-**4.4-A. Luồng luôn có (mọi GV):** Đăng nhập (S01) → (S16 nếu cần) → **S12 Báo cáo lớp** (lọc theo kỳ, xuất CSV) hoặc **S13 → S14** (nhập MSSV chính xác → hồ sơ SV). GV chỉ **xem**, không có thao tác ghi.
+**4.4-A. Luồng luôn có (mọi GV):** Đăng nhập (S01) → (S16 nếu cần) → **S12 Báo cáo thống kê** (lọc theo kỳ, xuất CSV) hoặc **S13 → S14** (nhập MSSV chính xác → hồ sơ SV). GV chỉ **xem**, không có thao tác ghi.
 
 **4.4-B. GV vai A — duyệt câu (khi Admin đã giao việc cho mình; lô `IN_REVIEW`)**
 1. Nhận **email nhắc việc** ("Bạn có x câu cần duyệt, hạn dd/mm") và thấy việc ở **Hộp việc → Cần duyệt (S33)**: mỗi thẻ gom **các câu được giao cho mình trong một lô** (tên lô, "Đã quyết 12 / 20", hạn, tiến độ; gom theo lô chỉ để hiển thị).
@@ -366,8 +366,8 @@ Chỉ `FINAL_APPROVED` được CAT chọn; `FINAL_APPROVED` **cấm sửa**.
 **B. Kỳ thi**
 1. **S20** danh sách → "Tạo kỳ thi" → **S21** (tên, giờ mở, giờ đóng, **thời lượng bắt buộc điền sẵn 45**; 5–180; ≤ khoảng mở–đóng) → Lưu (kỳ ở `DRAFT`) → **S22**.
 2. S22 → "Import danh sách" → **S23** (lưới tạm, cột MSSV/Ghi chú; MSSV không tồn tại/đã có trong kỳ → bị loại + popup) → Lưu → về S22.
-3. S22 → **Công bố** (cần ≥ 1 SV và `opensAt` ở tương lai; `DRAFT → SCHEDULED`) → tới giờ mở tự `OPEN` → tới giờ đóng tự `CLOSED`, hoặc **Đóng kỳ** thủ công (phiên đang chạy vẫn tiếp tục tới `expiresAt`, chỉ chặn phiên mới; đã chốt Q-2 ngày 27/11). Theo dõi trạng thái dự thi từng SV; **Gỡ SV** chỉ ở dòng "Chưa thi" và khi kỳ chưa đóng (SV đã có phiên bị khóa ngoại `fk_session_participant` chặn).
-4. Quy tắc sửa kỳ (BR-08, chốt 27/11): `DRAFT` sửa tự do; sau công bố chỉ sửa giờ; `SCHEDULED` chưa mở được sửa giờ mở/đóng với giờ mở mới ở tương lai và cửa sổ đủ thời lượng; `OPEN` giữ giờ mở, chỉ kéo dài giờ đóng; `CLOSED` không sửa. Công bố chỉ khi giờ mở ở tương lai; hạn phiên đã bắt đầu giữ nguyên.
+3. S22 → **Công bố** (cần ≥ 1 SV và `now < closesAt`; `opensAt > now` ⇒ `DRAFT → SCHEDULED`, `opensAt <= now` ⇒ mở ngay `DRAFT → OPEN`, cập nhật 16/12/2026) → tới giờ mở tự `OPEN` → tới giờ đóng tự `CLOSED`, hoặc **Đóng kỳ** thủ công (phiên đang chạy vẫn tiếp tục tới `expiresAt`, chỉ chặn phiên mới; đã chốt Q-2 ngày 27/11). Theo dõi trạng thái dự thi từng SV; **Gỡ SV** chỉ ở dòng "Chưa thi" và khi kỳ chưa đóng (SV đã có phiên bị khóa ngoại `fk_session_participant` chặn).
+4. Quy tắc sửa kỳ (BR-08, chốt 27/11 & nới lỏng công bố 16/12): `DRAFT` sửa tự do, công bố chỉ cần chưa quá `closesAt`; sau công bố chỉ sửa giờ; `SCHEDULED` chưa mở được sửa giờ mở/đóng với giờ mở mới ở tương lai và cửa sổ đủ thời lượng; `OPEN` giữ giờ mở, chỉ kéo dài giờ đóng; `CLOSED` không sửa; hạn phiên đã bắt đầu giữ nguyên.
 
 **C. Tạo lô câu hỏi** (câu hỏi chỉ vào hệ thống qua lô; **không có form thêm từng câu**)
 - **Bằng AI (S26):** nhập Kỹ năng, CEFR, Chủ đề (tùy chọn), Số câu N → "Tạo lô" → lô `GENERATING` (chạy nền) → S29 xem tiến độ. Hệ thống sinh dư, **kiểm C1** (luật cứng → trùng T1/T2/T3 → kiểm đáp án độc lập), bù thiếu, cắt về N; giải thích được sinh **cùng lúc** với câu. Không chọn GV ở bước này.
@@ -821,7 +821,7 @@ Chi tiết câu đang chọn:  Bản gốc │ Bản A đã sửa      (khác bi
 
 ---
 
-### S12 — Báo cáo lớp học (Teacher & Admin dùng chung)
+### S12 — Báo cáo thống kê kết quả thi (Teacher & Admin dùng chung)
 **(a)** Route `/teacher/reports` · API `GET /reports/class-distribution?examRoundId=`, `GET /reports/error-patterns` · UC UCGV07, UCGV08, UCADM05.
 **(c)**
 | # | Thành phần | testid | Quy tắc |
@@ -1244,7 +1244,7 @@ Cuối cùng liệt kê: các điểm TODO-CONFIRM đã dùng mặc định, cá
 | UCSV09 | Quên mật khẩu (OTP) | S17, S18 | `POST /auth/forgot-password`, `/auth/reset-password` | BR-14 |
 | UCGV02 | Xem ngân hàng (GV) | S08, S10 | `GET /items`, `GET /items/:id` | BR-16, 21, 29, 30 |
 | UCGV04 | Sửa câu (bước con của UCGV14) | S11 | `PATCH /teacher/items/:id` | BR-27, 30 |
-| UCGV07 | Xem báo cáo lớp | S12 | `GET /reports/class-distribution`, `/reports/error-patterns` | BR-13 |
+| UCGV07 | Xem báo cáo thống kê | S12 | `GET /reports/class-distribution`, `/reports/error-patterns` | BR-13 |
 | UCGV08 | Xuất báo cáo CSV | S12 | `GET /reports/export-csv?examRoundId=` | BR-13 |
 | UCGV09 | Xem hồ sơ SV | S13, S14 | `GET /placement-profiles/:id`, `…/history` | BR-16 |
 | UCGV14 | Duyệt câu (GV A) | S33, S11 | `GET /teacher/tasks/reviews[:batchId]`, `PATCH /teacher/items/:id`, `POST /teacher/items/:id/approve` hoặc `/reject` | BR-16, 22, 24, 27 |

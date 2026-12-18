@@ -140,7 +140,7 @@ Workflow `rollback` nhận tên một image cũ (ví dụ `…:sha-abc1234`) và
 
 ### 6.2. Đã làm trên server (chỉ trong thư mục của user `deploy`)
 
-Cài Docker; chép cấu hình compose, Nginx, vector, `deploy.sh` vào `~/placement`; tạo `.env` với khóa ngẫu nhiên; cấp chứng chỉ HTTPS thật (hết hạn **2027-01-07**). **Chưa khởi động container nào.** Không đụng dự án `farmnongviet`.
+Cài Docker; chép cấu hình compose, Nginx, vector, `deploy.sh` vào `~/placement`; tạo `.env` với khóa ngẫu nhiên; cấp chứng chỉ HTTPS thật (hết hạn **2027-01-07**). **Chưa khởi động container nào.** Không đụng dịch vụ khác đang chạy trên host.
 
 ### 6.3. Chưa làm
 
@@ -173,7 +173,7 @@ Cài Docker; chép cấu hình compose, Nginx, vector, `deploy.sh` vào `~/place
 **Ảnh hưởng nếu chưa quyết:** staging có thể chạy nhưng vô dụng; deploy backend đầu tiên sẽ qua health nhưng không có dữ liệu.
 **Người quyết:** cả nhóm (liên quan thiết kế CSDL).
 
-#### ☐ Q2 — Dùng chung server với dự án `farmnongviet`: tiếp tục hay tách? 🟠
+#### ☐ Q2 — Dùng chung server với dịch vụ khác đang chạy trên host: tiếp tục hay tách? 🟠
 
 **Vấn đề:** server có ~1 GB RAM khả dụng, đang chạy một ứng dụng thật của dự án khác. Staging thêm tải; nếu thiếu RAM, **dự án kia có thể bị chậm**. Chưa đo RAM khi staging chạy thật và có người dùng.
 
@@ -183,7 +183,7 @@ Cài Docker; chép cấu hình compose, Nginx, vector, `deploy.sh` vào `~/place
 | B. Thuê VPS riêng cho staging | Cách ly hoàn toàn, dùng được cổng 80/443 | Tốn tiền, phải cấu hình lại tên miền, chứng chỉ, secret |
 | C. Chưa dùng server, chỉ CI trên GitHub | An toàn tuyệt đối cho dự án kia | Không có deploy tự động ⇒ TC2.6 tối đa **Mức 3**; nguy cơ **G6** (không có pipeline chạy được lúc bảo vệ) |
 
-**Người quyết:** cả nhóm + chủ dự án `farmnongviet` (cho phép dùng chung).
+**Người quyết:** cả nhóm + chủ server/chủ dịch vụ khác đang chạy trên host (cho phép dùng chung).
 
 #### ☐ Q3 — Gói ảnh Docker (GHCR) để công khai hay riêng tư?
 

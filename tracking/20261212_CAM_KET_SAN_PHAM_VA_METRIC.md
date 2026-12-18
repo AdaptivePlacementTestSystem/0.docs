@@ -377,7 +377,7 @@ WHERE s.status = 'COMPLETED' GROUP BY ROLLUP (s.stopping_reason);
    - **`M10` (Cách 3):** Chạy truy vấn SQL **`R-08`** (`READ ONLY`, Phụ lục A) trên **≥ 3 lô AI (≥ 30 câu đã `CHECK`)** để lấy `total_items`, `hard_rejected_t1_t2`, `c1_g5_passed`, `g5_mismatch_soft`, `missing_g5`, `pass_rate_pct` (đạt khi `≥ 80%` và `missing_g5 = 0`) + bảng phân bố cờ `T1/T2/T3/G5`.
 3. **Khép luồng đầu–cuối `C2` trên Staging (kèm ảnh/log vào `testing/evidence/`):**
    - Dùng 1 lô AI đã qua `C1` → giao việc cho **GV A (`teacher.demo@example.test`)** và **GV B (tài khoản `TEACHER` thứ 2)** → GV A duyệt/sửa → GV B xác nhận → Admin chạy kiểm cuối `C3` & import vào ngân hàng.
-   - Tạo & mở (`OPEN`) 1 kỳ thi thử, thêm thí sinh (`student1@example.test` / `student2@example.test`) → SV thi hoàn chỉnh 1 phiên CAT → kiểm kết quả S05, review S06, báo cáo lớp S12.
+   - Tạo & mở (`OPEN`) 1 kỳ thi thử, thêm thí sinh (`student1@example.test` / `student2@example.test`) → SV thi hoàn chỉnh 1 phiên CAT → kiểm kết quả S05, review S06, báo cáo thống kê S12.
 4. **Hoàn tất UAT còn lại của `M3` (re-test 8 defect + chạy 6 TC hồi quy):**
    - **5 defect Admin cần Phương verify:** `DEF-001` (`/admin/item-bank`), `DEF-002` (tải file mẫu Excel 2 dòng ví dụ), `DEF-003` (tạo lô AI không lỗi 503), `DEF-028` (nút `"Thêm thí sinh"` lẻ trên kỳ nháp), `DEF-029` (Việt hóa & khử lặp kết quả kiểm tra câu trong chi tiết lô).
    - **3 defect GV/SV cần Admin chuẩn bị dữ liệu (rồi Phương hoặc Đăng verify):**

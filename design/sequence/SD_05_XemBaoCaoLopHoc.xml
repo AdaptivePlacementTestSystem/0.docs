@@ -10,7 +10,7 @@
 		<UML:Model name="EA Model" xmi.id="MX_C999A_48BD_4217_A57D_3647B1C20740">
 			<UML:Namespace.ownedElement>
 				<UML:Class name="EARootClass" xmi.id="EAID_11111111_5487_4080_A7F4_41526CB0AA00" isRoot="true" isLeaf="false" isAbstract="false"/>
-				<UML:Package name="sd 05 Xem bao cao lop hoc" xmi.id="EAPK_67E7FCDD_10E2_4E17_9922_E5587FBEAD62" isRoot="false" isLeaf="false" isAbstract="false" visibility="public">
+				<UML:Package name="sd 05 Xem bao cao thong ke" xmi.id="EAPK_67E7FCDD_10E2_4E17_9922_E5587FBEAD62" isRoot="false" isLeaf="false" isAbstract="false" visibility="public">
 					<UML:ModelElement.taggedValue>
 						<UML:TaggedValue tag="parent" value="EAPK_C6E96C5F_81FC_4ac1_AE5F_D5001EA62203"/>
 						<UML:TaggedValue tag="created" value="2026-10-13 00:00:00"/>
@@ -47,7 +47,7 @@
 										<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
 										<UML:TaggedValue tag="tagged" value="0"/>
-										<UML:TaggedValue tag="package_name" value="sd 05 Xem bao cao lop hoc"/>
+										<UML:TaggedValue tag="package_name" value="sd 05 Xem bao cao thong ke"/>
 										<UML:TaggedValue tag="phase" value="1.0"/>
 										<UML:TaggedValue tag="author" value="THIEN DANG"/>
 										<UML:TaggedValue tag="complexity" value="1"/>
@@ -76,7 +76,7 @@
 										<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
 										<UML:TaggedValue tag="tagged" value="0"/>
-										<UML:TaggedValue tag="package_name" value="sd 05 Xem bao cao lop hoc"/>
+										<UML:TaggedValue tag="package_name" value="sd 05 Xem bao cao thong ke"/>
 										<UML:TaggedValue tag="phase" value="1.0"/>
 										<UML:TaggedValue tag="author" value="THIEN DANG"/>
 										<UML:TaggedValue tag="complexity" value="1"/>
@@ -105,7 +105,7 @@
 										<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 										<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
 										<UML:TaggedValue tag="tagged" value="0"/>
-										<UML:TaggedValue tag="package_name" value="sd 05 Xem bao cao lop hoc"/>
+										<UML:TaggedValue tag="package_name" value="sd 05 Xem bao cao thong ke"/>
 										<UML:TaggedValue tag="phase" value="1.0"/>
 										<UML:TaggedValue tag="author" value="THIEN DANG"/>
 										<UML:TaggedValue tag="complexity" value="1"/>
@@ -870,7 +870,7 @@
 												<UML:TaggedValue tag="mt" value="Tra ve file CSV()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
-										<UML:Message name="Tai xuong file bao_cao_lop.csv()" xmi.id="EAID_C3F7755E_48B0_4FF5_842F_3AAC99B14A8A" visibility="public" sender="EAID_A0E82082_E514_4674_87DA_06FBFF890CC9" receiver="EAID_F180469E_812A_4B37_9935_858DB4848296">
+										<UML:Message name="Tai xuong file bao_cao_thong_ke.csv()" xmi.id="EAID_C3F7755E_48B0_4FF5_842F_3AAC99B14A8A" visibility="public" sender="EAID_A0E82082_E514_4674_87DA_06FBFF890CC9" receiver="EAID_F180469E_812A_4B37_9935_858DB4848296">
 											<UML:ModelElement.taggedValue>
 												<UML:TaggedValue tag="style" value="1"/>
 												<UML:TaggedValue tag="ea_type" value="Sequence"/>
@@ -911,7 +911,7 @@
 												<UML:TaggedValue tag="sequence_points" value="PtStartX=0;PtStartY=-100;PtEndX=0;PtEndY=-100;"/>
 												<UML:TaggedValue tag="virtualInheritance" value="0"/>
 												<UML:TaggedValue tag="diagram" value="EAID_1C179009_11B0_4082_AA55_9F5CB3C2A8F6"/>
-												<UML:TaggedValue tag="mt" value="Tai xuong file bao_cao_lop.csv()"/>
+												<UML:TaggedValue tag="mt" value="Tai xuong file bao_cao_thong_ke.csv()"/>
 											</UML:ModelElement.taggedValue>
 										</UML:Message>
 									</UML:Interaction.message>
@@ -930,7 +930,7 @@
 								<UML:TaggedValue tag="date_modified" value="2026-10-13 00:00:00"/>
 								<UML:TaggedValue tag="gentype" value="&lt;none&gt;"/>
 								<UML:TaggedValue tag="tagged" value="0"/>
-								<UML:TaggedValue tag="package_name" value="sd 05 Xem bao cao lop hoc"/>
+								<UML:TaggedValue tag="package_name" value="sd 05 Xem bao cao thong ke"/>
 								<UML:TaggedValue tag="phase" value="1.0"/>
 								<UML:TaggedValue tag="author" value="THIEN DANG"/>
 								<UML:TaggedValue tag="complexity" value="1"/>
@@ -945,7 +945,7 @@
 				</UML:Package>
 			</UML:Namespace.ownedElement>
 		</UML:Model>
-		<UML:Diagram name="sd 05 Xem bao cao lop hoc" xmi.id="EAID_1C179009_11B0_4082_AA55_9F5CB3C2A8F6" diagramType="SequenceDiagram" owner="EAPK_67E7FCDD_10E2_4E17_9922_E5587FBEAD62" toolName="Enterprise Architect 2.5">
+		<UML:Diagram name="sd 05 Xem bao cao thong ke" xmi.id="EAID_1C179009_11B0_4082_AA55_9F5CB3C2A8F6" diagramType="SequenceDiagram" owner="EAPK_67E7FCDD_10E2_4E17_9922_E5587FBEAD62" toolName="Enterprise Architect 2.5">
 			<UML:ModelElement.taggedValue>
 				<UML:TaggedValue tag="version" value="1.0"/>
 				<UML:TaggedValue tag="author" value="THIEN DANG"/>
