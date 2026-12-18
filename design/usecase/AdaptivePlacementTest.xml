@@ -517,7 +517,7 @@
 								<UML:TaggedValue tag="lineStyle" value="0"/>
 								<UML:TaggedValue tag="ea_localid" value="46"/>
 								<UML:TaggedValue tag="ea_sourceName" value="Teacher"/>
-								<UML:TaggedValue tag="ea_targetName" value="View class report (UCGV07)"/>
+								<UML:TaggedValue tag="ea_targetName" value="View statistical report (UCGV07)"/>
 								<UML:TaggedValue tag="ea_sourceType" value="Actor"/>
 								<UML:TaggedValue tag="ea_targetType" value="UseCase"/>
 								<UML:TaggedValue tag="ea_sourceID" value="42"/>
@@ -1090,7 +1090,7 @@
 								<UML:TaggedValue tag="style" value="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
 							</UML:ModelElement.taggedValue>
 						</UML:UseCase>
-						<UML:UseCase name="View class report (UCGV07)" xmi.id="EAID_UC_GV08_FFFFFFFFDC3D4" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
+						<UML:UseCase name="View statistical report (UCGV07)" xmi.id="EAID_UC_GV08_FFFFFFFFDC3D4" visibility="public" namespace="EAPK_A1B2C3D4_E5F6_7890_ABCD_EF1234567890" isRoot="false" isLeaf="false" isAbstract="false">
 							<UML:ModelElement.taggedValue>
 								<UML:TaggedValue tag="isSpecification" value="false"/>
 								<UML:TaggedValue tag="ea_stype" value="UseCase"/>
@@ -1131,7 +1131,7 @@
 								<UML:TaggedValue tag="lineStyle" value="0"/>
 								<UML:TaggedValue tag="ea_localid" value="64"/>
 								<UML:TaggedValue tag="ea_sourceName" value="Export report as CSV (UCGV08)"/>
-								<UML:TaggedValue tag="ea_targetName" value="View class report (UCGV07)"/>
+								<UML:TaggedValue tag="ea_targetName" value="View statistical report (UCGV07)"/>
 								<UML:TaggedValue tag="ea_sourceType" value="UseCase"/>
 								<UML:TaggedValue tag="ea_targetType" value="UseCase"/>
 								<UML:TaggedValue tag="ea_sourceID" value="59"/>

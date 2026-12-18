@@ -1,0 +1,38 @@
+# backend main (GitHub Actions run 49069681150) — Static Analysis & Security Evidence
+
+security	UNKNOWN STEP	2026-12-13T05:03:37.6639750Z ^[[36;1m./gitleaks detect --source . --redact --verbose^[[0m
+security	UNKNOWN STEP	2026-12-13T05:03:38.0173489Z ^[[90m5:03AM^[[0m ^[[32mINF^[[0m no leaks found
+security	UNKNOWN STEP	2026-12-13T05:03:38.0212743Z ##[group]Run npm audit --omit=dev --audit-level=high
+security	UNKNOWN STEP	2026-12-13T05:03:38.0213049Z ^[[36;1mnpm audit --omit=dev --audit-level=high^[[0m
+security	UNKNOWN STEP	2026-12-13T05:03:39.3691236Z 6 moderate severity vulnerabilities
+build-test	UNKNOWN STEP	2026-12-13T05:04:06.8129837Z > oxlint --type-aware src/ test/ scripts/simulate-cat.ts
+build-test	UNKNOWN STEP	2026-12-13T05:04:07.8942862Z Found 0 warnings and 0 errors.
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0535907Z ^[[90m┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0537409Z ^[[90m│^[[39m^[[31m Format     ^[[39m^[[90m│^[[39m^[[31m Files analyzed ^[[39m^[[90m│^[[39m^[[31m Total lines ^[[39m^[[90m│^[[39m^[[31m Total tokens ^[[39m^[[90m│^[[39m^[[31m Clones found ^[[39m^[[90m│^[[39m^[[31m Duplicated lines ^[[39m^[[90m│^[[39m^[[31m Duplicated tokens ^[[39m^[[90m│^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0538475Z ^[[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0539320Z ^[[90m│^[[39m typescript ^[[90m│^[[39m 339            ^[[90m│^[[39m 37522       ^[[90m│^[[39m 216781       ^[[90m│^[[39m 95           ^[[90m│^[[39m 1068 (2.85%)     ^[[90m│^[[39m 6450 (2.98%)      ^[[90m│^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0540148Z ^[[90m├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0541031Z ^[[90m│^[[39m ^[[1mTotal:^[[22m     ^[[90m│^[[39m 339            ^[[90m│^[[39m 37522       ^[[90m│^[[39m 216781       ^[[90m│^[[39m 95           ^[[90m│^[[39m 1068 (2.85%)     ^[[90m│^[[39m 6450 (2.98%)      ^[[90m│^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0541848Z ^[[90m└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0542316Z ^[[90mFound 95 clones.^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0542695Z ^[[32mHTML report saved to ./reports/jscpd/jscpd-report.html^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0543168Z ^[[32mJSON report saved to ./reports/jscpd/jscpd-report.json^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0543513Z ^[[90mtime: 34.259ms^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0566087Z ##[group]Run npm run typecheck
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.0566361Z ^[[36;1mnpm run typecheck^[[0m
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.1251831Z > backend@0.0.1 typecheck
+build-test	UNKNOWN STEP	2026-12-13T05:04:08.1252166Z > tsc --noEmit -p tsconfig.json
+build-test	UNKNOWN STEP	2026-12-13T05:04:12.1798585Z ##[group]Run npm run format:check
+build-test	UNKNOWN STEP	2026-12-13T05:04:12.1798902Z ^[[36;1mnpm run format:check^[[0m
+build-test	UNKNOWN STEP	2026-12-13T05:04:12.2572329Z > backend@0.0.1 format:check
+build-test	UNKNOWN STEP	2026-12-13T05:04:38.7373088Z ^[[2m Test Files ^[[22m ^[[1m^[[32m122 passed^[[39m^[[22m^[[90m (122)^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:38.7380563Z ^[[2m      Tests ^[[22m ^[[1m^[[32m771 passed^[[39m^[[22m^[[90m (771)^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:38.7381981Z ^[[2m   Duration ^[[22m 23.57s^[[2m (transform 2.52s, setup 0ms, import 31.02s, tests 18.04s, environment 10ms)^[[22m
+build-test	UNKNOWN STEP	2026-12-13T05:04:57.6992229Z ^[[2m Test Files ^[[22m ^[[1m^[[32m20 passed^[[39m^[[22m^[[90m (20)^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:57.6993073Z ^[[2m      Tests ^[[22m ^[[1m^[[32m59 passed^[[39m^[[22m^[[90m (59)^[[39m
+build-test	UNKNOWN STEP	2026-12-13T05:04:57.6994693Z ^[[2m   Duration ^[[22m 18.46s^[[2m (transform 713ms, setup 0ms, import 5.30s, tests 11.47s, environment 1ms)^[[22m
+build-test	UNKNOWN STEP	2026-12-13T05:05:02.7953338Z OpenAPI coverage: 94 inventoried operations, 0 explicitly deferred.
+build-test	UNKNOWN STEP	2026-12-13T05:05:03.0272853Z ℹ tests 4
+build-test	UNKNOWN STEP	2026-12-13T05:05:03.4695669Z OpenAPI HTTP smoke tests passed: login, start and submit
+build-test	UNKNOWN STEP	2026-12-13T05:05:03.5506019Z ℹ tests 5
+package	UNKNOWN STEP	2026-12-13T05:05:40.6363587Z #16 13.00 6 moderate severity vulnerabilities

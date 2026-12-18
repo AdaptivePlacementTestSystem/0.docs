@@ -51,7 +51,7 @@ Kế hoạch cấu trúc cũng liệt kê thiếu 3 enum đầu, nên đó là t
 ### F4. DTO
 Kế hoạch ghi 6 file: `auth`, `user-import-grid`, `exam-round`, `item-batch`, `item-review`, `test-session`. Còn thiếu so với các màn và API trong `DANH_SACH_MAN_HINH_THEO_ROLE.md`:
 - Hồ sơ năng lực / kết quả (S05, S14) và lịch sử (S07).
-- Báo cáo lớp (S12): phân phối CEFR, chủ đề sai.
+- Báo cáo thống kê (S12): phân phối CEFR, chủ đề sai.
 - Kết quả AI kiểm (`ItemCheckResult`) và gói duyệt (`ItemPackage`).
 - Hộp việc GV (`GET /me/review-tasks`, `/me/confirm-packages`).
 - Phân trang và định dạng lỗi chung (`Paged<T>`, `ApiError`).
