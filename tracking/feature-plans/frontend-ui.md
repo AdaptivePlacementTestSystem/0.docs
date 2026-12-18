@@ -1,7 +1,7 @@
 # Kế hoạch triển khai: Giao diện người dùng (Frontend Next.js)
 
 - Slug: `frontend-ui`
-- F-ID (SRS Mục IX) hoặc mô tả vấn đề: **F-08** (Student Result Dashboard), **F-09** (Teacher Class Report) và giao diện cho **F-01** (đăng nhập), **F-02** (Item Bank CRUD, theo UCGV02–06), **F-03/F-04** (làm bài thi, theo UCSV02–03, 07), **F-05** (xem giải thích, UCSV05). Thêm mới ngoài SRS v2.6: **Đợt thi (`ExamRound`)** — quyết định #55.
+- F-ID (SRS Mục IX) hoặc mô tả vấn đề: **F-08** (Student Result Dashboard), **F-09** (Báo cáo thống kê — Teacher) và giao diện cho **F-01** (đăng nhập), **F-02** (Item Bank CRUD, theo UCGV02–06), **F-03/F-04** (làm bài thi, theo UCSV02–03, 07), **F-05** (xem giải thích, UCSV05). Thêm mới ngoài SRS v2.6: **Đợt thi (`ExamRound`)** — quyết định #55.
 - Phạm vi: ☑ Tiểu luận (TL)  ☐ Đặc tả Khóa luận (KL). Không làm: UCADM02/03/07, UCGV10 (quyết định #53); F-11, F-16 là KL.
 - Ngày tạo kế hoạch: 2026-10-07
 - Người phụ trách: _(chưa điền — người dùng sẽ điền ở `Tuan4/TRACKING_TRIEN_KHAI_FRONTEND.md`)_

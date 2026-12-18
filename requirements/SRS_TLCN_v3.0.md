@@ -1387,7 +1387,7 @@ Hợp đồng API phía trên đã được đồng bộ với `backend/openapi.
 | 8 | Language Profile v1: calculation + JSON | AI Tutor Explainer (Gemini) |
 | 9–10 | Frontend: Giao diện làm bài thi | Validate độ khó đã gán (đối chiếu CEFR anchor, GV Ngoại ngữ review chéo); hoàn thiện fallback cho item thiếu độ khó chuẩn |
 | 10 | Profile API Endpoint + Swagger | Frontend: Student Result Dashboard + Radar |
-| 11 | Activate item bank đã gán độ khó chuẩn; smoke test toàn hệ thống | Teacher Class Report basic + Dockerize |
+| 11 | Activate item bank đã gán độ khó chuẩn; smoke test toàn hệ thống | Báo cáo thống kê (Teacher) cơ bản + Dockerize |
 | 12 | *(cùng)* Demo + Viết báo cáo |  |
 
 ### Khóa Luận (~12 tuần tiếp)
