@@ -242,7 +242,7 @@ def fig_context():
     # Left side actors (x=1.85) -> generous horizontal gap so middle labels never touch boxes
     left_actors = [
         ('Sinh viên', 9.7, 'Làm bài thi, xem kết quả, lời giải', 'Câu hỏi thích ứng, hồ sơ CEFR'),
-        ('Giảng viên', 5.8, 'Duyệt vòng 1 (GV A) / xác nhận vòng 2 (GV B)', 'Báo cáo lớp, xuất CSV, Hộp việc'),
+        ('Giảng viên', 5.8, 'Duyệt vòng 1 (GV A) / xác nhận vòng 2 (GV B)', 'Báo cáo thống kê, xuất CSV, Hộp việc'),
         ('Admin', 1.9, 'Quản lý kỳ thi, tài khoản, lô câu hỏi, import cuối', 'Tổng quan hệ thống, kết quả kiểm định lô'),
     ]
     for name, y, tin, tout in left_actors:

@@ -10,7 +10,7 @@ TABLE: Bảng 5.1. Trạng thái các chức năng cốt lõi đã cam kết {w=
 | Kỳ thi | Tạo, công bố, sửa theo trạng thái, đóng, hủy kỳ; import danh sách thi; thêm lẻ thí sinh | Hoàn thành | ADM_010…017, ADM_035 Pass |
 | Ngân hàng câu hỏi, duyệt AI | Tạo lô AI, import tệp, kiểm định C1/C2/C3, giao việc, duyệt A/B, import cuối, thống kê câu bị AI loại | Hoàn thành | ADM_018…033, TCH_004…019 Pass; luồng đầu–cuối C2 |
 | CAT Engine, phiên thi | Rasch 1PL, EAP 41 điểm, Top-5, dừng đa điều kiện; ghi kép, khôi phục, khóa `next-item` | Hoàn thành | STU_004…011, M6, M7, M8 |
-| Kết quả, hồ sơ, báo cáo | Kết quả CEFR, xem lại bài, lịch sử, hồ sơ năng lực, báo cáo lớp, xuất CSV, tổng quan Admin | Hoàn thành; 2 ca Suspended | STU_012…015, TCH_001…003, ADM_001; STU_028, TCH_025 Suspended |
+| Kết quả, hồ sơ, báo cáo | Kết quả CEFR, xem lại bài, lịch sử, hồ sơ năng lực, báo cáo thống kê, xuất CSV, tổng quan Admin | Hoàn thành; 2 ca Suspended | STU_012…015, TCH_001…003, ADM_001; STU_028, TCH_025 Suspended |
 | Điểm mở rộng EduZ | Xuất hồ sơ JSON v1 qua khóa API, từ chối khi chưa cấu hình | Có, ngoài cam kết 100% | R-11: thiếu khóa trả 401 |
 NOTE: Nguồn: `testing/BAO_CAO_NGHIEM_THU_CAM_KET.md` v2.0; `testing/cases/*.yaml`.
 
@@ -23,13 +23,13 @@ FIG: thesis-report/assets/ui/h5_take.png | Hình 5.1. Màn hình làm bài thi t
 
 FIG: thesis-report/assets/ui/h5_result.png | Hình 5.2. Màn hình kết quả xếp lớp theo CEFR | 13.5
 
-Phía giảng viên, Hộp việc phân tách rõ hai vai trò: giảng viên vai A được sửa nội dung, đáp án và lời giải khi câu còn ở trạng thái `DRAFT`, còn giảng viên vai B (Hình 5.3) thẩm định độc lập ở chế độ chỉ đọc kèm thẻ cảnh báo mềm từ tầng kiểm định tự động, cho phép xác nhận từng câu hoặc xác nhận hàng loạt các câu đủ điều kiện. Phía Admin, trang chi tiết lô (Hình 5.4) theo dõi số câu ở từng vòng, số lượt gọi AI đã dùng trên trần 250 và các nút Kiểm tra lại, Import vào ngân hàng. Giảng viên xem báo cáo năng lực lớp học theo kỳ thi (Hình 5.5).
+Phía giảng viên, Hộp việc phân tách rõ hai vai trò: giảng viên vai A được sửa nội dung, đáp án và lời giải khi câu còn ở trạng thái `DRAFT`, còn giảng viên vai B (Hình 5.3) thẩm định độc lập ở chế độ chỉ đọc kèm thẻ cảnh báo mềm từ tầng kiểm định tự động, cho phép xác nhận từng câu hoặc xác nhận hàng loạt các câu đủ điều kiện. Phía Admin, trang chi tiết lô (Hình 5.4) theo dõi số câu ở từng vòng, số lượt gọi AI đã dùng trên trần 250 và các nút Kiểm tra lại, Import vào ngân hàng. Giảng viên xem báo cáo thống kê kết quả thi theo kỳ thi (Hình 5.5).
 
 FIG: thesis-report/assets/ui/h5_gva.png | Hình 5.3. Hộp việc của giảng viên khi thẩm định lô câu hỏi do AI sinh | 14.8
 
 FIG: thesis-report/assets/ui/h5_admin_batch.png | Hình 5.4. Trang chi tiết lô câu hỏi của Admin sau kiểm tra cuối | 14.8
 
-FIG: thesis-report/assets/ui/h5_report.png | Hình 5.5. Báo cáo năng lực lớp học của giảng viên | 14.8
+FIG: thesis-report/assets/ui/h5_report.png | Hình 5.5. Báo cáo thống kê kết quả thi của giảng viên | 14.8
 
 Các trường hợp biên quan trọng được xử lý ở phía máy chủ chứ không chỉ ở giao diện:
 - **Bấm nộp liên tiếp, mở hai tab:** ràng buộc duy nhất (`session_id`, `item_id`) và khóa `next-item` bảo đảm không ghi trùng đáp án, không nhảy câu (STU_005, M8).

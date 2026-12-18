@@ -2,7 +2,7 @@
 Chương này trình bày thiết kế thực nghiệm với người dùng thật, hiện trạng thực hiện và các cải tiến sản phẩm qua các vòng kiểm thử nội bộ trên Staging. Cần nói rõ ngay từ đầu: **đến ngày 12/12/2026, nhóm chưa tổ chức được vòng thực nghiệm nào với người dùng ngoài nhóm**. Số người dùng thật tham gia đánh giá khả năng sử dụng (SUS) là 0. Các số liệu "trước – sau" ở Mục 8.3 là kết quả của hai đợt nghiệm thu do chính hai thành viên thực hiện, không phải phản hồi của người dùng cuối.
 
 ## 8.1. THIẾT KẾ THỰC NGHIỆM
-Thực nghiệm được thiết kế để trả lời ba câu hỏi: (1) sinh viên có hoàn thành được bài thi thích ứng mà không cần hướng dẫn trực tiếp không; (2) mức độ dễ sử dụng của hệ thống theo thang SUS [4] là bao nhiêu; (3) giảng viên có hoàn thành được quy trình duyệt hai vòng và đọc được báo cáo lớp không. Thiết kế dự kiến như sau:
+Thực nghiệm được thiết kế để trả lời ba câu hỏi: (1) sinh viên có hoàn thành được bài thi thích ứng mà không cần hướng dẫn trực tiếp không; (2) mức độ dễ sử dụng của hệ thống theo thang SUS [4] là bao nhiêu; (3) giảng viên có hoàn thành được quy trình duyệt hai vòng và đọc được báo cáo thống kê không. Thiết kế dự kiến như sau:
 - **Đối tượng:** ít nhất 10 sinh viên năm nhất hoặc năm hai (chưa tham gia phát triển) và 2 giảng viên đóng vai GV A, GV B; tài khoản do Admin tạo, dữ liệu kết quả dùng tên giả khi đưa vào báo cáo.
 - **Nhiệm vụ:** sinh viên đăng nhập lần đầu, đổi mật khẩu, làm một bài thi trong kỳ thi thử, xem kết quả và lời giải; giảng viên duyệt và xác nhận một lô 10 câu, xem báo cáo kỳ thi và xuất CSV.
 - **Đo lường:** tỉ lệ hoàn thành nhiệm vụ; thời gian hoàn thành; số câu và lý do dừng của mỗi phiên (lấy từ CSDL); điểm SUS 10 câu thang Likert 5 mức; câu hỏi mở về điểm khó dùng.

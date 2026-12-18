@@ -47,7 +47,7 @@ NOTE: Nguồn: kết quả khảo sát của nhóm; tệp phản hồi gốc (đ
 
 Kết quả cho thấy ba nhóm vấn đề cùng một nguyên nhân gốc: bài thi không thích ứng theo năng lực và đầu ra dừng ở điểm tổng. Giao diện phần mềm thi được đánh giá tích cực (83% hài lòng), nên nhóm tập trung nguồn lực vào lõi đo lường thích ứng, cơ chế phục hồi phiên thi và quy trình kiểm định ngân hàng câu hỏi có AI hỗ trợ. Tỉ lệ 69% sinh viên chỉ tin lời giải AI khi có giảng viên duyệt là cơ sở trực tiếp cho quy trình duyệt hai vòng ở Chương 3.
 
-Ngoài sinh viên, hệ thống có hai nhóm bên liên quan khác là giảng viên (dùng báo cáo lớp và tham gia duyệt câu hỏi) và quản trị viên của trường (tổ chức kỳ thi, quản lý tài khoản và ngân hàng câu hỏi). Nhu cầu của hai nhóm này được nhóm suy ra từ đặc tả yêu cầu SRS v3.0 và các buổi trao đổi với GVHD, chưa có biên bản phỏng vấn riêng.
+Ngoài sinh viên, hệ thống có hai nhóm bên liên quan khác là giảng viên (dùng báo cáo thống kê và tham gia duyệt câu hỏi) và quản trị viên của trường (tổ chức kỳ thi, quản lý tài khoản và ngân hàng câu hỏi). Nhu cầu của hai nhóm này được nhóm suy ra từ đặc tả yêu cầu SRS v3.0 và các buổi trao đổi với GVHD, chưa có biên bản phỏng vấn riêng.
 
 PLACEHOLDER: CẦN BỔ SUNG MINH CHỨNG THẬT – tệp phản hồi gốc của 36 phiếu khảo sát và biên bản phỏng vấn giảng viên/quản trị viên (nếu có) để đính kèm Phụ lục D
 
@@ -92,7 +92,7 @@ Phạm vi cam kết hoàn thành 100% gồm năm phân hệ, ràng buộc chung 
 - **Kỳ thi và danh sách thi (F-19, F-20):** tạo, công bố, đóng kỳ thi (`ExamRound`) với trạng thái chuyển tự động theo thời gian; import danh sách thi qua lưới tạm Redis, chỉ ghi cơ sở dữ liệu khi bấm Lưu.
 - **Ngân hàng câu hỏi và quy trình sinh, duyệt AI (F-02, F-05, F-10, F-23…F-28):** tạo lô câu hỏi bằng AI hoặc import tệp; kiểm định tự động tại ba điểm C1/C2/C3; giao việc và duyệt hai vòng theo từng câu (GV A duyệt, GV B xác nhận); Admin kiểm tra cuối và import thành `FINAL_APPROVED`; lời giải sinh cùng câu hỏi.
 - **CAT Engine và phiên thi (F-03, F-04):** Rasch 1PL, EAP trên lưới 41 điểm, chọn câu Randomized Top-5, dừng đa điều kiện; ghi kép Redis–PostgreSQL và khôi phục khi mất bộ đệm; khóa chống cấp hai câu khi gọi đồng thời.
-- **Kết quả, hồ sơ năng lực và báo cáo (F-06…F-09, F-29):** kết quả tức thời theo sáu bậc CEFR, mức tin cậy, xem lại bài kèm lời giải, hồ sơ năng lực `LanguageProfile`, báo cáo lớp và xuất CSV.
+- **Kết quả, hồ sơ năng lực và báo cáo (F-06…F-09, F-29):** kết quả tức thời theo sáu bậc CEFR, mức tin cậy, xem lại bài kèm lời giải, hồ sơ năng lực `LanguageProfile`, báo cáo thống kê và xuất CSV.
 
 Điểm mở rộng không tính vào cam kết 100%: endpoint `exportForEduZ` trả hồ sơ năng lực JSON v1 cho EduZ, bảo vệ bằng `EduzApiKeyGuard` theo nguyên tắc từ chối khi chưa cấu hình (*fail-closed*); hệ thống chưa tích hợp với EduZ thật.
 

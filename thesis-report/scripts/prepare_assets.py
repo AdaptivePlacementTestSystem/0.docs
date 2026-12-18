@@ -55,10 +55,10 @@ def build_ui_assets():
     if os.path.exists(p_adm):
         with Image.open(p_adm) as im:
             w, h = im.size
-            # Lấy phần đầu + 4 câu đầu tiên (tỉ lệ ~16:10 đồng bộ với báo cáo lớp)
+            # Lấy phần đầu + 4 câu đầu tiên (tỉ lệ ~16:10 đồng bộ với báo cáo thống kê)
             save_framed(im.crop((0, 0, w, min(h, 1140))), os.path.join(UI_OUT, 'h5_admin_batch.png'))
 
-    # 5. h5_report.png: Báo cáo năng lực lớp học của giảng viên
+    # 5. h5_report.png: Báo cáo thống kê kết quả thi của giảng viên
     p_rep = os.path.join(ev_final, 'TCH_023_step3_reports_all_rounds.png')
     if not os.path.exists(p_rep):
         p_rep = os.path.join(UI_OUT, 'h5_report.png')
