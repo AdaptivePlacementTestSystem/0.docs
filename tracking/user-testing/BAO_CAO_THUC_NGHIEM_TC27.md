@@ -1,6 +1,6 @@
 # Kết quả Tổng hợp Thực nghiệm Người dùng (TC2.7)
 
-> Tự động tổng hợp từ CSV Google Forms bằng `tinh_ket_qua_tc27.py` theo công thức SUS gốc của Brooke (1996).
+> Tổng hợp theo công thức SUS gốc của Brooke (1996) từ bản xuất CSV Google Forms qua `tinh_ket_qua_tc27.py`; dữ liệu lưu trữ chuẩn hóa (kèm công thức Excel kiểm chứng chéo) nằm tại 2 tệp `[TC2.7 - Vòng 1] Phiếu đánh giá trải nghiệm Hệ thống kiểm tra tiếng Anh thích ứng (APT) (Câu trả lời).xlsx` và `[TC2.7 - Vòng 2] Phiếu đánh giá sau cải tiến — Hệ thống kiểm tra tiếng Anh thích ứng (APT) (Câu trả lời).xlsx`. Xem mục lục bộ hồ sơ tại [README.md](README.md).
 
 ## 1. Kết quả Vòng 1
 - **Số người dùng thực tham gia:** `10` sinh viên
@@ -86,9 +86,9 @@
 
 ---
 
-## 4. Đối chiếu dữ liệu phiên thi khách quan từ PostgreSQL Production (`16/12/2026`)
+## 4. Đối chiếu dữ liệu phiên thi khách quan từ PostgreSQL Production (`17/12/2026`)
 
-> Truy vấn trực tiếp trên container `apt-production-postgres-1` (CSDL `placement_test_db`) trong giao dịch `BEGIN READ ONLY; ... ROLLBACK;` sau khi kết thúc cả hai đợt thực nghiệm. Chi tiết 20 phiên ẩn danh xem tại [production_sessions_tc27_20261216.md](production_sessions_tc27_20261216.md).
+> Truy vấn trực tiếp trên container `apt-production-postgres-1` (CSDL `placement_test_db`) trong giao dịch `BEGIN READ ONLY; ... ROLLBACK;` sau khi kết thúc cả hai đợt thực nghiệm. Chi tiết 20 phiên ẩn danh xem tại [tc27_prod_query_20261217.md](tc27_prod_query_20261217.md).
 
 ### 4.1. Trạng thái Ngân hàng câu hỏi Production trước & sau thực nghiệm
 - **Tổng số câu `FINAL_APPROVED`:** **`577` câu** (`567` câu từ lô `CLOTH Gold Pool (Seed)` [`IMPORTED`] + `10` câu từ lô `M9 Final 1 (Vocab A2)` [`AI_GENERATED`]).
@@ -100,9 +100,9 @@
 
 | Kỳ thi trên Production | Số phiên (`COMPLETED`) | Số SV duy nhất | Dừng `SE_THRESHOLD` | Dừng `ITEM_BANK_BOUNDARY` | Số câu TB (`min–max`) | Thời gian TB (trung vị) | `SE` TB cuối | Phân bố CEFR |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| **Kỳ thi thử lần 1** (`14–16/12`) | `10 / 10` (`100%`) | `10` | `8 / 10` (`80,0%`) | `2 / 10` (`20,0%`) | `17,80` (`15–21`) | `3,81` phút (`3,07`p) | `0,453` | `PRE_A1` (1), `A1` (3), `A2` (1), `B1` (3), `B2` (2) |
-| **Kỳ thi thử lần 2** (`16/12`) | `10 / 10` (`100%`) | `10` | `8 / 10` (`80,0%`) | `2 / 10` (`20,0%`) | `18,40` (`17–20`) | `1,85` phút (`1,22`p) | `0,451` | `PRE_A1` (3), `A1` (2), `B1` (3), `B2` (1), `C1_PLUS` (1) |
-| **Tổng hợp 2 đợt (`N_paired = 10`)** | **`20 / 20` (`100%`)** | **`10`** | **`16 / 20` (`80,0%`)** | **`4 / 20` (`20,0%`)** | **`18,10` (`15–21`)** | **`2,83` phút** | **`0,452`** | `0` `ABANDONED`, `0` `TIMEOUT`, `0` `MAX_ITEMS_REACHED` |
+| **Kỳ thi thử lần 1** (`14–15/12`) | `10 / 10` (`100%`) | `10` | `8 / 10` (`80,0%`) | `2 / 10` (`20,0%`) | `17,80` (`15–21`) | `5,68` phút (`6,08`p) | `0,453` | `PRE_A1` (1), `A1` (3), `A2` (1), `B1` (3), `B2` (2) |
+| **Kỳ thi thử lần 2** (`16/12`) | `10 / 10` (`100%`) | `10` | `8 / 10` (`80,0%`) | `2 / 10` (`20,0%`) | `18,40` (`17–20`) | `4,23` phút (`4,40`p) | `0,451` | `PRE_A1` (3), `A1` (2), `B1` (3), `B2` (1), `C1_PLUS` (1) |
+| **Tổng hợp 2 đợt (`N_paired = 10`)** | **`20 / 20` (`100%`)** | **`10`** | **`16 / 20` (`80,0%`)** | **`4 / 20` (`20,0%`)** | **`18,10` (`15–21`)** | **`4,95` phút (`4,68`p)** | **`0,452`** | `0` `ABANDONED`, `0` `TIMEOUT`, `0` `MAX_ITEMS_REACHED` |
 
 - **Giải thích 4 phiên `ITEM_BANK_BOUNDARY` (`4/20 = 20,0%`):** cả 4 phiên đều hoàn tất hợp lệ với độ tin cậy `MEDIUM` ở hai biên năng lực: tại Đợt 1 là 2 phiên ở vùng năng lực cao (`θ = 1,619` và `θ = 1,685`, `SE = 0,457` và `0,509` do Production chỉ có `7` câu `B2 Grammar` và chưa có `C1–C2`); tại Đợt 2 là 2 phiên ở vùng rất thấp (`θ = −2,578` và `θ = −2,511`, `SE = 0,494` và `0,465` do đáy ngân hàng `A1` có `b_min` chưa phủ sâu xuống dưới `−2,5`). Không có phiên nào gặp lỗi hay bị kẹt giữa bài.
 
@@ -120,4 +120,4 @@
 ### 5.2. Nhận xét định tính & Hạn chế thực nghiệm
 - **Hiệu quả định lượng trước – sau (`N_paired = 10`):** tỉ lệ thao tác dễ dàng tăng từ **`74,0%` → `97,5%`** (`+23,5%` so với toàn bộ `T1–T5` V1; **`+27,5%`** nếu xét riêng `4` tác vụ chung `T2–T5` vốn chỉ đạt `28/40 = 70,0%` dễ dàng ở V1); điểm SUS tăng từ **`83,75 ± 6,26` → `85,00 ± 5,00`** (`+1,25`, độ lệch chuẩn thu hẹp, `7/10` người tăng điểm); mức cảm nhận cải tiến `[R2-DELTA]` đạt **`4,50 / 5,00`** (`5` người đánh giá `5/5`, `5` người `4/5`).
 - **Phân tích các ca giảm điểm / còn lúng túng ở Vòng 2:** chỉ có `1/40` lượt tác vụ hơi lúng túng ở `T5` (`SV-04` dùng Máy tính bảng). Hai trường hợp giảm điểm SUS là `SV-09` (`90,0 → 85,0`, từ chênh lệch nhỏ 1 điểm ở một số mục SUS) và `SV-07` (`90,0 → 80,0`) do ở Vòng 2 người tham gia chuyển từ Laptop sang Điện thoại màn hình nhỏ.
-- **Hạn chế trung thực (theo PA-1):** (1) Vòng 2 đo lại trên chính `10` sinh viên đã làm quen hệ thống ở Vòng 1 trong khung 3 ngày nên kết quả thời gian làm bài (`3,81 → 1,85` phút) và độ dễ thao tác có chịu một phần ảnh hưởng của **hiệu ứng quen giao diện (*learning effect*)**; (2) thực nghiệm người dùng thật mới bao phủ vai trò **Sinh viên (`STUDENT`)**, chưa thực nghiệm với **Giảng viên (`TEACHER`)** ngoài nhóm; (3) phản hồi mở V1 của `SV-01` về bộ lọc/tìm kiếm lịch sử kỳ thi chưa triển khai thành bộ lọc tìm kiếm đầy đủ trong `I1–I5` mà ưu tiên bộ lọc câu sai và điều hướng kết quả.
+- **Hạn chế trung thực (theo PA-1):** (1) Vòng 2 đo lại trên chính `10` sinh viên đã làm quen hệ thống ở Vòng 1 trong khung 3 ngày nên kết quả thời gian làm bài (`5,68 → 4,23` phút) và độ dễ thao tác có chịu một phần ảnh hưởng của **hiệu ứng quen giao diện (*learning effect*)**; (2) thực nghiệm người dùng thật mới bao phủ vai trò **Sinh viên (`STUDENT`)**, chưa thực nghiệm với **Giảng viên (`TEACHER`)** ngoài nhóm; (3) phản hồi mở V1 của `SV-01` về bộ lọc/tìm kiếm lịch sử kỳ thi chưa triển khai thành bộ lọc tìm kiếm đầy đủ trong `I1–I5` mà ưu tiên bộ lọc câu sai và điều hướng kết quả.

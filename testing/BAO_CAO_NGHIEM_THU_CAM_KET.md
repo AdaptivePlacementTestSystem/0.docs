@@ -55,11 +55,11 @@
 
 ---
 
-## 4. ĐỐI CHIẾU SNAPSHOT CSDL PRODUCTION (`16/12/2026`) & VIỆC CÒN LẠI
+## 4. ĐỐI CHIẾU SNAPSHOT CSDL PRODUCTION (`17/12/2026`) & VIỆC CÒN LẠI
 
 - **Snapshot Production (`apt-production-postgres-1`, giao dịch `BEGIN READ ONLY; ... ROLLBACK;`):**
   - Ngân hàng câu hỏi: **`577` câu `FINAL_APPROVED`** (`567` `CLOTH Gold Pool (Seed)` + `10` `M9 Final 1 (Vocab A2)`), **`577/577` (`100%`) có lời giải**, **`0` câu dữ liệu giả `OBS-03`**.
-  - Phiên thi thực nghiệm người dùng thật: **`20 / 20` phiên `COMPLETED` (`100%`)** của `10` sinh viên ghép cặp qua `Kỳ thi thử lần 1` (`10` phiên, TB `17,80` câu, TB `3,81` phút) và `Kỳ thi thử lần 2` (`10` phiên, TB `18,40` câu, TB `1,85` phút). Tổng hợp chi tiết lưu tại `tracking/user-testing/production_sessions_tc27_20261216.md`.
-- **Thực nghiệm người dùng `TC2.7` (đã hoàn tất Vòng 1 + cải tiến `I1–I5` + Vòng 2):** `N = 10` ghép cặp (`SV-01..SV-10`), hoàn thành `100%`, tỉ lệ dễ dàng tăng **`74,0% → 97,5%`**, điểm SUS tăng **`83,75 ± 6,26 → 85,00 ± 5,00`**, cảm nhận cải tiến **`4,50 / 5,00`** (`tracking/user-testing/BAO_CAO_THUC_NGHIEM_TC27.md`).
+  - Phiên thi thực nghiệm người dùng thật: **`20 / 20` phiên `COMPLETED` (`100%`)** của `10` sinh viên ghép cặp qua `Kỳ thi thử lần 1` (`10` phiên, TB `17,80` câu, TB `5,68` phút) và `Kỳ thi thử lần 2` (`10` phiên, TB `18,40` câu, TB `4,23` phút). Tổng hợp chi tiết lưu tại `tracking/user-testing/tc27_prod_query_20261217.md`.
+- **Thực nghiệm người dùng `TC2.7` (đã hoàn tất Vòng 1 + cải tiến `I1–I5` + Vòng 2, đã đồng bộ Google Docs `17/12/2026`):** `N = 10` ghép cặp (`SV-01..SV-10`), hoàn thành `100%`, tỉ lệ dễ dàng tăng **`74,0% → 97,5%`**, điểm SUS tăng **`83,75 ± 6,26 → 85,00 ± 5,00`**, cảm nhận cải tiến **`4,50 / 5,00`**, thời gian làm bài trên DB giảm **`5,68 → 4,23` phút** (`tracking/user-testing/[TC2.7 - Vòng 1] Phiếu đánh giá trải nghiệm Hệ thống kiểm tra tiếng Anh thích ứng (APT) (Câu trả lời).xlsx`, `[TC2.7 - Vòng 2] Phiếu đánh giá sau cải tiến — Hệ thống kiểm tra tiếng Anh thích ứng (APT) (Câu trả lời).xlsx`, `BAO_CAO_THUC_NGHIEM_TC27.md`, `tc27_prod_query_20261217.md`).
 - **Việc còn lại duy nhất (ngoài 16 hạng mục cam kết):**
   1. **Báo cáo kiểm tra trùng lặp luận văn (Minh chứng `#11`):** Bổ sung kết quả quét đạo văn sau khi xuất bản in cuối từ Google Docs.

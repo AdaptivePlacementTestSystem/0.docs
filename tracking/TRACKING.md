@@ -81,10 +81,10 @@ Lần cập nhật gần nhất: 2026-12-16 (Tuần 14) — hoàn tất làm s�
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| Số người dùng thật | ≥3 | ≥5 | ≥10 | **10** sinh viên thật ngoài nhóm, đa ngành ghép cặp đủ cả 2 vòng (`SV-01..SV-10`: `round1_responses.csv`, `round2_responses.csv`) |
+| Số người dùng thật | ≥3 | ≥5 | ≥10 | **10** sinh viên thật ngoài nhóm, đa ngành ghép cặp đủ cả 2 vòng (`SV-01..SV-10`: `[TC2.7 - Vòng 1] Phiếu đánh giá trải nghiệm Hệ thống kiểm tra tiếng Anh thích ứng (APT) (Câu trả lời).xlsx`, `[TC2.7 - Vòng 2] Phiếu đánh giá sau cải tiến — Hệ thống kiểm tra tiếng Anh thích ứng (APT) (Câu trả lời).xlsx`) |
 | Task success rate | ≥60% | ≥80% | ≥90% | Vòng 1: **100,0%** (`50/50`; dễ dàng `74,0%`); Vòng 2: **100,0%** (`40/40`; dễ dàng tăng lên **`97,5%`**, `+23,5%` — thất bại `0%`) |
 | SUS score | ≥55 | ≥68 | ≥80 | Vòng 1: **`83,75 ± 6,26`**; Vòng 2: **`85,00 ± 5,00`** (`+1,25`, trung vị `85,00`, `7/10` tăng điểm); cảm nhận cải tiến `4,50/5` |
-| Vòng cải tiến có đo lại trước-sau | 0 | ≥1 (chưa đo lại) | ≥1 có so sánh | **Đã đo lại xong (PA-1, `16/12/2026`)**: Vòng 1 → 5 cải tiến `I1–I5` (`frontend#29`, `#30`) → Vòng 2 (`BAO_CAO_THUC_NGHIEM_TC27.md`) & đối chiếu **`20/20` phiên Production `COMPLETED`** (`18,10` câu TB, `production_sessions_tc27_20261216.md`; Gate `G7` đạt ✅) |
+| Vòng cải tiến có đo lại trước-sau | 0 | ≥1 (chưa đo lại) | ≥1 có so sánh | **Đã đo lại xong (PA-1, `16/12/2026`)**: Vòng 1 → 5 cải tiến `I1–I5` (`frontend#29`, `#30`) → Vòng 2 (`BAO_CAO_THUC_NGHIEM_TC27.md`) & đối chiếu **`20/20` phiên Production `COMPLETED`** (`18,10` câu TB, thời gian TB `5,68 → 4,23` phút, `tc27_prod_query_20261217.md`; Gate `G7` đạt ✅; đã đồng bộ Google Docs `17/12/2026`) |
 
 
 ### Kết quả kiểm thử local 28/11/2026

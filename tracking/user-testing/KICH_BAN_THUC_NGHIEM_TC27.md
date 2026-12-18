@@ -218,7 +218,7 @@ ROLLBACK;
 | Mức cảm nhận cải tiến (`[R2-DELTA]`, 1–5) | — | **`4,50 / 5,00`** | — | Tham khảo |
 | Số phiên thi Production `COMPLETED` (CSDL) | `10 / 10` (`Kỳ thi thử lần 1`) | `10 / 10` (`Kỳ thi thử lần 2`) | Tổng `20 / 20` (`100%`) | Đối chiếu khách quan |
 | Số câu hỏi trung bình / phiên (từ CSDL) | `17,80` (`15–21`) | `18,40` (`17–20`) | TB chung **`18,10`** câu | `≤ 20` |
-| Thời gian làm bài trung bình (phút, từ CSDL) | `3,81` (trung vị `3,07`) | `1,85` (trung vị `1,22`) | `−1,96` phút | Tham khảo |
+| Thời gian làm bài trung bình (phút, từ CSDL) | `5,68` (trung vị `6,08`) | `4,23` (trung vị `4,40`) | `−1,45` phút | Tham khảo |
 | Tỉ lệ phiên dừng do `SE < 0,45` (từ CSDL) | `80,0%` (`8/10`; `2/10` `ITEM_BANK_BOUNDARY`) | `80,0%` (`8/10`; `2/10` `ITEM_BANK_BOUNDARY`) | `80,0%` (`16/20` phiên thật) | Mô phỏng `≥ 85%` (đạt `98,5%`) |
 
 *(Ghi chú minh bạch cho Mục 9.3: Do Vòng 2 thực hiện theo PA-1 trên cùng nhóm người tham gia Vòng 1 trong khung 3 ngày, kết quả Vòng 2 có chịu ảnh hưởng một phần bởi hiệu ứng quen giao diện (*learning effect*), đồng thời thực nghiệm chưa bao phủ vai trò Giảng viên).*
