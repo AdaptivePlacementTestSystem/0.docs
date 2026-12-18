@@ -20,7 +20,7 @@
 > - Quá hạn `< 8` câu (`sessionStatus = 'ABANDONED'`, `Q-03` PA-A) chuyển thẳng về `/student/dashboard` kèm thông báo bỏ dở, không mở S05 (`P0-3`).
 > - S05/S07: hiển thị bảng lịch sử kể cả khi `latest === null`, bỏ fallback giả (`0.35`, `'B1'`, `'Cao'`) thay bằng `"Chưa có"`, chuẩn hóa nhãn `PRE_A1` (`Pre-A1` — `Vỡ lòng`) và `C1_PLUS` (`C1+` — `Cao cấp`), S06 tab `"Chỉ câu sai (0)"` có trạng thái rỗng, S02 khóa nút Bắt đầu khi kỳ đóng/đang thi/đã xong.
 > - GV (`S08`, `S10`, `S14`): gỡ ghi chú sư phạm/học bổng/lộ trình bịa (`DG-01`), thay bằng khoảng $\theta$ SRS 4.6; khóa nút `"Gửi tư vấn học thuật"` khi thiếu email; bộ lọc bổ sung `PRE_A1`/`C1_PLUS` và ẩn `AI_REJECTED` với GV; gỡ mã nội bộ (`C-DIFF`/`REJECTED`/`SECOND_APPROVED`) khỏi nhãn hiển thị người dùng.
-> - Admin (`S22`): bổ sung modal **"Thêm thí sinh"** lẻ theo MSSV ở kỳ chưa đóng (đặc biệt kỳ Nháp) (`POST /exam-rounds/:id/participants`, `DEF-028`) và hộp thoại kiểm tra tiếng Việt (`DEF-029`).
+> - Admin (`S22`): bổ sung modal **"Thêm thí sinh"** cho phép nhập một hoặc nhiều MSSV ngăn cách bởi dấu `,` ở kỳ chưa đóng (`POST /exam-rounds/:id/participants/bulk`, giữ tương thích ngược `POST /exam-rounds/:id/participants`, `DEF-028` & cập nhật `16/12/2026`) và hộp thoại kiểm tra tiếng Việt (`DEF-029`).
 
 ---
 
@@ -281,7 +281,7 @@ Trang chủ theo role sau đăng nhập: STUDENT → `/student/dashboard`; TEACH
 | S32 | `/admin/item-batches/[batchId]/final-check` | `…/final-check/page.tsx` | `POST\|GET …/final-check`, `POST /item-batches/:id/items/:itemId/flag-decision`, `POST …/import` | UCADM14 |
 | S20 | `/admin/exam-rounds` | `exam-rounds/page.tsx` | `GET /exam-rounds` | UCADM15 |
 | S21 | `/admin/exam-rounds/new`, `/admin/exam-rounds/[roundId]/edit` | `exam-rounds/new/page.tsx`, `[roundId]/edit/page.tsx` | `POST /exam-rounds`, `PATCH /exam-rounds/:id` | UCADM15 |
-| S22 | `/admin/exam-rounds/[roundId]` | `[roundId]/page.tsx` | `GET /exam-rounds/:id`, `…/participants`, `POST …/publish\|close`, `DELETE …/participants/:studentId` | UCADM15, UCADM17 |
+| S22 | `/admin/exam-rounds/[roundId]` | `[roundId]/page.tsx` | `GET /exam-rounds/:id`, `…/participants`, `POST …/participants[/bulk]`, `POST …/publish\|close`, `DELETE …/participants/:studentId` | UCADM15, UCADM17 |
 | S23 | `/admin/exam-rounds/[roundId]/import` | `[roundId]/import/page.tsx` | `GET …/participants/import/template`, `…/participants/import/{upload,grid,save}` | UCADM16 |
 | S24 | `/admin/users/students`, `/admin/users/teachers` (hai tab = hai route) | `users/students/page.tsx`, `users/teachers/page.tsx` | `GET\|POST\|PATCH /students`, `/teachers`, `POST /students/:id/lock\|unlock\|resend-temporary-password`, `PATCH /users/:id/role` | UCADM09 |
 | S19 | `/admin/users/import` (tham số `?kind=STUDENT\|TEACHER`) | `users/import/page.tsx` | `/users/import/{upload,grid,save}?kind=` | UCADM08 |
@@ -366,8 +366,8 @@ Chỉ `FINAL_APPROVED` được CAT chọn; `FINAL_APPROVED` **cấm sửa**.
 **B. Kỳ thi**
 1. **S20** danh sách → "Tạo kỳ thi" → **S21** (tên, giờ mở, giờ đóng, **thời lượng bắt buộc điền sẵn 45**; 5–180; ≤ khoảng mở–đóng) → Lưu (kỳ ở `DRAFT`) → **S22**.
 2. S22 → "Import danh sách" → **S23** (lưới tạm, cột MSSV/Ghi chú; MSSV không tồn tại/đã có trong kỳ → bị loại + popup) → Lưu → về S22.
-3. S22 → **Công bố** (cần ≥ 1 SV và `opensAt` ở tương lai; `DRAFT → SCHEDULED`) → tới giờ mở tự `OPEN` → tới giờ đóng tự `CLOSED`, hoặc **Đóng kỳ** thủ công (phiên đang chạy vẫn tiếp tục tới `expiresAt`, chỉ chặn phiên mới; đã chốt Q-2 ngày 27/11). Theo dõi trạng thái dự thi từng SV; **Gỡ SV** chỉ ở dòng "Chưa thi" và khi kỳ chưa đóng (SV đã có phiên bị khóa ngoại `fk_session_participant` chặn).
-4. Quy tắc sửa kỳ (BR-08, chốt 27/11): `DRAFT` sửa tự do; sau công bố chỉ sửa giờ; `SCHEDULED` chưa mở được sửa giờ mở/đóng với giờ mở mới ở tương lai và cửa sổ đủ thời lượng; `OPEN` giữ giờ mở, chỉ kéo dài giờ đóng; `CLOSED` không sửa. Công bố chỉ khi giờ mở ở tương lai; hạn phiên đã bắt đầu giữ nguyên.
+3. S22 → **Công bố** (cần ≥ 1 SV và `now < closesAt`; `opensAt > now` ⇒ `DRAFT → SCHEDULED`, `opensAt <= now` ⇒ mở ngay `DRAFT → OPEN`, cập nhật 16/12/2026) → tới giờ mở tự `OPEN` → tới giờ đóng tự `CLOSED`, hoặc **Đóng kỳ** thủ công (phiên đang chạy vẫn tiếp tục tới `expiresAt`, chỉ chặn phiên mới; đã chốt Q-2 ngày 27/11). Theo dõi trạng thái dự thi từng SV; **Gỡ SV** chỉ ở dòng "Chưa thi" và khi kỳ chưa đóng (SV đã có phiên bị khóa ngoại `fk_session_participant` chặn).
+4. Quy tắc sửa kỳ (BR-08, chốt 27/11 & nới lỏng công bố 16/12): `DRAFT` sửa tự do, công bố chỉ cần chưa quá `closesAt`; sau công bố chỉ sửa giờ; `SCHEDULED` chưa mở được sửa giờ mở/đóng với giờ mở mới ở tương lai và cửa sổ đủ thời lượng; `OPEN` giữ giờ mở, chỉ kéo dài giờ đóng; `CLOSED` không sửa; hạn phiên đã bắt đầu giữ nguyên.
 
 **C. Tạo lô câu hỏi** (câu hỏi chỉ vào hệ thống qua lô; **không có form thêm từng câu**)
 - **Bằng AI (S26):** nhập Kỹ năng, CEFR, Chủ đề (tùy chọn), Số câu N → "Tạo lô" → lô `GENERATING` (chạy nền) → S29 xem tiến độ. Hệ thống sinh dư, **kiểm C1** (luật cứng → trùng T1/T2/T3 → kiểm đáp án độc lập), bù thiếu, cắt về N; giải thích được sinh **cùng lúc** với câu. Không chọn GV ở bước này.
