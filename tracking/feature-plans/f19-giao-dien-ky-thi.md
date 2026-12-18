@@ -21,3 +21,22 @@ Người dùng chốt: công bố chỉ khi opensAt còn ở tương lai; khi s�
 ### BR-12 chốt 27/11/2026
 
 Đóng thủ công chặn phiên bắt đầu mới; phiên đang chạy tiếp tục đến expiresAt đã cấp. Cần test trạng thái và cạnh tranh đóng/bắt đầu, không sửa hạn phiên.
+
+## Cập nhật 16/12/2026 — Nới lỏng BR-08 khi công bố kỳ nháp, sửa `errorMessage()` và thêm nhiều MSSV (`A1`, `A2`)
+
+### 1. Truy vết SRS & Phạm vi
+- **SRS v3.0:** Mục `IX` (`F-19`), `IXb` (`9b.5` Máy trạng thái kỳ thi, `BR-08`), Mục `X` (`POST /api/v1/exam-rounds/:id/participants/bulk`); đồng bộ `SRS_TLCN_v3.0.docx`, `20261016_MoHinhHoaYeuCau.docx` (`UCADM15`, `UCADM16`), `SD_07_ImportDanhSachThi.xml/.png` và 2 tài liệu `design/ui/`.
+- **Quyết định liên quan:** `DECISIONS_LOG.md` mục `2026-12-16` (`A1`, `A2`), `backend#34` (`8686f98`), `frontend#32` (`a2f7991`).
+
+### 2. Thiết kế & Tổ chức mã nguồn
+- **Backend (`exam-round`):**
+  - `AdminExamRoundsUseCase.publish(id)`: tách riêng kiểm tra `DRAFT` và `closesAt <= now`; nếu `opensAt <= now < closesAt` thì chuyển sang `ExamRoundStatus.OPEN`, ngược lại sang `ExamRoundStatus.SCHEDULED`. Rút helper riêng `lockOpenRoundForRoster()` dùng chung cho `addParticipant`, `addParticipantsBulk`, `removeParticipant` để tránh lặp logic khóa dòng và kiểm tra kỳ `CLOSED`.
+  - `AddParticipantsBulkDto` + `AdminExamRoundsUseCase.addParticipantsBulk(roundId, dto)` + `POST /api/v1/exam-rounds/:id/participants/bulk`: chạy trong 1 transaction PostgreSQL, nhận tối đa 200 MSSV (`string[]`), khử trùng giữ thứ tự, thực hiện thêm từng phần (`createMany`) và trả về `{ added, alreadyInRound, notFound }`. Giữ nguyên endpoint đơn lẻ `POST /api/v1/exam-rounds/:id/participants` để bảo toàn tương thích ngược OpenAPI.
+- **Frontend (`admin-exam-rounds` & `lib/api`):**
+  - `src/lib/api/error-message.ts`: ưu tiên thông điệp cụ thể từ backend cho `VALIDATION_FAILED`, `CONFLICT`, `NOT_FOUND` (lọc thông điệp chung/kỹ thuật), giữ nguyên `vi.errors.FORBIDDEN` cho `403`.
+  - `src/features/admin-exam-rounds/parse-student-codes.ts`: hàm thuần `parseStudentCodes()` tách MSSV theo dấu `,` hoặc xuống dòng, cắt khoảng trắng, bỏ rỗng và khử trùng giữ nguyên thứ tự; không phụ thuộc UI.
+  - `src/features/admin-exam-rounds/exam-round-detail-view.tsx`: hộp thoại "Thêm thí sinh" dùng `<textarea>` gọi `addParticipantsBulk`, hiển thị tổng hợp kết quả từng phần và xác nhận rõ khi công bố kỳ nháp đã qua `opensAt` sẽ mở ngay.
+
+### 3. Kế hoạch kiểm thử
+- **Backend:** Unit test cho `publish()` (`SCHEDULED` vs `OPEN` vs `closesAt <= now`), `addParticipantsBulk()` (partial success, all-error không gọi `createMany`, whitespace, `CLOSED`, `NotFound`), controller `@Roles(ADMIN)` + DTO bounds (`1..200`, `1..50` ký tự), và `check-openapi-breaking.cjs`.
+- **Frontend:** Unit test cho `errorMessage()` (`CONFLICT`/`NOT_FOUND` cụ thể vs chung, `FORBIDDEN`), `proxy-policy` (`/participants/bulk`), `ExamRoundDetailView` (thêm 1 mã, thêm nhiều mã ngăn cách dấu `,`, partial success, all-failed, vượt ngưỡng 200/50 ký tự, publish khi quá `opensAt`), cùng `check-api-types.cjs`, `lint`, `typecheck`, `dup`, `build`.
