@@ -23,6 +23,8 @@ workspace-setup/
 # Báo cáo tuần (.docx) nộp qua kênh của Khoa; không commit
 tracking/status-reports/*.docx
 tracking/status-reports/*.pdf
+# Sản phẩm dựng báo cáo tiểu luận (.docx > 5 MB, .pdf, old_media); dựng lại từ thesis-report/content + scripts
+thesis-report/build/
 # Mẫu báo cáo 6 MB của plugin (lấy từ nguồn gốc khi cần)
 workspace-setup/**/assets/*.docx
 *.zip
