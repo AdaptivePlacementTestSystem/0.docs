@@ -2,7 +2,7 @@
 
 > Ngưỡng lấy từ Mục 5 (Bộ metric đo lường) của rubric. Cập nhật cột "Hiện tại" mỗi tuần khi có số liệu mới (thủ công hoặc nhờ Claude Code cập nhật khi được hỏi "cập nhật tracking").
 
-Lần cập nhật gần nhất: 2026-12-16 (Tuần 14) — hoàn tất làm sạch khảo sát (`N=36`, loại `R05`/`R22`), xác nhận GVHD cho `G1`/`G2`, xuất bằng chứng phân tích tĩnh/bảo mật `#7` (`testing/evidence/static-analysis/`), xử lý 2 cảnh báo font FE (`fix/eslint-font-warnings@19932a6` → `0 error / 0 warning`), đồng bộ 4 sơ đồ với mã nguồn `main`, kiểm chứng rollback Production (`49612369441`/`49612653000`), kiểm chứng Production DB (`577/577` câu `FINAL_APPROVED` sạch `0` `OBS-03`), lưu ảnh UptimeRobot `82,75h` (`100%`) và hoàn tất trọn vẹn 2 vòng thực nghiệm người dùng `TC2.7` trên Production (`N=10` ghép cặp, SUS `83,75 → 85,00`, dễ dàng `74,0% → 97,5%`, `20/20` phiên thật `COMPLETED`). Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
+Lần cập nhật gần nhất: 2026-12-19 (Tuần 14) — hoàn tất làm sạch khảo sát (`N=36`, loại `R05`/`R22`), xác nhận GVHD cho `G1`/`G2`, xuất bằng chứng phân tích tĩnh/bảo mật `#7` (`testing/evidence/static-analysis/`), đồng bộ 4 sơ đồ với mã nguồn `main`, kiểm chứng rollback Production (`49612369441`/`49612653000`), bổ sung 10 câu sạch `PRE_A1`/`C1_PLUS` nâng Production DB lên **`587/587` câu `FINAL_APPROVED`** (tập trung cốt lõi `A1–B2` theo SRS, trải đủ 6 bậc, sạch `0` `OBS-03`), lưu ảnh UptimeRobot Production `805044300` (**`73,60h`**, `100% Up`, `0` sự cố, `902 ms` TB; song song Staging `82,75h`), chạy đo trực tiếp `M1`/`M2`/`M11` trên Production (`testing/evidence/m1-prod/`, `20261219-prod-perf/`), xác thực `408/408` (`100%`) tác giả & công cụ trong `AI_USAGE_LOG.md`, hoàn tất 2 vòng thực nghiệm `TC2.7` (`N=10` ghép cặp, SUS `83,75 → 85,00`, dễ dàng `74,0% → 97,5%`, `20/20` phiên Đợt 1–2) và mở rộng `Kỳ thi thử lần 3` nâng tổng thực tế Production lên **`35/35` phiên `COMPLETED`** (**`30/35 = 85,71%` `SE_THRESHOLD`**, đạt ngưỡng `≥ 85%` của `M7`, chi tiết tại `tracking/user-testing/prod_cat_convergence_20261219.md`). Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
 
 ## TC1 — Tính thực tiễn
 
@@ -27,14 +27,14 @@ Lần cập nhật gần nhất: 2026-12-16 (Tuần 14) — hoàn tất làm s�
 |---|---|---|---|---|
 | Tỉ lệ chức năng cốt lõi hoạt động | ≥70% | ≥85% | 100% | Luồng đầu–cuối của 5/5 phân hệ chạy thật trên Staging ngày 12/12 (`C2` `PASS`); UAT 101 TC: **101/101 `Pass`** (Staging `12/12` + Playwright local `13/12` cho `AUTH_013` bước 3–4, `STU_028` bước 1, `TCH_025` bước 4) |
 | Số lỗi chặn khi demo | ≤2 | ≤1 | 0 | **0** (Production DB sạch `0` câu `OBS-03`, diễn tập demo không lỗi chặn) |
-| Môi trường đang chạy | Local | Staging công khai | Production có người dùng thật | Production (`main`: `backend@1138825`, `frontend@906c062`) & Staging công khai (`https://staging.adaptiveplacementtest.id.vn`, Cloudflare Tunnel, `/health` và `/ready` 200) |
-| Tỉ lệ khối lượng vs cam kết Bước 3 | ≥70% | ≥90% | ≥100% | **16/16** hạng mục cam kết `PASS` (**100%**), 0 `PARTIAL`, 0 `FAIL` (`BAO_CAO_NGHIEM_THU_CAM_KET.md` v2.1, cập nhật 16/12) |
+| Môi trường đang chạy | Local | Staging công khai | Production có người dùng thật | Production (`main`: `backend@e8c8b53`, `frontend@e928112`, ngân hàng `587/587` sạch `OBS-03`, UptimeRobot `73,60h` `100%`, đo `M1`/`M2`/`M11` đạt 100%) & Staging công khai (`https://staging.adaptiveplacementtest.id.vn`, Cloudflare Tunnel, `/health` và `/ready` 200) |
+| Tỉ lệ khối lượng vs cam kết Bước 3 | ≥70% | ≥90% | ≥100% | **16/16** hạng mục cam kết `PASS` (**100%**), 0 `PARTIAL`, 0 `FAIL` (`BAO_CAO_NGHIEM_THU_CAM_KET.md` v2.3, cập nhật 19/12) |
 
 ## TC2.3 — Làm chủ AI
 
 | Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
 |---|---|---|---|---|
-| AI Usage Log | Có, sơ lược | Đủ các mục | Đủ + đối chiếu commit | Đủ các mục và đã đối chiếu commit SHA / thành viên (`398` dòng nhật ký chính + `32` dòng phân tích lỗi AI + cập nhật ngày `16/12`); một số phiên tiền-Git ghi rõ `Chưa khởi tạo git` (Gate `G4` đạt) |
+| AI Usage Log | Có, sơ lược | Đủ các mục | Đủ + đối chiếu commit | Đủ các mục và đã đối chiếu commit SHA / thành viên đạt **`408/408` (`100%`)** (`355` Phương, `53` Đăng; `296` SHA/PR Git, `64` `Chưa khởi tạo git`, `45` bản nháp/cục bộ/Google Docs, `3` thao tác trực tiếp DB + **`32`** dòng phân tích lỗi AI, cập nhật `19/12`); (Gate `G4` đạt) |
 | Tỉ lệ vị trí AI-code giải thích đúng (vấn đáp thử) | ≥60% | ≥80% | 100% | chưa đo (chờ vấn đáp trước hội đồng) |
 | Số lỗi AI đã phát hiện & sửa | ≥1 | ≥3 | ≥5 kèm phân tích | **32** dòng kèm phân tích nguyên nhân/cách phát hiện/commit sửa trong bảng "Lỗi / ảo giác AI đã tự phát hiện" của `AI_USAGE_LOG.md` |
 
@@ -66,7 +66,7 @@ Lần cập nhật gần nhất: 2026-12-16 (Tuần 14) — hoàn tất làm s�
 | Số chặng pipeline | ≥2 | ≥4 | ≥6 | **5–6** chặng: `security`, `build-test`, `package`, `deploy-staging` (`workflow_dispatch`), `deploy-production` (auto on `main`) + `rollback.yml` (đã diễn tập chạy thật trên Production `49612369441`/`49612653000`) |
 | Build xanh | ≥60% | ≥80% | ≥90% | `main` đạt **100%**; tính trên toàn bộ lịch sử nhánh PR (kể cả PR đang sửa fail) đạt **~80,8%** (BE 76,9%, FE 85,9%) |
 | Số lần deploy tự động | ≥1 | ≥5 | ≥10 | Staging deploy qua `workflow_dispatch` (do VPS 2 GB RAM, tránh nghẽn đồng thời) + Production auto-deploy on `main` (3 lượt `1 BE + 2 FE`); kết hợp tổng lượt deploy CI > 10 |
-| Thời gian commit→staging | ≤60' | ≤30' | ≤15' | `< 10'` cho chu kỳ build + đóng gói GHCR + deploy (`48935275284`/`48935278751`), đo UptimeRobot 5 phút/lần đạt **82,75 giờ (100% Up, 0 sự cố)** (`m5_uptimerobot_staging_72h_20261216.png`) |
+| Thời gian commit→staging | ≤60' | ≤30' | ≤15' | `< 10'` cho chu kỳ build + đóng gói GHCR + deploy (`48935275284`/`48935278751`), đo UptimeRobot 5 phút/lần: Production **`73,60 giờ` (`100% Up`, `0` sự cố, `m5_uptimerobot_prod_72h_20261219.png`)**, Staging **`82,75 giờ` (`100% Up`, `m5_uptimerobot_staging_72h_20261216.png`)** |
 
 ## Quy trình thực hiện (điều kiện dự bảo vệ — không phải TC nhưng là gate)
 
@@ -84,7 +84,7 @@ Lần cập nhật gần nhất: 2026-12-16 (Tuần 14) — hoàn tất làm s�
 | Số người dùng thật | ≥3 | ≥5 | ≥10 | **10** sinh viên thật ngoài nhóm, đa ngành ghép cặp đủ cả 2 vòng (`SV-01..SV-10`: `[TC2.7 - Vòng 1] Phiếu đánh giá trải nghiệm Hệ thống kiểm tra tiếng Anh thích ứng (APT) (Câu trả lời).xlsx`, `[TC2.7 - Vòng 2] Phiếu đánh giá sau cải tiến — Hệ thống kiểm tra tiếng Anh thích ứng (APT) (Câu trả lời).xlsx`) |
 | Task success rate | ≥60% | ≥80% | ≥90% | Vòng 1: **100,0%** (`50/50`; dễ dàng `74,0%`); Vòng 2: **100,0%** (`40/40`; dễ dàng tăng lên **`97,5%`**, `+23,5%` — thất bại `0%`) |
 | SUS score | ≥55 | ≥68 | ≥80 | Vòng 1: **`83,75 ± 6,26`**; Vòng 2: **`85,00 ± 5,00`** (`+1,25`, trung vị `85,00`, `7/10` tăng điểm); cảm nhận cải tiến `4,50/5` |
-| Vòng cải tiến có đo lại trước-sau | 0 | ≥1 (chưa đo lại) | ≥1 có so sánh | **Đã đo lại xong (PA-1, `16/12/2026`)**: Vòng 1 → 5 cải tiến `I1–I5` (`frontend#29`, `#30`) → Vòng 2 (`BAO_CAO_THUC_NGHIEM_TC27.md`) & đối chiếu **`20/20` phiên Production `COMPLETED`** (`18,10` câu TB, thời gian TB `5,68 → 4,23` phút, `tc27_prod_query_20261217.md`; Gate `G7` đạt ✅; đã đồng bộ Google Docs `17/12/2026`) |
+| Vòng cải tiến có đo lại trước-sau | 0 | ≥1 (chưa đo lại) | ≥1 có so sánh | **Đã đo lại xong (PA-1, `16/12/2026`)**: Vòng 1 → 5 cải tiến `I1–I5` (`frontend#29`, `#30`) → Vòng 2 (`BAO_CAO_THUC_NGHIEM_TC27.md`) & đối chiếu `20/20` phiên ghép cặp Đợt 1–2 (`tc27_prod_query_20261217.md`, TB `18,10` câu, thời gian `5,68 → 4,23` phút; Gate `G7` đạt ✅). Sau khi bổ sung 10 câu sạch `PRE_A1`/`C1_PLUS` lên `587/587` câu và chạy thêm `Kỳ thi thử lần 3` (`18–19/12`), tổng Production đạt **`35/35` phiên `COMPLETED`** với **`30/35 = 85,71%` dừng `SE_THRESHOLD`** (TB `18,29` câu, SE TB `0,4498`; `tracking/user-testing/prod_cat_convergence_20261219.md`) |
 
 
 ### Kết quả kiểm thử local 28/11/2026

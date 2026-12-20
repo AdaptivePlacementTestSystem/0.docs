@@ -358,6 +358,8 @@ if (itemCount >= 8 && (theta > 1.5 || theta < -2.5)) {
 
 **Hướng mở rộng (KL):** Bổ sung item Pre-A1 (b < −2.5) và B2+ (b > +1.5).
 
+**[NOTE]** **Cập nhật ngân hàng câu hỏi trên Production (`18/12/2026`):** Bổ sung `10` câu sạch (`4 Pre-A1`, `6 C1+`) vào môi trường Production, nâng tổng số lên **`587` câu `FINAL_APPROVED`** (tập trung cốt lõi ở dải `A1–B2` theo thiết kế trên, đồng thời trải đủ 6 bậc `Pre-A1`–`C1+` nhằm đáp ứng tiêu chí `C3` của bản cam kết v2.1). Do mật độ ở hai vùng biên vẫn còn mỏng, hệ thống vẫn duy trì cơ chế `Outlier Early Stop` + cờ `boundary_effect` và tiếp tục mở rộng ngân hàng hai đầu biên ở giai đoạn Khóa luận (`[KL]`).
+
 ### 4.8. Item Exposure Control — Rủi ro cần ghi nhận
 
 **[CAUTION]** **Rủi ro lộ đề (Item Exposure):** Item bank 250 câu với 50–500 SV/đợt. Vùng A2–B1 (xung quanh θ = 0) có mật độ item mỏng nhất. Các câu phổ biến (b ≈ 0) sẽ bị chọn lặp lại nhiều lần → SV thi sau có thể biết trước câu hỏi từ SV thi trước trong cùng đợt.
