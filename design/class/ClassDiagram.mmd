@@ -352,21 +352,20 @@ classDiagram
   User <|-- Student
   User <|-- Teacher
   User <|-- Admin
-  ExamRound "0..*" -- "0..*" Student : registered
-  ExamRound "1" --> "0..*" RosterImportEvent
-  RosterImportEvent "0..*" --> "1" User : admin
+  ExamRound "0..*" -- "0..*" Student : join
+  RosterImportEvent "0..*" -- "1" ExamRound : logs
   ExamRound "1" *-- "0..*" TestSession
-  Student "1" --> "0..*" TestSession
-  Admin --> ExamRound : creates
+  Student "1" -- "0..*" TestSession : has
+  Admin "1" -- "0..*" ExamRound : create
   TestSession "1" *-- "1..*" SessionResponse
-  SessionResponse "0..*" --> "1" Item
+  SessionResponse "0..*" -- "1" Item
   TestSession ..> SessionCacheState : use
   SessionCacheState "1" *-- "1" EAPComputationState
   CATEngine ..> AbilityEstimate : compute
   CATEngine ..> Item : select
   CATEngine ..> SessionCacheState : use
-  TestSession "1" --> "0..1" LanguageProfile
-  Student "1" --> "0..*" LanguageProfile
+  TestSession "1" -- "0..1" LanguageProfile : has
+  Student "1" -- "0..*" LanguageProfile : has
   LanguageProfile "1" *-- "1" AbilityEstimate
   LanguageProfile "1" *-- "1..*" SkillProfile
   LanguageProfile "1" *-- "0..*" ErrorPattern
@@ -376,9 +375,8 @@ classDiagram
   ItemBatch "1" *-- "1..*" Item
   Item "1" *-- "0..1" FirstReviewDetail
   Item "1" *-- "0..1" SecondReviewDetail
-  Item "0..1" --> "0..*" ItemReviewEvent
+  Item "0..1" -- "0..*" ItemReviewEvent : logs
   ItemBatch "1" *-- "0..*" ItemBatchJob
   ItemBatch "1" *-- "0..*" ReviewNoticeOutbox
-  ReviewNoticeOutbox "0..*" --> "1" User : recipient
-  Admin --> ItemBatch : creates
-  Teacher --> Item : reviews / confirms
+  Admin "1" -- "0..*" ItemBatch : creates
+  Teacher "1" -- "0..*" Item : reviews / confirms

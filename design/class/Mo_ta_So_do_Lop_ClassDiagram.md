@@ -9,7 +9,7 @@
 
 > **Phiên bản:** Tuần 7 (2026-10-26). Mô tả bản Class Diagram **gọn** `TLCN.drawio.xml` (3 trang: Tổng thể, Core CAT/Testing, Item Authoring/Review) và ảnh xem trước `TLCN-Trang-1.png`…`TLCN-Trang-3.png`.
 > Bản mô tả cũ (47 lớp, theo `Trang-1` một trang) và sơ đồ cũ đã chuyển vào `_ARCHIVE_20261026/design/class/`.
-> Ảnh PNG dựng bằng script (đường thẳng, có chỗ cắt qua hộp); **ảnh cuối cần xuất lại từ draw.io** sau khi chỉnh đường nối.
+> Ảnh PNG (`TLCN-Trang-1.png`…`TLCN-Trang-3.png`) đã được xuất trực tiếp từ `draw.io` CLI (`scale = 2`) sau khi chuẩn hóa bố cục và đường nối ngày 20/12/2026.
 > Cập nhật 27/10: giữ lại `Item.irtA = 1.0`, `TestMetadata` (4 trường) và method của Admin/Teacher; xem `DECISIONS_LOG` #132. Đánh giá `schema.prisma`: `Tuan7/DANH_GIA_PRISMA_SAU_CHINH_LUOC_DO.md`.
 > Bản gọn **không vẽ** một số cột vẫn tồn tại trong DB/`schema.prisma`: `User.isActive/mustChangePassword/createdAt`, `Item.contentHash/timesUsed/calibrated/irtC`, `Item.firstReminderSent/secondReminderSent`, `ItemBatch.createdAt/createdById/skill/cefrTarget/requestedCount`, và các bảng lưu trữ `ExamRoundParticipant`, `ItemEmbedding`.
 > Cập nhật 03/11: theo họp với GVHD, bỏ `ItemPackage`/`PackageStatus`, duyệt trực tiếp theo từng câu (`Item.firstReview`, `Item.secondReview`), `ExamRound ◆ TestSession` là Composition; chi tiết ở `20261103_QUYET_DINH_THAY_DOI_THIET_KE_CLASS_DIAGRAM.md` và `DECISIONS_LOG`. Bảng `ItemBatchAssignment`, `ItemReviewAssignment` cũng bỏ khỏi schema.
@@ -29,6 +29,7 @@
 | 2026-11-28 | Chốt nhóm (`20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md`): `ReviewAction` chốt 12 giá trị (thêm `REASSIGN_CONFIRMER` cho đổi GV B cấp lô, bỏ `EDIT` vì đã có `originalSnapshot`); `ItemBatch` thêm `failureReason`, `aiCallCount/aiCallLimit`, `importOperationId`, `importGroupId/importPart`; bổ sung `ItemBatchJob`, `ReviewNoticeOutbox` (có lease/lastError/sentAt/DEAD) và `Item.generatedFromRefIds`; `schema.prisma` khớp 100% nhánh `chore/sync-prisma-schema-q1-q8` (sau bổ sung migration #19 `roster_import_events` thành 19 migrations). |
 | 2026-12-11 | Đồng bộ Wave 4 (`develop`): bổ sung `RosterImportEvent` (và quan hệ từ `ExamRound`, `User`) vào `schema.prisma`, `ClassDiagram.puml/.mmd` và tài liệu mô tả; cập nhật `TestSession` (`sessionStatus`, luật K5 `< 8` câu `ABANDONED`), `CATEngine` (`SE < 0.45`, `CEFRConfidence.MEDIUM < 0.60`, `priorSD = 1.0`, phục hồi `lastSkillPicked`), `LanguageProfile.exportForEduZ()` (`cefrEstimate: null`, `PRE_A1` → `'Pre-A1'`) và `Explanation` (xóa endpoint `/explanations/items/:itemId` theo `Q-01` PA-B). |
 | 2026-12-11 (audit) | Đồng bộ sau audit (`D-01`..`D-05`): làm rõ `UserRole` chỉ 3 role tài khoản, `EDUZ_SERVICE` là actor API Key (giữ enum DB, chặn tạo user); lưới EAP 41 điểm là hằng số bất biến, không cấu hình qua env (`CATEngine.computeEAP`); C3 bắt buộc T1 trên nội dung hiện tại; import cuối chặn khi còn câu `DRAFT`/`FIRST_APPROVED`. Không đổi `schema.prisma`/sơ đồ lớp. |
+| 2026-12-20 | Chuẩn hóa đồng nhất 3 trang `TLCN.drawio.xml`, `TLCN-Trang-1..3.png`, `ClassDiagram.puml` và `ClassDiagram.mmd`: bỏ 2 dây nối phụ từ `RosterImportEvent` và `ReviewNoticeOutbox` về `User` (giữ khóa ngoại qua thuộc tính `adminId`/`recipientId` nhất quán với `ItemReviewEvent.actorId`), chuẩn hóa quan hệ `RosterImportEvent 0..* — logs — 1 ExamRound`, đồng nhất quy ước UML (Association không mũi tên có bội số 2 đầu, Composition hình thoi đen + mũi tên mở), chuẩn hóa bội số Trang 1 khớp `schema.prisma` và nới rộng khoảng cách bố cục Trang 2–3 để không có đường nối cắt qua lớp. |
 
 ---
 # BẢNG MÔ TẢ 3 CLASS DIAGRAM (bản đề xuất đã rút gọn — Tuần 7)
@@ -46,7 +47,7 @@
 | Loại | Class Diagram mức **toàn hệ thống** (miền nghiệp vụ) | Class Diagram **miền thi thích ứng** | Class Diagram **miền soạn–duyệt câu hỏi** |
 | Thể hiện | Mọi lớp chính của TL trên một trang, để thấy hai miền nối nhau ở lớp `Item` | Sinh viên thi trong kỳ thi → phiên thi → chọn câu, ước lượng năng lực (CAT-Rasch) → hồ sơ năng lực | Câu hỏi được tạo theo **lô**, AI kiểm, giao GV duyệt hai chặng, Admin import cuối → mới được dùng để thi |
 | Dành cho | Giới thiệu, báo cáo | Giải thích thuật toán CAT, phiên thi, hồ sơ xuất cho EduZ | Giải thích quy trình sinh–duyệt đề (F-23…F-28) |
-| Số lớp / enum | 23 / 14 *(đồng bộ trên `TLCN.drawio.xml` và `ClassDiagram.puml/.mmd`: 25 lớp nếu tính `FirstReviewDetail`/`SecondReviewDetail` vẽ ở Trang 3)* | 17 / 8 | 11 / 6 |
+| Số lớp / enum | 23 / 14 *(đồng bộ trên `TLCN.drawio.xml` và `ClassDiagram.puml/.mmd`: 25 lớp nếu tính `FirstReviewDetail`/`SecondReviewDetail` vẽ ở Trang 3)* | 18 / 8 | 11 / 6 |
 
 **Hai miền gặp nhau ở `Item`**: miền soạn–duyệt *sản xuất* câu hỏi; miền thi *tiêu thụ* câu hỏi, và chỉ lấy câu `FINAL_APPROVED`.
 
@@ -368,22 +369,26 @@ Mỗi thao tác duyệt/giao việc để lại một dòng (truy vết, phục 
 | Quan hệ | Loại / bội số | Ý nghĩa |
 |---|---|---|
 | Student, Teacher, Admin ▷ User | Kế thừa | Ba loại người dùng chung thuộc tính tài khoản |
-| Admin — ExamRound | Association | Admin tạo/công bố/đóng kỳ thi |
-| ExamRound — Student | Association (N–N) | Danh sách sinh viên được thi trong kỳ |
+| Admin — ExamRound | Association (`1` — `create` — `0..*`) | Admin tạo/công bố/đóng kỳ thi |
+| ExamRound — Student | Association (`0..*` — `join` — `0..*`) | Danh sách sinh viên được thi trong kỳ |
+| RosterImportEvent — ExamRound | Association (`0..*` — `logs` — `1`) | Nhật ký kiểm toán và idempotency các lần lưu danh sách thi vào kỳ |
 | ExamRound ◆ TestSession | Composition `0..*` | Một kỳ thi sở hữu các phiên thi của nó (mới tạo thì chưa có); phiên chỉ phục vụ đúng một kỳ, không chuyển sang kỳ khác. Ở DB là `onDelete: Restrict`: kỳ đã có sinh viên làm bài thì không xóa được, để giữ lịch sử thi |
-| Student — TestSession | Association | Sinh viên làm các phiên thi |
+| Student — TestSession | Association (`1` — `has` — `0..*`) | Sinh viên làm các phiên thi |
 | TestSession ◆ SessionResponse | Composition `1..*` | Phiên gồm các câu trả lời; xoá phiên thì mất câu trả lời |
-| SessionResponse — Item | Association | Mỗi câu trả lời tham chiếu đúng một câu hỏi |
-| TestSession — SessionCacheState | Association | Mỗi phiên đang thi có một trạng thái cache |
+| SessionResponse — Item | Association (`0..*` — `1`) | Mỗi câu trả lời tham chiếu đúng một câu hỏi |
+| TestSession — SessionCacheState | Association (`1` — `has` — `1`) | Mỗi phiên đang thi có một trạng thái cache |
 | SessionCacheState ◆ EAPComputationState | Composition `1` | Cache chứa trạng thái ước lượng, không sống riêng |
 | CATEngine → SessionCacheState | Phụ thuộc (Use) | Engine đọc/ghi cache; **một chiều** để không vòng |
 | CATEngine → Item | Phụ thuộc (Use) | Engine chọn câu từ ngân hàng và dùng công thức Rasch của `Item` |
-| LanguageProfile — TestSession | Association | Hồ sơ sinh ra từ một phiên |
-| LanguageProfile — Student | Association | Hồ sơ thuộc về một sinh viên |
-| LanguageProfile ◆ AbilityEstimate / SkillProfile / ErrorPattern / TestMetadata | Composition `1` | Các khối con của hồ sơ |
-| Explanation ◆→ Item | Composition `0..1` | Mỗi câu có tối đa một giải thích |
+| LanguageProfile — TestSession | Association (`0..1` — `1`) | Hồ sơ sinh ra từ một phiên đã hoàn thành |
+| LanguageProfile — Student | Association (`0..*` — `1`) | Hồ sơ thuộc về một sinh viên (lưu lịch sử theo từng lần thi; xuất EduZ qua `getLatestProfile()`) |
+| LanguageProfile ◆ AbilityEstimate / TestMetadata | Composition `1` | Các khối đơn của hồ sơ |
+| LanguageProfile ◆ SkillProfile / ErrorPattern | Composition `1..*` / `0..*` | Các khối danh sách kỹ năng và lỗi nổi bật của hồ sơ |
+| Item ◆ Explanation | Composition `0..1` | Mỗi câu có tối đa một giải thích |
 | Item ◆ ItemCheckResult | Composition `0..*` | Câu có nhiều lần kiểm (C1, C2, C3) |
 | ItemBatch ◆ Item | Composition `1..*` | Mọi câu thuộc đúng một lô |
+| ItemBatch ◆ ItemBatchJob | Composition `0..*` | Hàng đợi tác vụ nền (`GENERATE`/`CHECK`) gắn với vòng đời lô |
+| ItemBatch ◆ ReviewNoticeOutbox | Composition `0..*` | Hộp thư Transactional Outbox gửi thông báo đổi GV B gắn với vòng đời lô |
 
 *ItemReviewEvent không nối cạnh ở trang này (xem trang 3).*
 
@@ -392,23 +397,24 @@ Mỗi thao tác duyệt/giao việc để lại một dòng (truy vết, phục 
 ## 5. Trang 2 — `Core_CAT_Testing_Domain`: miền thi thích ứng
 
 **Thể hiện:** đường đi từ kỳ thi đến hồ sơ năng lực: Sinh viên → Kỳ thi → Phiên thi → (cache Redis + CATEngine chọn câu/ước lượng) → Câu trả lời → Hồ sơ năng lực.
-**Thực thể (17 lớp):** User, Student, Teacher, Admin, ExamRound, TestSession, SessionResponse, SessionCacheState, EAPComputationState, CATEngine, AbilityEstimate, LanguageProfile, SkillProfile, ErrorPattern, TestMetadata, Item, Explanation. **8 enum**: UserRole, ExamRoundStatus, SessionStatus, StoppingReason, SessionState, CEFRConfidence, Skill, CEFRLevel.
+**Thực thể (18 lớp):** User, Student, Teacher, Admin, ExamRound, RosterImportEvent, TestSession, SessionResponse, SessionCacheState, EAPComputationState, CATEngine, AbilityEstimate, LanguageProfile, SkillProfile, ErrorPattern, TestMetadata, Item, Explanation. **8 enum**: UserRole, ExamRoundStatus, SessionStatus, StoppingReason, SessionState, CEFRConfidence, Skill, CEFRLevel.
 Trên trang này `Item` chỉ có phần phục vụ thi (`probability`, `fisherInformation`); phần duyệt ở trang 3.
 
 | Quan hệ | Bội số | Ý nghĩa |
 |---|---|---|
-| Student/Teacher/Admin ▷ User | — | Kế thừa |
-| Student → TestSession | `0..*` | Sinh viên có nhiều phiên theo thời gian |
+| Student/Teacher/Admin ▷ User | `Extends` | Kế thừa |
+| RosterImportEvent — ExamRound | `0..*` — `logs` — `1` | Nhật ký kiểm toán và idempotency các lần lưu danh sách thi |
+| Student — TestSession | `1` — `has` — `0..*` | Sinh viên có nhiều phiên theo thời gian |
 | ExamRound ◆ TestSession | Composition `0..*` | Kỳ thi sở hữu các phiên của nó |
-| ExamRound → Student | `0..*` | Sinh viên đăng ký thi (bảng lưu trữ `ExamRoundParticipant`) |
+| ExamRound — Student | `0..*` — `join` — `0..*` | Sinh viên đăng ký thi (bảng lưu trữ `ExamRoundParticipant`) |
 | TestSession ◆ SessionResponse | `1..*` | Các câu trả lời của phiên |
-| SessionResponse → Item | `1` | Câu trả lời ứng với một câu hỏi |
-| TestSession → SessionCacheState | Use | Phiên dùng cache Redis |
+| SessionResponse — Item | `0..*` — `1` | Câu trả lời ứng với một câu hỏi |
+| TestSession ..> SessionCacheState | `<<use>>` | Phiên dùng cache Redis |
 | SessionCacheState ◆ EAPComputationState | `1` | Trạng thái ước lượng đang dở |
-| CATEngine → AbilityEstimate | «compute» | Engine tính ra ước lượng năng lực |
-| CATEngine → Item | «select» | Engine chọn câu kế tiếp |
-| TestSession → LanguageProfile | `0..1` | Phiên xong tạo tối đa một hồ sơ |
-| Student → LanguageProfile | `0..*` | Một sinh viên có nhiều hồ sơ (mỗi lần thi một hồ sơ) |
+| CATEngine ..> AbilityEstimate | `<<compute>>` | Engine tính ra ước lượng năng lực |
+| CATEngine ..> Item | `<<select>>` | Engine chọn câu kế tiếp |
+| TestSession — LanguageProfile | `1` — `has` — `0..1` | Phiên xong tạo tối đa một hồ sơ |
+| Student — LanguageProfile | `1` — `has` — `0..*` | Một sinh viên có nhiều hồ sơ (mỗi lần thi một hồ sơ) |
 | LanguageProfile ◆ SkillProfile | `1..*` | Có điểm theo kỹ năng |
 | LanguageProfile ◆ ErrorPattern | `0..*` | Có thể không có lỗi nổi bật |
 | LanguageProfile ◆ TestMetadata | `1` | Thông tin bài thi đi kèm hồ sơ |
@@ -427,13 +433,15 @@ Ghi chú trên trang: `ExamRoundParticipant` là bảng lưu trữ của quan h�
 | Quan hệ | Bội số | Ý nghĩa |
 |---|---|---|
 | ItemBatch ◆ Item | `1..*` | Lô gồm các câu |
+| ItemBatch ◆ ItemBatchJob | `0..*` | Hàng đợi tác vụ nền (`GENERATE`/`CHECK`) của lô |
+| ItemBatch ◆ ReviewNoticeOutbox | `0..*` | Hộp thư outbox gửi thông báo đổi GV B của lô |
 | Item ◆ FirstReviewDetail | `0..1` | Kết quả vòng 1 (GV A) của câu |
 | Item ◆ SecondReviewDetail | `0..1` | Kết quả vòng 2 (GV B) của câu |
 | Item ◆ Explanation | `0..1` | Giải thích của câu |
 | Item ◆ ItemCheckResult | `0..*` | Các lần AI kiểm của câu |
-| Item → ItemReviewEvent | `0..*` | Lịch sử thao tác trên câu |
-| Admin → ItemBatch | «creates» | Admin tạo lô (AI sinh hoặc import) |
-| Teacher → Item | «reviews / confirms» | Giảng viên duyệt (GV A) hoặc xác nhận (GV B) câu được giao |
+| Item — ItemReviewEvent | `0..1` — `logs` — `0..*` | Lịch sử thao tác trên câu / lô (`itemId` nullable) |
+| Admin — ItemBatch | `1` — `creates` — `0..*` | Admin tạo lô (AI sinh hoặc import) |
+| Teacher — Item | `1` — `reviews / confirms` — `0..*` | Giảng viên duyệt (GV A) hoặc xác nhận (GV B) câu được giao |
 
 Ghi chú trên trang: `ItemEmbedding` (vector lọc trùng) và hai cột cờ nhắc hạn `firstReminderSent`, `secondReminderSent` của `Item` chỉ có ở schema, không vẽ ở đây vì là chi tiết lưu trữ.
 
@@ -552,7 +560,7 @@ Tên module theo `CLAUDE.md`; các tên đánh dấu *(chờ duyệt)* là đề
 | Tệp | Vai trò |
 |---|---|
 | `TLCN.drawio.xml` | **Nguồn chính**, 3 trang. Sửa ở đây trước |
-| `TLCN-Trang-1.png`…`TLCN-Trang-3.png` | Ảnh xem trước dựng bằng script (đường thẳng, có chỗ cắt qua hộp); cần xuất lại từ draw.io |
+| `TLCN-Trang-1.png`…`TLCN-Trang-3.png` | Ảnh PNG độ phân giải cao (`scale = 2`) xuất trực tiếp từ `draw.io` CLI, đồng bộ 100% với `TLCN.drawio.xml` (cập nhật 20/12/2026) |
 | `ClassDiagram.puml`, `ClassDiagram.mmd` | Bản text UML đồng bộ với `TLCN.drawio.xml` (25 lớp / 14 enum, `algorithm = "CAT-Rasch-1PL"`, `RosterImportEvent`, `ItemBatchJob`, `ReviewNoticeOutbox`, `SkillProfile.cefrEstimate {nullable}`); ảnh `TLCN-Trang-1.png`…`TLCN-Trang-3.png` xuất lại từ draw.io CLI |
 | `schema.prisma` | Bản tham chiếu của schema; khớp 100% với `backend/prisma/schema.prisma` |
 
