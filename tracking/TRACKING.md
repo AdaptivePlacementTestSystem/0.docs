@@ -2,7 +2,7 @@
 
 > Ngưỡng lấy từ Mục 5 (Bộ metric đo lường) của rubric. Cập nhật cột "Hiện tại" mỗi tuần khi có số liệu mới (thủ công hoặc nhờ Claude Code cập nhật khi được hỏi "cập nhật tracking").
 
-Lần cập nhật gần nhất: 2026-12-19 (Tuần 14) — hoàn tất làm sạch khảo sát (`N=36`, loại `R05`/`R22`), xác nhận GVHD cho `G1`/`G2`, xuất bằng chứng phân tích tĩnh/bảo mật `#7` (`testing/evidence/static-analysis/`), đồng bộ 4 sơ đồ với mã nguồn `main`, kiểm chứng rollback Production (`49612369441`/`49612653000`), bổ sung 10 câu sạch `PRE_A1`/`C1_PLUS` nâng Production DB lên **`587/587` câu `FINAL_APPROVED`** (tập trung cốt lõi `A1–B2` theo SRS, trải đủ 6 bậc, sạch `0` `OBS-03`), lưu ảnh UptimeRobot Production `805044300` (**`73,60h`**, `100% Up`, `0` sự cố, `902 ms` TB; song song Staging `82,75h`), chạy đo trực tiếp `M1`/`M2`/`M11` trên Production (`testing/evidence/m1-prod/`, `20261219-prod-perf/`), xác thực `408/408` (`100%`) tác giả & công cụ trong `AI_USAGE_LOG.md`, hoàn tất 2 vòng thực nghiệm `TC2.7` (`N=10` ghép cặp, SUS `83,75 → 85,00`, dễ dàng `74,0% → 97,5%`, `20/20` phiên Đợt 1–2) và mở rộng `Kỳ thi thử lần 3` nâng tổng thực tế Production lên **`35/35` phiên `COMPLETED`** (**`30/35 = 85,71%` `SE_THRESHOLD`**, đạt ngưỡng `≥ 85%` của `M7`, chi tiết tại `tracking/user-testing/prod_cat_convergence_20261219.md`). Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
+Lần cập nhật gần nhất: 2026-12-22 — bổ sung Minh chứng `#11` kiểm tra đạo văn Turnitin (**`9,0%`** ≤ `20%`, `#DLC-SUB-1003`, Paper ID `3744058765`, lưu tại `testing/evidence/plagiarism/phieu_bao_ket_qua_1003_23110203.pdf` và `Phụ lục I — Hình I.1`). Trước đó (2026-12-19, Tuần 14) — hoàn tất làm sạch khảo sát (`N=36`, loại `R05`/`R22`), xác nhận GVHD cho `G1`/`G2`, xuất bằng chứng phân tích tĩnh/bảo mật `#7` (`testing/evidence/static-analysis/`), đồng bộ 4 sơ đồ với mã nguồn `main`, kiểm chứng rollback Production (`49612369441`/`49612653000`), bổ sung 10 câu sạch `PRE_A1`/`C1_PLUS` nâng Production DB lên **`587/587` câu `FINAL_APPROVED`** (tập trung cốt lõi `A1–B2` theo SRS, trải đủ 6 bậc, sạch `0` `OBS-03`), lưu ảnh UptimeRobot Production `805044300` (**`73,60h`**, `100% Up`, `0` sự cố, `902 ms` TB; song song Staging `82,75h`), chạy đo trực tiếp `M1`/`M2`/`M11` trên Production (`testing/evidence/m1-prod/`, `20261219-prod-perf/`), xác thực `408/408` (`100%`) tác giả & công cụ trong `AI_USAGE_LOG.md`, hoàn tất 2 vòng thực nghiệm `TC2.7` (`N=10` ghép cặp, SUS `83,75 → 85,00`, dễ dàng `74,0% → 97,5%`, `20/20` phiên Đợt 1–2) và mở rộng `Kỳ thi thử lần 3` nâng tổng thực tế Production lên **`35/35` phiên `COMPLETED`** (**`30/35 = 85,71%` `SE_THRESHOLD`**, đạt ngưỡng `≥ 85%` của `M7`, chi tiết tại `tracking/user-testing/prod_cat_convergence_20261219.md`). Chỉ ghi số liệu đã có nguồn trong repo; mục chưa đo để `N/A`/"chưa đo" (quy tắc 6 `CLAUDE.md`).
 
 ## TC1 — Tính thực tiễn
 
@@ -85,6 +85,13 @@ Lần cập nhật gần nhất: 2026-12-19 (Tuần 14) — hoàn tất làm s�
 | Task success rate | ≥60% | ≥80% | ≥90% | Vòng 1: **100,0%** (`50/50`; dễ dàng `74,0%`); Vòng 2: **100,0%** (`40/40`; dễ dàng tăng lên **`97,5%`**, `+23,5%` — thất bại `0%`) |
 | SUS score | ≥55 | ≥68 | ≥80 | Vòng 1: **`83,75 ± 6,26`**; Vòng 2: **`85,00 ± 5,00`** (`+1,25`, trung vị `85,00`, `7/10` tăng điểm); cảm nhận cải tiến `4,50/5` |
 | Vòng cải tiến có đo lại trước-sau | 0 | ≥1 (chưa đo lại) | ≥1 có so sánh | **Đã đo lại xong (PA-1, `16/12/2026`)**: Vòng 1 → 5 cải tiến `I1–I5` (`frontend#29`, `#30`) → Vòng 2 (`BAO_CAO_THUC_NGHIEM_TC27.md`) & đối chiếu `20/20` phiên ghép cặp Đợt 1–2 (`tc27_prod_query_20261217.md`, TB `18,10` câu, thời gian `5,68 → 4,23` phút; Gate `G7` đạt ✅). Sau khi bổ sung 10 câu sạch `PRE_A1`/`C1_PLUS` lên `587/587` câu và chạy thêm `Kỳ thi thử lần 3` (`18–19/12`), tổng Production đạt **`35/35` phiên `COMPLETED`** với **`30/35 = 85,71%` dừng `SE_THRESHOLD`** (TB `18,29` câu, SE TB `0,4498`; `tracking/user-testing/prod_cat_convergence_20261219.md`) |
+
+## TC4 — Báo cáo & trình bày
+
+| Metric | Mức 3 | Mức 4 | Mức 5 | Hiện tại |
+|---|---|---|---|---|
+| Tỉ lệ tương đồng / đạo văn (Turnitin) | — | — | ≤20% | **`9,0%`** (`22/12/2026`, mã `#DLC-SUB-1003`, Paper ID `3744058765`, tệp `Nhom06_BaoCao_TLCN.pdf`, lưu tại `testing/evidence/plagiarism/phieu_bao_ket_qua_1003_23110203.pdf` và `Phụ lục I — Hình I.1`) |
+| Tài liệu tham khảo ngoại ngữ | — | — | ≥50% | **`22/24` (`91,7%`)** có gắn nhãn `[Ngoại ngữ]` trong báo cáo |
 
 
 ### Kết quả kiểm thử local 28/11/2026
