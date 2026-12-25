@@ -1267,6 +1267,8 @@ LANGUAGE PROFILE
   GET    /api/v1/placement-profiles/:studentCode             # 'me' chỉ cho STUDENT (role khác 403); chống dò MSSV trả 404 (QĐ #32)
   GET    /api/v1/placement-profiles/:studentCode/history     # Lịch sử các bài thi đã hoàn thành
   GET    /api/v1/placement-profiles/:studentCode/eduz-export # M2M X-Eduz-API-Key (EduzApiKeyGuard: fail-closed 503/401, Q-02)
+  GET    /api/v1/placement-profiles/:studentCode/pdf         # Xuất phiếu hồ sơ năng lực PDF chuẩn A4 (PdfKit + font Be Vietnam Pro; 25/12/2026)
+  POST   /api/v1/placement-profiles/:studentCode/advice      # Gửi email tư vấn học thuật trực tiếp qua SMTP kèm Reply-To (ADMIN/TEACHER, throttle 10/phút; 25/12/2026)
   # Ghi chú Q-01 PA-B (10/12/2026): Đã xóa hẳn endpoint GET /api/v1/explanations/items/:itemId để tuân thủ SRS 15.3 Item Protection.
 
 CÂU HỎI / ITEM BANK  (v3.0 vòng 3)  [đề xuất]
@@ -1276,7 +1278,7 @@ CÂU HỎI / ITEM BANK  (v3.0 vòng 3)  [đề xuất]
 
 LÔ CÂU HỎI (ADMIN — route thực tế module item-generation, đồng bộ 28/11/2026)
   POST   /api/v1/item-batches/generate                      # tạo lô AI {name?, skill, cefrTarget, topicTag?, count, operationId}
-  GET    /api/v1/item-batches/import/template               # tải file mẫu question-import-template.xlsx
+  GET    /api/v1/item-batches/import/template               # tải file mẫu mau-import-ngan-hang-cau-hoi.xlsx (quy ước tiếng Việt không dấu, 25/12/2026)
   POST   /api/v1/item-batches/import/upload                 # multipart "file"; gộp vào lưới tạm Redis
   GET    /api/v1/item-batches/import/grid
   DELETE /api/v1/item-batches/import/grid[/:rowKey]
