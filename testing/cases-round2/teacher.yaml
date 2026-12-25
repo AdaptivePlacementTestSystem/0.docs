@@ -3,10 +3,10 @@
   srs_ref: F-09, BR-13, UCGV07–08, S12
   ac_ref: AC-F09-01
   case_type: positive
-  description: Xem báo cáo thống kê phân phối CEFR, chuyển đổi biểu đồ/bảng số liệu và lọc theo từng kỳ thi
+  description: Xem báo cáo thống kê kết quả thi, chuyển đổi biểu đồ/bảng số liệu và lọc theo từng kỳ thi
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -19,26 +19,31 @@
   - Giảng viên đã đăng nhập thành công.
   - Hệ thống có ít nhất 1 kỳ thi đã có sinh viên hoàn thành bài thi.
   test_data:
-  - 'Bộ lọc kỳ thi: ''Tất cả kỳ thi (Toàn hệ thống)'' và 1 kỳ thi cụ thể đã có kết quả.'
+  - "Bộ lọc kỳ thi: 'Tất cả kỳ thi (Toàn hệ thống)' và 1 kỳ thi cụ thể đã có kết quả."
   steps:
   - step: 1
-    detail: Mở mục "Báo cáo thống kê" (/teacher/reports) từ thanh điều hướng Giảng viên.
-    expected: Hiển thị 3 thẻ chỉ số ("Sinh viên đã hoàn thành", "Trình độ phổ biến nhất", "Điểm năng lực Rasch θ trung bình"), khối "Phân phối trình độ CEFR" và bảng "Phân tích chủ đề sai nhiều nhất".
+    detail: Mở mục 'Báo cáo thống kê' (/teacher/reports) từ thanh điều hướng Giảng viên.
+    expected: "Hiển thị tiêu đề trang 'Báo cáo thống kê kết quả thi', 3 thẻ chỉ số ('Sinh viên đã hoàn thành', 'Trình độ phổ biến nhất', 'Điểm năng lực Rasch θ trung bình'), khối 'Phân phối trình độ CEFR' và bảng 'Phân tích chủ đề sai nhiều nhất'."
     actual: ''
     result: Not executed
   - step: 2
-    detail: Bấm nút chuyển sang chế độ "Bảng số liệu".
-    expected: Khối phân phối CEFR chuyển từ biểu đồ sang dạng bảng số liệu tương ứng.
+    detail: Quan sát nút chuyển chế độ hiển thị của khối 'Phân phối trình độ CEFR'.
+    expected: Hiển thị 2 nút 'Biểu đồ' (đang được chọn) và 'Bảng số liệu'; biểu đồ phân phối theo 6 mức CEFR đang hiển thị.
     actual: ''
     result: Not executed
   - step: 3
-    detail: Bấm nút chuyển lại chế độ "Biểu đồ".
-    expected: Khối phân phối CEFR hiển thị lại dưới dạng biểu đồ.
+    detail: Bấm nút 'Bảng số liệu'.
+    expected: "Khối 'Phân phối trình độ CEFR' chuyển từ biểu đồ sang dạng bảng số liệu với các cột 'CẤP ĐỘ CEFR', 'SỐ LƯỢNG SINH VIÊN', 'TỈ LỆ CHIẾM', 'KHOẢNG θ THEO SRS 4.6'."
     actual: ''
     result: Not executed
   - step: 4
-    detail: Đổi bộ lọc kỳ thi từ "Tất cả kỳ thi (Toàn hệ thống)" sang 1 kỳ thi cụ thể đã có kết quả.
-    expected: 3 thẻ chỉ số, phân phối CEFR và bảng phân tích chủ đề sai cập nhật đúng theo kỳ thi đã chọn.
+    detail: Bấm nút 'Biểu đồ'.
+    expected: Khối 'Phân phối trình độ CEFR' hiển thị lại dưới dạng biểu đồ.
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Đổi bộ lọc 'Chọn kỳ thi để lọc báo cáo' từ 'Tất cả kỳ thi (Toàn hệ thống)' sang 1 kỳ thi cụ thể đã có kết quả.
+    expected: "3 thẻ chỉ số, khối 'Phân phối trình độ CEFR' và bảng 'Phân tích chủ đề sai nhiều nhất' cập nhật đúng theo kỳ thi đã chọn."
     actual: ''
     result: Not executed
 - id: TCH_002
@@ -46,10 +51,10 @@
   srs_ref: F-09, SRS Mục 15.3, UCGV07, S12
   ac_ref: AC-F09-03
   case_type: positive
-  description: Xuất file CSV báo cáo hồ sơ từng sinh viên và phân phối CEFR mở trên Excel đúng tiếng Việt và không tự thực thi công thức với dữ liệu bắt đầu bằng =, +, -, @
+  description: Xuất file CSV báo cáo hồ sơ từng sinh viên và phân phối CEFR theo tên file chuẩn hóa, mở trên Excel đúng tiếng Việt và không tự thực thi công thức với dữ liệu bắt đầu bằng =, +, -, @
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -59,29 +64,50 @@
     date_tested: ''
     status: Not executed
   prerequisites:
-  - Giảng viên đang ở trang Báo cáo thống kê (/teacher/reports) có dữ liệu sinh viên đã hoàn thành.
+  - Giảng viên đang ở trang 'Báo cáo thống kê' (/teacher/reports) có dữ liệu sinh viên đã hoàn thành.
   - Có dữ liệu sinh viên hoặc kỳ thi chứa ký tự đầu dòng '=', '+', '-', '@' để kiểm tra an toàn công thức Excel.
   test_data:
-  - '2 tùy chọn xuất CSV: ''Hồ sơ từng sinh viên'' và ''Phân phối mức CEFR''.'
+  - "2 tùy chọn xuất CSV: 'Hồ sơ từng sinh viên' và 'Phân phối mức CEFR'."
+  - "Tên file chuẩn: 'bao-cao-ho-so-sinh-vien-<ten-ky|toan-he-thong>-<YYYYMMDD-HHmm>.csv' và 'bao-cao-phan-bo-cefr-<ten-ky|toan-he-thong>-<YYYYMMDD-HHmm>.csv'."
   - Dòng dữ liệu có giá trị bắt đầu bằng '=', '+', '-', '@'.
   steps:
   - step: 1
-    detail: Trên /teacher/reports, chọn lọc 1 kỳ thi cụ thể rồi nhấn nút "Xuất CSV".
-    expected: Mở menu gồm 2 tùy chọn "Hồ sơ từng sinh viên" và "Phân phối mức CEFR".
+    detail: Trên trang 'Báo cáo thống kê' (/teacher/reports), chọn 1 kỳ thi cụ thể ở bộ lọc 'Chọn kỳ thi để lọc báo cáo'.
+    expected: Số liệu báo cáo cập nhật theo kỳ thi vừa chọn.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Chọn "Hồ sơ từng sinh viên" và mở tệp .csv tải về bằng Excel.
-    expected: Tải xuống tệp .csv mở trên Excel không lỗi font tiếng Việt, dữ liệu khớp đúng kỳ đang lọc.
+    detail: Nhấn nút 'Xuất CSV'.
+    expected: Mở menu gồm 2 tùy chọn 'Hồ sơ từng sinh viên' và 'Phân phối mức CEFR'.
     actual: ''
     result: Not executed
   - step: 3
-    detail: Nhấn "Xuất CSV", chọn "Phân phối mức CEFR" và mở tệp .csv tải về bằng Excel.
-    expected: Tải xuống tệp .csv mở đúng tiếng Việt và khớp bảng phân phối CEFR của kỳ đang lọc.
+    detail: Chọn 'Hồ sơ từng sinh viên'.
+    expected: Trình duyệt tải xuống file CSV có tên theo chuẩn 'bao-cao-ho-so-sinh-vien-<ten-ky>-<YYYYMMDD-HHmm>.csv' với phần tên kỳ là tên kỳ đang lọc.
     actual: ''
     result: Not executed
   - step: 4
-    detail: Mở tệp .csv có dòng dữ liệu bắt đầu bằng '=', '+', '-', '@' trên Excel.
+    detail: Mở file CSV vừa tải bằng Excel.
+    expected: File mở trên Excel không lỗi font tiếng Việt có dấu, dữ liệu khớp đúng kỳ đang lọc.
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Nhấn lại nút 'Xuất CSV' rồi chọn 'Phân phối mức CEFR'.
+    expected: Trình duyệt tải xuống file CSV có tên theo chuẩn 'bao-cao-phan-bo-cefr-<ten-ky>-<YYYYMMDD-HHmm>.csv'.
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Mở file CSV vừa tải bằng Excel.
+    expected: "File mở đúng tiếng Việt có dấu và số liệu khớp bảng 'Phân phối trình độ CEFR' của kỳ đang lọc."
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: Đổi bộ lọc 'Chọn kỳ thi để lọc báo cáo' về 'Tất cả kỳ thi (Toàn hệ thống)', nhấn 'Xuất CSV' và chọn 'Hồ sơ từng sinh viên'.
+    expected: Trình duyệt tải xuống file CSV có tên theo chuẩn 'bao-cao-ho-so-sinh-vien-toan-he-thong-<YYYYMMDD-HHmm>.csv'.
+    actual: ''
+    result: Not executed
+  - step: 8
+    detail: Mở file CSV đã xuất có dòng dữ liệu bắt đầu bằng '=', '+', '-', '@' bằng Excel.
     expected: Các ô đó hiển thị dạng văn bản thường (có dấu nháy đơn vô hiệu hóa phía trước), Excel không tự thực thi công thức.
     actual: ''
     result: Not executed
@@ -90,10 +116,10 @@
   srs_ref: F-02, UCGV09, S13–S14
   ac_ref: AC-F02-01
   case_type: positive
-  description: 'Tra cứu sinh viên theo MSSV: kiểm tra lỗi rỗng, không tồn tại và mở hồ sơ chi tiết sinh viên'
+  description: "Tra cứu sinh viên theo MSSV: kiểm tra lỗi rỗng, không tồn tại và mở hồ sơ chi tiết sinh viên"
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -105,31 +131,41 @@
   prerequisites:
   - Giảng viên đã đăng nhập; tồn tại sinh viên đã hoàn thành bài thi.
   test_data:
-  - 'MSSV rỗng, MSSV không tồn tại (VD: SV9999999) và MSSV hợp lệ đã có bài thi (VD: SV2026001).'
+  - 'MSSV rỗng, MSSV không tồn tại (VD ''SV9999999'') và MSSV hợp lệ đã có bài thi (VD ''SV2026001'').'
   steps:
   - step: 1
-    detail: Mở mục "Tra cứu sinh viên" (/teacher/students) từ thanh điều hướng Giảng viên.
-    expected: Hiển thị ô nhập "Mã số sinh viên" và nút "Tìm".
+    detail: Trên thanh điều hướng Giảng viên, nhấn mục 'Hồ sơ sinh viên' (/teacher/students).
+    expected: "Mở trang 'Tra cứu sinh viên' hiển thị ô nhập 'Mã số sinh viên' và nút 'Tìm'."
     actual: ''
     result: Not executed
   - step: 2
-    detail: Để trống ô "Mã số sinh viên", nhấn nút "Tìm".
-    expected: Hiển thị lỗi "Vui lòng nhập mã số sinh viên.".
+    detail: Để trống ô 'Mã số sinh viên' rồi nhấn nút 'Tìm'.
+    expected: "Hiển thị lỗi 'Vui lòng nhập mã số sinh viên.'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: 'Nhập MSSV không tồn tại (VD: SV9999999), nhấn nút "Tìm".'
-    expected: Hiển thị thông báo "Không tìm thấy sinh viên hoặc bạn không có quyền xem.".
+    detail: Nhập MSSV không tồn tại (VD 'SV9999999') vào ô 'Mã số sinh viên'.
+    expected: Ô nhập hiển thị MSSV vừa nhập và lỗi rỗng trước đó biến mất.
     actual: ''
     result: Not executed
   - step: 4
-    detail: 'Nhập MSSV hợp lệ đã có bài thi (VD: SV2026001), nhấn nút "Tìm".'
-    expected: Hiển thị họ tên, MSSV, kết quả gần nhất và nút "Xem chi tiết hồ sơ".
+    detail: Nhấn nút 'Tìm'.
+    expected: "Hiển thị thông báo 'Không tìm thấy sinh viên hoặc bạn không có quyền xem.'."
     actual: ''
     result: Not executed
   - step: 5
-    detail: Nhấn nút "Xem chi tiết hồ sơ".
-    expected: Mở trang /teacher/students/[studentId] hiển thị đầy đủ hồ sơ năng lực và bảng "Lịch sử các lần khảo thí CAT".
+    detail: Nhập MSSV hợp lệ đã có bài thi (VD 'SV2026001') vào ô 'Mã số sinh viên'.
+    expected: Ô nhập hiển thị MSSV vừa nhập.
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Nhấn nút 'Tìm'.
+    expected: "Hiển thị họ tên, MSSV, kết quả gần nhất và nút 'Xem chi tiết hồ sơ'."
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: Nhấn nút 'Xem chi tiết hồ sơ'.
+    expected: "Mở trang /teacher/students/[studentId] hiển thị đầy đủ hồ sơ năng lực và bảng 'Lịch sử các lần khảo thí CAT'."
     actual: ''
     result: Not executed
 - id: TCH_004
@@ -140,7 +176,7 @@
   description: Xem Hộp việc Giảng viên (tab Cần duyệt — vai A) hiển thị đúng các lô được giao kèm tiến độ và hạn xử lý
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -155,16 +191,26 @@
   - Tài khoản Giảng viên A được phân công duyệt.
   steps:
   - step: 1
-    detail: Đăng nhập tài khoản Giảng viên A và nhấn mục "Hộp việc" trên thanh điều hướng.
-    expected: Mở mặc định tab "Cần duyệt" (/teacher/tasks/reviews).
+    detail: Đăng nhập bằng tài khoản Giảng viên A.
+    expected: Vào giao diện Giảng viên với thanh điều hướng có mục 'Hộp việc'.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Kiểm tra huy hiệu tab và thông tin từng thẻ lô được giao.
-    expected: Hiển thị huy hiệu số câu chờ ở tab "Cần duyệt", danh sách lô kèm tiến độ "Đã quyết x / y", huy hiệu hạn xử lý và nút "Mở danh sách câu".
+    detail: Nhấn mục 'Hộp việc' trên thanh điều hướng.
+    expected: "Mở mặc định tab 'Cần duyệt' (/teacher/tasks/reviews)."
     actual: ''
     result: Not executed
   - step: 3
+    detail: Quan sát huy hiệu trên tab 'Cần duyệt'.
+    expected: "Hiển thị huy hiệu số câu chờ ở tab 'Cần duyệt'."
+    actual: ''
+    result: Not executed
+  - step: 4
+    detail: Quan sát thông tin trên từng thẻ lô được giao.
+    expected: "Danh sách lô hiển thị tiến độ 'Đã quyết x / y', huy hiệu hạn xử lý và nút 'Mở danh sách câu'."
+    actual: ''
+    result: Not executed
+  - step: 5
     detail: Đối chiếu danh sách lô hiển thị với phạm vi phân công.
     expected: Chỉ hiển thị các lô/câu được giao cho Giảng viên A, không hiển thị lô giao cho giảng viên khác.
     actual: ''
@@ -177,7 +223,7 @@
   description: GV vai A mở chi tiết lô và duyệt thông qua một câu hỏi hợp lệ chuyển sang GV vai B
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -189,25 +235,40 @@
   prerequisites:
   - GV vai A đang có ít nhất 1 câu ở trạng thái chưa quyết trong lô được giao; lô đã được phân công GV vai B.
   test_data:
-  - Tài khoản GV vai A, tài khoản GV vai B của lô và 1 câu hỏi hợp lệ đang ở trạng thái '• Chưa quyết'.
+  - Tài khoản GV vai A, tài khoản GV vai B của lô và 1 câu hỏi hợp lệ đang ở trạng thái 'Chưa quyết'.
   steps:
   - step: 1
-    detail: Tại tab "Cần duyệt" (/teacher/tasks/reviews), nhấn "Mở danh sách câu" vào /teacher/tasks/reviews/[batchId].
-    expected: Hiển thị danh sách câu bên trái và khung chi tiết bên phải gồm nội dung câu hỏi, 4 phương án A–D, đáp án đúng, giải thích cùng các nút "Lưu sửa", "Từ chối", "Duyệt câu hỏi".
+    detail: "Tại tab 'Cần duyệt' (/teacher/tasks/reviews), nhấn nút 'Mở danh sách câu' trên lô được phân công."
+    expected: Mở trang chi tiết lô /teacher/tasks/reviews/[batchId].
     actual: ''
     result: Not executed
   - step: 2
-    detail: Chọn 1 câu hỏi đang ở trạng thái "• Chưa quyết" ở danh sách bên trái.
-    expected: Khung chi tiết hiển thị đầy đủ thông tin của câu đã chọn.
+    detail: Quan sát bố cục trang chi tiết lô.
+    expected: "Hiển thị danh sách câu bên trái và khung chi tiết bên phải gồm nội dung câu hỏi, 4 phương án A–D, đáp án đúng, giải thích cùng các nút 'Lưu sửa', 'Từ chối', 'Duyệt câu hỏi'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Nhấn nút "Duyệt câu hỏi".
-    expected: Hiện thông báo "Đã duyệt câu hỏi.", nhãn câu chuyển sang "✓ Đã duyệt" và tự chuyển sang câu chưa quyết kế tiếp.
+    detail: Chọn 1 câu hỏi đang ở trạng thái 'Chưa quyết' ở danh sách bên trái.
+    expected: Khung chi tiết hiển thị đầy đủ thông tin của câu đã chọn.
     actual: ''
     result: Not executed
   - step: 4
-    detail: Đăng nhập bằng tài khoản GV vai B của lô đó và mở tab "Cần xác nhận" (/teacher/tasks/confirms).
+    detail: Nhấn nút 'Duyệt câu hỏi'.
+    expected: "Hiện thông báo 'Đã duyệt câu hỏi.', nhãn câu chuyển sang '✓ Đã duyệt' và tự chuyển sang câu chưa quyết kế tiếp."
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Đăng nhập bằng tài khoản GV vai B của lô đó.
+    expected: Vào giao diện Giảng viên với thanh điều hướng có mục 'Hộp việc'.
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Nhấn mục 'Hộp việc' trên thanh điều hướng.
+    expected: Hiển thị Hộp việc với 2 tab 'Cần duyệt' và 'Cần xác nhận'.
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: Chọn tab 'Cần xác nhận' (/teacher/tasks/confirms).
     expected: Câu vừa được GV A duyệt xuất hiện ngay trong hộp việc của GV vai B.
     actual: ''
     result: Not executed
@@ -219,7 +280,7 @@
   description: GV vai A chỉnh sửa câu hỏi đang chờ duyệt, lưu bản sửa và đối chiếu với bản gốc
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -234,23 +295,28 @@
   - Nội dung câu hỏi, phương án hoặc giải thích sửa mới hợp lệ, không trùng với câu khác.
   steps:
   - step: 1
-    detail: Trên /teacher/tasks/reviews/[batchId], chọn 1 câu chờ duyệt vòng 1 và chỉnh sửa nội dung câu hỏi, phương án hoặc giải thích.
-    expected: Nút "Lưu sửa" bật sáng trong khi nút "Duyệt câu hỏi" bị tạm khóa do chưa lưu thay đổi.
+    detail: Trên /teacher/tasks/reviews/[batchId], chọn 1 câu chờ duyệt vòng 1 ở danh sách bên trái.
+    expected: Khung chi tiết hiển thị nội dung câu hỏi đã chọn cùng các ô nội dung, phương án và giải thích có thể chỉnh sửa.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Nhấn nút "Lưu sửa".
-    expected: Hiện thông báo "Đã lưu bản sửa.", câu gắn nhãn "đã sửa" và xuất hiện nút "Xem bản gốc".
+    detail: Chỉnh sửa nội dung câu hỏi, phương án hoặc giải thích thành nội dung hợp lệ mới.
+    expected: "Nút 'Lưu sửa' bật sáng trong khi nút 'Duyệt câu hỏi' bị tạm khóa do chưa lưu thay đổi."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Nhấn nút "Xem bản gốc".
-    expected: Mở hộp thoại "So sánh với bản gốc (C-DIFF)" đối chiếu 2 cột "Bản gốc (Import / AI)" và "Bản GV A đã sửa".
+    detail: Nhấn nút 'Lưu sửa'.
+    expected: "Hiện thông báo 'Đã lưu bản sửa.', thẻ câu gắn nhãn 'sửa' và xuất hiện nút 'Xem bản gốc'."
     actual: ''
     result: Not executed
   - step: 4
-    detail: Đóng hộp thoại so sánh và quan sát nút hành động.
-    expected: Nút "Duyệt câu hỏi" đã được mở khóa trở lại để có thể duyệt.
+    detail: Nhấn nút 'Xem bản gốc'.
+    expected: "Mở hộp thoại 'So sánh với nội dung trước khi chỉnh sửa' đối chiếu 2 cột 'Nội dung trước khi chỉnh sửa' (nhãn 'Gốc') và 'Bản GV A đã sửa' (nhãn 'Đã sửa')."
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Đóng hộp thoại so sánh.
+    expected: "Quay lại khung chi tiết câu hỏi và nút 'Duyệt câu hỏi' đã được mở khóa trở lại để có thể duyệt."
     actual: ''
     result: Not executed
 - id: TCH_007
@@ -261,7 +327,7 @@
   description: Chặn GV vai A lưu sửa khi nội dung không hợp lệ hoặc bị trùng lặp với câu đã có
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -276,23 +342,48 @@
   - Nội dung câu hỏi rỗng; 1 phương án để trống; 2 phương án có nội dung giống hệt nhau; nội dung câu hỏi trùng hoàn toàn với một câu khác đã tồn tại.
   steps:
   - step: 1
-    detail: Xóa trống nội dung câu hỏi rồi nhấn "Lưu sửa".
-    expected: 'Hiển thị khung lỗi "Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.", không cho lưu và khóa nút "Duyệt câu hỏi".'
+    detail: Xóa trống nội dung câu hỏi ở ô 'Nội dung câu hỏi (Item Stem)'.
+    expected: "Ô nội dung câu hỏi trống, nút 'Lưu sửa' bật sáng và nút 'Duyệt câu hỏi' bị tạm khóa."
     actual: ''
     result: Not executed
   - step: 2
-    detail: Khôi phục nội dung câu hỏi, xóa trống 1 trong 4 phương án A–D rồi nhấn "Lưu sửa".
-    expected: 'Tiếp tục hiển thị lỗi "Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.", không cho lưu.'
+    detail: Nhấn nút 'Lưu sửa'.
+    expected: "Hiển thị khung lỗi 'Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.', không cho lưu và khóa nút 'Duyệt câu hỏi'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Nhập 2 phương án có nội dung giống hệt nhau rồi nhấn "Lưu sửa".
-    expected: 'Hiển thị lỗi "Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.", không cho lưu.'
+    detail: Khôi phục nội dung câu hỏi ban đầu.
+    expected: Ô nội dung câu hỏi hiển thị lại nội dung gốc.
     actual: ''
     result: Not executed
   - step: 4
-    detail: Sửa nội dung câu hỏi trùng hoàn toàn với một câu khác đã tồn tại rồi nhấn "Lưu sửa".
-    expected: 'Hiển thị lỗi "Lỗi kiểm tra bản sửa: Nội dung sau khi sửa bị trùng với câu đã có.", không lưu đè.'
+    detail: Xóa trống 1 trong 4 phương án A–D.
+    expected: Phương án vừa xóa trống và nút 'Lưu sửa' bật sáng.
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Nhấn nút 'Lưu sửa'.
+    expected: "Tiếp tục hiển thị lỗi 'Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.', không cho lưu."
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Khôi phục phương án vừa xóa, sau đó nhập nội dung giống hệt nhau cho 2 phương án.
+    expected: Hai phương án hiển thị cùng một nội dung và nút 'Lưu sửa' bật sáng.
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: Nhấn nút 'Lưu sửa'.
+    expected: "Hiển thị lỗi 'Lỗi kiểm tra bản sửa: Nội dung sau khi sửa chưa hợp lệ.', không cho lưu."
+    actual: ''
+    result: Not executed
+  - step: 8
+    detail: Sửa nội dung câu hỏi trùng hoàn toàn với một câu khác đã tồn tại.
+    expected: Ô nội dung câu hỏi hiển thị nội dung trùng vừa nhập và nút 'Lưu sửa' bật sáng.
+    actual: ''
+    result: Not executed
+  - step: 9
+    detail: Nhấn nút 'Lưu sửa'.
+    expected: "Hiển thị lỗi 'Lỗi kiểm tra bản sửa: Nội dung sau khi sửa bị trùng với câu đã có.', không lưu đè."
     actual: ''
     result: Not executed
 - id: TCH_008
@@ -300,10 +391,10 @@
   srs_ref: F-26, Q1, UCGV14, S11
   ac_ref: AC-F26-03
   case_type: negative
-  description: 'GV vai A từ chối câu hỏi: bắt buộc nhập lý do hợp lệ và chuyển câu sang trạng thái Đã loại'
+  description: "GV vai A từ chối câu hỏi: bắt buộc nhập lý do hợp lệ và chuyển câu sang trạng thái Đã loại"
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -315,26 +406,31 @@
   prerequisites:
   - GV vai A đang xem 1 câu chờ duyệt vòng 1 được giao trên /teacher/tasks/reviews/[batchId].
   test_data:
-  - 'Lý do rỗng; chuỗi chỉ chứa khoảng trắng; lý do hợp lệ: ''Câu hỏi mơ hồ, có hai đáp án đúng''.'
+  - "Lý do rỗng; chuỗi chỉ chứa khoảng trắng; lý do hợp lệ: 'Câu hỏi mơ hồ, có hai đáp án đúng'."
   steps:
   - step: 1
-    detail: Tại /teacher/tasks/reviews/[batchId], nhấn nút "Từ chối" trên 1 câu chờ duyệt.
-    expected: Mở hộp thoại "Từ chối câu hỏi này?" có ô "Lý do từ chối *".
+    detail: "Tại /teacher/tasks/reviews/[batchId], nhấn nút 'Từ chối' trên 1 câu chờ duyệt."
+    expected: "Mở hộp thoại 'Từ chối câu hỏi này?' có ô 'Lý do từ chối *' cùng nút 'Hủy' và 'Từ chối'."
     actual: ''
     result: Not executed
   - step: 2
-    detail: Để trống ô "Lý do từ chối *".
-    expected: Nút xác nhận "Từ chối" bị vô hiệu hóa kèm nhắc "Vui lòng nhập nội dung lý do trước khi xác nhận từ chối.".
+    detail: Quan sát trạng thái nút xác nhận khi ô 'Lý do từ chối *' đang để trống.
+    expected: "Nút xác nhận 'Từ chối' bị vô hiệu hóa kèm nhắc 'Vui lòng nhập nội dung lý do trước khi xác nhận từ chối.'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Nhập toàn khoảng trắng vào ô "Lý do từ chối *".
-    expected: Nút xác nhận "Từ chối" vẫn bị vô hiệu hóa.
+    detail: Nhập toàn khoảng trắng vào ô 'Lý do từ chối *'.
+    expected: "Nút xác nhận 'Từ chối' vẫn bị vô hiệu hóa."
     actual: ''
     result: Not executed
   - step: 4
-    detail: Nhập lý do hợp lệ ("Câu hỏi mơ hồ, có hai đáp án đúng") rồi nhấn "Từ chối".
-    expected: Hiện thông báo "Đã từ chối câu hỏi.", câu chuyển sang "✕ Đã từ chối" ("Đã loại") và lưu lại ghi chú lý do.
+    detail: Nhập lý do hợp lệ ('Câu hỏi mơ hồ, có hai đáp án đúng') vào ô 'Lý do từ chối *'.
+    expected: "Nút xác nhận 'Từ chối' được kích hoạt."
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Nhấn nút xác nhận 'Từ chối'.
+    expected: "Hiện thông báo 'Đã từ chối câu hỏi.', thẻ câu chuyển sang nhãn '✕ Từ chối', khung chi tiết hiển thị trạng thái 'Đã quyết định: Đã loại' và lưu lại ghi chú lý do."
     actual: ''
     result: Not executed
 - id: TCH_009
@@ -345,7 +441,7 @@
   description: GV vai B mở Hộp việc Cần xác nhận, xem đối chiếu bản sửa của GV A và xác nhận từng câu
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -360,23 +456,33 @@
   - Tài khoản Giảng viên B và lô có câu đã được GV A chỉnh sửa và duyệt.
   steps:
   - step: 1
-    detail: Đăng nhập tài khoản GV vai B và mở "Hộp việc" → tab "Cần xác nhận" (/teacher/tasks/confirms).
-    expected: Thấy ngay lô có câu đã được GV A duyệt (ngay cả khi GV A vẫn còn câu khác chưa duyệt).
+    detail: Đăng nhập bằng tài khoản GV vai B.
+    expected: Vào giao diện Giảng viên với thanh điều hướng có mục 'Hộp việc'.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Nhấn nút "Thẩm định danh sách câu" để mở /teacher/tasks/confirms/[batchId].
-    expected: Hiển thị danh sách câu chờ xác nhận bên trái và khung thẩm định chỉ đọc bên phải.
+    detail: Nhấn mục 'Hộp việc' trên thanh điều hướng.
+    expected: Hiển thị Hộp việc với 2 tab 'Cần duyệt' và 'Cần xác nhận'.
     actual: ''
     result: Not executed
   - step: 3
-    detail: Chọn một câu mà GV A từng chỉnh sửa và kiểm tra thông tin hiển thị.
-    expected: 'Hiển thị "GV duyệt: ...", nhãn "A đã sửa", khối "Bản so sánh đối chiếu C-DIFF (Bản gốc vs Bản A đã sửa):" và không có ô chỉnh sửa nội dung.'
+    detail: Chọn tab 'Cần xác nhận' (/teacher/tasks/confirms).
+    expected: Thấy ngay lô có câu đã được GV A duyệt (ngay cả khi GV A vẫn còn câu khác chưa duyệt).
     actual: ''
     result: Not executed
   - step: 4
-    detail: Nhấn nút "Xác nhận câu hỏi" (hoặc "Xác nhận" trên dòng).
-    expected: Hiện thông báo "Đã xác nhận câu hỏi.", nhãn chuyển sang "✓ Đã xác nhận" ("Đã xác nhận vòng 2").
+    detail: Nhấn nút 'Thẩm định danh sách câu' để mở /teacher/tasks/confirms/[batchId].
+    expected: Hiển thị danh sách câu chờ xác nhận bên trái và khung thẩm định chỉ đọc bên phải.
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Chọn một câu mà GV A từng chỉnh sửa trong danh sách bên trái.
+    expected: "Hiển thị thông tin 'GV duyệt (vòng 1)', nhãn 'A đã sửa', khối 'So sánh nội dung trước và sau khi giảng viên chỉnh sửa' với 2 cột 'Nội dung trước khi chỉnh sửa' và 'Bản GV A đã sửa', không có ô chỉnh sửa nội dung."
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Nhấn nút 'Xác nhận câu hỏi' ở khung chi tiết (hoặc nút 'Xác nhận' trên dòng câu hỏi).
+    expected: "Hiện thông báo 'Đã xác nhận câu hỏi.', khung chi tiết chuyển sang 'Đã thẩm định: Đã xác nhận vòng 2' và dòng câu hỏi trong danh sách đổi sang biểu tượng đã xác nhận."
     actual: ''
     result: Not executed
 - id: TCH_010
@@ -387,7 +493,7 @@
   description: GV vai B thực hiện 'Xác nhận tất cả câu còn lại' cho các câu đủ điều kiện trong lô
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -402,18 +508,23 @@
   - Tài khoản Giảng viên B; nút 'Xác nhận tất cả câu còn lại (N)'.
   steps:
   - step: 1
-    detail: Mở /teacher/tasks/confirms/[batchId] của lô đang có nhiều câu ở trạng thái "• Chờ xác nhận".
-    expected: Hiển thị đúng danh sách câu chờ và nút "Xác nhận tất cả câu còn lại (N)".
+    detail: Mở /teacher/tasks/confirms/[batchId] của lô đang có nhiều câu ở trạng thái chờ xác nhận.
+    expected: "Hiển thị đúng danh sách câu chờ và nút 'Xác nhận tất cả câu còn lại (N)'."
     actual: ''
     result: Not executed
   - step: 2
-    detail: Nhấn nút "Xác nhận tất cả câu còn lại (N)".
-    expected: Mở hộp thoại xác nhận hiển thị số câu sẽ được xác nhận cùng nút "Xác nhận tất cả".
+    detail: Nhấn nút 'Xác nhận tất cả câu còn lại (N)'.
+    expected: "Mở hộp thoại xác nhận hiển thị số câu sẽ được xác nhận cùng nút 'Xác nhận tất cả'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Nhấn nút "Xác nhận tất cả" trên hộp thoại.
-    expected: Hiện thông báo "Đã xác nhận tất cả các câu còn lại.", toàn bộ câu đủ điều kiện chuyển sang "✓ Đã xác nhận" cùng lúc; các câu chưa qua vòng A hoặc đã loại không bị ảnh hưởng.
+    detail: Nhấn nút 'Xác nhận tất cả' trên hộp thoại.
+    expected: "Hiện thông báo 'Đã xác nhận tất cả các câu còn lại.', toàn bộ câu đủ điều kiện chuyển sang trạng thái 'Đã xác nhận vòng 2' cùng lúc; các câu chưa qua vòng A hoặc đã loại không bị ảnh hưởng."
+    actual: ''
+    result: Not executed
+  - step: 4
+    detail: Tải lại trang /teacher/tasks/confirms/[batchId] và kiểm tra lại danh sách câu.
+    expected: "Các câu đã xác nhận vẫn giữ trạng thái 'Đã xác nhận vòng 2' sau khi tải lại trang."
     actual: ''
     result: Not executed
 - id: TCH_011
@@ -421,10 +532,10 @@
   srs_ref: F-27, Q1, UCGV15, S35
   ac_ref: AC-F27-03
   case_type: negative
-  description: 'GV vai B loại bỏ câu hỏi không đạt: bắt buộc nhập lý do và chuyển thẳng sang Đã loại'
+  description: "GV vai B loại bỏ câu hỏi không đạt: bắt buộc nhập lý do và chuyển thẳng sang Đã loại"
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -436,26 +547,31 @@
   prerequisites:
   - GV vai B đang xem 1 câu đã duyệt vòng 1 trên /teacher/tasks/confirms/[batchId].
   test_data:
-  - 'Lý do rỗng; chuỗi chỉ chứa khoảng trắng; lý do hợp lệ: ''Không đúng trình độ CEFR mục tiêu''.'
+  - "Lý do rỗng; chuỗi chỉ chứa khoảng trắng; lý do hợp lệ: 'Không đúng trình độ CEFR mục tiêu'."
   steps:
   - step: 1
-    detail: Tại /teacher/tasks/confirms/[batchId], nhấn nút "Loại bỏ câu hỏi" (hoặc "Loại bỏ").
-    expected: Mở hộp thoại yêu cầu nhập "Lý do loại bỏ *".
+    detail: "Tại /teacher/tasks/confirms/[batchId], nhấn nút 'Loại bỏ câu hỏi' ở khung chi tiết (hoặc nút 'Loại bỏ' trên dòng câu hỏi)."
+    expected: "Mở hộp thoại 'Loại bỏ câu hỏi này?' có ô 'Lý do loại bỏ *' cùng nút 'Hủy' và 'Loại bỏ'."
     actual: ''
     result: Not executed
   - step: 2
-    detail: Để trống ô "Lý do loại bỏ *".
-    expected: Nút xác nhận "Loại bỏ" bị vô hiệu hóa kèm nhắc "Vui lòng nhập nội dung lý do trước khi xác nhận loại bỏ.".
+    detail: Quan sát trạng thái nút xác nhận khi ô 'Lý do loại bỏ *' đang để trống.
+    expected: "Nút xác nhận 'Loại bỏ' bị vô hiệu hóa kèm nhắc 'Vui lòng nhập nội dung lý do trước khi xác nhận loại bỏ.'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Nhập toàn khoảng trắng vào ô "Lý do loại bỏ *".
-    expected: Nút xác nhận "Loại bỏ" vẫn bị vô hiệu hóa.
+    detail: Nhập toàn khoảng trắng vào ô 'Lý do loại bỏ *'.
+    expected: "Nút xác nhận 'Loại bỏ' vẫn bị vô hiệu hóa."
     actual: ''
     result: Not executed
   - step: 4
-    detail: Nhập lý do hợp lệ ("Không đúng trình độ CEFR mục tiêu") rồi nhấn "Loại bỏ".
-    expected: Hiện thông báo "Đã loại bỏ câu hỏi.", câu chuyển thẳng sang "✕ Đã loại" ("Đã loại"), không trả ngược về GV A.
+    detail: Nhập lý do hợp lệ ('Không đúng trình độ CEFR mục tiêu') vào ô 'Lý do loại bỏ *'.
+    expected: "Nút xác nhận 'Loại bỏ' được kích hoạt."
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Nhấn nút xác nhận 'Loại bỏ'.
+    expected: "Hiện thông báo 'Đã loại bỏ câu hỏi.', câu chuyển thẳng sang trạng thái 'Đã loại' (khung chi tiết hiển thị 'Đã thẩm định: Đã loại'), không trả ngược về GV A."
     actual: ''
     result: Not executed
 - id: TCH_012
@@ -466,7 +582,7 @@
   description: Chặn Giảng viên truy cập trực tiếp lô không thuộc phân công hoặc sau khi bị Admin đổi GV vai B
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -481,18 +597,28 @@
   - Đường dẫn /teacher/tasks/reviews/[batchId] và /teacher/tasks/confirms/[batchId] không thuộc phân công của GV đang đăng nhập.
   steps:
   - step: 1
-    detail: Đăng nhập tài khoản Giảng viên và mở trực tiếp /teacher/tasks/reviews/[batchId] của lô giao cho giảng viên khác.
-    expected: Hệ thống chặn truy cập và hiển thị "Bạn không được giao xử lý mục này.", không hiển thị danh sách câu hỏi.
+    detail: Đăng nhập bằng tài khoản Giảng viên không được giao các lô trong dữ liệu kiểm thử.
+    expected: Vào giao diện Giảng viên.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Vẫn bằng tài khoản đó, mở trực tiếp /teacher/tasks/confirms/[batchId] của lô giao cho GV vai B khác.
-    expected: Hệ thống chặn truy cập với thông báo "Bạn không được giao xử lý mục này.".
+    detail: Gõ trực tiếp đường dẫn /teacher/tasks/reviews/[batchId] của lô giao cho giảng viên khác trên thanh địa chỉ.
+    expected: "Hệ thống chặn truy cập và hiển thị 'Bạn không được giao xử lý mục này.', không hiển thị danh sách câu hỏi."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Sau khi Admin đổi GV vai B của một lô sang người khác, đăng nhập bằng tài khoản GV vai B cũ và mở lại /teacher/tasks/confirms/[batchId] của lô đó.
-    expected: Hệ thống chặn truy cập ngay lập tức với thông báo "Bạn không được giao xử lý mục này.".
+    detail: Vẫn bằng tài khoản đó, gõ trực tiếp đường dẫn /teacher/tasks/confirms/[batchId] của lô giao cho GV vai B khác.
+    expected: "Hệ thống chặn truy cập với thông báo 'Bạn không được giao xử lý mục này.'."
+    actual: ''
+    result: Not executed
+  - step: 4
+    detail: Sau khi Admin đổi GV vai B của một lô sang người khác, đăng nhập bằng tài khoản GV vai B cũ.
+    expected: Vào giao diện Giảng viên.
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Gõ trực tiếp đường dẫn /teacher/tasks/confirms/[batchId] của lô vừa bị đổi phân công.
+    expected: "Hệ thống chặn truy cập ngay lập tức với thông báo 'Bạn không được giao xử lý mục này.'."
     actual: ''
     result: Not executed
 - id: TCH_013
@@ -503,7 +629,7 @@
   description: Khóa chỉ đọc và chặn GV vai A sửa lại hoặc đổi quyết định câu đã duyệt/đã từ chối
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -515,21 +641,21 @@
   prerequisites:
   - Trong lô của GV A có ít nhất 1 câu đã được quyết định trước đó (Đã duyệt và Đã từ chối).
   test_data:
-  - Câu hỏi mang trạng thái '✓ Đã duyệt' và câu hỏi mang trạng thái '✕ Đã từ chối' trên /teacher/tasks/reviews/[batchId].
+  - Câu hỏi mang trạng thái '✓ Đã duyệt' và câu hỏi mang trạng thái '✕ Từ chối' trên /teacher/tasks/reviews/[batchId].
   steps:
   - step: 1
     detail: Mở /teacher/tasks/reviews/[batchId] của lô có sẵn các câu đã được GV A quyết định trước đó.
-    expected: Danh sách câu bên trái hiển thị rõ nhãn "✓ Đã duyệt" và "✕ Đã từ chối".
+    expected: "Danh sách câu bên trái hiển thị rõ nhãn '✓ Đã duyệt' và '✕ Từ chối'."
     actual: ''
     result: Not executed
   - step: 2
-    detail: Chọn một câu đã mang trạng thái "✓ Đã duyệt".
-    expected: Toàn bộ ô nội dung/phương án/giải thích bị khóa chỉ đọc, hiển thị huy hiệu "Câu đã được quyết định (...)", không cho sửa lại hay đổi quyết định.
+    detail: Chọn một câu đã mang trạng thái '✓ Đã duyệt'.
+    expected: "Toàn bộ ô nội dung/phương án/giải thích bị khóa chỉ đọc, khung chi tiết hiển thị 'Đã quyết định: Đã duyệt vòng 1' và không còn các nút 'Lưu sửa', 'Từ chối', 'Duyệt câu hỏi'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Chọn một câu đã mang trạng thái "✕ Đã từ chối".
-    expected: Toàn bộ ô nhập bị khóa chỉ đọc, không thể sửa lại hoặc duyệt lại.
+    detail: Chọn một câu đã mang trạng thái '✕ Từ chối'.
+    expected: "Toàn bộ ô nhập bị khóa chỉ đọc, khung chi tiết hiển thị 'Đã quyết định: Đã loại' và không thể sửa lại hoặc duyệt lại."
     actual: ''
     result: Not executed
 - id: TCH_014
@@ -540,7 +666,7 @@
   description: Giảng viên tra cứu Ngân hàng câu hỏi chỉ đọc theo đúng các câu được phân công
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -551,31 +677,87 @@
     status: Not executed
   prerequisites:
   - Giảng viên đã đăng nhập và được phân công ít nhất một số câu hỏi trong ngân hàng (đủ nhiều trang).
+  - Tồn tại 1 bộ lọc trả về kết quả nhiều hơn 1 trang để kiểm tra phân trang khi đang lọc.
   test_data:
   - Từ khóa tìm kiếm, bộ lọc Kỹ năng / CEFR / Trạng thái / Nguồn và nút phân trang 'Sau', 'Trước'.
   steps:
   - step: 1
-    detail: Mở mục "Ngân hàng câu hỏi" (/teacher/items) từ thanh điều hướng Giảng viên.
+    detail: Trên thanh điều hướng Giảng viên, nhấn mục 'Ngân hàng câu hỏi' (/teacher/items).
     expected: Chỉ hiển thị danh sách các câu được phân công cho mình; không có các nút tạo lô AI, import đề hay thêm/xóa câu.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Nhập từ khóa vào ô tìm kiếm rồi nhấn "Tra cứu".
-    expected: Danh sách lọc đúng các câu hỏi khớp từ khóa.
+    detail: Quan sát thanh bộ lọc phía trên bảng danh sách câu.
+    expected: "Hiển thị ô 'Tìm theo nội dung' cùng các bộ lọc 'Kỹ năng', 'CEFR', 'Trạng thái', 'Nguồn' và nút tra cứu."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Chọn lần lượt bộ lọc Kỹ năng / CEFR / Trạng thái / Nguồn.
-    expected: Danh sách cập nhật chính xác theo điều kiện lọc đã chọn.
+    detail: Nhập từ khóa vào ô 'Tìm theo nội dung'.
+    expected: Ô tìm kiếm hiển thị từ khóa vừa nhập.
     actual: ''
     result: Not executed
   - step: 4
-    detail: Nhấn nút phân trang "Sau" rồi nhấn "Trước".
-    expected: Danh sách chuyển trang chính xác, giữ nguyên bộ lọc đang chọn.
+    detail: Nhấn nút tra cứu (biểu tượng kính lúp cạnh bộ lọc Nguồn).
+    expected: Danh sách lọc đúng các câu hỏi khớp từ khóa.
     actual: ''
     result: Not executed
   - step: 5
-    detail: Nhấn nút "Xem" ở 1 câu hỏi để mở /teacher/items/[id].
+    detail: Xóa từ khóa ở ô 'Tìm theo nội dung' rồi nhấn nút tra cứu.
+    expected: Danh sách hiển thị lại đầy đủ các câu được phân công.
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Chọn 1 giá trị ở bộ lọc 'Kỹ năng'.
+    expected: Danh sách cập nhật chỉ còn các câu thuộc kỹ năng đã chọn.
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: Chọn lại 'Tất cả' ở bộ lọc 'Kỹ năng'.
+    expected: Danh sách bỏ giới hạn theo kỹ năng.
+    actual: ''
+    result: Not executed
+  - step: 8
+    detail: Chọn 1 mức ở bộ lọc 'CEFR'.
+    expected: Danh sách cập nhật chỉ còn các câu thuộc mức CEFR đã chọn.
+    actual: ''
+    result: Not executed
+  - step: 9
+    detail: Chọn lại 'Tất cả' ở bộ lọc 'CEFR'.
+    expected: Danh sách bỏ giới hạn theo mức CEFR.
+    actual: ''
+    result: Not executed
+  - step: 10
+    detail: Chọn 1 trạng thái ở bộ lọc 'Trạng thái'.
+    expected: "Danh sách cập nhật chỉ còn các câu mang trạng thái đã chọn (VD 'Đã vào ngân hàng', 'Chờ duyệt vòng 1', 'Đã loại')."
+    actual: ''
+    result: Not executed
+  - step: 11
+    detail: Chọn lại 'Tất cả' ở bộ lọc 'Trạng thái'.
+    expected: Danh sách bỏ giới hạn theo trạng thái.
+    actual: ''
+    result: Not executed
+  - step: 12
+    detail: "Chọn 1 nguồn ở bộ lọc 'Nguồn' (VD 'Nhập từ file' hoặc 'Do AI sinh') có kết quả nhiều hơn 1 trang."
+    expected: Danh sách cập nhật chỉ còn các câu thuộc nguồn đã chọn.
+    actual: ''
+    result: Not executed
+  - step: 13
+    detail: "Nhấn nút 'Sau' ở thanh phân trang khi bộ lọc 'Nguồn' đang áp dụng."
+    expected: "Danh sách chuyển sang trang kế tiếp đúng, thông tin số trang cập nhật và vẫn giữ nguyên bộ lọc 'Nguồn' đang chọn."
+    actual: ''
+    result: Not executed
+  - step: 14
+    detail: Nhấn nút 'Trước' ở thanh phân trang.
+    expected: Danh sách quay lại trang trước đúng và vẫn giữ nguyên bộ lọc đang chọn.
+    actual: ''
+    result: Not executed
+  - step: 15
+    detail: Chọn lại 'Tất cả' ở bộ lọc 'Nguồn'.
+    expected: Danh sách hiển thị lại đầy đủ các câu được phân công.
+    actual: ''
+    result: Not executed
+  - step: 16
+    detail: Nhấn nút 'Xem' ở 1 câu hỏi để mở /teacher/items/[id].
     expected: Hiển thị chi tiết chỉ đọc (nội dung, A–D có đánh dấu đáp án đúng, kỹ năng, CEFR, độ khó, chủ đề, giải thích) và không có nút Sửa/Xóa/Duyệt.
     actual: ''
     result: Not executed
@@ -587,7 +769,7 @@
   description: Chặn Giảng viên truy cập màn hình tạo/sửa cũ và chặn xem chi tiết câu hỏi không thuộc phân công
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -602,16 +784,21 @@
   - Đường dẫn /teacher/items/new, /teacher/items/[id]/edit và /teacher/items/[id] của câu không thuộc phân công.
   steps:
   - step: 1
-    detail: Đăng nhập tài khoản Giảng viên và gõ trực tiếp /teacher/items/new trên thanh địa chỉ.
-    expected: Hệ thống tự chuyển hướng về /teacher/items (chế độ chỉ đọc), không mở form tạo câu hỏi.
+    detail: Đăng nhập bằng tài khoản Giảng viên.
+    expected: Vào giao diện Giảng viên.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Gõ trực tiếp /teacher/items/[id]/edit trên thanh địa chỉ.
-    expected: Hệ thống tự chuyển hướng về chế độ chỉ đọc (/teacher/items/[id]), không mở form chỉnh sửa.
+    detail: Gõ trực tiếp /teacher/items/new trên thanh địa chỉ.
+    expected: "Hệ thống không mở form tạo câu hỏi (hiển thị trang 'Không tìm thấy trang' hoặc tự chuyển hướng về /teacher/items ở chế độ chỉ đọc)."
     actual: ''
     result: Not executed
   - step: 3
+    detail: Gõ trực tiếp /teacher/items/[id]/edit trên thanh địa chỉ.
+    expected: "Hệ thống không mở form chỉnh sửa (hiển thị trang 'Không tìm thấy trang' hoặc tự chuyển hướng về chế độ chỉ đọc /teacher/items/[id])."
+    actual: ''
+    result: Not executed
+  - step: 4
     detail: Gõ trực tiếp /teacher/items/[id] của một câu hỏi không thuộc phân công của Giảng viên đang đăng nhập.
     expected: Hệ thống chặn truy cập và thông báo không có quyền xem.
     actual: ''
@@ -624,7 +811,7 @@
   description: Kiểm tra trạng thái rỗng tại Hộp việc Giảng viên khi chưa được giao câu cần duyệt và cần xác nhận
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -639,17 +826,22 @@
   - Tài khoản Giảng viên chưa được phân công việc trên Hộp việc.
   steps:
   - step: 1
-    detail: Đăng nhập tài khoản Giảng viên chưa được giao việc và mở mục "Hộp việc" → tab "Cần duyệt" (/teacher/tasks/reviews).
-    expected: Hiển thị thông báo rỗng "Bạn chưa có câu nào cần duyệt.".
+    detail: Đăng nhập bằng tài khoản Giảng viên chưa được giao việc.
+    expected: Vào giao diện Giảng viên với thanh điều hướng có mục 'Hộp việc'.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Nhấn chuyển sang tab "Cần xác nhận" (/teacher/tasks/confirms).
-    expected: Hiển thị thông báo rỗng "Bạn chưa có câu nào cần xác nhận.".
+    detail: Nhấn mục 'Hộp việc' trên thanh điều hướng.
+    expected: "Mở mặc định tab 'Cần duyệt' (/teacher/tasks/reviews) hiển thị thông báo rỗng 'Bạn chưa có câu nào cần duyệt.'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Kiểm tra huy hiệu đếm trên cả 2 tab "Cần duyệt" và "Cần xác nhận".
+    detail: Chọn tab 'Cần xác nhận' (/teacher/tasks/confirms).
+    expected: "Hiển thị thông báo rỗng 'Bạn chưa có câu nào cần xác nhận.'."
+    actual: ''
+    result: Not executed
+  - step: 4
+    detail: Quan sát huy hiệu đếm trên cả 2 tab 'Cần duyệt' và 'Cần xác nhận'.
     expected: Không hiển thị số lượng câu chờ tồn đọng.
     actual: ''
     result: Not executed
@@ -658,10 +850,10 @@
   srs_ref: F-01, F-26, F-27, Q2, S15
   ac_ref: AC-F26-01
   case_type: negative
-  description: 'Phân quyền chéo vai trò: chặn Giảng viên vào trang Admin và chặn Admin vào Hộp việc Giảng viên'
+  description: "Phân quyền chéo vai trò: chặn Giảng viên vào trang Admin và chặn Admin vào Hộp việc Giảng viên"
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -676,28 +868,38 @@
   - Các đường dẫn /admin/dashboard, /admin/item-batches, /teacher/tasks/reviews, /teacher/tasks/confirms.
   steps:
   - step: 1
-    detail: Đăng nhập bằng tài khoản Giảng viên, gõ trực tiếp /admin/dashboard.
-    expected: Hệ thống chuyển hướng về /403 ("Không có quyền truy cập").
+    detail: Đăng nhập bằng tài khoản Giảng viên.
+    expected: Vào giao diện Giảng viên.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Vẫn bằng tài khoản Giảng viên, gõ trực tiếp /admin/item-batches.
-    expected: Hệ thống chuyển hướng về /403 ("Không có quyền truy cập").
+    detail: Gõ trực tiếp đường dẫn /admin/dashboard trên thanh địa chỉ.
+    expected: "Hệ thống chuyển tới trang báo lỗi 'Không có quyền truy cập'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Đăng nhập bằng tài khoản Quản trị viên và quan sát thanh điều hướng.
-    expected: Thanh điều hướng không có mục "Hộp việc".
+    detail: Gõ trực tiếp đường dẫn /admin/item-batches trên thanh địa chỉ.
+    expected: "Hệ thống chuyển tới trang báo lỗi 'Không có quyền truy cập'."
     actual: ''
     result: Not executed
   - step: 4
-    detail: Vẫn bằng tài khoản Quản trị viên, gõ trực tiếp đường dẫn /teacher/tasks/reviews.
-    expected: Hệ thống chuyển hướng về /403 ("Không có quyền truy cập").
+    detail: Đăng nhập bằng tài khoản Quản trị viên.
+    expected: Vào giao diện Quản trị viên.
     actual: ''
     result: Not executed
   - step: 5
-    detail: Vẫn bằng tài khoản Quản trị viên, gõ trực tiếp đường dẫn /teacher/tasks/confirms.
-    expected: Hệ thống chuyển hướng về /403 ("Không có quyền truy cập").
+    detail: Quan sát thanh điều hướng bên trái của Quản trị viên.
+    expected: "Thanh điều hướng không có mục 'Hộp việc'."
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Gõ trực tiếp đường dẫn /teacher/tasks/reviews trên thanh địa chỉ.
+    expected: "Hệ thống chuyển tới trang báo lỗi 'Không có quyền truy cập'."
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: Gõ trực tiếp đường dẫn /teacher/tasks/confirms trên thanh địa chỉ.
+    expected: "Hệ thống chuyển tới trang báo lỗi 'Không có quyền truy cập'."
     actual: ''
     result: Not executed
 - id: TCH_018
@@ -708,7 +910,7 @@
   description: Hiển thị đúng các mốc huy hiệu hạn xử lý lô và cảnh báo mềm gợi ý kiểm tra câu hỏi
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -723,18 +925,33 @@
   - Lô quá hạn, lô hạn trong 24h, lô còn N ngày; câu hỏi có cờ cảnh báo từ bước kiểm tra tự động.
   steps:
   - step: 1
-    detail: Mở Hộp việc có các lô ở 3 mốc hạn (đã quá hạn, trong vòng 24 giờ, còn nhiều ngày).
-    expected: Hiển thị đúng 3 mốc huy hiệu hạn ("Quá hạn" màu đỏ, "Hạn trong 24h" màu vàng, "Còn N ngày").
+    detail: Đăng nhập bằng tài khoản Giảng viên có các lô ở 3 mốc hạn.
+    expected: Vào giao diện Giảng viên với thanh điều hướng có mục 'Hộp việc'.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Nhấn "Mở danh sách câu" vào chi tiết lô có câu hỏi gắn cờ cảnh báo mềm.
-    expected: Danh sách câu bên trái hiển thị ký hiệu "(!)" cạnh các câu có cảnh báo.
+    detail: "Nhấn mục 'Hộp việc' và chọn tab 'Cần duyệt'."
+    expected: Hiển thị danh sách các lô cần duyệt.
     actual: ''
     result: Not executed
   - step: 3
-    detail: Chọn một câu có ký hiệu "(!)".
-    expected: Khung chi tiết hiển thị khối "Cảnh báo mềm (Gợi ý kiểm tra)" kèm lý do và mã câu nghi trùng để Giảng viên cân nhắc.
+    detail: Quan sát huy hiệu hạn xử lý trên các thẻ lô.
+    expected: "Hiển thị đúng 3 mốc huy hiệu hạn ('Quá hạn' màu đỏ, 'Hạn trong 24h' màu vàng, 'Còn N ngày')."
+    actual: ''
+    result: Not executed
+  - step: 4
+    detail: Nhấn nút 'Mở danh sách câu' vào chi tiết lô có câu hỏi gắn cờ cảnh báo mềm.
+    expected: Mở trang chi tiết lô /teacher/tasks/reviews/[batchId].
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Quan sát danh sách câu bên trái.
+    expected: Hiển thị ký hiệu '(!)' cạnh các câu có cảnh báo.
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Chọn một câu có ký hiệu '(!)'.
+    expected: Khung chi tiết hiển thị khối 'Cảnh báo mềm (Gợi ý kiểm tra)' kèm lý do và mã câu nghi trùng để Giảng viên cân nhắc.
     actual: ''
     result: Not executed
 - id: TCH_019
@@ -745,7 +962,7 @@
   description: Tự động chuyển trạng thái lô khi xử lý hết câu cuối cùng và chặn thao tác trên tab cũ sau khi lô đã chốt giai đoạn
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -760,18 +977,28 @@
   - 2 tab trình duyệt (Tab 1 và Tab 2) cùng mở /teacher/tasks/confirms/[batchId] của lô chỉ còn 1 câu chờ xác nhận.
   steps:
   - step: 1
-    detail: Đăng nhập GV vai B và mở cùng một lô chỉ còn 1 câu chờ xác nhận trên Tab 1 và Tab 2 của trình duyệt (/teacher/tasks/confirms/[batchId]).
-    expected: Cả hai tab đều hiển thị câu chờ xác nhận cuối cùng của lô.
+    detail: Đăng nhập GV vai B và mở /teacher/tasks/confirms/[batchId] của lô chỉ còn 1 câu chờ xác nhận trên Tab 1.
+    expected: Tab 1 hiển thị câu chờ xác nhận cuối cùng của lô.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Trên Tab 1, nhấn "Xác nhận câu hỏi" cho câu chờ cuối cùng đó.
-    expected: Hiển thị biểu ngữ "✓ Đã xử lý hết các câu được giao." và lô tự chuyển sang trạng thái chờ kiểm tra cuối.
+    detail: Mở cùng đường dẫn /teacher/tasks/confirms/[batchId] trên Tab 2.
+    expected: Tab 2 cũng hiển thị câu chờ xác nhận cuối cùng của lô.
     actual: ''
     result: Not executed
   - step: 3
-    detail: Chuyển sang Tab 2 (chưa tải lại trang), nhấn nút "Xác nhận câu hỏi".
-    expected: Hệ thống từ chối thao tác và báo lỗi "Thao tác không thực hiện được ở trạng thái hiện tại.".
+    detail: "Trên Tab 1, nhấn nút 'Xác nhận câu hỏi' cho câu chờ cuối cùng đó."
+    expected: "Hiển thị biểu ngữ 'Đã xử lý hết các câu được giao.' và lô tự chuyển sang trạng thái chờ kiểm tra cuối."
+    actual: ''
+    result: Not executed
+  - step: 4
+    detail: Chuyển sang Tab 2 (chưa tải lại trang).
+    expected: "Tab 2 vẫn hiển thị trạng thái cũ với nút 'Xác nhận câu hỏi' của câu chờ cuối cùng."
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: "Trên Tab 2, nhấn nút 'Xác nhận câu hỏi'."
+    expected: "Hệ thống từ chối thao tác và báo lỗi 'Thao tác không thực hiện được ở trạng thái hiện tại.'."
     actual: ''
     result: Not executed
 - id: TCH_020
@@ -779,10 +1006,10 @@
   srs_ref: F-02, UCGV09, S14
   ac_ref: AC-F02-01
   case_type: positive
-  description: Xem đầy đủ hồ sơ chi tiết sinh viên và kiểm tra các hành động Xuất phiếu báo, Gửi tư vấn học thuật, Quay lại tra cứu
+  description: Xem đầy đủ hồ sơ chi tiết sinh viên và kiểm tra các hành động Xuất phiếu PDF, Gửi tư vấn học thuật, Quay lại tra cứu
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -798,23 +1025,48 @@
   - Đường dẫn /teacher/students/[studentId] của sinh viên đã hoàn thành khảo thí CAT và có địa chỉ email.
   steps:
   - step: 1
-    detail: Mở /teacher/students/[studentId] của sinh viên đã thi và kiểm tra các khối hiển thị.
-    expected: Hiển thị thông tin sinh viên, thẻ "Kết quả khảo thí gần nhất", bảng "Lịch sử các lần khảo thí CAT" cùng các nút "Quay lại tra cứu", "Xuất phiếu báo", "Gửi tư vấn học thuật" (không có khối ghi chú học thuật cục bộ).
+    detail: Mở đường dẫn /teacher/students/[studentId] của sinh viên đã hoàn thành khảo thí CAT.
+    expected: Mở trang hồ sơ chi tiết sinh viên.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Nhấn nút "Xuất phiếu báo".
-    expected: Trình duyệt mở hộp thoại in phiếu báo kết quả khảo thí.
+    detail: Quan sát khối thông tin sinh viên ở đầu trang.
+    expected: "Hiển thị họ tên, MSSV, email sinh viên cùng các chỉ số 'Lịch sử đánh giá' và 'Trình độ CEFR gần nhất'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Đóng hộp thoại in và nhấn nút "Gửi tư vấn học thuật".
-    expected: Mở ứng dụng/liên kết soạn email tới địa chỉ email của sinh viên kèm tiêu đề "Tư vấn học thuật bài thi CAT".
+    detail: Quan sát thanh thao tác đầu trang.
+    expected: "Hiển thị liên kết 'Quay lại tra cứu', nút 'Xuất phiếu PDF' và nút 'Gửi tư vấn học thuật'."
     actual: ''
     result: Not executed
   - step: 4
-    detail: Nhấn liên kết "Quay lại tra cứu".
-    expected: Điều hướng trở về trang tra cứu sinh viên (/teacher/students).
+    detail: Quan sát khối kết quả gần nhất.
+    expected: "Hiển thị thẻ 'Kết quả khảo thí gần nhất' cùng kết quả CEFR, năng lực ước lượng và thông tin kết quả khảo thí."
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Quan sát khối lịch sử khảo thí và toàn trang hồ sơ.
+    expected: "Hiển thị bảng 'Lịch sử các lần khảo thí CAT' với các lần khảo thí đã hoàn thành và không còn khối ghi chú học thuật cục bộ."
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Nhấn nút 'Xuất phiếu PDF'.
+    expected: "Nút chuyển sang 'Đang tạo PDF...', sau đó trình duyệt tải xuống file PDF hồ sơ năng lực kèm thông báo 'Đã xuất phiếu hồ sơ năng lực (...)'."
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: Nhấn nút 'Gửi tư vấn học thuật'.
+    expected: "Mở hộp thoại 'Gửi tư vấn học thuật' ngay trong hệ thống với dòng 'Người nhận: <email SV>', ô 'Tiêu đề email' và ô 'Nội dung tư vấn' đã điền sẵn mẫu gợi ý."
+    actual: ''
+    result: Not executed
+  - step: 8
+    detail: Nhấn nút 'Hủy' để đóng hộp thoại 'Gửi tư vấn học thuật'.
+    expected: Hộp thoại đóng lại và vẫn ở trang hồ sơ chi tiết sinh viên.
+    actual: ''
+    result: Not executed
+  - step: 9
+    detail: Nhấn liên kết 'Quay lại tra cứu'.
+    expected: "Điều hướng trở về trang tra cứu sinh viên (/teacher/students)."
     actual: ''
     result: Not executed
 - id: TCH_021
@@ -825,7 +1077,7 @@
   description: Kiểm tra trạng thái rỗng tại Báo cáo kỳ thi chưa có sinh viên thi và Hồ sơ sinh viên chưa thi lần nào
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -840,18 +1092,38 @@
   - Kỳ thi chưa có sinh viên hoàn thành; MSSV của sinh viên chưa từng tham gia khảo thí.
   steps:
   - step: 1
-    detail: Mở /teacher/reports và chọn bộ lọc sang 1 kỳ thi chưa có sinh viên nào hoàn thành.
-    expected: Hiển thị thông báo "Chưa có sinh viên nào hoàn thành bài thi trong kỳ này.".
+    detail: Mở trang 'Báo cáo thống kê' (/teacher/reports).
+    expected: "Hiển thị trang 'Báo cáo thống kê kết quả thi'."
     actual: ''
     result: Not executed
   - step: 2
-    detail: Mở /teacher/students, nhập MSSV của sinh viên chưa từng tham gia khảo thí và nhấn "Tìm".
-    expected: Hiển thị thông tin cơ bản kèm trạng thái chưa có kết quả khảo thí gần nhất.
+    detail: Chọn bộ lọc 'Chọn kỳ thi để lọc báo cáo' sang 1 kỳ thi chưa có sinh viên nào hoàn thành.
+    expected: "Hiển thị thông báo 'Chưa có sinh viên nào hoàn thành bài thi trong kỳ này.'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Mở trang hồ sơ chi tiết /teacher/students/[studentId] của sinh viên chưa thi lần nào.
-    expected: Hiển thị thông báo "Sinh viên chưa có hồ sơ năng lực.".
+    detail: Trên thanh điều hướng Giảng viên, nhấn mục 'Hồ sơ sinh viên' (/teacher/students).
+    expected: "Mở trang 'Tra cứu sinh viên'."
+    actual: ''
+    result: Not executed
+  - step: 4
+    detail: Nhập MSSV của sinh viên chưa từng tham gia khảo thí vào ô 'Mã số sinh viên'.
+    expected: Ô nhập hiển thị MSSV vừa nhập.
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Nhấn nút 'Tìm'.
+    expected: "Hiển thị thông tin cơ bản kèm trạng thái chưa có kết quả khảo thí gần nhất (thông báo 'Sinh viên chưa có hồ sơ năng lực.') và nút 'Xem chi tiết hồ sơ'."
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Nhấn nút 'Xem chi tiết hồ sơ'.
+    expected: Mở trang hồ sơ chi tiết /teacher/students/[studentId] của sinh viên chưa thi lần nào.
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: Quan sát nội dung hồ sơ chi tiết của sinh viên chưa thi lần nào.
+    expected: "Hiển thị thông báo 'Sinh viên chưa có hồ sơ năng lực.'."
     actual: ''
     result: Not executed
 - id: TCH_022
@@ -862,7 +1134,7 @@
   description: Một tài khoản Giảng viên đồng thời đảm nhận vai A ở Lô 1 và vai B ở Lô 2 chuyển qua lại giữa hai tab Hộp việc
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -877,23 +1149,33 @@
   - Tài khoản Giảng viên kiêm vai A (Lô 1) và vai B (Lô 2).
   steps:
   - step: 1
-    detail: Đăng nhập tài khoản Giảng viên được giao vai A ở Lô 1 và vai B ở Lô 2, nhấn mục "Hộp việc".
-    expected: Mở tab "Cần duyệt" (/teacher/tasks/reviews) hiển thị Lô 1, đồng thời cả 2 tab "Cần duyệt" và "Cần xác nhận" đều hiển thị huy hiệu số lượng câu chờ tương ứng.
+    detail: Đăng nhập bằng tài khoản Giảng viên được giao vai A ở Lô 1 và vai B ở Lô 2.
+    expected: Vào giao diện Giảng viên với thanh điều hướng có mục 'Hộp việc'.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Nhấn "Mở danh sách câu" trên Lô 1.
-    expected: Mở giao diện duyệt vai A (/teacher/tasks/reviews/[batchId]) có đủ các nút "Lưu sửa", "Từ chối", "Duyệt câu hỏi".
+    detail: Nhấn mục 'Hộp việc' trên thanh điều hướng.
+    expected: "Mở tab 'Cần duyệt' (/teacher/tasks/reviews) hiển thị Lô 1, đồng thời cả 2 tab 'Cần duyệt' và 'Cần xác nhận' đều hiển thị huy hiệu số lượng câu chờ tương ứng."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Quay lại Hộp việc và nhấn chuyển sang tab "Cần xác nhận" (/teacher/tasks/confirms).
-    expected: Hiển thị Lô 2 (không lẫn Lô 1) kèm nút "Thẩm định danh sách câu".
+    detail: Nhấn nút 'Mở danh sách câu' trên Lô 1.
+    expected: "Mở giao diện duyệt vai A (/teacher/tasks/reviews/[batchId]) có đủ các nút 'Lưu sửa', 'Từ chối', 'Duyệt câu hỏi'."
     actual: ''
     result: Not executed
   - step: 4
-    detail: Nhấn "Thẩm định danh sách câu" trên Lô 2.
-    expected: Mở giao diện thẩm định chỉ đọc vai B (/teacher/tasks/confirms/[batchId]) có nút "Xác nhận câu hỏi" và không có ô chỉnh sửa nội dung.
+    detail: Nhấn liên kết 'Hộp việc' để quay lại trang Hộp việc.
+    expected: "Quay lại trang Hộp việc với 2 tab 'Cần duyệt' và 'Cần xác nhận'."
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Chọn tab 'Cần xác nhận' (/teacher/tasks/confirms).
+    expected: "Hiển thị Lô 2 (không lẫn Lô 1) kèm nút 'Thẩm định danh sách câu'."
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Nhấn nút 'Thẩm định danh sách câu' trên Lô 2.
+    expected: "Mở giao diện thẩm định chỉ đọc vai B (/teacher/tasks/confirms/[batchId]) có nút 'Xác nhận câu hỏi' và không có ô chỉnh sửa nội dung."
     actual: ''
     result: Not executed
 - id: TCH_023
@@ -904,7 +1186,7 @@
   description: Tra cứu sinh viên theo MSSV không tồn tại trả thông báo đồng nhất chống dò MSSV và báo cáo thống kê không đếm trùng sinh viên đã thi nhiều kỳ
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -916,26 +1198,56 @@
   prerequisites:
   - Giảng viên đã đăng nhập; hệ thống có ít nhất 1 sinh viên đã hoàn thành bài thi ở từ 2 kỳ thi khác nhau trở lên.
   test_data:
-  - 'Chuỗi MSSV không tồn tại (VD: ''KHONGTONTAI999'') và chuỗi sai định dạng (VD: ''@@@''); màn hình Báo cáo (/teacher/reports) chế độ ''Tất cả kỳ thi''.'
+  - 'Chuỗi MSSV không tồn tại (VD ''KHONGTONTAI999'') và chuỗi sai định dạng (VD ''@@@''); màn hình Báo cáo thống kê (/teacher/reports) chế độ ''Tất cả kỳ thi (Toàn hệ thống)''.'
   steps:
   - step: 1
-    detail: Mở trang 'Tra cứu sinh viên' (/teacher/students), nhập MSSV không tồn tại 'KHONGTONTAI999' và nhấn 'Tìm'.
-    expected: Giao diện hiển thị thông báo không tìm thấy sinh viên đồng nhất.
+    detail: Đăng nhập bằng tài khoản Giảng viên.
+    expected: Vào giao diện Giảng viên.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Nhập chuỗi MSSV sai định dạng '@@@' (hoặc mở trực tiếp đường dẫn hồ sơ bằng mã không tồn tại) rồi nhấn 'Tìm'.
-    expected: Hệ thống vẫn trả về cùng một thông báo không tìm thấy đồng nhất, không làm rò rỉ thông tin phân biệt định dạng hay cho phép dò MSSV.
+    detail: Trên thanh điều hướng, nhấn mục 'Hồ sơ sinh viên' (/teacher/students).
+    expected: "Mở trang 'Tra cứu sinh viên' với ô 'Mã số sinh viên' và nút 'Tìm'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Chuyển sang trang 'Báo cáo & Thống kê' (/teacher/reports) với bộ lọc 'Tất cả kỳ thi'.
-    expected: Tổng số sinh viên và biểu đồ phân phối CEFR chỉ tính mỗi sinh viên đúng 1 lần theo hồ sơ kết quả mới nhất, không cộng dồn trùng lặp khi một sinh viên thi qua nhiều kỳ.
+    detail: Nhập MSSV không tồn tại 'KHONGTONTAI999' vào ô 'Mã số sinh viên'.
+    expected: Ô nhập hiển thị giá trị vừa nhập.
     actual: ''
     result: Not executed
   - step: 4
-    detail: Mở bộ lọc chọn riêng từng kỳ thi mà sinh viên đó đã hoàn thành và kiểm tra lại số liệu.
-    expected: Số liệu thống kê khớp đúng với số sinh viên duy nhất đã hoàn thành trong từng kỳ được chọn.
+    detail: Nhấn nút 'Tìm'.
+    expected: Giao diện hiển thị thông báo không tìm thấy sinh viên đồng nhất.
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Nhập chuỗi MSSV sai định dạng '@@@' vào ô 'Mã số sinh viên'.
+    expected: Ô nhập hiển thị chuỗi '@@@'.
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Nhấn nút 'Tìm'.
+    expected: Hệ thống vẫn trả về cùng một thông báo không tìm thấy đồng nhất, không làm rò rỉ thông tin phân biệt định dạng hay cho phép dò MSSV.
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: Trên thanh điều hướng, nhấn mục 'Báo cáo thống kê' (/teacher/reports).
+    expected: "Mở trang 'Báo cáo thống kê kết quả thi'."
+    actual: ''
+    result: Not executed
+  - step: 8
+    detail: Quan sát bộ lọc 'Chọn kỳ thi để lọc báo cáo' ở chế độ 'Tất cả kỳ thi (Toàn hệ thống)'.
+    expected: Tổng số sinh viên và biểu đồ phân phối CEFR chỉ tính mỗi sinh viên đúng 1 lần theo hồ sơ kết quả mới nhất, không cộng dồn trùng lặp khi một sinh viên thi qua nhiều kỳ.
+    actual: ''
+    result: Not executed
+  - step: 9
+    detail: Chọn kỳ thi thứ nhất mà sinh viên đó đã hoàn thành ở bộ lọc 'Chọn kỳ thi để lọc báo cáo'.
+    expected: Số liệu thống kê khớp đúng với số sinh viên duy nhất đã hoàn thành trong kỳ thi thứ nhất.
+    actual: ''
+    result: Not executed
+  - step: 10
+    detail: Chọn kỳ thi thứ hai mà sinh viên đó đã hoàn thành ở bộ lọc 'Chọn kỳ thi để lọc báo cáo'.
+    expected: Số liệu thống kê khớp đúng với số sinh viên duy nhất đã hoàn thành trong kỳ thi thứ hai.
     actual: ''
     result: Not executed
 - id: TCH_024
@@ -943,10 +1255,10 @@
   srs_ref: F-26, BR-27, UCGV04, S11
   ac_ref: AC-F26-02
   case_type: boundary
-  description: 'Kiểm tra trùng gần khi Giảng viên vai A chỉnh sửa câu hỏi: chặn lưu khi trùng cao, gắn cờ cảnh báo khi nghi trùng trung bình và tự xóa cờ khi sửa hết trùng'
+  description: "Kiểm tra trùng gần khi Giảng viên vai A chỉnh sửa câu hỏi: chặn lưu khi trùng cao, gắn cờ cảnh báo khi nghi trùng trung bình và tự xóa cờ khi sửa hết trùng"
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -962,23 +1274,53 @@
   - Bản sửa gần như trùng hoàn toàn với câu đã có (mức trùng cao); bản sửa tương đồng một phần (mức nghi trùng trung bình); bản sửa hoàn toàn mới không trùng.
   steps:
   - step: 1
-    detail: Mở chi tiết lô cần duyệt tại /teacher/tasks/reviews/[batchId], chọn 1 câu đang chờ duyệt và sửa nội dung gần như trùng hoàn toàn với một câu đã tồn tại (chỉ khác vài từ nối hoặc dấu câu), rồi nhấn 'Lưu sửa'.
-    expected: Hệ thống từ chối lưu và hiển thị thông báo lỗi nội dung sau khi sửa bị trùng với câu đã có.
+    detail: Mở /teacher/tasks/reviews/[batchId] của lô cần duyệt.
+    expected: Hiển thị danh sách câu bên trái và khung chi tiết câu hỏi bên phải.
     actual: ''
     result: Not executed
   - step: 2
-    detail: Sửa lại câu hỏi sao cho độ giống với câu đã có chỉ ở mức nghi trùng trung bình (giữ cấu trúc tương đồng, thay đổi ngữ cảnh) rồi nhấn 'Lưu sửa'.
-    expected: Hệ thống cho phép lưu thay đổi thành công và hiển thị huy hiệu/cờ cảnh báo mềm nghi trùng nội dung ngay trên thẻ câu hỏi.
+    detail: Chọn 1 câu đang ở trạng thái 'Chưa quyết' (chờ duyệt vòng 1).
+    expected: Khung chi tiết hiển thị nội dung câu hỏi đã chọn cùng các ô chỉnh sửa nội dung, phương án và giải thích.
     actual: ''
     result: Not executed
   - step: 3
-    detail: Tiếp tục chỉnh sửa câu hỏi đó thành một nội dung hoàn toàn khác biệt, không còn tương đồng với câu đã có, rồi nhấn 'Lưu sửa'.
-    expected: Hệ thống lưu thành công và tự động xóa cờ cảnh báo mềm nghi trùng khỏi thẻ câu hỏi.
+    detail: Sửa nội dung câu hỏi gần như trùng hoàn toàn với một câu đã tồn tại (chỉ khác vài từ nối hoặc dấu câu).
+    expected: "Nút 'Lưu sửa' bật sáng và nút 'Duyệt câu hỏi' bị tạm khóa do có thay đổi chưa lưu."
     actual: ''
     result: Not executed
   - step: 4
-    detail: Nhấn nút 'Duyệt câu hỏi' sau khi câu hỏi đã hết cờ cảnh báo trùng.
-    expected: Câu hỏi được chuyển sang trạng thái đã duyệt vòng 1 mà không còn cảnh báo nghi trùng.
+    detail: Nhấn nút 'Lưu sửa'.
+    expected: "Hệ thống từ chối lưu và hiển thị lỗi 'Lỗi kiểm tra bản sửa: Nội dung sau khi sửa bị trùng với câu đã có.'."
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Sửa lại câu hỏi sao cho độ giống với câu đã có chỉ ở mức nghi trùng trung bình (giữ cấu trúc tương đồng, thay đổi ngữ cảnh).
+    expected: "Nút 'Lưu sửa' bật sáng."
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Nhấn nút 'Lưu sửa'.
+    expected: "Hệ thống cho phép lưu thay đổi thành công và hiển thị khối 'Cảnh báo mềm (Gợi ý kiểm tra)' kèm cảnh báo nghi trùng nội dung."
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: Tiếp tục chỉnh sửa câu hỏi đó thành một nội dung hoàn toàn khác biệt, không còn tương đồng với câu đã có.
+    expected: "Nút 'Lưu sửa' bật sáng."
+    actual: ''
+    result: Not executed
+  - step: 8
+    detail: Nhấn nút 'Lưu sửa'.
+    expected: Hệ thống lưu thành công và tự động xóa khỏi khung chi tiết cờ cảnh báo mềm nghi trùng.
+    actual: ''
+    result: Not executed
+  - step: 9
+    detail: Quan sát nút 'Duyệt câu hỏi' sau khi câu hỏi đã hết cờ cảnh báo trùng.
+    expected: "Nút 'Duyệt câu hỏi' được kích hoạt bình thường."
+    actual: ''
+    result: Not executed
+  - step: 10
+    detail: Nhấn nút 'Duyệt câu hỏi'.
+    expected: "Câu hỏi được chuyển sang trạng thái '✓ Đã duyệt' (Đã duyệt vòng 1) mà không còn cảnh báo nghi trùng."
     actual: ''
     result: Not executed
 - id: TCH_025
@@ -989,7 +1331,7 @@
   description: Xuất file CSV báo cáo phân phối mức CEFR và hồ sơ từng sinh viên hiển thị nhãn Pre-A1 chuẩn, đồng thời vẫn hiển thị bảng lịch sử thi khi sinh viên chưa có bài hoàn thành
   created_by: Đăng
   reviewed_by: Phương
-  version: '1.0'
+  version: '2.1'
   test_level: e2e
   automation: manual
   spec_ref: ''
@@ -1002,25 +1344,180 @@
   - Giảng viên đã đăng nhập; hệ thống có ít nhất 1 sinh viên đạt mức Pre-A1.
   - Hệ thống có 1 sinh viên mới chỉ có phiên thi bỏ dở (chưa có bài thi hoàn thành hay hồ sơ CEFR mới nhất).
   test_data:
-  - Các tùy chọn xuất CSV trên /teacher/reports ('Phân phối mức CEFR' và 'Hồ sơ từng sinh viên') và trang hồ sơ chi tiết /teacher/students/[studentId] của sinh viên đạt Pre-A1 và sinh viên chỉ có phiên bỏ dở.
+  - "Các tùy chọn xuất CSV trên trang 'Báo cáo thống kê' (/teacher/reports) ('Phân phối mức CEFR' và 'Hồ sơ từng sinh viên') và trang hồ sơ chi tiết /teacher/students/[studentId] của sinh viên đạt Pre-A1 và sinh viên chỉ có phiên bỏ dở."
   steps:
   - step: 1
-    detail: Mở trang 'Báo cáo & Thống kê' (/teacher/reports), mở menu 'Xuất CSV' và chọn 'Phân phối mức CEFR'.
-    expected: File CSV tải về mở được với tiếng Việt không lỗi font; cột mức độ hiển thị đúng nhãn chuẩn 'Pre-A1' (không hiển thị mã thô 'PRE_A1').
+    detail: Trên thanh điều hướng Giảng viên, nhấn mục 'Báo cáo thống kê' (/teacher/reports).
+    expected: "Mở trang 'Báo cáo thống kê kết quả thi'."
     actual: ''
     result: Not executed
   - step: 2
-    detail: Mở lại menu 'Xuất CSV' trên /teacher/reports, chọn tiếp 'Hồ sơ từng sinh viên' và mở tệp tải về.
-    expected: Dữ liệu sinh viên đạt mức dưới A1 hiển thị cột mức CEFR là 'Pre-A1' (không hiển thị 'PRE_A1').
+    detail: Nhấn nút 'Xuất CSV'.
+    expected: "Mở menu gồm 2 tùy chọn 'Hồ sơ từng sinh viên' và 'Phân phối mức CEFR'."
     actual: ''
     result: Not executed
   - step: 3
-    detail: Mở hồ sơ chi tiết (/teacher/students/[studentId]) của sinh viên đạt mức dưới A1 và kiểm tra nhãn CEFR hiển thị trên giao diện.
-    expected: Giao diện hiển thị thống nhất nhãn 'Pre-A1' (không hiện mã thô 'PRE_A1').
+    detail: Chọn 'Phân phối mức CEFR'.
+    expected: Trình duyệt tải xuống file CSV có tên theo chuẩn 'bao-cao-phan-bo-cefr-<ten-ky|toan-he-thong>-<YYYYMMDD-HHmm>.csv'.
     actual: ''
     result: Not executed
   - step: 4
-    detail: Mở trang hồ sơ chi tiết (/teacher/students/[studentId]) của sinh viên mới chỉ có phiên thi bỏ dở (chưa có hồ sơ CEFR hoàn thành nào) và quan sát khu vực lịch sử thi.
-    expected: Phần kết quả gần nhất hiển thị thông báo chưa có hồ sơ hoàn thành, nhưng bảng lịch sử các phiên thi CAT vẫn hiển thị đầy đủ (không bị ẩn mất bảng) với trạng thái 'Đã bỏ dở'.
+    detail: Mở file CSV vừa tải bằng Excel.
+    expected: "File mở được với tiếng Việt không lỗi font; cột mức độ hiển thị đúng nhãn chuẩn 'Pre-A1' (không hiển thị mã nội bộ dạng viết hoa gạch dưới)."
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: Nhấn lại nút 'Xuất CSV' rồi chọn 'Hồ sơ từng sinh viên'.
+    expected: Trình duyệt tải xuống file CSV có tên theo chuẩn 'bao-cao-ho-so-sinh-vien-<ten-ky|toan-he-thong>-<YYYYMMDD-HHmm>.csv'.
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Mở file CSV vừa tải bằng Excel.
+    expected: "Dữ liệu sinh viên đạt mức dưới A1 hiển thị cột mức CEFR là 'Pre-A1' (không hiển thị mã nội bộ dạng viết hoa gạch dưới)."
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: Trên thanh điều hướng Giảng viên, nhấn mục 'Hồ sơ sinh viên' (/teacher/students).
+    expected: "Mở trang 'Tra cứu sinh viên'."
+    actual: ''
+    result: Not executed
+  - step: 8
+    detail: Nhập MSSV của sinh viên đạt mức dưới A1 vào ô 'Mã số sinh viên'.
+    expected: Ô nhập hiển thị MSSV vừa nhập.
+    actual: ''
+    result: Not executed
+  - step: 9
+    detail: Nhấn nút 'Tìm'.
+    expected: "Hiển thị thẻ tóm tắt sinh viên kèm nút 'Xem chi tiết hồ sơ'."
+    actual: ''
+    result: Not executed
+  - step: 10
+    detail: Nhấn nút 'Xem chi tiết hồ sơ'.
+    expected: Mở hồ sơ chi tiết /teacher/students/[studentId] của sinh viên đạt mức dưới A1.
+    actual: ''
+    result: Not executed
+  - step: 11
+    detail: Quan sát nhãn CEFR hiển thị trên giao diện hồ sơ chi tiết.
+    expected: "Giao diện hiển thị thống nhất nhãn 'Pre-A1' (không hiện mã nội bộ dạng viết hoa gạch dưới)."
+    actual: ''
+    result: Not executed
+  - step: 12
+    detail: Nhấn liên kết 'Quay lại tra cứu' để trở về /teacher/students.
+    expected: "Quay lại trang 'Tra cứu sinh viên'."
+    actual: ''
+    result: Not executed
+  - step: 13
+    detail: Nhập MSSV của sinh viên mới chỉ có phiên thi bỏ dở vào ô 'Mã số sinh viên'.
+    expected: Ô nhập hiển thị MSSV vừa nhập.
+    actual: ''
+    result: Not executed
+  - step: 14
+    detail: Nhấn nút 'Tìm'.
+    expected: "Hiển thị thẻ tóm tắt sinh viên kèm nút 'Xem chi tiết hồ sơ'."
+    actual: ''
+    result: Not executed
+  - step: 15
+    detail: Nhấn nút 'Xem chi tiết hồ sơ'.
+    expected: Mở hồ sơ chi tiết /teacher/students/[studentId] của sinh viên chỉ có phiên thi bỏ dở.
+    actual: ''
+    result: Not executed
+  - step: 16
+    detail: Quan sát khu vực kết quả gần nhất và bảng lịch sử thi trên hồ sơ chi tiết.
+    expected: "Phần kết quả gần nhất hiển thị thông báo 'Sinh viên chưa có hồ sơ năng lực.', nhưng bảng 'Lịch sử các lần khảo thí CAT' vẫn hiển thị đầy đủ (không bị ẩn mất bảng) với trạng thái 'Đã bỏ dở'."
+    actual: ''
+    result: Not executed
+- id: TCH_026
+  module: Teacher
+  srs_ref: F-02, UCGV09, S14
+  ac_ref: AC-F02-01
+  case_type: positive
+  description: Xuất phiếu PDF Hồ sơ năng lực chuẩn A4 từ trang Hồ sơ sinh viên của Giảng viên
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: ''
+    date_tested: ''
+    status: Not executed
+  prerequisites:
+  - Giảng viên đang mở trang chi tiết Hồ sơ sinh viên (/teacher/students/[studentId]) của một sinh viên đã hoàn thành bài thi.
+  test_data:
+  - Nút 'Xuất phiếu PDF' trên thanh thao tác đầu trang Hồ sơ sinh viên.
+  steps:
+  - step: 1
+    detail: Quan sát thanh thao tác ở đầu trang Hồ sơ sinh viên (/teacher/students/[studentId]).
+    expected: "Hiển thị nút 'Xuất phiếu PDF' ở trạng thái sẵn sàng bấm bên cạnh nút 'Gửi tư vấn học thuật'."
+    actual: ''
+    result: Not executed
+  - step: 2
+    detail: Nhấn nút 'Xuất phiếu PDF'.
+    expected: "Nút chuyển sang trạng thái 'Đang tạo PDF...', sau đó trình duyệt tải xuống file PDF theo chuẩn tên 'phieu-ho-so-nang-luc-<MSSV>-<YYYYMMDD-HHmm>.pdf' kèm thông báo 'Đã xuất phiếu hồ sơ năng lực (...)'."
+    actual: ''
+    result: Not executed
+  - step: 3
+    detail: Mở file PDF vừa tải về bằng trình đọc PDF (Chrome/Edge/Adobe) để kiểm tra trình bày.
+    expected: Phiếu hiển thị chuẩn khổ A4, không lỗi font tiếng Việt có dấu, có đầy đủ thông tin sinh viên, trình độ CEFR, năng lực ước lượng, kết quả theo kỹ năng và lịch sử các lần thi.
+    actual: ''
+    result: Not executed
+- id: TCH_027
+  module: Teacher
+  srs_ref: F-02, UCGV09, S14
+  ac_ref: AC-F02-01
+  case_type: positive
+  description: Gửi email tư vấn học thuật trực tiếp từ trang Hồ sơ sinh viên của Giảng viên (kiểm tra mẫu gợi ý, báo lỗi bỏ trống, gửi thành công và khóa nút khi thiếu email)
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: ''
+    date_tested: ''
+    status: Not executed
+  prerequisites:
+  - Giảng viên đang mở trang Hồ sơ sinh viên (/teacher/students/[studentId]) của 1 sinh viên có email hợp lệ (truy cập được hộp thư để kiểm chứng).
+  - Hệ thống đã cấu hình gửi email hoạt động.
+  test_data:
+  - "Hộp thoại 'Gửi tư vấn học thuật', ô 'Tiêu đề email', ô 'Nội dung tư vấn', nút 'Điền lại mẫu gợi ý' và nút 'Gửi email ngay'."
+  steps:
+  - step: 1
+    detail: "Tại trang Hồ sơ sinh viên có email, nhấn nút 'Gửi tư vấn học thuật'."
+    expected: "Mở hộp thoại 'Gửi tư vấn học thuật' hiển thị dòng 'Người nhận: <email SV>', ô 'Tiêu đề email' và ô 'Nội dung tư vấn' đã điền sẵn mẫu gợi ý theo trình độ CEFR và chủ đề hay sai của sinh viên."
+    actual: ''
+    result: Not executed
+  - step: 2
+    detail: "Xóa trắng ô 'Tiêu đề email' rồi nhấn nút 'Gửi email ngay'."
+    expected: "Hiển thị thông báo lỗi 'Vui lòng nhập tiêu đề email.' ngay trong hộp thoại và không gửi email."
+    actual: ''
+    result: Not executed
+  - step: 3
+    detail: "Nhấn liên kết 'Điền lại mẫu gợi ý' trên hộp thoại."
+    expected: "Cả ô 'Tiêu đề email' và ô 'Nội dung tư vấn' được khôi phục lại đúng nội dung mẫu gợi ý ban đầu."
+    actual: ''
+    result: Not executed
+  - step: 4
+    detail: "Xóa trắng ô 'Nội dung tư vấn' rồi nhấn nút 'Gửi email ngay'."
+    expected: "Hiển thị thông báo lỗi 'Vui lòng nhập nội dung tư vấn học thuật.' và không gửi email."
+    actual: ''
+    result: Not executed
+  - step: 5
+    detail: "Nhấn lại 'Điền lại mẫu gợi ý', chỉnh sửa bổ sung 1 câu nhận xét cá nhân rồi nhấn nút 'Gửi email ngay'."
+    expected: "Nút chuyển sang 'Đang gửi...', sau đó hộp thoại tự đóng và hiển thị thông báo 'Đã gửi email tư vấn học thuật tới <email SV>'."
+    actual: ''
+    result: Not executed
+  - step: 6
+    detail: Mở hộp thư email của sinh viên để kiểm tra thư vừa nhận.
+    expected: Sinh viên nhận được email tư vấn học thuật có đúng tiêu đề, nội dung vừa gửi, khung tóm tắt kết quả CEFR và địa chỉ phản hồi (Reply-To) của người gửi.
+    actual: ''
+    result: Not executed
+  - step: 7
+    detail: "(Nếu có sinh viên chưa có địa chỉ email) Mở trang Hồ sơ sinh viên đó và quan sát nút 'Gửi tư vấn học thuật'."
+    expected: "Nút 'Gửi tư vấn học thuật' bị vô hiệu hóa kèm gợi ý 'Sinh viên chưa có email nên không thể gửi tư vấn học thuật.'."
     actual: ''
     result: Not executed
