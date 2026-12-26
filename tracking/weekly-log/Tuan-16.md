@@ -17,6 +17,9 @@
 - [x] **Kiểm tra CI/CD, đồng bộ OpenAPI/tài liệu & tạo Pull Request (`25/12/2026`):**
   - Cập nhật hợp đồng OpenAPI (`95` → `97` thao tác, không breaking change), sinh lại `src/lib/api/schema.d.ts`, cập nhật unit/E2E tests và đồng bộ `SRS_TLCN_v3.0.md`, `CAU_TRUC_BACKEND_FRONTEND.md`, 2 tài liệu UI.
   - Mở PR: `backend#40` (`feat/admin-export-advice-pdf` → `develop`), `frontend#37` (`feat/admin-export-advice-pdf` → `develop`), và PR đồng bộ tài liệu ở `0.docs` (`docs/admin-export-advice-pdf` → `develop`).
+- [x] **Kiểm thử toàn diện Đợt 2 trên Staging & đồng bộ Defect Log (`26/12/2026`):**
+  - Hoàn tất chạy kiểm thử thao tác người dùng Đợt 2 (`testing/cases-round2/*.yaml`) trên Staging (`https://staging.adaptiveplacementtest.id.vn/`) đạt **`114/114` PASS** (`16/16` Auth, `41/41` Admin, `30/30` Student, `27/27` Teacher), lưu đầy đủ minh chứng tại `testing/evidence/20261226-round2/` và xuất `testing/output/TLCN_TestCases_Round2.xlsx` (`0` lỗi).
+  - Mở, sửa và re-test Pass Issue `#78` (`TCH-026` PDF A4); xác minh và đóng toàn bộ 18 Issue đã Pass (`#59–#75`, `#78`, gồm cả re-test `#64` sau deploy `frontend#43`) với nhãn `status:verified`; xuất lại `testing/DEFECT_LOG.md` (`0` defect mở).
 
 ## Đối chiếu với khối lượng cam kết (Bước 3 / `tracking/COMMITMENT_BASELINE.md`)
 - % hoàn thành tuần này so với kế hoạch: Hoàn tất 100% 3 hạng mục cải tiến role Admin theo yêu cầu ngày `25/12/2026` (ngoài phạm vi cam kết gốc đã đạt `16/16` `PASS` ở Tuần 15).
