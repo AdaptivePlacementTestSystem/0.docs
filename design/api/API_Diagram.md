@@ -94,9 +94,10 @@ flowchart LR
   G3 --> S2
   G3 --> S3
   G3 --> S4
+  G3 -->|Reporting (6 ops)| S5
 
-  G4 --> S5
-  G5 --> S5
+  G4 -->|eduz-export (M2M)| S5
+  G5 -->|LanguageProfile (5 ops)| S5
 
   class S1 s1
   class S2 s2
@@ -112,14 +113,14 @@ flowchart LR
 2. **Next.js BFF** gồm `9` route handlers: `6` route `/api/auth/*` (đăng nhập/đăng xuất/đổi mật khẩu/quên mật khẩu/đặt lại mật khẩu/hết phiên), `2` route `/api/health*` và `1` route proxy `/api/proxy/[...path]` chuyển tiếp mọi phương thức tới backend `/api/v1/*`.
    - `GET /api/health/live` trả `200` trực tiếp tại BFF (liveness probe — **không** gọi Backend).
    - `GET /api/health` là readiness proxy công khai gọi Backend `GET /api/v1/ready` (`S6 — Health & Readiness`), bypass `JwtAuthGuard`/`RolesGuard`/`ThrottlerGuard`.
-3. **NestJS Global Guards** xử lý xác thực/phân quyền: `JwtAuthGuard` → `RolesGuard` → `ThrottlerGuard`/`AuthThrottlerGuard` rẽ nhánh độc lập tới `S1`, `S2`, `S3`, `S4`; `RolesGuard` → `ProfileAccessGuard` → `S5`; `EduZApiKeyGuard` (fail-closed) nhận `X-API-Key` trực tiếp từ `EduZ M2M Client` (không qua BFF) → `S5` (`GET /api/v1/placement-profiles/{studentCode}/eduz-export`).
+3. **NestJS Global Guards** xử lý xác thực/phân quyền: `JwtAuthGuard` → `RolesGuard` → `ThrottlerGuard`/`AuthThrottlerGuard` rẽ nhánh độc lập tới `S1`, `S2`, `S3`, `S4` và **`S5` (`Reporting`, 6 ops)**; `RolesGuard` → `ProfileAccessGuard` → **`S5` (`LanguageProfile`, 5 ops)**; `EduZApiKeyGuard` (fail-closed) nhận `X-API-Key` trực tiếp từ `EduZ M2M Client` (không qua BFF) → **`S5`** (`GET /api/v1/placement-profiles/{studentCode}/eduz-export`).
 4. **Backend** chia thành 5 phân hệ nghiệp vụ + `S6 — Health & Readiness`, tổng cộng `18` controller và `97` operations trên `88` paths. `S6` chỉ gồm `Health (2)`: `GET /api/v1/health`, `GET /api/v1/ready` (Public; `UptimeRobot / Monitor` probe trực tiếp vào `S6`).
-5. **Không có lời gọi chéo giữa các phân hệ** trong sơ đồ: mỗi phân hệ `S1`–`S4` nhận nhánh độc lập từ bus Guards; `S5` nhận `ProfileAccessGuard` và `EduZApiKeyGuard`; `S6` chỉ nhận luồng công khai (BFF `/api/health` và `UptimeRobot / Monitor`).
+5. **Không có lời gọi chéo giữa các phân hệ** trong sơ đồ: mỗi phân hệ `S1`–`S4` nhận nhánh độc lập từ bus Guards; `S5` nhận nhánh `ThrottlerGuard` cho `Reporting (6 ops)`, `ProfileAccessGuard` cho `LanguageProfile (5 ops)` và `EduZApiKeyGuard` cho `eduz-export`; `S6` chỉ nhận luồng công khai (BFF `/api/health` và `UptimeRobot / Monitor`).
 
 ### Phân bổ operations theo phân hệ
 
 | Mã | Phân hệ (EN) | Phân hệ (VI) | Controllers | Số operations |
-|---|---|---|---|---:|---|
+|---|---|---|---|---:|
 | `S1` | Auth & Account | Xác thực & tài khoản | 4 | **22** |
 | `S2` | Exam Round & Roster | Kỳ thi & danh sách thí sinh | 2 | **19** |
 | `S3` | Item Bank, Generation & Review | Ngân hàng câu hỏi & sinh/duyệt AI | 8 | **36** |
@@ -263,7 +264,7 @@ flowchart LR
 | 4 | `POST` | `/api/v1/item-batches/{id}/assign` | ADMIN | Phân công lô cho giảng viên |
 | 5 | `POST` | `/api/v1/item-batches/{id}/reassign` | ADMIN | Phân công lại lô câu hỏi |
 
-#### `CreateAiBatch` — 1 operations
+#### `CreateAiBatch` — 1 operation
 
 | # | Method | Path | Auth / Roles | Tóm tắt |
 |---:|---|---|---|---|
@@ -322,7 +323,7 @@ flowchart LR
 | 1 | `GET` | `/api/v1/placement-profiles/{studentCode}` | JWT + ProfileAccessGuard (ADMIN/TEACHER any; STUDENT own) | Hồ sơ năng lực sinh viên |
 | 2 | `GET` | `/api/v1/placement-profiles/{studentCode}/history` | JWT + ProfileAccessGuard (ADMIN/TEACHER any; STUDENT own) | Lịch sử kết quả của sinh viên |
 | 3 | `GET` | `/api/v1/placement-profiles/{studentCode}/pdf` | JWT + ProfileAccessGuard (ADMIN/TEACHER any; STUDENT own) | Xuất phiếu hồ sơ năng lực PDF A4 |
-| 4 | `POST` | `/api/v1/placement-profiles/{studentCode}/advice` | JWT + ProfileAccessGuard (ADMIN/TEACHER any; STUDENT own) | Gửi tư vấn học thuật qua email |
+| 4 | `POST` | `/api/v1/placement-profiles/{studentCode}/advice` | `JWT + RolesGuard (ADMIN, TEACHER) + ProfileAccessGuard + AuthThrottlerGuard (10 req/phút)` | Gửi tư vấn học thuật qua email |
 | 5 | `GET` | `/api/v1/placement-profiles/{studentCode}/eduz-export` | `EduZApiKeyGuard` (fail-closed) + `ProfileAccessGuard` | Xuất LanguageProfile JSON v1 cho EduZ (M2M) |
 
 #### `Reporting` — 6 operations
@@ -330,9 +331,9 @@ flowchart LR
 | # | Method | Path | Auth / Roles | Tóm tắt |
 |---:|---|---|---|---|
 | 1 | `GET` | `/api/v1/reports/overview` | ADMIN | Tổng quan hệ thống |
-| 2 | `GET` | `/api/v1/reports/class-distribution` | TEACHER, ADMIN | Phân bố CEFR theo lớp (alias class-distribution) |
-| 3 | `GET` | `/api/v1/reports/distribution` | TEACHER, ADMIN | Phân bố CEFR theo lớp (alias distribution) |
-| 4 | `GET` | `/api/v1/reports/error-patterns` | TEACHER, ADMIN | Mẫu lỗi theo lớp |
+| 2 | `GET` | `/api/v1/reports/class-distribution` | TEACHER, ADMIN | Phân bố CEFR theo kỳ thi (alias class-distribution) |
+| 3 | `GET` | `/api/v1/reports/distribution` | TEACHER, ADMIN | Phân bố CEFR theo kỳ thi (alias distribution) |
+| 4 | `GET` | `/api/v1/reports/error-patterns` | TEACHER, ADMIN | Mẫu lỗi theo kỳ thi |
 | 5 | `GET` | `/api/v1/reports/exam-rounds` | TEACHER, ADMIN | Danh sách kỳ thi có báo cáo |
 | 6 | `GET` | `/api/v1/reports/export-csv` | TEACHER, ADMIN | Xuất báo cáo CSV |
 

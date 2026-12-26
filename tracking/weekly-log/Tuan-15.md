@@ -53,7 +53,7 @@
 
 ## Cập nhật AI Usage Log tuần này?
 - [x] Đã cập nhật `tracking/AI_USAGE_LOG.md` đầy đủ cho các phiên ngày `22/12`, `23/12`, `25/12` và `26/12/2026` (xác nhận tác giả Huỳnh Hoài Phương cho các dòng `449, 450, 457, 458` về QA Đợt 2 Staging & slide Canva).
-- Tóm tắt phạm vi AI hỗ trợ tuần này: Chèn Turnitin & rà soát báo cáo cuối (`22/12`), nâng cấp email SMTP & lập kế hoạch cổng (`23/12`), triển khai 3 tính năng vận hành/PDF A4 (`25/12`), audit & vá `24` defect Đợt 2 + thực thi/tổng hợp `114/114 PASS` trên Staging (`26/12`), thiết kế `15` slide Canva v4 kèm `13` biểu đồ số liệu thật (`26/12`). Xem chi tiết prompt và phần nhóm tự sửa lỗi AI tại `PROMPT(2112-26122026).txt`.
+- Tóm tắt phạm vi AI hỗ trợ tuần này: Chèn Turnitin & rà soát báo cáo cuối (`22/12`), nâng cấp email SMTP & lập kế hoạch cổng (`23/12`), triển khai 3 tính năng vận hành/PDF A4 (`25/12`), audit & vá `24` defect Đợt 2 + thực thi/tổng hợp `114/114 PASS` trên Staging (`26/12`), thiết kế `15` slide Canva v4 kèm `13` biểu đồ số liệu thật (`26/12`). Xem chi tiết prompt và phần nhóm tự sửa lỗi AI tại `PROMPT(2112-26122026).txt` (trong gói nộp Tuần 15 bên ngoài repo).
 
 ## Kế hoạch tiếp theo (`27/12/2026 – 18/01/2027`)
 - **27–28/12/2026:** Merge `0.docs@develop` (`370f4c6`) → `main` (`e44536a`); nộp báo cáo Tuần 15 (`Nhom06_HeDT_BaoCaoTuan15.docx`, `PROMPT(2112-26122026).txt`, nội dung Markdown dán cổng); nộp sớm **Mục 14** (`Nhom06_BaoCao_TLCN.pdf`, `2,08 MB`) và nhắn GVHD duyệt; xác nhận cách đóng **Mục 13** (TC6).

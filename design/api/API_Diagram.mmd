@@ -84,9 +84,10 @@ flowchart LR
   G3 --> S2
   G3 --> S3
   G3 --> S4
+  G3 -->|Reporting (6 ops)| S5
 
-  G4 --> S5
-  G5 --> S5
+  G4 -->|eduz-export (M2M)| S5
+  G5 -->|LanguageProfile (5 ops)| S5
 
   class S1 s1
   class S2 s2
