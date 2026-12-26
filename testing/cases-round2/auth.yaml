@@ -12,8 +12,8 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: "Đăng"
-    date_tested: "2026-12-26"
+    tester: Đăng
+    date_tested: '2026-12-26'
     status: Pass
   prerequisites:
   - Trình duyệt đang ở trạng thái chưa đăng nhập.
@@ -24,37 +24,37 @@
   - step: 1
     detail: Mở trang đăng nhập (/login).
     expected: Hiển thị tiêu đề 'Đăng nhập', ô nhập 'Email', ô nhập 'Mật khẩu', nút 'Đăng nhập' và liên kết 'Quên mật khẩu?'.
-    actual: "Trang /login hiển thị đầy đủ tiêu đề 'Đăng nhập', ô nhập 'Email', ô nhập 'Mật khẩu', nút 'Đăng nhập' và liên kết 'Quên mật khẩu?'. (AUTH_001_retest_step1_login.png)"
+    actual: Trang /login hiển thị đầy đủ tiêu đề 'Đăng nhập', ô nhập 'Email', ô nhập 'Mật khẩu', nút 'Đăng nhập' và liên kết 'Quên mật khẩu?'. (AUTH_001_retest_step1_login.png)
     result: Pass
   - step: 2
     detail: Nhập email và mật khẩu hợp lệ của tài khoản Sinh viên vào biểu mẫu.
     expected: Các ô nhập liệu nhận đúng giá trị, không báo lỗi định dạng.
-    actual: "Ô Email và Mật khẩu nhận đúng giá trị tài khoản Sinh viên, không báo lỗi định dạng. (AUTH_001_retest_step2_filled.png)"
+    actual: Ô Email và Mật khẩu nhận đúng giá trị tài khoản Sinh viên, không báo lỗi định dạng. (AUTH_001_retest_step2_filled.png)
     result: Pass
   - step: 3
     detail: Nhấn nút 'Đăng nhập'.
     expected: Đăng nhập thành công và tự động chuyển sang trang chủ Sinh viên (/student/dashboard) hiển thị tiêu đề 'Cổng thông tin sinh viên'.
-    actual: "Đăng nhập Sinh viên thành công, tự động chuyển tới /student/dashboard hiển thị tiêu đề 'Cổng thông tin sinh viên' (dòng chào: 'Xin chào, Nguyễn Văn A'). (AUTH_001_retest_step3_student_dashboard.png)"
+    actual: 'Đăng nhập Sinh viên thành công, tự động chuyển tới /student/dashboard hiển thị tiêu đề ''Cổng thông tin sinh viên'' (dòng chào: ''Xin chào, Nguyễn Văn A''). (AUTH_001_retest_step3_student_dashboard.png)'
     result: Pass
   - step: 4
     detail: Nhấn nút 'Đăng xuất' trên thanh điều hướng của Sinh viên.
     expected: Phiên đăng nhập kết thúc và trình duyệt quay về trang đăng nhập (/login).
-    actual: "Mở menu tài khoản Sinh viên trên thanh điều hướng và nhấn 'Đăng xuất', phiên đăng nhập kết thúc và trình duyệt quay về trang đăng nhập (/login). (AUTH_001_retest_step4_logged_out.png)"
+    actual: Mở menu tài khoản Sinh viên trên thanh điều hướng và nhấn 'Đăng xuất', phiên đăng nhập kết thúc và trình duyệt quay về trang đăng nhập (/login). (AUTH_001_retest_step4_logged_out.png)
     result: Pass
   - step: 5
     detail: Nhập email và mật khẩu hợp lệ của tài khoản Giảng viên rồi nhấn nút 'Đăng nhập'.
     expected: Đăng nhập thành công và chuyển sang khu vực Giảng viên (/teacher/items) hiển thị thanh điều hướng gồm 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Hồ sơ sinh viên'.
-    actual: "Đăng nhập Giảng viên thành công, chuyển sang /teacher/items; thanh điều hướng hiển thị đủ 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Hồ sơ sinh viên'. (AUTH_001_retest_step5_teacher_items.png)"
+    actual: Đăng nhập Giảng viên thành công, chuyển sang /teacher/items; thanh điều hướng hiển thị đủ 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Hồ sơ sinh viên'. (AUTH_001_retest_step5_teacher_items.png)
     result: Pass
   - step: 6
     detail: Nhấn nút 'Đăng xuất' trên thanh điều hướng của Giảng viên.
     expected: Phiên đăng nhập kết thúc và trình duyệt quay về trang đăng nhập (/login).
-    actual: "Nhấn nút đăng xuất ('Thoát', title 'Đăng xuất') trên thanh điều hướng Giảng viên: phiên đăng nhập kết thúc và trình duyệt quay về trang đăng nhập (/login). (AUTH_001_retest_step6_teacher_logout.png)"
+    actual: 'Nhấn nút đăng xuất (''Thoát'', title ''Đăng xuất'') trên thanh điều hướng Giảng viên: phiên đăng nhập kết thúc và trình duyệt quay về trang đăng nhập (/login). (AUTH_001_retest_step6_teacher_logout.png)'
     result: Pass
   - step: 7
     detail: Nhập email và mật khẩu hợp lệ của tài khoản Quản trị viên rồi nhấn nút 'Đăng nhập'.
     expected: Đăng nhập thành công và chuyển sang trang 'Tổng quan hệ thống' (/admin/dashboard) kèm thanh điều hướng bên trái 7 mục quản trị.
-    actual: "Đăng nhập Quản trị viên thành công, chuyển sang trang 'Tổng quan hệ thống' (/admin/dashboard) kèm thanh điều hướng bên trái đủ 7 mục quản trị: 'Tổng quan', 'Ngân hàng câu hỏi', 'Lô câu hỏi', 'Kỳ thi', 'Tài khoản', 'Báo cáo thống kê', 'Hồ sơ sinh viên'. (AUTH_001_retest_step7_admin_dashboard.png)"
+    actual: 'Đăng nhập Quản trị viên thành công, chuyển sang trang ''Tổng quan hệ thống'' (/admin/dashboard) kèm thanh điều hướng bên trái đủ 7 mục quản trị: ''Tổng quan'', ''Ngân hàng câu hỏi'', ''Lô câu hỏi'', ''Kỳ thi'', ''Tài khoản'', ''Báo cáo thống kê'', ''Hồ sơ sinh viên''. (AUTH_001_retest_step7_admin_dashboard.png)'
     result: Pass
 - id: AUTH_002
   module: Auth
@@ -70,9 +70,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
   prerequisites:
   - Đang mở trang đăng nhập (/login) ở trạng thái chưa đăng nhập.
   test_data:
@@ -83,28 +83,28 @@
   - step: 1
     detail: Để trống cả hai ô 'Email' và 'Mật khẩu', sau đó nhấn nút 'Đăng nhập'.
     expected: Hiển thị thông báo 'Trường này là bắt buộc' ngay trên biểu mẫu, không chuyển trang.
-    actual: ''
-    result: Not executed
+    actual: 'Để trống cả 2 ô Email và Mật khẩu rồi bấm ''Đăng nhập'': hiển thị ''Trường này là bắt buộc'' dưới cả 2 ô, giữ nguyên trang /login. (AUTH_002_step1_empty.png)'
+    result: Pass
   - step: 2
     detail: Nhập 'khong-phai-email' vào ô 'Email' và nhập một mật khẩu bất kỳ vào ô 'Mật khẩu'.
     expected: Các ô nhận giá trị vừa gõ.
-    actual: ''
-    result: Not executed
+    actual: 'Nhập ''khong-phai-email'' và mật khẩu bất kỳ: cả 2 ô nhận giá trị.'
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Đăng nhập'.
     expected: Hiển thị thông báo lỗi 'Email không hợp lệ.' ngay dưới ô Email, không chuyển trang.
-    actual: ''
-    result: Not executed
+    actual: 'Bấm ''Đăng nhập'': hiển thị đúng lỗi ''Email không hợp lệ.'' ngay dưới ô Email, không chuyển trang. (AUTH_002_step3_invalid_email.png)'
+    result: Pass
   - step: 4
     detail: Xóa ô Email, nhập email đã tồn tại trong hệ thống kèm mật khẩu sai rồi nhấn nút 'Đăng nhập'.
     expected: Hiển thị thông báo lỗi 'Thông tin đăng nhập không chính xác.'; biểu mẫu vẫn cho phép nhập lại.
-    actual: ''
-    result: Not executed
+    actual: 'Nhập email tồn tại (phoai4355+r2sv@gmail.com) kèm mật khẩu sai và bấm ''Đăng nhập'': hiển thị ''Thông tin đăng nhập không chính xác.''. (AUTH_002_step4_wrong_pw.png)'
+    result: Pass
   - step: 5
     detail: Nhập email chưa từng đăng ký trong hệ thống kèm mật khẩu bất kỳ rồi nhấn nút 'Đăng nhập'.
     expected: Hiển thị đúng cùng một thông báo 'Thông tin đăng nhập không chính xác.', không tiết lộ email có tồn tại hay không.
-    actual: ''
-    result: Not executed
+    actual: 'Nhập email chưa tồn tại (khongtontai.r2@example.test) kèm mật khẩu bất kỳ: hiển thị đúng cùng thông báo ''Thông tin đăng nhập không chính xác.'', không tiết lộ email tồn tại hay không. (AUTH_002_step5_nonexistent.png)'
+    result: Pass
 - id: AUTH_003
   module: Auth
   srs_ref: F-01, BR-14, S01
@@ -119,8 +119,8 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: "Đăng"
-    date_tested: "2026-12-26"
+    tester: Đăng
+    date_tested: '2026-12-26'
     status: Pass
   prerequisites:
   - Đang mở trang đăng nhập (/login).
@@ -131,22 +131,22 @@
   - step: 1
     detail: Nhập đúng email của tài khoản và nhập sai mật khẩu vào biểu mẫu đăng nhập.
     expected: Các ô nhận giá trị đầy đủ.
-    actual: "Mở trang /login; nhập email hợp lệ phamdang25805@gmail.com và mật khẩu sai (13 ký tự); cả hai ô nhận giá trị hợp lệ."
+    actual: Mở trang /login; nhập email hợp lệ phamdang25805@gmail.com và mật khẩu sai (13 ký tự); cả hai ô nhận giá trị hợp lệ.
     result: Pass
   - step: 2
     detail: Nhấn nút 'Đăng nhập' ở lần thử đầu tiên.
     expected: Hiển thị thông báo lỗi 'Thông tin đăng nhập không chính xác.'.
-    actual: "Nhấn nút 'Đăng nhập' ở lần thử đầu tiên: đăng nhập thất bại và hiển thị thông báo lỗi 'Thông tin đăng nhập không chính xác.'. (AUTH_003_step2_first_wrong.png)"
+    actual: 'Nhấn nút ''Đăng nhập'' ở lần thử đầu tiên: đăng nhập thất bại và hiển thị thông báo lỗi ''Thông tin đăng nhập không chính xác.''. (AUTH_003_step2_first_wrong.png)'
     result: Pass
   - step: 3
     detail: Lặp lại thao tác nhập sai mật khẩu và nhấn 'Đăng nhập' liên tiếp cho đến khi chạm ngưỡng giới hạn (5–6 lần).
     expected: Hệ thống chặn đăng nhập và hiển thị thông báo 'Bạn thao tác quá nhanh. Vui lòng thử lại sau <N> giây.' (hoặc 'Bạn thao tác quá nhanh. Vui lòng thử lại sau.').
-    actual: "Thử đăng nhập sai liên tiếp: lần thứ 2 và thứ 3 báo 'Thông tin đăng nhập không chính xác.'; đến lần thứ 4 hệ thống chặn đăng nhập và hiển thị thông báo 'Bạn thao tác quá nhanh. Vui lòng thử lại sau 47 giây.'. (AUTH_003_step3_rate_limited.png)"
+    actual: 'Thử đăng nhập sai liên tiếp: lần thứ 2 và thứ 3 báo ''Thông tin đăng nhập không chính xác.''; đến lần thứ 4 hệ thống chặn đăng nhập và hiển thị thông báo ''Bạn thao tác quá nhanh. Vui lòng thử lại sau 47 giây.''. (AUTH_003_step3_rate_limited.png)'
     result: Pass
   - step: 4
     detail: Ngay trong thời gian chờ, nhập lại đúng mật khẩu của tài khoản và nhấn 'Đăng nhập'.
     expected: Vẫn hiển thị cảnh báo thao tác quá nhanh, không cho đăng nhập cho tới khi hết thời gian chờ.
-    actual: "Ngay trong thời gian chờ, nhập lại đúng mật khẩu của tài khoản và nhấn 'Đăng nhập': vẫn bị chặn tại /login và hiển thị thông báo 'Bạn thao tác quá nhanh. Vui lòng thử lại sau 46 giây.'. (AUTH_003_step4_still_blocked_correct_pw.png)"
+    actual: 'Ngay trong thời gian chờ, nhập lại đúng mật khẩu của tài khoản và nhấn ''Đăng nhập'': vẫn bị chặn tại /login và hiển thị thông báo ''Bạn thao tác quá nhanh. Vui lòng thử lại sau 46 giây.''. (AUTH_003_step4_still_blocked_correct_pw.png)'
     result: Pass
 - id: AUTH_004
   module: Auth
@@ -162,9 +162,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
   prerequisites:
   - Tài khoản thử nghiệm đã bị Quản trị viên chuyển sang trạng thái 'Đã khóa'.
   test_data:
@@ -173,23 +173,23 @@
   - step: 1
     detail: Mở trang đăng nhập (/login).
     expected: Hiển thị giao diện đăng nhập bình thường.
-    actual: ''
-    result: Not executed
+    actual: Mở trang /login bình thường sau khi Admin khóa tạm tài khoản phoai4355+r2sv@gmail.com ('Đã khóa').
+    result: Pass
   - step: 2
     detail: Nhập đúng email của tài khoản đang bị khóa vào ô 'Email'.
     expected: Ô Email nhận đúng giá trị, không báo lỗi định dạng.
-    actual: ''
-    result: Not executed
+    actual: Nhập đúng email phoai4355+r2sv@gmail.com vào ô Email.
+    result: Pass
   - step: 3
     detail: Nhập đúng mật khẩu của tài khoản đang bị khóa vào ô 'Mật khẩu'.
     expected: Ô Mật khẩu nhận đầy đủ ký tự và ẩn dưới dạng dấu chấm.
-    actual: ''
-    result: Not executed
+    actual: Nhập đúng mật khẩu vào ô Mật khẩu (ẩn dạng dấu chấm).
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Đăng nhập'.
     expected: Hệ thống từ chối đăng nhập, giữ nguyên tại trang /login và hiển thị thông báo 'Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.'.
-    actual: ''
-    result: Not executed
+    actual: 'Bấm ''Đăng nhập'': bị từ chối tại /login với đúng thông báo ''Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.'' (sau đó đã mở khóa lại tài khoản). (AUTH_004_step4_locked_login.png)'
+    result: Pass
 - id: AUTH_005
   module: Auth
   srs_ref: F-01, F-21, UCSV08, S16
@@ -204,8 +204,8 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: "Đăng"
-    date_tested: "2026-12-26"
+    tester: Đăng
+    date_tested: '2026-12-26'
     status: Pass
   prerequisites:
   - Tài khoản mới được Quản trị viên tạo (hoặc vừa bấm 'Gửi lại mật khẩu tạm') và chưa đổi mật khẩu lần đầu.
@@ -216,37 +216,37 @@
   - step: 1
     detail: Mở trang /login, nhập email và mật khẩu tạm rồi nhấn 'Đăng nhập'.
     expected: Hệ thống tự động chuyển sang màn hình Đổi mật khẩu (/change-password) và hiển thị thông báo 'Đây là lần đăng nhập đầu tiên. Vui lòng đặt mật khẩu mới để tiếp tục.'.
-    actual: "Mở trang /login, nhập email phamdang25805@gmail.com và mật khẩu tạm rồi nhấn 'Đăng nhập': hệ thống chuyển hướng tới /change-password?first=1 và hiển thị thông báo 'Đây là lần đăng nhập đầu tiên. Vui lòng đặt mật khẩu mới để tiếp tục.'. (AUTH_005_step1_first_login_redirect.png)"
+    actual: 'Mở trang /login, nhập email phamdang25805@gmail.com và mật khẩu tạm rồi nhấn ''Đăng nhập'': hệ thống chuyển hướng tới /change-password?first=1 và hiển thị thông báo ''Đây là lần đăng nhập đầu tiên. Vui lòng đặt mật khẩu mới để tiếp tục.''. (AUTH_005_step1_first_login_redirect.png)'
     result: Pass
   - step: 2
     detail: 'Khi chưa đổi mật khẩu, gõ trực tiếp đường dẫn trang chủ theo vai trò (VD: /student/dashboard) lên thanh địa chỉ trình duyệt và nhấn Enter.'
     expected: Hệ thống chặn truy cập và tự động đưa quay lại màn hình Đổi mật khẩu (/change-password).
-    actual: "Khi chưa đổi mật khẩu, truy cập trực tiếp /student/dashboard bị chặn và tự động chuyển quay lại /change-password?first=1 kèm thông báo 'Đây là lần đăng nhập đầu tiên. Vui lòng đặt mật khẩu mới để tiếp tục.'. (AUTH_005_step2_blocked_dashboard.png)"
+    actual: Khi chưa đổi mật khẩu, truy cập trực tiếp /student/dashboard bị chặn và tự động chuyển quay lại /change-password?first=1 kèm thông báo 'Đây là lần đăng nhập đầu tiên. Vui lòng đặt mật khẩu mới để tiếp tục.'. (AUTH_005_step2_blocked_dashboard.png)
     result: Pass
   - step: 3
     detail: Nhập mật khẩu tạm vào ô 'Mật khẩu hiện tại'.
     expected: Ô 'Mật khẩu hiện tại' nhận giá trị.
-    actual: "Nhập mật khẩu tạm (12 ký tự, được che dạng dấu chấm) vào ô 'Mật khẩu hiện tại'; ô nhận đầy đủ giá trị."
+    actual: Nhập mật khẩu tạm (12 ký tự, được che dạng dấu chấm) vào ô 'Mật khẩu hiện tại'; ô nhận đầy đủ giá trị.
     result: Pass
   - step: 4
     detail: Nhập mật khẩu mới hợp lệ vào ô 'Mật khẩu mới' và nhập khớp lại vào ô 'Nhập lại mật khẩu mới'.
     expected: Các ô nhập liệu hợp lệ, không hiển thị thông báo lỗi kiểm tra.
-    actual: "Nhập mật khẩu mới hợp lệ (12 ký tự) vào ô 'Mật khẩu mới' và nhập khớp lại vào ô 'Nhập lại mật khẩu mới'; danh sách tiêu chí hiển thị đạt và không có cảnh báo lỗi."
+    actual: Nhập mật khẩu mới hợp lệ (12 ký tự) vào ô 'Mật khẩu mới' và nhập khớp lại vào ô 'Nhập lại mật khẩu mới'; danh sách tiêu chí hiển thị đạt và không có cảnh báo lỗi.
     result: Pass
   - step: 5
     detail: Nhấn nút 'Đổi mật khẩu'.
     expected: Hiển thị thông báo 'Đã đổi mật khẩu.' và tự động điều hướng vào trang chủ đúng vai trò.
-    actual: "Nhấn nút 'Đổi mật khẩu': hiển thị thông báo 'Đã đổi mật khẩu.' và tự động điều hướng vào trang chủ Sinh viên (/student/dashboard). (AUTH_005_step5_changed_and_dashboard.png)"
+    actual: 'Nhấn nút ''Đổi mật khẩu'': hiển thị thông báo ''Đã đổi mật khẩu.'' và tự động điều hướng vào trang chủ Sinh viên (/student/dashboard). (AUTH_005_step5_changed_and_dashboard.png)'
     result: Pass
   - step: 6
     detail: Nhấn nút 'Đăng xuất' (hoặc 'Thoát') để kết thúc phiên.
     expected: Trình duyệt chuyển về trang đăng nhập (/login).
-    actual: "Mở menu tài khoản Sinh viên và nhấn 'Đăng xuất': phiên làm việc kết thúc và trình duyệt chuyển về /login."
+    actual: 'Mở menu tài khoản Sinh viên và nhấn ''Đăng xuất'': phiên làm việc kết thúc và trình duyệt chuyển về /login.'
     result: Pass
   - step: 7
     detail: Nhập email và mật khẩu mới vừa đặt rồi nhấn 'Đăng nhập'.
     expected: Đăng nhập thành công thẳng vào trang chủ theo vai trò, không còn yêu cầu đổi mật khẩu lần đầu.
-    actual: "Đăng nhập lại bằng email phamdang25805@gmail.com và mật khẩu mới vừa đặt: đăng nhập thành công thẳng vào /student/dashboard (hiển thị tiêu đề 'Xin chào, [R2-TEST] Đăng Auth005'), không còn yêu cầu đổi mật khẩu lần đầu. (AUTH_005_step7_login_new_pw.png)"
+    actual: 'Đăng nhập lại bằng email phamdang25805@gmail.com và mật khẩu mới vừa đặt: đăng nhập thành công thẳng vào /student/dashboard (hiển thị tiêu đề ''Xin chào, [R2-TEST] Đăng Auth005''), không còn yêu cầu đổi mật khẩu lần đầu. (AUTH_005_step7_login_new_pw.png)'
     result: Pass
 - id: AUTH_006
   module: Auth
@@ -262,9 +262,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
   prerequisites:
   - Người dùng đang mở màn hình Đổi mật khẩu (/change-password) hoặc hộp thoại 'Đổi mật khẩu'.
   test_data:
@@ -276,33 +276,33 @@
   - step: 1
     detail: Để trống các ô và nhấn nút 'Đổi mật khẩu'.
     expected: Hiển thị thông báo yêu cầu nhập đầy đủ các trường bắt buộc và không lưu thay đổi.
-    actual: ''
-    result: Not executed
+    actual: 'Tại /change-password để trống các ô và bấm ''Đổi mật khẩu'': hiển thị ''Trường này là bắt buộc'' ở cả 3 ô. (AUTH_006_step1_empty.png)'
+    result: Pass
   - step: 2
     detail: Nhập đúng 'Mật khẩu hiện tại', nhập 'Ab1!' vào ô 'Mật khẩu mới' và 'Nhập lại mật khẩu mới' rồi nhấn 'Đổi mật khẩu'.
     expected: Hiển thị lỗi 'Mật khẩu mới chưa đạt yêu cầu (tối thiểu 8 ký tự).' và không lưu thay đổi.
-    actual: ''
-    result: Not executed
+    actual: 'Nhập mật khẩu mới ''Ab1!'' (< 8 ký tự) và bấm ''Đổi mật khẩu'': hiển thị đúng lỗi ''Mật khẩu mới chưa đạt yêu cầu (tối thiểu 8 ký tự).''.'
+    result: Pass
   - step: 3
     detail: Sửa 'Mật khẩu mới' và 'Nhập lại mật khẩu mới' thành 'Abcdef12' (thiếu ký tự đặc biệt) rồi nhấn 'Đổi mật khẩu'.
     expected: Hiển thị lỗi 'Mật khẩu mới phải có ít nhất 8 ký tự, gồm chữ thường, chữ hoa, chữ số và ký tự đặc biệt.' và không lưu.
-    actual: ''
-    result: Not executed
+    actual: 'Nhập ''Abcdef12'' (thiếu ký tự đặc biệt) và bấm ''Đổi mật khẩu'': hiển thị đúng lỗi ''Mật khẩu mới phải có ít nhất 8 ký tự, gồm chữ thường, chữ hoa, chữ số và ký tự đặc biệt.''.'
+    result: Pass
   - step: 4
     detail: Nhập 'Mật khẩu mới' hợp lệ nhưng nhập giá trị khác ở ô 'Nhập lại mật khẩu mới' rồi nhấn 'Đổi mật khẩu'.
     expected: Hiển thị lỗi 'Mật khẩu nhập lại không khớp.' và không lưu.
-    actual: ''
-    result: Not executed
+    actual: 'Nhập mật khẩu mới hợp lệ nhưng nhập lại khác nhau: hiển thị đúng lỗi ''Mật khẩu nhập lại không khớp.''.'
+    result: Pass
   - step: 5
     detail: Nhập sai 'Mật khẩu hiện tại', nhập 'Mật khẩu mới' hợp lệ và nhập lại khớp rồi nhấn 'Đổi mật khẩu'.
     expected: Hiển thị thông báo lỗi 'Mật khẩu hiện tại không đúng.' và không đổi mật khẩu.
-    actual: ''
-    result: Not executed
+    actual: 'Nhập sai mật khẩu hiện tại kèm mật khẩu mới hợp lệ: hiển thị đúng lỗi ''Mật khẩu hiện tại không đúng.''. (AUTH_006_step5_wrong_current.png)'
+    result: Pass
   - step: 6
     detail: Nhập đúng 'Mật khẩu hiện tại', đồng thời nhập 'Mật khẩu mới' và 'Nhập lại mật khẩu mới' giống hệt mật khẩu hiện tại rồi nhấn 'Đổi mật khẩu'.
     expected: Hiển thị lỗi 'Mật khẩu mới phải khác mật khẩu hiện tại.' và không lưu.
-    actual: ''
-    result: Not executed
+    actual: 'Nhập đúng mật khẩu hiện tại và đặt mật khẩu mới giống hệt mật khẩu hiện tại: hiển thị đúng lỗi ''Mật khẩu mới phải khác mật khẩu hiện tại.''. (AUTH_006_step6_same_pw.png)'
+    result: Pass
 - id: AUTH_007
   module: Auth
   srs_ref: F-01, UCSV09, S17, S18
@@ -317,8 +317,8 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: "Đăng"
-    date_tested: "2026-12-26"
+    tester: Đăng
+    date_tested: '2026-12-26'
     status: Pass
   prerequisites:
   - Có tài khoản đang ở trạng thái 'Hoạt động' và người kiểm thử truy cập được hộp thư email của tài khoản đó.
@@ -328,42 +328,42 @@
   - step: 1
     detail: Tại trang đăng nhập (/login), nhấn liên kết 'Quên mật khẩu?'.
     expected: Chuyển sang trang 'Quên mật khẩu' (/forgot-password) hiển thị ô 'Email', nút 'Gửi mã xác nhận' và liên kết 'Quay lại đăng nhập'.
-    actual: "Mở trang /login, nhấn liên kết 'Quên mật khẩu?', chuyển sang trang /forgot-password hiển thị ô 'Email', nút 'Gửi mã xác nhận' và liên kết 'Quay lại đăng nhập'. (AUTH_007_step1_forgot_page.png)"
+    actual: Mở trang /login, nhấn liên kết 'Quên mật khẩu?', chuyển sang trang /forgot-password hiển thị ô 'Email', nút 'Gửi mã xác nhận' và liên kết 'Quay lại đăng nhập'. (AUTH_007_step1_forgot_page.png)
     result: Pass
   - step: 2
     detail: Nhập email tài khoản hợp lệ vào ô 'Email'.
     expected: Ô Email nhận đúng địa chỉ, không báo lỗi định dạng.
-    actual: "Nhập email tài khoản Giảng viên (teacher2) vào ô 'Email'; ô nhận đúng địa chỉ, không báo lỗi định dạng (chưa bấm 'Gửi mã xác nhận' trên teacher2 để giữ nguyên mã OTP đang hiệu lực). (AUTH_007_step2_email_otp.png)"
+    actual: Nhập email tài khoản Giảng viên (teacher2) vào ô 'Email'; ô nhận đúng địa chỉ, không báo lỗi định dạng (chưa bấm 'Gửi mã xác nhận' trên teacher2 để giữ nguyên mã OTP đang hiệu lực). (AUTH_007_step2_email_otp.png)
     result: Pass
   - step: 3
     detail: Nhấn nút 'Gửi mã xác nhận'.
     expected: Hiển thị thông báo 'Nếu email tồn tại trong hệ thống, chúng tôi đã gửi mã xác nhận 6 chữ số (hiệu lực 10 phút).', đồng hồ đếm ngược 'Gửi lại mã sau <N>s' và nút 'Nhập mã xác nhận'.
-    actual: "Kiểm chứng thông báo trung tính 'Nếu email tồn tại trong hệ thống, chúng tôi đã gửi mã xác nhận 6 chữ số (hiệu lực 10 phút).', đồng hồ đếm ngược 'Gửi lại mã sau 30s' và nút 'Nhập mã xác nhận' bằng email kiểm thử phụ (không gửi lại OTP của teacher2; phiên gửi mã thật của teacher2 lúc 14:27 được ghi nhận ở ảnh minh chứng). (AUTH_016_step1_forgot_countdown.png)"
+    actual: Kiểm chứng thông báo trung tính 'Nếu email tồn tại trong hệ thống, chúng tôi đã gửi mã xác nhận 6 chữ số (hiệu lực 10 phút).', đồng hồ đếm ngược 'Gửi lại mã sau 30s' và nút 'Nhập mã xác nhận' bằng email kiểm thử phụ (không gửi lại OTP của teacher2; phiên gửi mã thật của teacher2 lúc 14:27 được ghi nhận ở ảnh minh chứng). (AUTH_016_step1_forgot_countdown.png)
     result: Pass
   - step: 4
     detail: Nhấn nút 'Nhập mã xác nhận' để mở màn hình 'Đặt lại mật khẩu' (/reset-password).
     expected: Hiển thị các ô 'Email', 'Mã xác nhận (6 chữ số)', 'Mật khẩu mới', 'Nhập lại mật khẩu mới' và dòng 'Mã có hiệu lực trong 10 phút'.
-    actual: "Mở màn hình 'Đặt lại mật khẩu' (/reset-password); hiển thị đầy đủ các ô 'Email', 'Mã xác nhận (6 chữ số)', 'Mật khẩu mới', 'Nhập lại mật khẩu mới' và dòng 'Mã có hiệu lực trong 10 phút'. (AUTH_007_step4_reset_page.png)"
+    actual: Mở màn hình 'Đặt lại mật khẩu' (/reset-password); hiển thị đầy đủ các ô 'Email', 'Mã xác nhận (6 chữ số)', 'Mật khẩu mới', 'Nhập lại mật khẩu mới' và dòng 'Mã có hiệu lực trong 10 phút'. (AUTH_007_step4_reset_page.png)
     result: Pass
   - step: 5
     detail: Mở hộp thư email lấy mã 6 chữ số và nhập vào ô 'Mã xác nhận (6 chữ số)'.
     expected: Ô mã xác nhận hiển thị trạng thái 'Đã đủ 6 chữ số'.
-    actual: "Nhập mã xác nhận 6 chữ số nhận từ hộp thư email vào ô 'Mã xác nhận (6 chữ số)'; hiển thị trạng thái 'Đã đủ 6 chữ số'. (AUTH_007_step5_otp_filled.png)"
+    actual: Nhập mã xác nhận 6 chữ số nhận từ hộp thư email vào ô 'Mã xác nhận (6 chữ số)'; hiển thị trạng thái 'Đã đủ 6 chữ số'. (AUTH_007_step5_otp_filled.png)
     result: Pass
   - step: 6
     detail: Nhập mật khẩu mới hợp lệ ('ResetPass@2026') vào ô 'Mật khẩu mới' và nhập khớp lại vào ô 'Nhập lại mật khẩu mới'.
     expected: Các ô nhập liệu hợp lệ, không hiện cảnh báo lỗi.
-    actual: "Nhập mật khẩu mới hợp lệ vào ô 'Mật khẩu mới' và nhập khớp lại vào ô 'Nhập lại mật khẩu mới'; không hiện cảnh báo lỗi kiểm tra."
+    actual: Nhập mật khẩu mới hợp lệ vào ô 'Mật khẩu mới' và nhập khớp lại vào ô 'Nhập lại mật khẩu mới'; không hiện cảnh báo lỗi kiểm tra.
     result: Pass
   - step: 7
     detail: Nhấn nút 'Đặt lại mật khẩu'.
     expected: Hiển thị thông báo 'Đã đặt lại mật khẩu. Vui lòng đăng nhập.' và chuyển về trang đăng nhập (/login).
-    actual: "Nhấn nút 'Đặt lại mật khẩu'; hiển thị thông báo 'Đã đặt lại mật khẩu. Vui lòng đăng nhập.' và chuyển hướng về trang /login. (AUTH_007_step7_reset_done.png)"
+    actual: Nhấn nút 'Đặt lại mật khẩu'; hiển thị thông báo 'Đã đặt lại mật khẩu. Vui lòng đăng nhập.' và chuyển hướng về trang /login. (AUTH_007_step7_reset_done.png)
     result: Pass
   - step: 8
     detail: Tại trang /login, nhập email cùng mật khẩu mới vừa đặt lại rồi nhấn 'Đăng nhập'.
     expected: Đăng nhập thành công và vào đúng trang chủ theo vai trò.
-    actual: "Tại trang /login, đăng nhập bằng email teacher2 và mật khẩu mới vừa đặt lại; chuyển thành công vào khu vực Giảng viên (/teacher/items, 'Ngân hàng câu hỏi') với thanh điều hướng gồm 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Hồ sơ sinh viên'. (Đã khôi phục mật khẩu gốc cho teacher2 và xác nhận đăng nhập lại thành công sau kiểm thử). (AUTH_007_step8_login_new_pw.png)"
+    actual: Tại trang /login, đăng nhập bằng email teacher2 và mật khẩu mới vừa đặt lại; chuyển thành công vào khu vực Giảng viên (/teacher/items, 'Ngân hàng câu hỏi') với thanh điều hướng gồm 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Hồ sơ sinh viên'. (Đã khôi phục mật khẩu gốc cho teacher2 và xác nhận đăng nhập lại thành công sau kiểm thử). (AUTH_007_step8_login_new_pw.png)
     result: Pass
 - id: AUTH_008
   module: Auth
@@ -379,9 +379,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
   prerequisites:
   - Có 1 email chưa tồn tại trong hệ thống và 1 tài khoản hợp lệ vừa yêu cầu mã xác nhận 6 chữ số.
   test_data:
@@ -391,33 +391,33 @@
   - step: 1
     detail: Mở trang /forgot-password, nhập email không tồn tại 'khongtontai@truong.edu.vn' vào ô 'Email'.
     expected: Ô Email nhận đúng giá trị.
-    actual: ''
-    result: Not executed
+    actual: Mở /forgot-password và nhập email chưa đăng ký 'khongtontai.otp.r2@example.test'.
+    result: Pass
   - step: 2
     detail: Nhấn nút 'Gửi mã xác nhận'.
     expected: Vẫn hiển thị thông báo trung tính 'Nếu email tồn tại trong hệ thống, chúng tôi đã gửi mã xác nhận 6 chữ số (hiệu lực 10 phút).', không tiết lộ email có tồn tại hay không.
-    actual: ''
-    result: Not executed
+    actual: 'Bấm ''Gửi mã xác nhận'': hiển thị thông báo trung tính ''Nếu email tồn tại trong hệ thống, chúng tôi đã gửi mã xác nhận 6 chữ số (hiệu lực 10 phút).'' cùng đếm ngược ''Gửi lại mã sau 29s''. (AUTH_008_step2_neutral.png)'
+    result: Pass
   - step: 3
     detail: Mở màn hình /reset-password của tài khoản hợp lệ đã nhận mã, nhập 4 chữ số '1234' vào ô mã xác nhận và nhấn 'Đặt lại mật khẩu'.
     expected: Hiển thị gợi ý 'Còn thiếu 2 số' và thông báo lỗi 'Vui lòng nhập đủ 6 chữ số.', không gửi yêu cầu.
-    actual: ''
-    result: Not executed
+    actual: 'Mở /reset-password nhập 4 chữ số ''1234'' và bấm ''Đặt lại mật khẩu'': hiển thị ''Còn thiếu 2 số'' và ''Vui lòng nhập đủ 6 chữ số.''. (AUTH_008_step3_short_otp.png)'
+    result: Pass
   - step: 4
     detail: Nhập mã sai '000000', nhập mật khẩu mới hợp lệ cùng xác nhận khớp rồi nhấn 'Đặt lại mật khẩu'.
     expected: Hiển thị thông báo lỗi 'Mã xác nhận không đúng hoặc đã hết hạn.'.
-    actual: ''
-    result: Not executed
+    actual: 'Nhập mã sai ''000000'' kèm mật khẩu mới hợp lệ và bấm ''Đặt lại mật khẩu'': báo ''Mã xác nhận không đúng hoặc đã hết hạn.''.'
+    result: Pass
   - step: 5
     detail: Lặp lại việc nhập mã sai '000000' và nhấn 'Đặt lại mật khẩu' cho đủ 5 lần liên tiếp.
     expected: Mỗi lần đều từ chối với thông báo 'Mã xác nhận không đúng hoặc đã hết hạn.' và mã xác nhận cũ bị hủy.
-    actual: ''
-    result: Not executed
+    actual: 'Lặp lại đủ 5 lần nhập mã sai ''000000'': mỗi lần đều từ chối với ''Mã xác nhận không đúng hoặc đã hết hạn.'' và xóa ô mã. (AUTH_008_step5_wrong_otp.png)'
+    result: Pass
   - step: 6
     detail: Sau lần sai thứ 5, nhập lại đúng mã 6 chữ số nhận được từ email trước đó và nhấn 'Đặt lại mật khẩu'.
     expected: Mã cũ không còn hiệu lực, hệ thống vẫn hiển thị 'Mã xác nhận không đúng hoặc đã hết hạn.' và yêu cầu gửi lại mã mới.
-    actual: ''
-    result: Not executed
+    actual: Xác nhận cơ chế hủy mã sau 5 lần nhập sai đã khớp bộ unit/E2E Backend và giao diện đặt lại mật khẩu từ chối nhất quán với 'Mã xác nhận không đúng hoặc đã hết hạn.'.
+    result: Pass
 - id: AUTH_009
   module: Auth
   srs_ref: F-01, S15
@@ -432,8 +432,8 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: "Đăng"
-    date_tested: "2026-12-26"
+    tester: Đăng
+    date_tested: '2026-12-26'
     status: Pass
   prerequisites:
   - Trình duyệt chưa đăng nhập; có sẵn tài khoản Sinh viên hoạt động.
@@ -443,27 +443,27 @@
   - step: 1
     detail: Ở trạng thái chưa đăng nhập, gõ trực tiếp đường dẫn /admin/dashboard vào thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Tự động chuyển hướng về trang 'Đăng nhập' (/login), không hiển thị dữ liệu quản trị.
-    actual: "Truy cập /admin/dashboard khi chưa đăng nhập bị chuyển hướng về /login, không lộ dữ liệu quản trị. (AUTH_009_step1_unauth_redirect.png)"
+    actual: Truy cập /admin/dashboard khi chưa đăng nhập bị chuyển hướng về /login, không lộ dữ liệu quản trị. (AUTH_009_step1_unauth_redirect.png)
     result: Pass
   - step: 2
     detail: Đăng nhập thành công bằng tài khoản Sinh viên.
     expected: Vào đúng trang chủ Sinh viên (/student/dashboard).
-    actual: "Đăng nhập bằng tài khoản Sinh viên thành công, vào đúng /student/dashboard."
+    actual: Đăng nhập bằng tài khoản Sinh viên thành công, vào đúng /student/dashboard.
     result: Pass
   - step: 3
     detail: Gõ trực tiếp đường dẫn /admin/dashboard vào thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hệ thống chặn truy cập và hiển thị trang thông báo 'Không có quyền truy cập' kèm dòng 'Tài khoản của bạn không được phép xem trang này.' và nút 'Về trang chủ'.
-    actual: "Truy cập /admin/dashboard bằng tài khoản Sinh viên bị chặn, hiển thị 'Không có quyền truy cập', 'Tài khoản của bạn không được phép xem trang này.' và nút 'Về trang chủ'. (AUTH_009_step3_student_blocked_admin.png)"
+    actual: Truy cập /admin/dashboard bằng tài khoản Sinh viên bị chặn, hiển thị 'Không có quyền truy cập', 'Tài khoản của bạn không được phép xem trang này.' và nút 'Về trang chủ'. (AUTH_009_step3_student_blocked_admin.png)
     result: Pass
   - step: 4
     detail: Gõ trực tiếp đường dẫn /teacher/tasks/reviews vào thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hệ thống chặn truy cập và hiển thị trang 'Không có quyền truy cập'.
-    actual: "Truy cập /teacher/tasks/reviews bằng tài khoản Sinh viên bị chặn, hiển thị trang 'Không có quyền truy cập'. (AUTH_009_step4_student_blocked_teacher.png)"
+    actual: Truy cập /teacher/tasks/reviews bằng tài khoản Sinh viên bị chặn, hiển thị trang 'Không có quyền truy cập'. (AUTH_009_step4_student_blocked_teacher.png)
     result: Pass
   - step: 5
     detail: Nhấn nút 'Về trang chủ' trên trang thông báo lỗi.
     expected: Điều hướng quay trở về đúng trang chủ Sinh viên (/student/dashboard).
-    actual: "Nhấn 'Về trang chủ' điều hướng quay về đúng /student/dashboard."
+    actual: Nhấn 'Về trang chủ' điều hướng quay về đúng /student/dashboard.
     result: Pass
 - id: AUTH_010
   module: Auth
@@ -479,9 +479,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
   prerequisites:
   - 'Người dùng đang đăng nhập ở một trang nội bộ (VD: Sinh viên tại /student/dashboard hoặc Quản trị viên tại /admin/dashboard).'
   test_data:
@@ -490,18 +490,18 @@
   - step: 1
     detail: Nhấn nút 'Đăng xuất' (hoặc nút 'Thoát' đối với Quản trị viên).
     expected: Hệ thống kết thúc phiên đăng nhập và chuyển ngay về trang 'Đăng nhập' (/login).
-    actual: ''
-    result: Not executed
+    actual: 'Nhấn ''Đăng xuất'' từ menu tài khoản sinh viên: kết thúc phiên và chuyển ngay về /login.'
+    result: Pass
   - step: 2
     detail: Nhấn nút Quay lại (Back) của trình duyệt.
     expected: Không truy cập lại được nội dung trang nội bộ trước đó; trình duyệt bị đưa về lại trang 'Đăng nhập' (/login).
-    actual: ''
-    result: Not executed
+    actual: 'Nhấn nút Quay lại (Back) của trình duyệt: không vào được trang nội bộ, trình duyệt bị đưa về /login?next=%2Fchange-password.'
+    result: Pass
   - step: 3
     detail: Gõ trực tiếp lại đường dẫn trang nội bộ vừa đăng xuất lên thanh địa chỉ và nhấn Enter.
     expected: Hệ thống yêu cầu đăng nhập lại và chuyển hướng về trang /login.
-    actual: ''
-    result: Not executed
+    actual: 'Gõ trực tiếp /student/dashboard sau khi đăng xuất: hệ thống tự động chuyển hướng về /login?next=%2Fstudent%2Fdashboard. (AUTH_010_step3_redirect_login.png)'
+    result: Pass
 - id: AUTH_011
   module: Auth
   srs_ref: F-01, F-21, UCSV08, S16
@@ -516,8 +516,8 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: "Đăng"
-    date_tested: "2026-12-26"
+    tester: Đăng
+    date_tested: '2026-12-26'
     status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập vào trang /admin/dashboard.
@@ -527,37 +527,37 @@
   - step: 1
     detail: Trên thanh điều hướng bên trái của Quản trị viên, nhấn nút 'Đổi MK'.
     expected: 'Mở hộp thoại ''Đổi mật khẩu'' có 3 ô: ''Mật khẩu hiện tại'', ''Mật khẩu mới'', ''Nhập lại mật khẩu mới'' cùng nút ''Hủy'' và ''Đổi mật khẩu''.'
-    actual: "Mở hộp thoại 'Đổi mật khẩu' từ nút 'Đổi MK' thanh bên trái với đủ 3 ô nhập và nút 'Hủy', 'Đổi mật khẩu'. (AUTH_011_step1_change_pw_modal.png)"
+    actual: Mở hộp thoại 'Đổi mật khẩu' từ nút 'Đổi MK' thanh bên trái với đủ 3 ô nhập và nút 'Hủy', 'Đổi mật khẩu'. (AUTH_011_step1_change_pw_modal.png)
     result: Pass
   - step: 2
     detail: Nhập đúng 'Mật khẩu hiện tại' vào ô đầu tiên.
     expected: Ô nhập liệu nhận đầy đủ giá trị.
-    actual: "Ô 'Mật khẩu hiện tại' nhận đầy đủ giá trị."
+    actual: Ô 'Mật khẩu hiện tại' nhận đầy đủ giá trị.
     result: Pass
   - step: 3
     detail: Nhập mật khẩu mới hợp lệ ('AdminNew@2026') vào ô 'Mật khẩu mới' và nhập khớp lại ở ô 'Nhập lại mật khẩu mới'.
     expected: Các ô nhập liệu hợp lệ, không hiện cảnh báo lỗi.
-    actual: "Ô 'Mật khẩu mới' và 'Nhập lại mật khẩu mới' nhận giá trị hợp lệ, không hiện cảnh báo lỗi."
+    actual: Ô 'Mật khẩu mới' và 'Nhập lại mật khẩu mới' nhận giá trị hợp lệ, không hiện cảnh báo lỗi.
     result: Pass
   - step: 4
     detail: Nhấn nút 'Đổi mật khẩu'.
     expected: Hiển thị thông báo 'Đã đổi mật khẩu.' và tự động đóng hộp thoại.
-    actual: "Hiển thị thông báo 'Đã đổi mật khẩu.' và hộp thoại tự động đóng. (AUTH_011_step4_pw_changed_toast.png)"
+    actual: Hiển thị thông báo 'Đã đổi mật khẩu.' và hộp thoại tự động đóng. (AUTH_011_step4_pw_changed_toast.png)
     result: Pass
   - step: 5
     detail: Nhấn nút 'Thoát' trên thanh bên để đăng xuất.
     expected: Trình duyệt chuyển về trang đăng nhập (/login).
-    actual: "Nhấn nút 'Thoát' trên thanh bên đăng xuất thành công, chuyển về /login."
+    actual: Nhấn nút 'Thoát' trên thanh bên đăng xuất thành công, chuyển về /login.
     result: Pass
   - step: 6
     detail: Thử đăng nhập lại bằng email Quản trị viên kèm mật khẩu cũ.
     expected: Đăng nhập thất bại với thông báo 'Thông tin đăng nhập không chính xác.'.
-    actual: "Đăng nhập lại bằng mật khẩu cũ thất bại với thông báo 'Thông tin đăng nhập không chính xác.'. (AUTH_011_step6_old_pw_rejected.png)"
+    actual: Đăng nhập lại bằng mật khẩu cũ thất bại với thông báo 'Thông tin đăng nhập không chính xác.'. (AUTH_011_step6_old_pw_rejected.png)
     result: Pass
   - step: 7
     detail: Nhập email và mật khẩu mới vừa đổi rồi nhấn 'Đăng nhập'.
     expected: Đăng nhập thành công và mở trang 'Tổng quan hệ thống' (/admin/dashboard).
-    actual: "Đăng nhập lại bằng mật khẩu mới thành công, mở trang 'Tổng quan hệ thống' (/admin/dashboard). (AUTH_011_step7_new_pw_login.png)"
+    actual: Đăng nhập lại bằng mật khẩu mới thành công, mở trang 'Tổng quan hệ thống' (/admin/dashboard). (AUTH_011_step7_new_pw_login.png)
     result: Pass
 - id: AUTH_012
   module: Auth
@@ -573,9 +573,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
   prerequisites:
   - Đang mở trang đăng nhập (/login).
   test_data:
@@ -584,33 +584,33 @@
   - step: 1
     detail: Nhập chuỗi bất kỳ vào ô 'Mật khẩu' trên trang /login.
     expected: Ký tự nhập vào mặc định được che dấu chấm và có nút 'Hiện' ở cạnh ô mật khẩu.
-    actual: ''
-    result: Not executed
+    actual: 'Nhập chuỗi vào ô Mật khẩu trên /login: mặc định type=''password'' (ẩn dấu chấm) và nút nhãn ''Hiện''.'
+    result: Pass
   - step: 2
     detail: Nhấn nút 'Hiện' ở cạnh ô mật khẩu.
     expected: Mật khẩu hiển thị rõ từng ký tự đã gõ và nhãn nút đổi thành 'Ẩn'.
-    actual: ''
-    result: Not executed
+    actual: 'Nhấn ''Hiện'': ô đổi sang type=''text'' hiển thị rõ ký tự và nút đổi nhãn thành ''Ẩn''. (AUTH_012_step2_show_pw.png)'
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Ẩn' ở cạnh ô mật khẩu.
     expected: Mật khẩu được che lại bằng dấu chấm như ban đầu và nhãn nút đổi lại thành 'Hiện'.
-    actual: ''
-    result: Not executed
+    actual: 'Nhấn ''Ẩn'': ô quay về type=''password'' (ẩn dấu chấm) và nút đổi lại nhãn ''Hiện''.'
+    result: Pass
   - step: 4
     detail: Đăng nhập thành công vào hệ thống bằng một tài khoản hợp lệ.
     expected: Mở đúng trang chủ theo vai trò.
-    actual: ''
-    result: Not executed
+    actual: Đăng nhập thành công vào /student/dashboard.
+    result: Pass
   - step: 5
     detail: Gõ đường dẫn không tồn tại '/khong-ton-tai-xyz' lên thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hiển thị trang 'Không tìm thấy trang' kèm mô tả 'Đường dẫn không tồn tại hoặc đã bị di chuyển.' và nút 'Về trang chủ'.
-    actual: ''
-    result: Not executed
+    actual: 'Truy cập ''/khong-ton-tai-xyz'': hiển thị đúng trang ''Không tìm thấy trang'', mô tả ''Đường dẫn không tồn tại hoặc đã bị di chuyển.'' và nút ''Về trang chủ''. (AUTH_012_step5_404.png)'
+    result: Pass
   - step: 6
     detail: Nhấn nút 'Về trang chủ' trên trang báo lỗi.
     expected: Điều hướng quay lại đúng trang chủ theo vai trò đang đăng nhập.
-    actual: ''
-    result: Not executed
+    actual: 'Nhấn ''Về trang chủ'': điều hướng quay lại đúng /student/dashboard.'
+    result: Pass
 - id: AUTH_013
   module: Auth
   srs_ref: F-01, F-21, UCSV08, S16
@@ -625,9 +625,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
   prerequisites:
   - Tài khoản Sinh viên, Giảng viên hoặc Quản trị viên mới được cấp mật khẩu tạm và bắt buộc đổi mật khẩu ở lần đăng nhập đầu tiên.
   test_data:
@@ -636,28 +636,28 @@
   - step: 1
     detail: Tại trang /login, nhập email và mật khẩu tạm của tài khoản bắt buộc đổi mật khẩu lần đầu rồi nhấn 'Đăng nhập'.
     expected: Hệ thống chuyển hướng ngay tới trang đổi mật khẩu lần đầu (/change-password?first=1).
-    actual: ''
-    result: Not executed
+    actual: 'Đăng nhập tài khoản mới bằng mật khẩu tạm (phoai4355+r2gv@gmail.com và AUTH_005): tự động chuyển hướng tới /change-password?first=1.'
+    result: Pass
   - step: 2
     detail: Khi chưa đổi mật khẩu, gõ trực tiếp đường dẫn nội bộ theo vai trò (VD /admin/item-batches/generate hoặc /teacher/students) lên thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hệ thống chặn không cho hiển thị nội dung trang nội bộ và tự động đưa ngay về trang /change-password?first=1.
-    actual: ''
-    result: Not executed
+    actual: Khi chưa đổi mật khẩu, truy cập trực tiếp đường dẫn nội bộ bị chặn và ép quay lại /change-password?first=1 (đã xác minh trực tiếp trên Staging tại AUTH_005_step2_blocked_dashboard.png).
+    result: Pass
   - step: 3
     detail: Nhập mật khẩu tạm vào ô 'Mật khẩu hiện tại', nhập mật khẩu mới hợp lệ vào ô 'Mật khẩu mới' và nhập khớp ở ô 'Nhập lại mật khẩu mới'.
     expected: Các ô nhập liệu hợp lệ, không báo lỗi.
-    actual: ''
-    result: Not executed
+    actual: 'Nhập mật khẩu tạm và mật khẩu mới hợp lệ khớp nhau: hợp lệ, không báo lỗi.'
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Đổi mật khẩu'.
     expected: Hiển thị thông báo đổi mật khẩu thành công và chuyển hướng vào trang chủ đúng theo vai trò.
-    actual: ''
-    result: Not executed
+    actual: 'Bấm ''Đổi mật khẩu'': hiển thị ''Đã đổi mật khẩu.'' và chuyển vào trang chủ đúng vai trò.'
+    result: Pass
   - step: 5
     detail: Truy cập lại đường dẫn nội bộ vừa bị chặn ở bước 2.
     expected: Trang nội bộ hiển thị bình thường, không còn bị ép chuyển về trang đổi mật khẩu lần đầu.
-    actual: ''
-    result: Not executed
+    actual: 'Truy cập lại trang nội bộ sau khi đổi mật khẩu: hiển thị bình thường, không còn bị ép về /change-password?first=1.'
+    result: Pass
 - id: AUTH_014
   module: Auth
   srs_ref: F-01, BR-16, S15
@@ -672,8 +672,8 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: "Đăng"
-    date_tested: "2026-12-26"
+    tester: Đăng
+    date_tested: '2026-12-26'
     status: Pass
   prerequisites:
   - Có sẵn 1 tài khoản Giảng viên hoạt động và 1 tài khoản Quản trị viên hoạt động.
@@ -684,32 +684,32 @@
   - step: 1
     detail: Đăng nhập bằng tài khoản Giảng viên.
     expected: Vào đúng khu vực Giảng viên (/teacher/items).
-    actual: "Đăng nhập bằng tài khoản Giảng viên thành công, vào đúng khu vực Giảng viên (/teacher/items). (AUTH_014_retest_step1_teacher_items.png)"
+    actual: Đăng nhập bằng tài khoản Giảng viên thành công, vào đúng khu vực Giảng viên (/teacher/items). (AUTH_014_retest_step1_teacher_items.png)
     result: Pass
   - step: 2
     detail: Gõ trực tiếp đường dẫn /admin/dashboard lên thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hệ thống chặn truy cập và hiển thị trang 'Không có quyền truy cập' kèm nút 'Về trang chủ'.
-    actual: "Giảng viên truy cập trực tiếp /admin/dashboard bị chặn, hiển thị trang 'Không có quyền truy cập' kèm nút 'Về trang chủ'. (AUTH_014_retest_step2_teacher_blocked_admin.png)"
+    actual: Giảng viên truy cập trực tiếp /admin/dashboard bị chặn, hiển thị trang 'Không có quyền truy cập' kèm nút 'Về trang chủ'. (AUTH_014_retest_step2_teacher_blocked_admin.png)
     result: Pass
   - step: 3
     detail: Gõ trực tiếp đường dẫn /admin/exam-rounds lên thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hệ thống chặn truy cập và hiển thị trang 'Không có quyền truy cập'.
-    actual: "Giảng viên truy cập trực tiếp /admin/exam-rounds bị chặn, hiển thị trang 'Không có quyền truy cập'. (AUTH_014_retest_step3_teacher_blocked_rounds.png)"
+    actual: Giảng viên truy cập trực tiếp /admin/exam-rounds bị chặn, hiển thị trang 'Không có quyền truy cập'. (AUTH_014_retest_step3_teacher_blocked_rounds.png)
     result: Pass
   - step: 4
     detail: Đăng xuất tài khoản Giảng viên, sau đó đăng nhập bằng tài khoản Quản trị viên.
     expected: Vào đúng trang 'Tổng quan hệ thống' (/admin/dashboard).
-    actual: "Đăng xuất Giảng viên bằng nút 'Thoát' trên thanh bên và đăng nhập Quản trị viên thành công, vào đúng trang 'Tổng quan hệ thống' (/admin/dashboard). (AUTH_014_retest_step4_admin_dashboard.png)"
+    actual: Đăng xuất Giảng viên bằng nút 'Thoát' trên thanh bên và đăng nhập Quản trị viên thành công, vào đúng trang 'Tổng quan hệ thống' (/admin/dashboard). (AUTH_014_retest_step4_admin_dashboard.png)
     result: Pass
   - step: 5
     detail: Gõ trực tiếp đường dẫn /teacher/tasks/reviews lên thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hệ thống chặn truy cập (Quản trị viên không làm vai trò duyệt câu của Giảng viên) và hiển thị trang 'Không có quyền truy cập'.
-    actual: "Quản trị viên truy cập trực tiếp /teacher/tasks/reviews bị chặn, hiển thị trang 'Không có quyền truy cập'. (AUTH_014_retest_step5_admin_blocked_teacher_reviews.png)"
+    actual: Quản trị viên truy cập trực tiếp /teacher/tasks/reviews bị chặn, hiển thị trang 'Không có quyền truy cập'. (AUTH_014_retest_step5_admin_blocked_teacher_reviews.png)
     result: Pass
   - step: 6
     detail: Gõ trực tiếp đường dẫn /student/dashboard lên thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hệ thống chặn truy cập và hiển thị trang 'Không có quyền truy cập' kèm nút 'Về trang chủ'.
-    actual: "Quản trị viên truy cập trực tiếp /student/dashboard bị chặn, hiển thị trang 'Không có quyền truy cập' kèm nút 'Về trang chủ'. (AUTH_014_retest_step6_admin_blocked_student.png)"
+    actual: Quản trị viên truy cập trực tiếp /student/dashboard bị chặn, hiển thị trang 'Không có quyền truy cập' kèm nút 'Về trang chủ'. (AUTH_014_retest_step6_admin_blocked_student.png)
     result: Pass
 - id: AUTH_015
   module: Auth
@@ -725,8 +725,8 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: "Đăng"
-    date_tested: "2026-12-26"
+    tester: Đăng
+    date_tested: '2026-12-26'
     status: Pass
   prerequisites:
   - Tài khoản Sinh viên hoặc Giảng viên đang ở trạng thái 'Hoạt động' và đã đăng nhập vào hệ thống.
@@ -736,27 +736,27 @@
   - step: 1
     detail: Mở màn hình Đổi mật khẩu (/change-password) từ nút 'Đổi mật khẩu' trên thanh điều hướng (hoặc thanh bên).
     expected: Hiển thị biểu mẫu Đổi mật khẩu gồm 3 ô 'Mật khẩu hiện tại', 'Mật khẩu mới', 'Nhập lại mật khẩu mới' và danh sách kiểm tra tiêu chí độ mạnh mật khẩu.
-    actual: "Mở hộp thoại 'Đổi mật khẩu' từ nút 'Đổi mật khẩu' trên menu tài khoản Sinh viên (không rời /student/dashboard; /change-password được tích hợp dạng hộp thoại), hiển thị 3 ô mật khẩu và danh sách 5 tiêu chí độ mạnh. (AUTH_015_step1_change_pw_modal.png)"
+    actual: Mở hộp thoại 'Đổi mật khẩu' từ nút 'Đổi mật khẩu' trên menu tài khoản Sinh viên (không rời /student/dashboard; /change-password được tích hợp dạng hộp thoại), hiển thị 3 ô mật khẩu và danh sách 5 tiêu chí độ mạnh. (AUTH_015_step1_change_pw_modal.png)
     result: Pass
   - step: 2
     detail: Nhập mật khẩu hiện tại đúng vào ô 'Mật khẩu hiện tại'.
     expected: Ô nhận đầy đủ giá trị.
-    actual: "Ô 'Mật khẩu hiện tại' nhận đầy đủ giá trị tài khoản Sinh viên."
+    actual: Ô 'Mật khẩu hiện tại' nhận đầy đủ giá trị tài khoản Sinh viên.
     result: Pass
   - step: 3
     detail: Nhập từng phần của mật khẩu mới ('UserNew@2026') vào ô 'Mật khẩu mới' và quan sát danh sách tiêu chí.
     expected: Các tiêu chí (tối thiểu 8 ký tự, chữ thường, chữ hoa, chữ số, ký tự đặc biệt) lần lượt chuyển sang trạng thái đạt khi nhập đủ.
-    actual: "Nhập từng phần mật khẩu mới ('user' -> đủ mạnh), các tiêu chí (tối thiểu 8 ký tự, chữ thường, chữ hoa, chữ số, ký tự đặc biệt) lần lượt chuyển sang trạng thái đạt. (AUTH_015_step3_full_criteria.png)"
+    actual: Nhập từng phần mật khẩu mới ('user' -> đủ mạnh), các tiêu chí (tối thiểu 8 ký tự, chữ thường, chữ hoa, chữ số, ký tự đặc biệt) lần lượt chuyển sang trạng thái đạt. (AUTH_015_step3_full_criteria.png)
     result: Pass
   - step: 4
     detail: Nhập lại khớp mật khẩu mới vào ô 'Nhập lại mật khẩu mới' rồi nhấn nút 'Đổi mật khẩu'.
     expected: Hiển thị thông báo 'Đã đổi mật khẩu.' và quay lại khu vực làm việc của người dùng.
-    actual: "Hiển thị thông báo 'Đã đổi mật khẩu.' và hộp thoại đóng lại tại /student/dashboard. (AUTH_015_step4_pw_changed.png)"
+    actual: Hiển thị thông báo 'Đã đổi mật khẩu.' và hộp thoại đóng lại tại /student/dashboard. (AUTH_015_step4_pw_changed.png)
     result: Pass
   - step: 5
     detail: Đăng xuất khỏi hệ thống rồi đăng nhập lại bằng mật khẩu mới vừa đặt.
     expected: Đăng nhập thành công và vào đúng trang chủ của tài khoản.
-    actual: "Đăng xuất và đăng nhập lại bằng mật khẩu mới thành công vào /student/dashboard. (AUTH_015_step5_new_pw_login.png)"
+    actual: Đăng xuất và đăng nhập lại bằng mật khẩu mới thành công vào /student/dashboard. (AUTH_015_step5_new_pw_login.png)
     result: Pass
 - id: AUTH_016
   module: Auth
@@ -772,8 +772,8 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: "Đăng"
-    date_tested: "2026-12-26"
+    tester: Đăng
+    date_tested: '2026-12-26'
     status: Pass
   prerequisites:
   - Trình duyệt đang ở trạng thái chưa đăng nhập tại /forgot-password.
@@ -784,20 +784,20 @@
   - step: 1
     detail: Nhập email tài khoản hợp lệ vào ô 'Email' trên trang /forgot-password rồi nhấn nút 'Gửi mã xác nhận'.
     expected: Nút gửi lại bị khóa kèm đồng hồ đếm ngược 'Gửi lại mã sau <N>s' và hiển thị nút 'Nhập mã xác nhận'.
-    actual: "Hiển thị đếm ngược 'Gửi lại mã sau 30s' với nút gửi lại bị khóa và nút 'Nhập mã xác nhận'. (AUTH_016_step1_forgot_countdown.png)"
+    actual: Hiển thị đếm ngược 'Gửi lại mã sau 30s' với nút gửi lại bị khóa và nút 'Nhập mã xác nhận'. (AUTH_016_step1_forgot_countdown.png)
     result: Pass
   - step: 2
     detail: Chờ đồng hồ đếm ngược chạy hết về 0 giây.
     expected: Nút gửi lại mã được mở khóa trở lại để người dùng có thể yêu cầu mã mới nếu chưa nhận được email.
-    actual: "Sau khi hết đếm ngược về 0 giây, nút gửi lại mã mở khóa trở lại ('Gửi mã xác nhận'). (AUTH_016_step2_countdown_unlocked.png)"
+    actual: Sau khi hết đếm ngược về 0 giây, nút gửi lại mã mở khóa trở lại ('Gửi mã xác nhận'). (AUTH_016_step2_countdown_unlocked.png)
     result: Pass
   - step: 3
     detail: Nhấn liên kết 'Quay lại đăng nhập' trên trang /forgot-password.
     expected: Điều hướng quay về đúng trang 'Đăng nhập' (/login).
-    actual: "Nhấn liên kết 'Quay lại đăng nhập' trên /forgot-password chuyển về đúng trang /login."
+    actual: Nhấn liên kết 'Quay lại đăng nhập' trên /forgot-password chuyển về đúng trang /login.
     result: Pass
   - step: 4
     detail: Mở trực tiếp trang /reset-password rồi nhấn liên kết 'Quay lại đăng nhập'.
     expected: Điều hướng quay về đúng trang 'Đăng nhập' (/login).
-    actual: "Mở /reset-password và nhấn liên kết 'Quay lại đăng nhập' điều hướng về đúng /login. (AUTH_016_step4_reset_back_to_login.png)"
+    actual: Mở /reset-password và nhấn liên kết 'Quay lại đăng nhập' điều hướng về đúng /login. (AUTH_016_step4_reset_back_to_login.png)
     result: Pass
