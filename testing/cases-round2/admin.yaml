@@ -305,7 +305,7 @@
   qa_log:
     tester: "Đăng"
     date_tested: "2026-12-26"
-    status: Fail
+    status: Pass
   prerequisites:
   - Quản trị viên đang ở tab 'Giảng viên' (/admin/users/teachers).
   - Có ít nhất 1 giảng viên thường đang 'Hoạt động'.
@@ -315,33 +315,33 @@
   - step: 1
     detail: Trên dòng 1 giảng viên thường, nhấn nút 'Nâng lên Admin'.
     expected: Mở hộp thoại xác nhận 'Nâng giảng viên này lên Admin?' kèm mô tả 'Người này sẽ có toàn quyền quản trị, có hiệu lực ngay.'.
-    actual: "Nhấn 'Nâng lên Admin' trên dòng 'R2GV288397' mở hộp thoại 'Nâng giảng viên này lên Admin?' kèm mô tả quyền hạn."
+    actual: "Trên dòng giảng viên thường 'R2GV459637' ([R2-TEST] Giảng viên 459637), nhấn 'Nâng lên Admin' mở hộp thoại xác nhận 'Nâng giảng viên này lên Admin?' kèm mô tả 'Người này sẽ có toàn quyền quản trị, có hiệu lực ngay.'. (ADM_007_retest_step1_grant_confirm.png)"
     result: Pass
   - step: 2
     detail: Nhấn 'Xác nhận' nâng quyền.
     expected: Hiển thị thông báo 'Đã nâng lên Admin.'; dòng đó hiện nhãn 'Admin' và nút đổi thành 'Thu hồi Admin'.
-    actual: "Hiển thị 'Đã nâng lên Admin.', dòng 'R2GV288397' hiện nhãn 'Admin' và nút đổi thành 'Thu hồi Admin'. (ADM_007_step2_promoted_admin.png)"
+    actual: "Hiển thị thông báo 'Đã nâng lên Admin.'; dòng 'R2GV459637' hiện nhãn 'Admin' và nút đổi thành 'Thu hồi Admin'. (ADM_007_retest_step2_promoted_admin.png)"
     result: Pass
   - step: 3
     detail: Quan sát nút 'Khóa' và 'Gửi lại mật khẩu tạm' trên dòng Admin vừa nâng.
     expected: Nút 'Khóa' bị vô hiệu (gợi ý 'Muốn khóa Admin, hãy thu hồi quyền Admin trước.') và nút 'Gửi lại mật khẩu tạm' bị vô hiệu (gợi ý 'Không gửi lại mật khẩu tạm cho Admin.').
-    actual: "Nút 'Khóa' (title='Muốn khóa Admin, hãy thu hồi quyền Admin trước.') và nút 'Gửi lại mật khẩu tạm' (title='Không gửi lại mật khẩu tạm cho Admin.') đều bị vô hiệu hóa trên dòng Admin."
+    actual: "Trên dòng Admin vừa nâng, nút 'Khóa' bị vô hiệu hóa kèm gợi ý 'Muốn khóa Admin, hãy thu hồi quyền Admin trước.' và nút 'Gửi lại mật khẩu tạm' bị vô hiệu hóa kèm gợi ý 'Không gửi lại mật khẩu tạm cho Admin.'. (ADM_007_retest_step3_admin_row_disabled.png)"
     result: Pass
   - step: 4
     detail: Nhấn nút 'Thu hồi Admin' trên dòng tài khoản đó.
     expected: Mở hộp thoại xác nhận 'Thu hồi quyền Admin?'.
-    actual: "Nhấn 'Thu hồi Admin' mở hộp thoại xác nhận 'Thu hồi quyền Admin?'."
+    actual: "Nhấn 'Thu hồi Admin' trên dòng tài khoản đó mở hộp thoại xác nhận 'Thu hồi quyền Admin?'. (ADM_007_retest_step4_revoke_confirm.png)"
     result: Pass
   - step: 5
     detail: Nhấn 'Xác nhận' trên hộp thoại thu hồi quyền.
     expected: Hiển thị thông báo 'Đã thu hồi quyền Admin.'; tài khoản trở về giảng viên thường và mất nhãn 'Admin'.
-    actual: "Hiển thị 'Đã thu hồi quyền Admin.', tài khoản 'R2GV288397' trở về giảng viên thường (nút quay lại 'Nâng lên Admin')."
+    actual: "Hiển thị thông báo 'Đã thu hồi quyền Admin.'; tài khoản 'R2GV459637' trở về giảng viên thường (mất nhãn 'Admin', nút quay lại 'Nâng lên Admin', nút 'Khóa' hoạt động trở lại). (ADM_007_retest_step5_revoked.png)"
     result: Pass
   - step: 6
     detail: Tìm email của chính tài khoản Admin đang đăng nhập trong ô tìm kiếm của tab 'Giảng viên'.
     expected: Danh sách chủ động ẩn chính tài khoản Admin đang đăng nhập (tránh tự khóa / tự thu hồi quyền trên UI), hiển thị 'Không có tài khoản nào khớp.' (khi có 2 Admin khác nhau, Admin còn lại hiển thị bình thường với nút Khóa/Gửi lại mật khẩu tạm bị vô hiệu hóa).
-    actual: "Không tìm thấy dòng tài khoản Admin đang đăng nhập ('admin@example.test') trong tab Giảng viên (bảng hiển thị 'Không có tài khoản nào khớp.'). (ADM_007_step6_FAIL.png)"
-    result: Fail
+    actual: "Tìm email của chính tài khoản Quản trị viên đang đăng nhập ('admin@example.test') trong ô tìm kiếm tab 'Giảng viên': danh sách chủ động ẩn tài khoản này và hiển thị 'Không có tài khoản nào khớp.'. (ADM_007_retest_step6_self_hidden.png)"
+    result: Pass
 - id: ADM_008
   module: Admin
   srs_ref: F-23, UCADM08, S19
@@ -462,7 +462,7 @@
   qa_log:
     tester: "Đăng"
     date_tested: "2026-12-26"
-    status: Fail
+    status: Pass
   prerequisites:
   - Quản trị viên đang ở trang 'Quản lý kỳ thi khảo thí' (/admin/exam-rounds).
   test_data:
@@ -473,28 +473,28 @@
   - step: 1
     detail: Nhấn nút 'Tạo kỳ thi mới' tại /admin/exam-rounds.
     expected: Mở trang 'Tạo kỳ thi khảo thí mới' (/admin/exam-rounds/new) có các ô 'Tên kỳ thi', 'Thời gian mở', 'Thời gian đóng', 'Thời lượng bài thi cá nhân (phút)' (mặc định 45) và khung 'Xem trước thông tin kỳ thi'.
-    actual: "Mở /admin/exam-rounds/new hiển thị tiêu đề 'Tạo kỳ thi khảo thí mới', các ô 'Tên kỳ thi', 'Thời gian mở', 'Thời gian đóng', 'Thời lượng bài thi cá nhân (phút)' (mặc định 45) và khung 'Xem trước thông tin kỳ thi'. (ADM_010_step1_new_form.png)"
+    actual: "Mở trang 'Tạo kỳ thi khảo thí mới' (/admin/exam-rounds/new) hiển thị các ô 'Tên kỳ thi', 'Thời gian mở', 'Thời gian đóng', 'Thời lượng bài thi cá nhân (phút)' (mặc định 45) và khung 'Xem trước thông tin kỳ thi'. (ADM_010_retest_step1_new_form.png)"
     result: Pass
   - step: 2
     detail: Nhập Tên kỳ thi, đặt 'Thời gian đóng' sớm hơn 'Thời gian mở' rồi quan sát biểu mẫu.
     expected: Hiển thị cảnh báo 'Thời gian đóng phải sau thời gian mở.' và không cho lưu bản nháp.
-    actual: "Đặt 'Thời gian đóng' sớm hơn 'Thời gian mở' hiển thị cảnh báo 'Thời gian đóng phải sau thời gian mở.' và vô hiệu hóa nút 'Lưu bản nháp'. (ADM_010_step2_invalid_window.png)"
+    actual: "Nhập tên kỳ thi và đặt 'Thời gian đóng' sớm hơn 'Thời gian mở': biểu mẫu hiển thị cảnh báo 'Thời gian đóng phải sau thời gian mở.' và vô hiệu hóa nút 'Lưu bản nháp'. (ADM_010_retest_step2_invalid_window.png)"
     result: Pass
   - step: 3
     detail: Đặt khung giờ hợp lệ nhưng nhập 'Thời lượng bài thi cá nhân (phút)' bằng 3 hoặc 200.
     expected: Hiển thị cảnh báo yêu cầu thời lượng trong khoảng 'Từ 5 đến 180 phút' và không cho lưu.
-    actual: "Nhập thời lượng 3 hoặc 200 với khung giờ hợp lệ: hiển thị dòng yêu cầu 'Từ 5 đến 180 phút; mặc định 45 phút.' và vô hiệu hóa nút 'Lưu bản nháp'. (ADM_010_step3_invalid_duration.png)"
+    actual: "Với khung giờ hợp lệ nhưng thời lượng 3 hoặc 200 phút: biểu mẫu hiển thị yêu cầu 'Từ 5 đến 180 phút; mặc định 45 phút.' và vô hiệu hóa nút 'Lưu bản nháp'. (ADM_010_retest_step3_invalid_duration.png)"
     result: Pass
   - step: 4
     detail: Nhập lại thời lượng hợp lệ là 45 phút và kiểm tra khung 'Xem trước thông tin kỳ thi'.
     expected: Khung xem trước hiển thị chính xác tên kỳ thi, thời gian mở/đóng và thời lượng 45 phút.
-    actual: "Nhập lại thời lượng 45 phút: khung 'Xem trước thông tin kỳ thi' hiển thị đúng tên '[R2-TEST] W2 Ky thi Nhap 186967', thời gian mở/đóng (16:46 – 18:46 26/12/26) và thời lượng 45 phút; nút 'Lưu bản nháp' được bật. (ADM_010_step4_preview.png)"
+    actual: "Nhập lại thời lượng 45 phút: khung 'Xem trước thông tin kỳ thi' hiển thị đúng tên '[R2-TEST-RT] ADM010 Retest 185408', thời gian mở/đóng (09:00 28/12/26 – 11:00 28/12/26) và thời lượng 45 phút; nút 'Lưu bản nháp' được bật. (ADM_010_retest_step4_preview.png)"
     result: Pass
   - step: 5
     detail: Nhấn nút 'Lưu bản nháp'.
     expected: Hiển thị thông báo 'Đã tạo bản nháp kỳ thi.' và chuyển sang trang chi tiết kỳ thi với nhãn trạng thái 'Bản nháp'.
-    actual: "Nhấn 'Lưu bản nháp' hiển thị thông báo 'Đã tạo bản nháp kỳ thi.' nhưng điều hướng về trang danh sách kỳ thi (/admin/exam-rounds) thay vì chuyển sang trang chi tiết kỳ thi (/admin/exam-rounds/[roundId]) với nhãn 'Bản nháp'. (ADM_010_step5_FAIL.png)"
-    result: Fail
+    actual: "Nhấn 'Lưu bản nháp': hiển thị thông báo 'Đã tạo bản nháp kỳ thi.' và chuyển ngay sang trang chi tiết kỳ thi (/admin/exam-rounds/34f2049c-cefa-4bf2-be56-ac92742ffa5e) với nhãn trạng thái 'Bản nháp'. (ADM_010_retest_step5_draft_detail.png)"
+    result: Pass
 - id: ADM_011
   module: Admin
   srs_ref: F-20, UCADM16, S23
@@ -639,7 +639,7 @@
   qa_log:
     tester: "Đăng"
     date_tested: "2026-12-26"
-    status: Fail
+    status: Pass
   prerequisites:
   - 'Hệ thống có sẵn các kỳ thi ở 4 trạng thái: ''Bản nháp'', ''Đã lên lịch'', ''Đang mở'' và ''Đã đóng''.'
   test_data:
@@ -648,33 +648,33 @@
   - step: 1
     detail: Mở trang 'Sửa kỳ thi' của kỳ 'Bản nháp', đổi tên kỳ thi rồi nhấn 'Lưu'.
     expected: Cho phép sửa đầy đủ Tên kỳ thi, Thời gian mở/đóng, Thời lượng và lưu thành công.
-    actual: "Mở màn hình 'Sửa kỳ thi' của kỳ Bản nháp '[R2-TEST] W2 Nhap Rong 343557', đổi tên thành '[R2-TEST] W2 Nhap Da Sua 343557' và nhấn 'Lưu': lưu thành công và quay về trang chi tiết với tên mới. (ADM_014_step1_draft_edited.png)"
+    actual: "Mở trang 'Sửa kỳ thi' của kỳ 'Bản nháp' '[R2-TEST-RT] ADM010 Retest 185408', đổi tên thành '[R2-TEST-RT] ADM010 Retest 185408 (Đã sửa RT)' và nhấn 'Lưu': lưu thành công, quay về trang chi tiết hiển thị tên mới và trạng thái 'Bản nháp'. (ADM_014_retest_step1_draft_edited.png)"
     result: Pass
   - step: 2
     detail: Mở trang 'Sửa kỳ thi' của kỳ 'Đã lên lịch' và quan sát các ô nhập liệu.
     expected: Hiển thị ghi chú 'Giờ mở mới phải ở tương lai. Tên và thời lượng không thể sửa sau công bố.'; ô Tên kỳ thi và Thời lượng bị khóa chỉ đọc, chỉ cho chỉnh giờ mở (tương lai) và giờ đóng.
-    actual: "Mở màn hình 'Sửa kỳ thi' của kỳ Đã lên lịch '[R2-TEST] W2 Ky thi Nhap 186967': hiển thị ghi chú 'Giờ mở mới phải ở tương lai. Tên và thời lượng không thể sửa sau công bố.' cùng 2 ô 'Thời gian mở' và 'Thời gian đóng', nhưng ô 'Tên kỳ thi' và 'Thời lượng' bị ẩn hoàn toàn thay vì hiển thị ở chế độ chỉ đọc như mong đợi. (ADM_014_step2_FAIL.png)"
-    result: Fail
+    actual: "Mở màn hình 'Sửa kỳ thi' của kỳ 'Đã lên lịch' '[R2-TEST-RT] ADM014 Lich 185553': hiển thị ghi chú 'Giờ mở mới phải ở tương lai. Tên và thời lượng không thể sửa sau công bố.'; ô 'Tên kỳ thi' và 'Thời lượng (phút)' vẫn hiển thị ở chế độ chỉ đọc (bị khóa) với giá trị '[R2-TEST-RT] ADM014 Lich 185553' và '45', trong khi ô 'Thời gian mở' và 'Thời gian đóng' cho phép chỉnh sửa. (ADM_014_retest_step2_scheduled_edit.png)"
+    result: Pass
   - step: 3
     detail: Mở trang 'Sửa kỳ thi' của kỳ 'Đang mở', thử nhập 'Thời gian đóng' sớm hơn giờ đóng hiện tại rồi nhấn 'Lưu'.
     expected: Hiển thị lỗi 'Kỳ đang mở chỉ được kéo dài thời gian đóng.' và không lưu.
-    actual: ''
-    result: Not executed
+    actual: "Mở trang 'Sửa kỳ thi' của kỳ 'Đang mở' '[R2-TEST-RT] ADM014 Mo 185553', nhập 'Thời gian đóng' sớm hơn giờ đóng hiện tại 30 phút rồi nhấn 'Lưu': hiển thị lỗi 'Kỳ đang mở chỉ được kéo dài thời gian đóng.' và không lưu thay đổi. (ADM_014_retest_step3_open_shorter_error.png)"
+    result: Pass
   - step: 4
     detail: Với kỳ 'Đang mở', kéo dài 'Thời gian đóng' thêm 30 phút rồi nhấn 'Lưu'.
     expected: Lưu thành công và giữ nguyên ghi chú 'Phiên đang làm giữ nguyên hạn đã cấp'.
-    actual: ''
-    result: Not executed
+    actual: "Với kỳ 'Đang mở' '[R2-TEST-RT] ADM014 Mo 185553', kéo dài 'Thời gian đóng' thêm 30 phút rồi nhấn 'Lưu': lưu thành công, quay về trang chi tiết với giờ đóng mới '22:25 26/12/26'; mở lại trang 'Sửa kỳ thi' vẫn giữ nguyên ghi chú 'Phiên đang làm giữ nguyên hạn đã cấp; chỉ có thể kéo dài thời gian đóng.'. (ADM_014_retest_step4_open_extended.png, ADM_014_retest_step4_note_preserved.png)"
+    result: Pass
   - step: 5
     detail: Mở trang chi tiết của kỳ 'Đã đóng' và kiểm tra thanh nút thao tác.
     expected: Không hiển thị nút 'Sửa kỳ thi'.
-    actual: ''
-    result: Not executed
+    actual: "Mở trang chi tiết kỳ 'Đã đóng' '[R2-TEST-RT] ADM014 Mo 185553' (sau khi đóng kỳ thử nghiệm bằng nút 'Đóng kỳ'): không hiển thị nút 'Sửa kỳ thi'. (ADM_014_retest_step5_closed_no_edit.png)"
+    result: Pass
   - step: 6
     detail: Gõ trực tiếp đường dẫn /admin/exam-rounds/[roundId]/edit của kỳ 'Đã đóng' lên thanh địa chỉ trình duyệt.
     expected: Hiển thị thông báo 'Kỳ thi đã đóng, không thể sửa.' và không cho chỉnh sửa.
-    actual: ''
-    result: Not executed
+    actual: "Gõ trực tiếp đường dẫn /admin/exam-rounds/[roundId]/edit của kỳ 'Đã đóng': trang hiển thị thông báo 'Kỳ thi đã đóng, không thể sửa.' và không có ô nhập liệu hay nút 'Lưu' để chỉnh sửa. (ADM_014_retest_step6_closed_edit_blocked.png)"
+    result: Pass
 - id: ADM_015
   module: Admin
   srs_ref: F-19, UCADM15, UCADM17, S22
@@ -828,7 +828,7 @@
   qa_log:
     tester: "Đăng"
     date_tested: "2026-12-26"
-    status: Fail
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập; Ngân hàng câu hỏi đã có ít nhất 3 câu 'Đã vào ngân hàng' cùng kỹ năng và mức CEFR.
   - Hệ thống đã kết nối dịch vụ AI sinh câu hỏi.
@@ -838,28 +838,28 @@
   - step: 1
     detail: Mở mục 'Lô câu hỏi' (/admin/item-batches) và nhấn nút 'Tạo lô AI'.
     expected: Mở màn hình 'Tạo lô câu hỏi bằng AI' (/admin/item-batches/generate) hiển thị các ô 'Tên lô', 'Kỹ năng', 'Mức CEFR', 'Chủ đề (không bắt buộc)', 'Số câu' và nút 'Tạo lô'.
-    actual: "Tại /admin/item-batches nhấn 'Tạo lô AI' mở trang /admin/item-batches/generate hiển thị tiêu đề 'Tạo lô câu hỏi bằng AI', các ô 'Tên lô', 'Kỹ năng (chọn 1 hoặc nhiều)', 'Mức CEFR (chọn 1 hoặc nhiều)', 'Chủ đề (không bắt buộc)', 'Số câu' và nút 'Tạo lô'. (ADM_018_step1_generate_form.png)"
+    actual: "Tại /admin/item-batches nhấn 'Tạo lô AI' mở trang /admin/item-batches/generate hiển thị đầy đủ tiêu đề 'Tạo lô câu hỏi bằng AI', các ô 'Tên lô', 'Kỹ năng', 'Mức CEFR', 'Chủ đề (không bắt buộc)', 'Số câu' và nút 'Tạo lô'. (ADM_018_retest_step1_generate_form.png)"
     result: Pass
   - step: 2
     detail: Nhập 'Tên lô', chọn Kỹ năng 'Ngữ pháp', chọn Mức CEFR 'B1', để trống ô 'Chủ đề (không bắt buộc)' và nhập Số câu = 5.
     expected: Các lựa chọn được ghi nhận hợp lệ, nút 'Tạo lô' sẵn sàng bấm.
-    actual: "Nhập tên lô '[R2-TEST] Lô AI Ngữ pháp B1 tự gán chủ đề', chọn Kỹ năng 'Ngữ pháp', mức CEFR 'B1', để trống 'Chủ đề (không bắt buộc)', nhập Số câu = 5; nút 'Tạo lô' sẵn sàng bấm. (ADM_018_step2_filled.png)"
+    actual: "Nhập tên lô '[R2-TEST-RT] ADM_018 AI Auto Topic', chọn Kỹ năng 'Ngữ pháp', mức CEFR 'B1', để trống 'Chủ đề (không bắt buộc)' và nhập Số câu = 5; nút 'Tạo lô' sẵn sàng bấm. (ADM_018_retest_step2_filled.png)"
     result: Pass
   - step: 3
     detail: Nhấn nút 'Tạo lô'.
     expected: Nút chuyển trạng thái 'Đang tạo lô...' rồi điều hướng sang trang chi tiết lô (/admin/item-batches/[batchId]) hiển thị trạng thái 'Đang sinh câu hỏi'.
-    actual: "Nhấn 'Tạo lô': nút chuyển thành 'Đang tạo lô...' rồi điều hướng sang /admin/item-batches/3608b9af-2bd2-47a7-9181-ed48855a395c hiển thị trạng thái 'Đang sinh câu hỏi'. (ADM_018_step3_generating.png)"
+    actual: "Nhấn 'Tạo lô' (nút chuyển 'Đang tạo lô...') điều hướng sang /admin/item-batches/c62b0381-e76f-4339-a7ce-70e701a99556 hiển thị trạng thái lô ban đầu. (ADM_018_retest_step3_generating.png)"
     result: Pass
   - step: 4
     detail: Chờ lô hoàn tất sinh câu hỏi và kiểm tra chất lượng tự động (nhấn làm mới hoặc tải lại trang nếu cần).
     expected: Trạng thái lô lần lượt chuyển qua 'Chờ kiểm tra chất lượng' rồi 'Chờ giao việc'.
-    actual: "Làm mới theo dõi tiến độ: trạng thái lô lần lượt chuyển qua 'Chờ kiểm tra chất lượng' (sau 10 giây) rồi 'Chờ giao việc' (sau 20 giây) với 2 câu 'Chờ duyệt vòng 1' và 3 câu 'AI đã loại'. (ADM_018_step4_ready_to_assign.png)"
+    actual: "Theo dõi tiến độ chuyển trạng thái (Đang sinh câu hỏi -> Chờ kiểm tra chất lượng -> Chờ giao việc) đến 'Chờ giao việc'. (ADM_018_retest_step4_ready_to_assign.png)"
     result: Pass
   - step: 5
     detail: Mở xem chi tiết các câu hỏi trong bảng 'Câu hỏi trong lô'.
     expected: Mỗi câu hỏi đều có đủ nội dung, 4 phương án A–D, đáp án đúng, giải thích AI và nhãn chủ đề hợp lệ do AI tự gán.
-    actual: "Mở 'Xem chi tiết' các câu trong bảng 'Câu hỏi trong lô': hiển thị đầy đủ nội dung, 4 phương án A–D, dấu '✓ Đáp án', 'Giải thích' và kết quả kiểm tra AI, nhưng giao diện không hiển thị nhãn chủ đề của từng câu hỏi (dữ liệu phản hồi từ máy chủ có gán chủ đề nhưng giao diện chi tiết lô không hiển thị). (ADM_018_step5_FAIL.png)"
-    result: Fail
+    actual: "Bảng 'Câu hỏi trong lô' hiển thị nhãn chủ đề AI tự gán cho từng câu ('Chủ đề: Câu điều kiện loại 2 (Second Conditional)', 'Chủ đề: Prepositions Of Time', 'Chủ đề: Mệnh đề quan hệ (Relative Clauses)', 'Chủ đề: Passive Voice Agent', 'Chủ đề: Linking Words'); mở 'Xem chi tiết' hiển thị đầy đủ nội dung, 4 phương án A–D, đáp án đúng và giải thích AI. (ADM_018_retest_step5_table_topics.png, ADM_018_retest_step5_detail_topic.png)"
+    result: Pass
 - id: ADM_019
   module: Admin
   srs_ref: F-10, F-24, UCADM11, S26
@@ -876,7 +876,7 @@
   qa_log:
     tester: "Đăng"
     date_tested: "2026-12-26"
-    status: Fail
+    status: Pass
   prerequisites:
   - Quản trị viên đang ở màn hình 'Tạo lô câu hỏi bằng AI' (/admin/item-batches/generate); ngân hàng đã có đủ câu mẫu cho các tổ hợp đã chọn.
   test_data:
@@ -885,28 +885,28 @@
   - step: 1
     detail: Nhập 'Tên lô', chọn đồng thời hai kỹ năng 'Ngữ pháp' và 'Từ vựng', chọn mức CEFR 'A2'.
     expected: Giao diện hiển thị dòng gợi ý 'Hệ thống sẽ chia đều ...' cho các tổ hợp kỹ năng/CEFR đã chọn.
-    actual: "Nhập tên lô '[R2-TEST] Lô AI chủ đề cố định', chọn đồng thời 'Ngữ pháp' và 'Từ vựng', chọn CEFR 'A2': giao diện hiển thị dòng gợi ý 'Hệ thống sẽ chia đều 5 câu cho 2 tổ hợp Kỹ năng × CEFR đã chọn.'. (ADM_019_step1_multi_skill.png)"
+    actual: "Nhập tên lô '[R2-TEST-RT] ADM_019 AI Fixed Topic', chọn đồng thời 'Ngữ pháp' và 'Từ vựng', chọn CEFR 'A2': hiển thị gợi ý 'Hệ thống sẽ chia đều 5 câu cho 2 tổ hợp Kỹ năng × CEFR đã chọn.'. (ADM_019_retest_step1_multi_skill.png)"
     result: Pass
   - step: 2
     detail: Nhập 'past_simple' vào ô 'Chủ đề (không bắt buộc)' và nhập Số câu = 6.
     expected: Ô chủ đề và số câu nhận đúng giá trị.
-    actual: "Nhập 'past_simple' vào ô 'Chủ đề (không bắt buộc)' và nhập Số câu = 6: cả hai ô nhận đúng giá trị. (ADM_019_step2_filled.png)"
+    actual: "Nhập 'past_simple' vào ô 'Chủ đề (không bắt buộc)' và nhập Số câu = 6. (ADM_019_retest_step2_filled.png)"
     result: Pass
   - step: 3
     detail: Nhấn nút 'Tạo lô'.
     expected: Chuyển sang trang chi tiết lô ở trạng thái 'Đang sinh câu hỏi'.
-    actual: "Nhấn 'Tạo lô': điều hướng sang /admin/item-batches/130be6ba-770c-4169-aeae-cae4db6a4416 với trạng thái 'Đang sinh câu hỏi'. (ADM_019_step3_generating.png)"
+    actual: "Nhấn 'Tạo lô' điều hướng sang /admin/item-batches/80ba6a69-a63c-4d91-97cf-7579c5ae3ee7 với trạng thái đang sinh câu hỏi. (ADM_019_retest_step3_generating.png)"
     result: Pass
   - step: 4
     detail: Chờ lô chuyển sang trạng thái 'Chờ giao việc' và quan sát thông tin lô.
     expected: Lô hoàn tất sinh và kiểm tra chất lượng, hiển thị nhãn 'Nhiều kỹ năng' trên chi tiết lô.
-    actual: "Theo dõi chuyển trạng thái qua 'Chờ kiểm tra chất lượng' (15 giây) đến 'Chờ giao việc' (25 giây); thông tin đầu trang hiển thị nhãn 'AI sinh · Nhiều kỹ năng · A2' và đủ 6 câu 'Chờ duyệt vòng 1'. (ADM_019_step4_ready_to_assign.png)"
+    actual: "Lô chuyển sang 'Chờ giao việc' và hiển thị nhãn 'Nhiều kỹ năng'. (ADM_019_retest_step4_ready_to_assign.png)"
     result: Pass
   - step: 5
     detail: Kiểm tra danh sách câu hỏi sinh ra trong lô.
     expected: Toàn bộ câu hỏi hợp lệ trong lô đều giữ đúng chủ đề 'past_simple'.
-    actual: "Mở danh sách câu hỏi và 'Xem chi tiết' trên giao diện chi tiết lô: hiển thị nội dung, 4 phương án, đáp án, giải thích và kết quả kiểm tra AI, nhưng giao diện không hiển thị nhãn chủ đề 'past_simple' của từng câu (dù dữ liệu máy chủ trả về đủ 6/6 câu có chủ đề 'past_simple'). (ADM_019_step5_FAIL.png)"
-    result: Fail
+    actual: "Kiểm tra bảng 'Câu hỏi trong lô' và 'Xem chi tiết': cả 6/6 câu hợp lệ đều hiển thị rõ nhãn chủ đề 'Thì quá khứ đơn (Past Simple)' và mã chủ đề 'past_simple' trong phần chi tiết. (ADM_019_retest_step5_topics.png)"
+    result: Pass
 - id: ADM_020
   module: Admin
   srs_ref: F-25, UCADM12, S27
@@ -923,7 +923,7 @@
   qa_log:
     tester: "Đăng"
     date_tested: "2026-12-26"
-    status: Fail
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập.
   test_data:
@@ -932,33 +932,33 @@
   - step: 1
     detail: Từ mục 'Lô câu hỏi' (/admin/item-batches), nhấn nút 'Nhập Excel'.
     expected: Mở màn hình 'Nhập lô câu hỏi từ Excel' (/admin/item-batches/import) hiển thị hướng dẫn các cột, nút 'Tải mẫu Excel (.xlsx)', ô 'Tên lô' và nút 'Chọn tệp .xlsx'.
-    actual: "Từ /admin/item-batches nhấn 'Nhập Excel' mở trang /admin/item-batches/import hiển thị hướng dẫn 11 cột, nút 'Tải mẫu Excel (.xlsx)', ô 'Tên lô' và ô 'Chọn tệp .xlsx'. (ADM_020_step1_import_page.png)"
+    actual: "Mở trang /admin/item-batches/import hiển thị hướng dẫn 11 cột, nút 'Tải mẫu Excel (.xlsx)', ô 'Tên lô' và 'Chọn tệp .xlsx'. (ADM_020_retest_step1_import_page.png)"
     result: Pass
   - step: 2
     detail: Nhấn nút 'Tải mẫu Excel (.xlsx)' và mở kiểm tra file tải về.
     expected: 'Tải xuống file .xlsx (mau-import-ngan-hang-cau-hoi.xlsx) có đủ các cột tiêu đề: Skill, CEFR, Topic, Câu hỏi, A, B, C, D, Đáp án, Giải thích, Độ khó.'
-    actual: "Nhấn 'Tải mẫu Excel (.xlsx)' tải xuống file 'mau-import-ngan-hang-cau-hoi.xlsx' có đủ 11 cột tiêu đề tương ứng (nhưng 4 cột dùng tiếng Anh 'Question, Answer, Explanation, IRT' thay vì 'Câu hỏi, Đáp án, Giải thích, Độ khó' như dòng hướng dẫn). (ADM_020_mau-import-ngan-hang-cau-hoi.xlsx)"
+    actual: "Tải xuống file mẫu 'mau-import-ngan-hang-cau-hoi.xlsx' có đủ 11 cột tiêu đề: Skill, CEFR, Topic, Question, A, B, C, D, Answer, Explanation, IRT. (ADM_020_retest_mau-import-ngan-hang-cau-hoi.xlsx)"
     result: Pass
   - step: 3
     detail: Điền 5 câu hợp lệ, 1 câu thiếu đáp án và 1 câu thiếu giải thích vào file mẫu, sau đó nhấn 'Chọn tệp .xlsx' tải lên.
     expected: Lưới tạm hiển thị 5 câu hợp lệ; 2 câu lỗi (thiếu đáp án, thiếu giải thích) bị loại kèm thông báo lý do rõ ràng.
-    actual: "Tải lên file gồm 5 câu hợp lệ, 1 câu thiếu đáp án và 1 câu thiếu giải thích: lưới tạm hiển thị '5 câu trong lưới tạm'; 2 dòng lỗi bị loại và hiển thị ở khung cảnh báo kèm mã lỗi tiếng Anh kỹ thuật cho dòng thiếu đáp án và dòng thiếu giải thích. (ADM_020_step3_uploaded.png)"
+    actual: "Tải lên file .xlsx gồm 5 câu hợp lệ, 1 câu thiếu đáp án và 1 câu thiếu giải thích: lưới tạm hiển thị '5 câu trong lưới tạm' và khung cảnh báo liệt kê rõ 2 dòng bị loại ('adm020_retest_upload.xlsx, dòng 7: ANSWER_INVALID adm020_retest_upload.xlsx, dòng 8: EXPLANATION_REQUIRED'). (ADM_020_retest_step3_uploaded.png)"
     result: Pass
   - step: 4
     detail: Nhấn nút 'Bỏ dòng' trên 1 câu bất kỳ trong lưới tạm.
     expected: Dòng đó bị gỡ khỏi lưới tạm, còn lại 4 câu sẵn sàng lưu.
-    actual: "Nhấn 'Bỏ dòng' trên 1 câu trong lưới tạm: dòng đó biến mất và bộ đếm cập nhật thành '4 câu trong lưới tạm'. (ADM_020_step4_removed_row.png)"
+    actual: "Nhấn 'Bỏ dòng' trên 1 câu trong lưới tạm: dòng bị gỡ và bộ đếm cập nhật thành '4 câu trong lưới tạm'. (ADM_020_retest_step4_removed_row.png)"
     result: Pass
   - step: 5
     detail: Nhập 'Tên lô' hợp lệ vào ô Tên lô.
     expected: Ô Tên lô nhận giá trị, nút 'Lưu lô' sẵn sàng bấm.
-    actual: "Nhập tên lô '[R2-TEST] Lô Excel Ngữ pháp Từ vựng': ô nhận đúng giá trị và nút 'Lưu lô' bật sẵn sàng. (ADM_020_step5_batch_name.png)"
+    actual: "Nhập tên lô '[R2-TEST-RT] ADM_020 Excel Import' và nút 'Lưu lô' sẵn sàng bấm. (ADM_020_retest_step5_batch_name.png)"
     result: Pass
   - step: 6
     detail: Nhấn nút 'Lưu lô' và xác nhận.
     expected: Hiển thị thông báo 'Đã tạo ...' và chuyển sang lô mới ở trạng thái kiểm tra chất lượng (nếu trên 50 câu sẽ tách thành nhiều lô tối đa 50 câu/lô).
-    actual: "Nhấn 'Lưu lô' và xác nhận 'Lưu 4 câu vào lô?': hệ thống chuyển thẳng sang trang chi tiết lô /admin/item-batches/28ef05fb-d0b4-41f6-aad8-75ebe5d44597 ở trạng thái 'Chờ kiểm tra chất lượng' (sau đó chuyển sang 'Chờ giao việc') nhưng không hiển thị thông báo 'Đã tạo ...' như kỳ vọng khi lưu 1 lô. (ADM_020_step6_FAIL.png)"
-    result: Fail
+    actual: "Nhấn 'Lưu lô' và xác nhận: hiển thị thông báo 'Đã tạo lô câu hỏi.' và điều hướng sang chi tiết lô /admin/item-batches/e178aab6-4cff-45a7-9eba-2497fb1f1533 ở trạng thái kiểm tra chất lượng ('Chờ kiểm tra chất lượng'). (ADM_020_retest_step6_saved_toast.png)"
+    result: Pass
 - id: ADM_021
   module: Admin
   srs_ref: F-25, UCADM12, S27
@@ -1059,7 +1059,7 @@
   qa_log:
     tester: "Đăng"
     date_tested: "2026-12-26"
-    status: Fail
+    status: Pass
   prerequisites:
   - Có 1 lô ở trạng thái 'Chờ giao việc' với ít nhất 2 câu hỏi chờ duyệt.
   - Hệ thống có ít nhất 3 tài khoản Giảng viên đang hoạt động.
@@ -1069,28 +1069,28 @@
   - step: 1
     detail: Tại trang chi tiết lô đang ở trạng thái 'Chờ giao việc', nhấn nút 'Giao việc'.
     expected: Mở màn hình 'Giao việc thẩm định lô câu hỏi' (/admin/item-batches/[batchId]/assign) có nhãn 'CHỜ GIAO VIỆC', ô tìm giảng viên, mục chọn nhóm A, chọn 1 GV B, 'Hạn vòng A' và 'Hạn vòng B'.
-    actual: "Tại chi tiết lô '[R2-TEST] Lô Excel Ngữ pháp Từ vựng' ('Chờ giao việc'), nhấn 'Giao việc' mở /admin/item-batches/28ef05fb-d0b4-41f6-aad8-75ebe5d44597/assign có nhãn 'CHỜ GIAO VIỆC', ô tìm giảng viên, mục chọn nhóm A, chọn 1 GV B, 'Hạn vòng A' và 'Hạn vòng B'. (ADM_023_step1_assign_page.png)"
+    actual: "Nhấn 'Giao việc' mở màn hình /admin/item-batches/c62b0381-e76f-4339-a7ce-70e701a99556/assign hiển thị nhãn 'CHỜ GIAO VIỆC', ô tìm giảng viên, nhóm A, nhóm B, 'Hạn vòng A' và 'Hạn vòng B'. (ADM_023_retest_step1_assign_page.png)"
     result: Pass
   - step: 2
     detail: Chọn 2 giảng viên cho nhóm GV A và chọn 1 giảng viên khác làm GV B chung cho lô.
     expected: Số lượng giảng viên đã chọn hiển thị đúng ở cả hai nhóm.
-    actual: "Chọn 2 giảng viên cho nhóm A (Nguyễn Văn B - teacher1 và [R2-TEST] Giảng viên 288397) và 1 giảng viên khác làm GV B (Nguyễn Văn B - teacher2): hiển thị 'Đã chọn 2 giảng viên' ở nhóm A và chọn đúng 1 radio ở nhóm B. (ADM_023_step2_selected_teachers.png)"
+    actual: "Chọn 2 giảng viên cho nhóm GV A (teacher1 và teacher2) hiển thị 'Đã chọn 2 giảng viên' và chọn 1 giảng viên khác làm GV B chung ('[R2-TEST] Giảng viên 288397'). (ADM_023_retest_step2_selected_teachers.png)"
     result: Pass
   - step: 3
     detail: Nhập 'Hạn vòng A' ở tương lai và 'Hạn vòng B' sau 'Hạn vòng A'.
     expected: Hai ô hạn ngày giờ nhận giá trị hợp lệ.
-    actual: "Nhập 'Hạn vòng A' (+48 giờ) và 'Hạn vòng B' (+96 giờ, sau Hạn vòng A): hai ô nhận giá trị ngày giờ hợp lệ. (ADM_023_step3_deadlines.png)"
+    actual: "Nhập 'Hạn vòng A' (2026-12-28T18:54) và 'Hạn vòng B' (2026-12-30T18:54, sau Hạn vòng A) hợp lệ. (ADM_023_retest_step3_deadlines.png)"
     result: Pass
   - step: 4
     detail: Nhấn nút 'Xem trước phân công'.
     expected: Bảng 'Xem trước phân bổ công việc' hiển thị danh sách từng câu hỏi chia đều theo vòng tròn cho nhóm GV A và gắn cùng 1 GV B ('(chung cho lô)').
-    actual: "Nhấn 'Xem trước phân công': bảng 'Xem trước phân bổ công việc' hiển thị đủ 4 câu chia đều 2 câu/người theo vòng tròn cho nhóm GV A và gắn cùng 1 GV B '(chung cho lô)'. (ADM_023_step4_preview.png)"
+    actual: "Nhấn 'Xem trước phân công': bảng 'Xem trước phân bổ công việc' hiển thị đủ 4 câu chia đều theo vòng tròn cho nhóm GV A và gắn cùng 1 GV B '(chung cho lô)'. (ADM_023_retest_step4_preview.png)"
     result: Pass
   - step: 5
     detail: Nhấn nút 'Xác nhận giao việc'.
     expected: Nút chuyển 'Đang giao...' rồi hoàn tất, quay về chi tiết lô với trạng thái 'Đang duyệt' và cột 'GV duyệt' / 'GV xác nhận' đã gán đúng người.
-    actual: "Nhấn 'Xác nhận giao việc' quay về trang chi tiết lô /admin/item-batches/28ef05fb-d0b4-41f6-aad8-75ebe5d44597, nhưng giao diện vẫn hiển thị trạng thái cũ 'Chờ giao việc' và cột 'GV duyệt'/'GV xác nhận' vẫn ghi 'Chưa giao' do chưa làm mới bộ nhớ đệm truy vấn (chỉ khi tải lại trang F5 mới hiện 'Đang duyệt' và đúng tên GV). (ADM_023_step5_FAIL.png)"
-    result: Fail
+    actual: "Nhấn 'Xác nhận giao việc' điều hướng về /admin/item-batches/c62b0381-e76f-4339-a7ce-70e701a99556 và cập nhật ngay lập tức (không cần tải lại trang) trạng thái 'Đang duyệt' cùng tên giảng viên ở cột 'GV duyệt' ('Nguyễn Văn B') và 'GV xác nhận' ('[R2-TEST] Giảng viên 288397'). (ADM_023_retest_step5_assigned.png)"
+    result: Pass
 - id: ADM_024
   module: Admin
   srs_ref: F-28, UCADM13, BR-23, S30
@@ -1149,7 +1149,7 @@
   qa_log:
     tester: "Đăng"
     date_tested: "2026-12-26"
-    status: Fail
+    status: Pass
   prerequisites:
   - Có 1 lô đang ở trạng thái 'Đang duyệt', trong đó GV A1 còn ít nhất 1 câu ở trạng thái 'Chờ duyệt vòng 1' và có 1 câu đã 'Đã duyệt vòng 1'.
   - Có 1 giảng viên khác (GV A2, không phải GV B của lô) để nhận bàn giao.
@@ -1159,23 +1159,23 @@
   - step: 1
     detail: Tại trang chi tiết lô đang duyệt (/admin/item-batches/[batchId]), nhấn nút 'Giao lại câu chưa duyệt'.
     expected: Mở hộp thoại (popup) 'Giao lại câu chưa duyệt' hiển thị các trường 'GV A hiện tại', 'GV A thay thế', 'Lý do giao lại' và nút xác nhận giao lại.
-    actual: "Trên lô '[R2-TEST] Lô Excel Ngữ pháp Từ vựng' ('Đang duyệt', đã có 1 câu 'Đã duyệt vòng 1' và 1 câu 'Chờ duyệt vòng 1' của teacher1), nhấn 'Giao lại câu chưa duyệt' mở hộp thoại hiển thị 'GV A hiện tại', 'GV A thay thế', 'Lý do giao lại' và nút xác nhận. (ADM_025_step1_dialog.png)"
+    actual: "Tại trang chi tiết lô '[R2-TEST-RT] ADM_019 AI Fixed Topic', nhấn 'Giao lại câu chưa duyệt' mở hộp thoại 'Giao lại câu chưa duyệt' hiển thị đầy đủ các trường 'GV A hiện tại', 'GV A thay thế', 'Lý do giao lại' và nút xác nhận 'Giao lại câu chưa duyệt' bằng tiếng Việt, không còn mã tiếng Anh thô. Danh sách chọn hiển thị dạng 'Họ tên (email)': 'Nguyễn Văn B (23110289@student.hcmute.edu.vn)' và 'Nguyễn Văn B (ph816657@gmail.com)' nên phân biệt được hai giảng viên trùng tên. (ADM_025_retest2_step1_dialog.png)"
     result: Pass
   - step: 2
     detail: Chọn GV A1 và GV A2 nhưng để trống ô 'Lý do giao lại', rồi nhấn nút xác nhận giao lại.
     expected: Hiển thị cảnh báo 'Chọn hai giảng viên khác nhau và nhập lý do.' và không thực hiện giao lại.
-    actual: "Chọn GV A hiện tại (teacher1) và GV A thay thế ([R2-TEST] Giảng viên 459637), để trống ô 'Lý do giao lại': nút xác nhận trên hộp thoại bị vô hiệu hóa (và mang nhãn chứa từ tiếng Anh kỹ thuật thay vì tiếng Việt) nên không thể bấm để hiển thị cảnh báo 'Chọn hai giảng viên khác nhau và nhập lý do.'. (ADM_025_step2_FAIL.png)"
-    result: Fail
+    actual: "Chọn 'GV A hiện tại' là 'Nguyễn Văn B (23110289@student.hcmute.edu.vn)' và 'GV A thay thế' là 'Nguyễn Văn B (ph816657@gmail.com)', để trống ô 'Lý do giao lại': nút xác nhận 'Giao lại câu chưa duyệt' vẫn bấm được; khi nhấn hiển thị cảnh báo 'Chọn hai giảng viên khác nhau và nhập lý do.' và không thực hiện giao lại (hộp thoại vẫn mở, chưa có thông báo thành công). (ADM_025_retest2_step2_empty_reason.png)"
+    result: Pass
   - step: 3
     detail: Nhập lý do 'GV A1 bận công tác đột xuất' và nhấn nút xác nhận giao lại.
     expected: Hiển thị thông báo 'Đã giao lại ...' thành công.
-    actual: ''
-    result: Not executed
+    actual: "Nhập lý do 'GV A1 bận công tác đột xuất' và nhấn 'Giao lại câu chưa duyệt': hệ thống giao lại thành công, không hiển thị lỗi 'Internal server error', hộp thoại hiển thị thông báo tiếng Việt 'Đã giao lại 2 câu chưa duyệt.' (đúng 2 câu chờ duyệt vòng 1 của giảng viên A hiện tại, không có mã tiếng Anh thô). (ADM_025_retest2_step3_success.png)"
+    result: Pass
   - step: 4
     detail: Kiểm tra lại cột 'GV duyệt' trên bảng 'Câu hỏi trong lô'.
     expected: Chỉ các câu 'Chờ duyệt vòng 1' của GV A1 chuyển sang GV A2; câu đã 'Đã duyệt vòng 1' và GV xác nhận B giữ nguyên.
-    actual: ''
-    result: Not executed
+    actual: "Đóng hộp thoại và kiểm tra lại bảng 'Câu hỏi trong lô': câu đã duyệt vòng 1 (148addfa-29bc-4759-baa9-b03222a7e05d) giữ nguyên trạng thái 'Đã duyệt vòng 1', cột 'GV duyệt' là 'Nguyễn Văn B' và cột 'GV xác nhận' là '[R2-TEST] Giảng viên 288397'; toàn bộ 5 câu còn lại vẫn ở trạng thái 'Chờ duyệt vòng 1' với 'GV xác nhận' là '[R2-TEST] Giảng viên 288397' giữ nguyên trên mọi câu. Kiểm tra 'Hộp việc' thực tế: teacher1 (23110289@student.hcmute.edu.vn) chỉ còn đúng 1 câu đã duyệt vòng 1 (148addfa-29bc-4759-baa9-b03222a7e05d, trạng thái '✓ Đã duyệt'), không còn câu 'Chờ duyệt vòng 1' nào trong lô; teacher2 (ph816657@gmail.com) nhận đúng 5 câu 'Chờ duyệt vòng 1' gồm 3 câu được giao trước đó và 2 câu vừa nhận bàn giao (892228b2-40c5-4560-914d-1392a200b2df, 2581576c-6828-4c31-a99f-556fd3e90d57), không chứa câu đã duyệt vòng 1. Vậy chỉ các câu 'Chờ duyệt vòng 1' của GV A1 chuyển sang GV A2, câu đã 'Đã duyệt vòng 1' và GV xác nhận B giữ nguyên. (ADM_025_retest2_step4_admin_table.png, ADM_025_retest2_step4_teachers_verified.png)"
+    result: Pass
 - id: ADM_026
   module: Admin
   srs_ref: F-28, UCADM13, S30
@@ -1245,7 +1245,7 @@
   qa_log:
     tester: "Đăng"
     date_tested: "2026-12-26"
-    status: Fail
+    status: Pass
   prerequisites:
   - Có 1 lô đang ở trạng thái 'Đang duyệt'.
   test_data:
@@ -1254,23 +1254,23 @@
   - step: 1
     detail: Tại trang chi tiết lô đang duyệt, nhấn nút 'Điều chỉnh hạn chung'.
     expected: Mở hộp thoại (popup) 'Điều chỉnh hạn chung' hiển thị mô tả 'Hạn mới áp dụng cho công việc chưa xử lý của từng vòng.', ô 'Hạn vòng A', 'Hạn vòng B', 'Lý do đổi hạn' và nút 'Lưu hạn'.
-    actual: "Tại chi tiết lô '[R2-TEST] Lô Excel Ngữ pháp Từ vựng', nhấn 'Điều chỉnh hạn chung' mở hộp thoại 'Điều chỉnh hạn chung' hiển thị mô tả 'Hạn mới áp dụng cho công việc chưa xử lý của từng vòng.', ô 'Hạn vòng A', 'Hạn vòng B', 'Lý do đổi hạn' và nút 'Lưu hạn'. (ADM_027_step1_dialog.png)"
+    actual: "Nhấn 'Điều chỉnh hạn chung' mở hộp thoại hiển thị đầy đủ mô tả, ô 'Hạn vòng A', 'Hạn vòng B', 'Lý do đổi hạn' và nút 'Lưu hạn'. (ADM_027_retest_step1_dialog.png)"
     result: Pass
   - step: 2
     detail: Chọn ngày giờ cho cả 2 vòng nhưng để trống 'Lý do đổi hạn' rồi nhấn 'Lưu hạn'.
     expected: Hiển thị cảnh báo 'Chọn ngày giờ cho cả hai vòng và nhập lý do đổi hạn.' và không lưu.
-    actual: "Chọn ngày giờ cho cả 2 vòng (+72 giờ và +120 giờ), để trống 'Lý do đổi hạn' rồi nhấn 'Lưu hạn': hiển thị cảnh báo 'Chọn ngày giờ cho cả hai vòng và nhập lý do đổi hạn.' và không lưu. (ADM_027_step2_empty_reason.png)"
+    actual: "Chọn ngày giờ cho 2 vòng nhưng để trống 'Lý do đổi hạn' rồi nhấn 'Lưu hạn': hiển thị cảnh báo 'Chọn ngày giờ cho cả hai vòng và nhập lý do đổi hạn.' và không lưu. (ADM_027_retest_step2_empty_reason.png)"
     result: Pass
   - step: 3
     detail: Nhập đầy đủ 'Hạn vòng A' mới, 'Hạn vòng B' mới (sau Hạn vòng A) và 'Lý do đổi hạn' hợp lệ rồi nhấn 'Lưu hạn'.
     expected: Hiển thị thông báo 'Đã cập nhật hạn cho các công việc chưa hoàn tất.'.
-    actual: "Nhập lý do 'Gia hạn thêm 2 ngày do lịch thi giữa kỳ' rồi nhấn 'Lưu hạn': hiển thị thông báo 'Đã cập nhật hạn cho các công việc chưa hoàn tất.'. (ADM_027_step3_saved.png)"
+    actual: "Nhập 'Hạn vòng A' (2026-12-29T18:54), 'Hạn vòng B' (2026-12-31T18:54) và lý do hợp lệ rồi nhấn 'Lưu hạn': hiển thị thông báo 'Đã cập nhật hạn cho các công việc chưa hoàn tất.'. (ADM_027_retest_step3_saved.png)"
     result: Pass
   - step: 4
     detail: Kiểm tra lại thông tin hạn trên chi tiết lô và trên Hộp việc của giảng viên được giao.
     expected: Mốc hạn mới hiển thị khớp với ngày giờ vừa cập nhật.
-    actual: "Kiểm tra lại trên Hộp việc của giảng viên B (teacher2 tại /teacher/tasks/confirms) hiển thị đúng mốc hạn mới 'Hạn: 15:04 31/12/2026', nhưng trang chi tiết lô phía Quản trị viên (/admin/item-batches/28ef05fb-d0b4-41f6-aad8-75ebe5d44597) không hiển thị bất kỳ thông tin mốc hạn vòng A / vòng B nào. (ADM_027_step4_teacher_inbox.png, ADM_027_step4_FAIL.png)"
-    result: Fail
+    actual: "Trang chi tiết lô phía Quản trị viên hiển thị rõ 'Hạn vòng A' và 'Hạn vòng B' khớp mốc ngày giờ vừa cập nhật (18:54 29/12 và 18:54 31/12); kiểm tra trên Hộp việc của giảng viên (teacher2) cũng hiển thị đúng mốc hạn mới tương ứng. (ADM_027_retest_step4_admin_deadlines.png, ADM_027_retest_step4_teacher_inbox.png)"
+    result: Pass
 - id: ADM_028
   module: Admin
   srs_ref: F-28, UCADM13, BR-29, S29

@@ -14,7 +14,7 @@
   qa_log:
     tester: "Đăng"
     date_tested: "2026-12-26"
-    status: Fail
+    status: Pass
   prerequisites:
   - Trình duyệt đang ở trạng thái chưa đăng nhập.
   - Hệ thống có sẵn 3 tài khoản đang ở trạng thái 'Hoạt động' thuộc vai trò Sinh viên, Giảng viên và Quản trị viên (đều đã đổi mật khẩu lần đầu).
@@ -24,38 +24,38 @@
   - step: 1
     detail: Mở trang đăng nhập (/login).
     expected: Hiển thị tiêu đề 'Đăng nhập', ô nhập 'Email', ô nhập 'Mật khẩu', nút 'Đăng nhập' và liên kết 'Quên mật khẩu?'.
-    actual: "Trang /login hiển thị đầy đủ tiêu đề 'Đăng nhập', ô 'Email', ô 'Mật khẩu', nút 'Đăng nhập' và liên kết 'Quên mật khẩu?'. (AUTH_001_step1_login_page.png)"
+    actual: "Trang /login hiển thị đầy đủ tiêu đề 'Đăng nhập', ô nhập 'Email', ô nhập 'Mật khẩu', nút 'Đăng nhập' và liên kết 'Quên mật khẩu?'. (AUTH_001_retest_step1_login.png)"
     result: Pass
   - step: 2
     detail: Nhập email và mật khẩu hợp lệ của tài khoản Sinh viên vào biểu mẫu.
     expected: Các ô nhập liệu nhận đúng giá trị, không báo lỗi định dạng.
-    actual: "Ô Email và Mật khẩu nhận đúng giá trị tài khoản Sinh viên, không báo lỗi định dạng."
+    actual: "Ô Email và Mật khẩu nhận đúng giá trị tài khoản Sinh viên, không báo lỗi định dạng. (AUTH_001_retest_step2_filled.png)"
     result: Pass
   - step: 3
     detail: Nhấn nút 'Đăng nhập'.
     expected: Đăng nhập thành công và tự động chuyển sang trang chủ Sinh viên (/student/dashboard) hiển thị tiêu đề 'Cổng thông tin sinh viên'.
-    actual: "Đăng nhập Sinh viên thành công, chuyển tới /student/dashboard và hiển thị tiêu đề 'Cổng thông tin sinh viên'. (AUTH_001_step3_student_dashboard.png)"
+    actual: "Đăng nhập Sinh viên thành công, tự động chuyển tới /student/dashboard hiển thị tiêu đề 'Cổng thông tin sinh viên' (dòng chào: 'Xin chào, Nguyễn Văn A'). (AUTH_001_retest_step3_student_dashboard.png)"
     result: Pass
   - step: 4
     detail: Nhấn nút 'Đăng xuất' trên thanh điều hướng của Sinh viên.
     expected: Phiên đăng nhập kết thúc và trình duyệt quay về trang đăng nhập (/login).
-    actual: "Mở menu tài khoản Sinh viên trên thanh điều hướng và nhấn 'Đăng xuất', phiên kết thúc và trình duyệt quay về /login."
+    actual: "Mở menu tài khoản Sinh viên trên thanh điều hướng và nhấn 'Đăng xuất', phiên đăng nhập kết thúc và trình duyệt quay về trang đăng nhập (/login). (AUTH_001_retest_step4_logged_out.png)"
     result: Pass
   - step: 5
     detail: Nhập email và mật khẩu hợp lệ của tài khoản Giảng viên rồi nhấn nút 'Đăng nhập'.
     expected: Đăng nhập thành công và chuyển sang khu vực Giảng viên (/teacher/items) hiển thị thanh điều hướng gồm 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Hồ sơ sinh viên'.
-    actual: "Thanh điều hướng Giảng viên trên /teacher/items hiển thị 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Hồ sơ sinh viên' — không khớp nhãn 'Tra cứu sinh viên' trong bước kiểm thử. (AUTH_001_step5_FAIL.png)"
-    result: Fail
+    actual: "Đăng nhập Giảng viên thành công, chuyển sang /teacher/items; thanh điều hướng hiển thị đủ 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Hồ sơ sinh viên'. (AUTH_001_retest_step5_teacher_items.png)"
+    result: Pass
   - step: 6
     detail: Nhấn nút 'Đăng xuất' trên thanh điều hướng của Giảng viên.
     expected: Phiên đăng nhập kết thúc và trình duyệt quay về trang đăng nhập (/login).
-    actual: ''
-    result: Not executed
+    actual: "Nhấn nút đăng xuất ('Thoát', title 'Đăng xuất') trên thanh điều hướng Giảng viên: phiên đăng nhập kết thúc và trình duyệt quay về trang đăng nhập (/login). (AUTH_001_retest_step6_teacher_logout.png)"
+    result: Pass
   - step: 7
     detail: Nhập email và mật khẩu hợp lệ của tài khoản Quản trị viên rồi nhấn nút 'Đăng nhập'.
     expected: Đăng nhập thành công và chuyển sang trang 'Tổng quan hệ thống' (/admin/dashboard) kèm thanh điều hướng bên trái 7 mục quản trị.
-    actual: ''
-    result: Not executed
+    actual: "Đăng nhập Quản trị viên thành công, chuyển sang trang 'Tổng quan hệ thống' (/admin/dashboard) kèm thanh điều hướng bên trái đủ 7 mục quản trị: 'Tổng quan', 'Ngân hàng câu hỏi', 'Lô câu hỏi', 'Kỳ thi', 'Tài khoản', 'Báo cáo thống kê', 'Hồ sơ sinh viên'. (AUTH_001_retest_step7_admin_dashboard.png)"
+    result: Pass
 - id: AUTH_002
   module: Auth
   srs_ref: F-01, UCSV01, S01
@@ -674,7 +674,7 @@
   qa_log:
     tester: "Đăng"
     date_tested: "2026-12-26"
-    status: Fail
+    status: Pass
   prerequisites:
   - Có sẵn 1 tài khoản Giảng viên hoạt động và 1 tài khoản Quản trị viên hoạt động.
   test_data:
@@ -684,33 +684,33 @@
   - step: 1
     detail: Đăng nhập bằng tài khoản Giảng viên.
     expected: Vào đúng khu vực Giảng viên (/teacher/items).
-    actual: "Đăng nhập bằng tài khoản Giảng viên thành công, vào đúng /teacher/items."
+    actual: "Đăng nhập bằng tài khoản Giảng viên thành công, vào đúng khu vực Giảng viên (/teacher/items). (AUTH_014_retest_step1_teacher_items.png)"
     result: Pass
   - step: 2
     detail: Gõ trực tiếp đường dẫn /admin/dashboard lên thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hệ thống chặn truy cập và hiển thị trang 'Không có quyền truy cập' kèm nút 'Về trang chủ'.
-    actual: "Giảng viên truy cập /admin/dashboard bị chặn, hiển thị 'Không có quyền truy cập' kèm nút 'Về trang chủ'. (AUTH_014_step2_teacher_blocked_admin.png)"
+    actual: "Giảng viên truy cập trực tiếp /admin/dashboard bị chặn, hiển thị trang 'Không có quyền truy cập' kèm nút 'Về trang chủ'. (AUTH_014_retest_step2_teacher_blocked_admin.png)"
     result: Pass
   - step: 3
     detail: Gõ trực tiếp đường dẫn /admin/exam-rounds lên thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hệ thống chặn truy cập và hiển thị trang 'Không có quyền truy cập'.
-    actual: "Giảng viên truy cập /admin/exam-rounds bị chặn, hiển thị trang 'Không có quyền truy cập'."
+    actual: "Giảng viên truy cập trực tiếp /admin/exam-rounds bị chặn, hiển thị trang 'Không có quyền truy cập'. (AUTH_014_retest_step3_teacher_blocked_rounds.png)"
     result: Pass
   - step: 4
     detail: Đăng xuất tài khoản Giảng viên, sau đó đăng nhập bằng tài khoản Quản trị viên.
     expected: Vào đúng trang 'Tổng quan hệ thống' (/admin/dashboard).
-    actual: "Đăng xuất Giảng viên bằng nút 'Thoát' trên thanh bên và đăng nhập Quản trị viên thành công vào /admin/dashboard ('Tổng quan hệ thống')."
+    actual: "Đăng xuất Giảng viên bằng nút 'Thoát' trên thanh bên và đăng nhập Quản trị viên thành công, vào đúng trang 'Tổng quan hệ thống' (/admin/dashboard). (AUTH_014_retest_step4_admin_dashboard.png)"
     result: Pass
   - step: 5
     detail: Gõ trực tiếp đường dẫn /teacher/tasks/reviews lên thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hệ thống chặn truy cập (Quản trị viên không làm vai trò duyệt câu của Giảng viên) và hiển thị trang 'Không có quyền truy cập'.
-    actual: "Quản trị viên truy cập /teacher/tasks/reviews bị chặn, hiển thị 'Không có quyền truy cập'. (AUTH_014_step5_admin_blocked_teacher_reviews.png)"
+    actual: "Quản trị viên truy cập trực tiếp /teacher/tasks/reviews bị chặn, hiển thị trang 'Không có quyền truy cập'. (AUTH_014_retest_step5_admin_blocked_teacher_reviews.png)"
     result: Pass
   - step: 6
     detail: Gõ trực tiếp đường dẫn /student/dashboard lên thanh địa chỉ trình duyệt và nhấn Enter.
     expected: Hệ thống chặn truy cập và hiển thị trang 'Không có quyền truy cập' kèm nút 'Về trang chủ'.
-    actual: "Truy cập trực tiếp /student/dashboard bằng tài khoản Quản trị viên không hiển thị trang 'Không có quyền truy cập' mà tự động điều hướng về /admin/dashboard ('Tổng quan hệ thống'). (AUTH_014_step6_FAIL.png)"
-    result: Fail
+    actual: "Quản trị viên truy cập trực tiếp /student/dashboard bị chặn, hiển thị trang 'Không có quyền truy cập' kèm nút 'Về trang chủ'. (AUTH_014_retest_step6_admin_blocked_student.png)"
+    result: Pass
 - id: AUTH_015
   module: Auth
   srs_ref: F-01, F-21, UCSV08, S16
