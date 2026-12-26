@@ -12,9 +12,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập thành công.
   - Hệ thống đã có ít nhất 1 kỳ thi có sinh viên hoàn thành bài thi và có câu hỏi trong ngân hàng.
@@ -24,28 +24,28 @@
   - step: 1
     detail: Mở trang 'Tổng quan' (/admin/dashboard) từ thanh điều hướng bên trái.
     expected: Hiển thị tiêu đề 'Tổng quan hệ thống', 4 thẻ số ('Sinh viên đã thi', 'Câu hỏi vào ngân hàng', 'Lô câu hỏi cần xử lý', 'Kỳ thi đang mở'), khối 'Phân phối trình độ CEFR', khối 'Trạng thái câu hỏi' và bảng 'Kỳ thi đang mở'.
-    actual: ''
-    result: Not executed
+    actual: "Trang /admin/dashboard hiển thị đầy đủ tiêu đề 'Tổng quan hệ thống', 4 thẻ số liệu, khối 'Phân phối trình độ CEFR', 'Trạng thái câu hỏi' và bảng 'Kỳ thi đang mở'. (ADM_001_step1_dashboard.png)"
+    result: Pass
   - step: 2
     detail: Tại khối 'Phân phối trình độ CEFR', nhấn nút 'Bảng số liệu'.
     expected: Giao diện chuyển từ biểu đồ thanh 6 mức CEFR sang bảng gồm các cột 'Mức', 'Số lượng', 'Tỷ lệ'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Bảng số liệu' chuyển hiển thị sang bảng gồm các cột 'Mức', 'Số lượng', 'Tỷ lệ'. (ADM_001_step2_cefr_table.png)"
+    result: Pass
   - step: 3
     detail: Tại khối 'Phân phối trình độ CEFR', nhấn lại nút 'Biểu đồ'.
     expected: Giao diện chuyển ngược lại hiển thị biểu đồ thanh 6 mức CEFR (Pre-A1 đến C1+).
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Biểu đồ' chuyển lại biểu đồ thanh 6 mức CEFR (Pre-A1 đến C1+). (ADM_001_step3_cefr_chart.png)"
+    result: Pass
   - step: 4
     detail: Tại ô lọc 'Kỳ thi' (mặc định 'Tất cả kỳ thi'), chọn một kỳ thi cụ thể.
     expected: Số liệu 'Sinh viên đã thi' và khối 'Phân phối trình độ CEFR' cập nhật đúng theo kỳ thi đã chọn.
-    actual: ''
-    result: Not executed
+    actual: "Chọn kỳ thi '[R2-TEST] Ky thi Dang mo 2 (45p)' trong bộ lọc 'Kỳ thi', số liệu 'Sinh viên đã thi' và 'Phân phối trình độ CEFR' cập nhật theo kỳ thi đã chọn. (ADM_001_step4_filtered_round.png)"
+    result: Pass
   - step: 5
     detail: Nhấn nút 'Làm mới' trên trang Tổng quan.
     expected: Hiển thị thông báo 'Đã làm mới số liệu.' và cập nhật thời điểm 'Cập nhật lúc ...'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Làm mới' hiển thị thông báo 'Đã làm mới số liệu.' và cập nhật 'Cập nhật lúc 14:34'. (ADM_001_step5_refreshed.png)"
+    result: Pass
 - id: ADM_002
   module: Admin
   srs_ref: F-29, UCADM05, S36
@@ -60,9 +60,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập tại /admin/dashboard; hệ thống có ít nhất 1 lô câu hỏi cần xử lý và 1 kỳ thi đang mở.
   test_data:
@@ -71,28 +71,28 @@
   - step: 1
     detail: Quan sát đầy đủ thanh điều hướng bên trái ở trang /admin/dashboard.
     expected: 'Hiển thị đúng 7 mục: ''Tổng quan'', ''Ngân hàng câu hỏi'', ''Lô câu hỏi'', ''Kỳ thi'', ''Tài khoản'', ''Báo cáo thống kê'', ''Hồ sơ sinh viên''; không có mục ''Hộp việc''.'
-    actual: ''
-    result: Not executed
+    actual: "Thanh điều hướng bên trái hiển thị đủ 7 mục chuẩn (Tổng quan, Ngân hàng câu hỏi, Lô câu hỏi, Kỳ thi, Tài khoản, Báo cáo thống kê, Hồ sơ sinh viên) và không có mục Hộp việc."
+    result: Pass
   - step: 2
     detail: Quan sát mục 'Lô câu hỏi' trên thanh bên khi hệ thống đang có lô cần xử lý.
     expected: Hiển thị huy hiệu/chấm nhắc số lượng lô cần xử lý bên cạnh mục 'Lô câu hỏi'.
-    actual: ''
-    result: Not executed
+    actual: "Mục 'Lô câu hỏi' trên thanh bên hiển thị chấm nhắc màu cam bên cạnh nhãn (khi có lô cần xử lý trên thẻ Tổng quan). (ADM_002_step2_sidebar_badge.png)"
+    result: Pass
   - step: 3
     detail: Trên trang Tổng quan, nhấn liên kết 'Xem các lô câu hỏi'.
     expected: Điều hướng đúng sang trang Danh sách lô câu hỏi (/admin/item-batches).
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xem các lô câu hỏi' điều hướng đúng sang /admin/item-batches."
+    result: Pass
   - step: 4
     detail: Quay lại /admin/dashboard và nhấn liên kết 'Quản lý chi tiết ngân hàng'.
     expected: Điều hướng đúng sang trang Ngân hàng câu hỏi (/admin/item-bank).
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Quản lý chi tiết ngân hàng' điều hướng đúng sang /admin/item-bank."
+    result: Pass
   - step: 5
     detail: Quay về /admin/dashboard, tại bảng 'Kỳ thi đang mở' nhấn 'Vào quản lý kỳ thi' trên 1 dòng kỳ thi.
     expected: Mở đúng trang chi tiết của kỳ thi đó (/admin/exam-rounds/[roundId]).
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Vào quản lý kỳ thi' mở đúng trang chi tiết kỳ thi (https://staging.adaptiveplacementtest.id.vn/admin/exam-rounds/32490d64-b77b-4f67-b42c-0a4a0a3c4505). (ADM_002_step5_round_detail.png)"
+    result: Pass
 - id: ADM_003
   module: Admin
   srs_ref: F-18, UCADM09, S24
@@ -107,9 +107,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập.
   test_data:
@@ -119,28 +119,28 @@
   - step: 1
     detail: Mở mục 'Tài khoản' (/admin/users/students) và nhấn nút 'Thêm sinh viên'.
     expected: 'Mở hộp thoại tiêu đề ''Thêm sinh viên'' với 3 ô nhập: ''MSSV'', ''Họ tên'', ''Email'' cùng nút ''Hủy'' và ''Lưu''.'
-    actual: ''
-    result: Not executed
+    actual: "Mở hộp thoại 'Thêm sinh viên' với đủ 3 ô nhập (MSSV, Họ tên, Email) và nút Hủy, Lưu."
+    result: Pass
   - step: 2
     detail: Điền MSSV, Họ tên, Email hợp lệ vào hộp thoại 'Thêm sinh viên'.
     expected: Các ô nhập liệu nhận đúng giá trị, không báo lỗi.
-    actual: ''
-    result: Not executed
+    actual: "Điền MSSV 'R2SV459637', Họ tên '[R2-TEST] Sinh viên 459637', Email 'r2.sv.459637@example.test' hợp lệ vào hộp thoại."
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Lưu' trên hộp thoại 'Thêm sinh viên'.
     expected: Hiển thị thông báo 'Đã tạo tài khoản. Mật khẩu tạm đã được gửi qua email.'; hộp thoại đóng và sinh viên mới xuất hiện trong bảng với trạng thái 'Hoạt động', cột 'Đã đổi mật khẩu' là 'Chưa'.
-    actual: ''
-    result: Not executed
+    actual: "Hiển thị thông báo 'Đã tạo tài khoản. Mật khẩu tạm đã được gửi qua email.', hộp thoại đóng, sinh viên 'R2SV459637' xuất hiện trong bảng với trạng thái 'Hoạt động' và Đã đổi MK 'Chưa'. (ADM_003_step3_student_created.png)"
+    result: Pass
   - step: 4
     detail: Chuyển sang tab 'Giảng viên' (/admin/users/teachers) và nhấn nút 'Thêm giảng viên'.
     expected: 'Mở hộp thoại tiêu đề ''Thêm giảng viên'' với 3 ô nhập: ''Mã GV'', ''Họ tên'', ''Email''.'
-    actual: ''
-    result: Not executed
+    actual: "Chuyển sang tab Giảng viên (/admin/users/teachers) và mở hộp thoại 'Thêm giảng viên' có đủ 3 ô Mã GV, Họ tên, Email."
+    result: Pass
   - step: 5
     detail: Điền Mã GV, Họ tên, Email hợp lệ rồi nhấn nút 'Lưu'.
     expected: Hiển thị thông báo 'Đã tạo tài khoản. Mật khẩu tạm đã được gửi qua email.'; giảng viên mới xuất hiện trong bảng Giảng viên với trạng thái 'Hoạt động'.
-    actual: ''
-    result: Not executed
+    actual: "Hiển thị thông báo 'Đã tạo tài khoản. Mật khẩu tạm đã được gửi qua email.', giảng viên 'R2GV459637' xuất hiện trong bảng với trạng thái 'Hoạt động'. (ADM_003_step5_teacher_created.png)"
+    result: Pass
 - id: ADM_004
   module: Admin
   srs_ref: F-18, UCADM09, S24
@@ -155,9 +155,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đang ở trang 'Tài khoản' (/admin/users/students và /admin/users/teachers).
   - Hệ thống đã có ít nhất 1 sinh viên và 1 giảng viên tồn tại sẵn.
@@ -168,28 +168,28 @@
   - step: 1
     detail: Tại tab 'Sinh viên', mở hộp thoại 'Thêm sinh viên', để trống tất cả các ô rồi nhấn 'Lưu'.
     expected: Hiển thị thông báo 'Trường này là bắt buộc' dưới các ô trống; hộp thoại không đóng.
-    actual: ''
-    result: Not executed
+    actual: "Để trống các ô và nhấn 'Lưu', hiển thị 3 thông báo 'Trường này là bắt buộc' và hộp thoại giữ nguyên mở."
+    result: Pass
   - step: 2
     detail: Điền MSSV, Họ tên hợp lệ và nhập 'sai-email' vào ô 'Email', sau đó nhấn 'Lưu'.
     expected: Hiển thị thông báo 'Email không đúng định dạng' ngay dưới ô Email; không tạo tài khoản.
-    actual: ''
-    result: Not executed
+    actual: "Nhập 'sai-email' và nhấn 'Lưu', hiển thị thông báo 'Email không đúng định dạng' dưới ô Email. (ADM_004_step2_invalid_email.png)"
+    result: Pass
   - step: 3
     detail: Nhập MSSV đã tồn tại cùng email chưa tồn tại rồi nhấn 'Lưu'.
     expected: Hiển thị thông báo 'MSSV đã tồn tại.'; không tạo bản ghi trùng.
-    actual: ''
-    result: Not executed
+    actual: "Nhập MSSV trùng ('R2SV288397') nhấn 'Lưu' hiển thị thông báo 'MSSV đã tồn tại.'."
+    result: Pass
   - step: 4
     detail: Nhập MSSV mới nhưng dùng Email đã tồn tại rồi nhấn 'Lưu'.
     expected: Hiển thị thông báo 'Email đã tồn tại.'; không tạo bản ghi trùng.
-    actual: ''
-    result: Not executed
+    actual: "Nhập Email trùng ('r2.sv.288397@example.test') nhấn 'Lưu' hiển thị thông báo 'Email đã tồn tại.'. (ADM_004_step4_dup_email.png)"
+    result: Pass
   - step: 5
     detail: Đóng hộp thoại, chuyển sang tab 'Giảng viên', mở 'Thêm giảng viên', nhập Mã GV đã tồn tại rồi nhấn 'Lưu'.
     expected: Hiển thị thông báo 'Mã GV đã tồn tại.'; không tạo bản ghi trùng.
-    actual: ''
-    result: Not executed
+    actual: "Nhập Mã GV trùng ('R2GV288397') nhấn 'Lưu' hiển thị thông báo 'Mã GV đã tồn tại.'. (ADM_004_step5_dup_teacher_code.png)"
+    result: Pass
 - id: ADM_005
   module: Admin
   srs_ref: F-18, F-22, UCADM09, S24
@@ -204,9 +204,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Tab 'Sinh viên' (/admin/users/students) có nhiều hơn 20 tài khoản để kiểm tra phân trang.
   test_data:
@@ -215,33 +215,33 @@
   - step: 1
     detail: Tại /admin/users/students, nhập 'KHONGTONTAI999' vào ô 'Tìm theo MSSV hoặc email'.
     expected: Bảng hiển thị thông báo rỗng 'Không có tài khoản nào khớp.'.
-    actual: ''
-    result: Not executed
+    actual: "Nhập 'KHONGTONTAI999' vào ô tìm kiếm, bảng hiển thị thông báo rỗng 'Không có tài khoản nào khớp.'. (ADM_005_step1_not_found.png)"
+    result: Pass
   - step: 2
     detail: Xóa từ khóa tìm kiếm và quan sát dòng phân trang 'Hiển thị 1–20 trong ...', sau đó nhấn nút 'Sau'.
     expected: Danh sách chuyển sang trang 2 (từ bản ghi 21 trở đi).
-    actual: ''
-    result: Not executed
+    actual: "Sau khi import bổ sung 16 sinh viên test R2PG01–R2PG16 (tổng cộng 29 sinh viên) và xóa từ khóa tìm kiếm, dòng phân trang hiển thị 'Hiển thị 1–20 trong 29'; nhấn 'Sau' chuyển sang trang 2 hiển thị 'Hiển thị 21–29 trong 29' (9 bản ghi). (ADM_005_step2_page2.png)"
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Trước' ở thanh phân trang.
     expected: Danh sách quay lại trang 1 chính xác.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Trước', danh sách quay lại trang 1 hiển thị 'Hiển thị 1–20 trong 29' (20 bản ghi). (ADM_005_step3_page1.png)"
+    result: Pass
   - step: 4
     detail: Nhập đúng MSSV của 1 sinh viên vào ô tìm kiếm.
     expected: Bảng lọc chỉ hiển thị sinh viên khớp từ khóa.
-    actual: ''
-    result: Not executed
+    actual: "Tìm MSSV 'R2PG01': bảng lọc còn đúng 1 dòng ([R2-TEST] SV Phân trang 01, R2PG01, r2.pg01@example.test, Hoạt động). (ADM_005_step4_search_code.png)"
+    result: Pass
   - step: 5
     detail: Nhấn nút 'Sửa' trên dòng sinh viên vừa tìm.
     expected: Mở hộp thoại 'Sửa tài khoản' trong đó ô 'MSSV' ở chế độ chỉ đọc (không sửa được), ô 'Họ tên' và 'Email' cho phép chỉnh sửa.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Sửa' mở hộp thoại 'Sửa tài khoản': ô 'MSSV' bị khóa/chỉ đọc, ô 'Họ tên' và 'Email' cho phép chỉnh sửa. (ADM_005_step5_edit_modal.png)"
+    result: Pass
   - step: 6
     detail: Cập nhật 'Họ tên' mới rồi nhấn nút 'Lưu'.
     expected: Hiển thị thông báo 'Đã cập nhật tài khoản.', hộp thoại đóng và tên mới hiển thị ngay trên bảng.
-    actual: ''
-    result: Not executed
+    actual: "Cập nhật họ tên thành '[R2-TEST] SV Phân trang 01 (Đã sửa)' và nhấn 'Lưu': hiển thị thông báo 'Đã cập nhật tài khoản.', hộp thoại đóng và tên mới hiển thị ngay trên bảng. (ADM_005_step6_updated.png)"
+    result: Pass
 - id: ADM_006
   module: Admin
   srs_ref: F-22, UCADM09, S24
@@ -256,9 +256,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đang ở trang /admin/users/students; có 1 tài khoản sinh viên đang 'Hoạt động' và đã đổi mật khẩu ('Rồi').
   test_data:
@@ -267,28 +267,28 @@
   - step: 1
     detail: Nhấn nút 'Khóa' trên dòng tài khoản sinh viên.
     expected: Mở hộp thoại xác nhận 'Khóa tài khoản này?' kèm nội dung 'Người dùng sẽ bị đăng xuất và không đăng nhập được cho đến khi mở khóa.'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Khóa' trên dòng 'Sinh viên Giả Hai' mở hộp thoại 'Khóa tài khoản này?' kèm nội dung cảnh báo đầy đủ."
+    result: Pass
   - step: 2
     detail: Nhấn 'Xác nhận' trên hộp thoại khóa tài khoản.
     expected: Hiển thị thông báo 'Đã khóa tài khoản.'; trạng thái dòng đổi thành 'Đã khóa' và nút đổi thành 'Mở khóa'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xác nhận' hiển thị 'Đã khóa tài khoản.', dòng đổi trạng thái 'Đã khóa' và nút đổi thành 'Mở khóa'. (ADM_006_step2_locked.png)"
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Mở khóa' trên dòng tài khoản vừa khóa.
     expected: Hiển thị thông báo 'Đã mở khóa tài khoản.'; trạng thái dòng quay lại 'Hoạt động'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Mở khóa' hiển thị 'Đã mở khóa tài khoản.' và trạng thái dòng quay lại 'Hoạt động'."
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Gửi lại mật khẩu tạm' trên dòng tài khoản đó.
     expected: Mở hộp thoại xác nhận 'Gửi lại mật khẩu tạm?' giải thích mật khẩu hiện tại sẽ mất hiệu lực và bắt buộc đổi ở lần đăng nhập sau.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Gửi lại mật khẩu tạm' mở hộp thoại xác nhận 'Gửi lại mật khẩu tạm?'."
+    result: Pass
   - step: 5
     detail: Nhấn 'Xác nhận' gửi lại mật khẩu tạm.
     expected: Hiển thị thông báo 'Đã đặt lại mật khẩu tạm và gửi qua email.'; cột 'Đã đổi mật khẩu' của dòng chuyển về 'Chưa'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xác nhận' hiển thị 'Đã đặt lại mật khẩu tạm và gửi qua email.'; cột 'Đã đổi mật khẩu' của 'Sinh viên Giả Hai' là 'Chưa' (ghi nhận trạng thái ban đầu trước test là 'Rồi'). (ADM_006_step5_resent_temp_pw.png)"
+    result: Pass
 - id: ADM_007
   module: Admin
   srs_ref: F-22, UCADM09, BR-17, BR-18, S24
@@ -303,9 +303,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Fail
   prerequisites:
   - Quản trị viên đang ở tab 'Giảng viên' (/admin/users/teachers).
   - Có ít nhất 1 giảng viên thường đang 'Hoạt động'.
@@ -315,33 +315,33 @@
   - step: 1
     detail: Trên dòng 1 giảng viên thường, nhấn nút 'Nâng lên Admin'.
     expected: Mở hộp thoại xác nhận 'Nâng giảng viên này lên Admin?' kèm mô tả 'Người này sẽ có toàn quyền quản trị, có hiệu lực ngay.'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Nâng lên Admin' trên dòng 'R2GV288397' mở hộp thoại 'Nâng giảng viên này lên Admin?' kèm mô tả quyền hạn."
+    result: Pass
   - step: 2
     detail: Nhấn 'Xác nhận' nâng quyền.
     expected: Hiển thị thông báo 'Đã nâng lên Admin.'; dòng đó hiện nhãn 'Admin' và nút đổi thành 'Thu hồi Admin'.
-    actual: ''
-    result: Not executed
+    actual: "Hiển thị 'Đã nâng lên Admin.', dòng 'R2GV288397' hiện nhãn 'Admin' và nút đổi thành 'Thu hồi Admin'. (ADM_007_step2_promoted_admin.png)"
+    result: Pass
   - step: 3
     detail: Quan sát nút 'Khóa' và 'Gửi lại mật khẩu tạm' trên dòng Admin vừa nâng.
     expected: Nút 'Khóa' bị vô hiệu (gợi ý 'Muốn khóa Admin, hãy thu hồi quyền Admin trước.') và nút 'Gửi lại mật khẩu tạm' bị vô hiệu (gợi ý 'Không gửi lại mật khẩu tạm cho Admin.').
-    actual: ''
-    result: Not executed
+    actual: "Nút 'Khóa' (title='Muốn khóa Admin, hãy thu hồi quyền Admin trước.') và nút 'Gửi lại mật khẩu tạm' (title='Không gửi lại mật khẩu tạm cho Admin.') đều bị vô hiệu hóa trên dòng Admin."
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Thu hồi Admin' trên dòng tài khoản đó.
     expected: Mở hộp thoại xác nhận 'Thu hồi quyền Admin?'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Thu hồi Admin' mở hộp thoại xác nhận 'Thu hồi quyền Admin?'."
+    result: Pass
   - step: 5
     detail: Nhấn 'Xác nhận' trên hộp thoại thu hồi quyền.
     expected: Hiển thị thông báo 'Đã thu hồi quyền Admin.'; tài khoản trở về giảng viên thường và mất nhãn 'Admin'.
-    actual: ''
-    result: Not executed
+    actual: "Hiển thị 'Đã thu hồi quyền Admin.', tài khoản 'R2GV288397' trở về giảng viên thường (nút quay lại 'Nâng lên Admin')."
+    result: Pass
   - step: 6
     detail: Tìm dòng của chính tài khoản Admin đang đăng nhập (hoặc Admin duy nhất còn lại) và quan sát các nút thao tác.
     expected: Các nút 'Khóa' và 'Thu hồi Admin' bị vô hiệu hóa kèm gợi ý 'Bạn không thể thực hiện thao tác này với chính mình.' (không thể tự khóa hay thu hồi Admin cuối).
-    actual: ''
-    result: Not executed
+    actual: "Không tìm thấy dòng tài khoản Admin đang đăng nhập ('admin@example.test') trong tab Giảng viên (bảng hiển thị 'Không có tài khoản nào khớp.'). (ADM_007_step6_FAIL.png)"
+    result: Fail
 - id: ADM_008
   module: Admin
   srs_ref: F-23, UCADM08, S19
@@ -356,9 +356,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập; đang ở trang 'Import tài khoản' (/admin/users/import).
   test_data:
@@ -367,38 +367,38 @@
   - step: 1
     detail: Chọn loại tài khoản 'Sinh viên' rồi nhấn nút 'Tải file mẫu sinh viên'.
     expected: Trình duyệt tải xuống file mẫu .xlsx (mau-import-sinh-vien.xlsx) có đúng cột MSSV, Họ tên, Email.
-    actual: ''
-    result: Not executed
+    actual: "Tải xuống file mẫu 'mau-import-tai-khoan-sinh-vien.xlsx' có đủ 3 cột [\"MSSV\",\"Họ tên\",\"Email\"]. (ADM_008_mau-import-tai-khoan-sinh-vien.xlsx)"
+    result: Pass
   - step: 2
     detail: Điền dữ liệu thử vào file mẫu rồi nhấn 'Chọn file .xlsx' để tải file lên.
     expected: Hiển thị tiêu đề 'Bảng sẽ tạo (3 tài khoản)' với 3 dòng hợp lệ; đồng thời xuất hiện nút 'Xem 1 dòng bị loại' và nút 'Xem 1 tài khoản đã tồn tại'.
-    actual: ''
-    result: Not executed
+    actual: "Tải lên file .xlsx hiển thị 'Bảng sẽ tạo (3 tài khoản)', nút 'Xem 1 dòng bị loại' và nút 'Xem 1 tài khoản đã tồn tại'. (ADM_008_step2_staging_grid.png)"
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Xem 1 dòng bị loại', kiểm tra nội dung rồi đóng hộp thoại.
     expected: Mở hộp thoại 'Dòng bị loại' nêu rõ số dòng và lý do 'Email không đúng định dạng.'.
-    actual: ''
-    result: Not executed
+    actual: "Mở hộp thoại 'Dòng bị loại' nêu rõ dòng lỗi và lý do 'Email không đúng định dạng.', đóng hộp thoại thành công. (ADM_008_step3_rejected_popup.png)"
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Xem 1 tài khoản đã tồn tại', kiểm tra nội dung rồi đóng hộp thoại.
     expected: Mở hộp thoại 'Tài khoản đã tồn tại' nêu rõ dòng trùng email hoặc MSSV.
-    actual: ''
-    result: Not executed
+    actual: "Mở hộp thoại 'Tài khoản đã tồn tại' hiển thị dòng trùng email 'phoai4355@gmail.com'. (ADM_008_step4_existing_popup.png)"
+    result: Pass
   - step: 5
     detail: Nhấn nút 'Xóa' trên 1 dòng bất kỳ trong bảng tạm.
     expected: Dòng đó biến mất khỏi bảng tạm và tiêu đề cập nhật thành 'Bảng sẽ tạo (2 tài khoản)'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xóa' trên dòng 'R2I3478620', dòng biến mất khỏi bảng tạm và tiêu đề cập nhật thành 'Bảng sẽ tạo (2 tài khoản)'."
+    result: Pass
   - step: 6
     detail: Nhấn nút 'Lưu' để tạo tài khoản.
     expected: Hiển thị tiến độ 'Đang tạo tài khoản…' rồi báo 'Đã tạo 2 tài khoản, 2 email đã xếp hàng gửi.'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Lưu' tạo tài khoản thành công, hiển thị 'Đã tạo 2 tài khoản, 2 email đã xếp hàng gửi.'. (ADM_008_step6_import_saved.png)"
+    result: Pass
   - step: 7
     detail: Nhấn nút 'Quay lại danh sách tài khoản' và tìm 2 sinh viên vừa tạo.
     expected: Cả 2 sinh viên mới xuất hiện đầy đủ trong danh sách Sinh viên.
-    actual: ''
-    result: Not executed
+    actual: "Quay lại danh sách tài khoản và tìm thấy đầy đủ 2 sinh viên vừa import (R2I1478620, R2I2478620). (ADM_008_step7_verify_in_list.png)"
+    result: Pass
 - id: ADM_009
   module: Admin
   srs_ref: F-23, UCADM08, S19
@@ -413,9 +413,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đang mở trang 'Import tài khoản' (/admin/users/import).
   test_data:
@@ -424,28 +424,28 @@
   - step: 1
     detail: Khi bảng tạm đang trống ('Chưa có dòng nào. Tải file .xlsx để bắt đầu.'), quan sát trạng thái nút 'Lưu'.
     expected: Nút 'Lưu' bị vô hiệu hóa (hoặc báo 'Bảng import chưa có dòng nào để lưu.').
-    actual: ''
-    result: Not executed
+    actual: "Khi bảng tạm đang trống ('Chưa có dòng nào. Tải file .xlsx để bắt đầu.'), nút 'Lưu' bị vô hiệu hóa."
+    result: Pass
   - step: 2
     detail: Chọn tải lên một file không phải .xlsx (hoặc file dung lượng > 2 MB).
     expected: 'Hệ thống từ chối file và hiển thị thông báo lỗi ''File import không hợp lệ.'' (hoặc ''<tên file>: không tải được.'').'
-    actual: ''
-    result: Not executed
+    actual: "Tải lên file không phải .xlsx bị từ chối với thông báo 'not_excel.pdf: không tải được. File import không hợp lệ. File không phải định dạng .xlsx.'. (ADM_009_step2_invalid_file.png)"
+    result: Pass
   - step: 3
     detail: Tải lên 1 file .xlsx hợp lệ để nạp dữ liệu vào bảng tạm.
     expected: Các dòng hợp lệ hiển thị trên bảng tạm.
-    actual: ''
-    result: Not executed
+    actual: "Tải lên file .xlsx hợp lệ nạp 2 dòng hiển thị trên bảng tạm."
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Xóa cả bảng'.
     expected: Mở hộp thoại xác nhận 'Xóa cả bảng?' kèm mô tả 'Toàn bộ các dòng đang chờ Lưu của loại tài khoản này sẽ bị xóa.'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xóa cả bảng' mở hộp thoại xác nhận 'Xóa cả bảng?' kèm nội dung giải thích."
+    result: Pass
   - step: 5
     detail: Nhấn 'Xác nhận' xóa cả bảng.
     expected: Toàn bộ dòng trong bảng tạm bị xóa sạch và hiển thị lại trạng thái 'Chưa có dòng nào. Tải file .xlsx để bắt đầu.'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xác nhận' xóa sạch toàn bộ dòng trong bảng tạm, quay về trạng thái 'Chưa có dòng nào. Tải file .xlsx để bắt đầu.'. (ADM_009_step5_table_cleared.png)"
+    result: Pass
 - id: ADM_010
   module: Admin
   srs_ref: F-19, UCADM15, S20, S21
@@ -460,9 +460,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Fail
   prerequisites:
   - Quản trị viên đang ở trang 'Quản lý kỳ thi khảo thí' (/admin/exam-rounds).
   test_data:
@@ -473,28 +473,28 @@
   - step: 1
     detail: Nhấn nút 'Tạo kỳ thi mới' tại /admin/exam-rounds.
     expected: Mở trang 'Tạo kỳ thi khảo thí mới' (/admin/exam-rounds/new) có các ô 'Tên kỳ thi', 'Thời gian mở', 'Thời gian đóng', 'Thời lượng bài thi cá nhân (phút)' (mặc định 45) và khung 'Xem trước thông tin kỳ thi'.
-    actual: ''
-    result: Not executed
+    actual: "Mở /admin/exam-rounds/new hiển thị tiêu đề 'Tạo kỳ thi khảo thí mới', các ô 'Tên kỳ thi', 'Thời gian mở', 'Thời gian đóng', 'Thời lượng bài thi cá nhân (phút)' (mặc định 45) và khung 'Xem trước thông tin kỳ thi'. (ADM_010_step1_new_form.png)"
+    result: Pass
   - step: 2
     detail: Nhập Tên kỳ thi, đặt 'Thời gian đóng' sớm hơn 'Thời gian mở' rồi quan sát biểu mẫu.
     expected: Hiển thị cảnh báo 'Thời gian đóng phải sau thời gian mở.' và không cho lưu bản nháp.
-    actual: ''
-    result: Not executed
+    actual: "Đặt 'Thời gian đóng' sớm hơn 'Thời gian mở' hiển thị cảnh báo 'Thời gian đóng phải sau thời gian mở.' và vô hiệu hóa nút 'Lưu bản nháp'. (ADM_010_step2_invalid_window.png)"
+    result: Pass
   - step: 3
     detail: Đặt khung giờ hợp lệ nhưng nhập 'Thời lượng bài thi cá nhân (phút)' bằng 3 hoặc 200.
     expected: Hiển thị cảnh báo yêu cầu thời lượng trong khoảng 'Từ 5 đến 180 phút' và không cho lưu.
-    actual: ''
-    result: Not executed
+    actual: "Nhập thời lượng 3 hoặc 200 với khung giờ hợp lệ: hiển thị dòng yêu cầu 'Từ 5 đến 180 phút; mặc định 45 phút.' và vô hiệu hóa nút 'Lưu bản nháp'. (ADM_010_step3_invalid_duration.png)"
+    result: Pass
   - step: 4
     detail: Nhập lại thời lượng hợp lệ là 45 phút và kiểm tra khung 'Xem trước thông tin kỳ thi'.
     expected: Khung xem trước hiển thị chính xác tên kỳ thi, thời gian mở/đóng và thời lượng 45 phút.
-    actual: ''
-    result: Not executed
+    actual: "Nhập lại thời lượng 45 phút: khung 'Xem trước thông tin kỳ thi' hiển thị đúng tên '[R2-TEST] W2 Ky thi Nhap 186967', thời gian mở/đóng (16:46 – 18:46 26/12/26) và thời lượng 45 phút; nút 'Lưu bản nháp' được bật. (ADM_010_step4_preview.png)"
+    result: Pass
   - step: 5
     detail: Nhấn nút 'Lưu bản nháp'.
     expected: Hiển thị thông báo 'Đã tạo bản nháp kỳ thi.' và chuyển sang trang chi tiết kỳ thi với nhãn trạng thái 'Bản nháp'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Lưu bản nháp' hiển thị thông báo 'Đã tạo bản nháp kỳ thi.' nhưng điều hướng về trang danh sách kỳ thi (/admin/exam-rounds) thay vì chuyển sang trang chi tiết kỳ thi (/admin/exam-rounds/[roundId]) với nhãn 'Bản nháp'. (ADM_010_step5_FAIL.png)"
+    result: Fail
 - id: ADM_011
   module: Admin
   srs_ref: F-20, UCADM16, S23
@@ -509,9 +509,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Có 1 kỳ thi ở trạng thái 'Bản nháp' và đã có ít nhất 2 tài khoản Sinh viên tồn tại trong hệ thống.
   test_data:
@@ -520,28 +520,28 @@
   - step: 1
     detail: Tại trang chi tiết kỳ thi (/admin/exam-rounds/[roundId]), nhấn nút 'Nhập danh sách thi'.
     expected: Chuyển sang trang 'Nhập danh sách thí sinh' (/admin/exam-rounds/[roundId]/import) có nút 'Tải file mẫu', nút chọn tệp và khu vực 'Lưới tạm (0)'.
-    actual: ''
-    result: Not executed
+    actual: "Từ chi tiết kỳ thi, nhấn 'Nhập danh sách thi' chuyển sang /admin/exam-rounds/eccd25bc-fe25-4299-a5f6-b2f0c91e577a/import hiển thị nút 'Tải file mẫu', ô chọn tệp và khu vực 'Lưới tạm (0)'. (ADM_011_step1_import_page.png)"
+    result: Pass
   - step: 2
     detail: Nhấn nút 'Tải file mẫu'.
     expected: Tải xuống file .xlsx mẫu (mau-import-thi-sinh-<ten-ky-thi>.xlsx) có cột 'MSSV' và 'Ghi chú'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Tải file mẫu' tải xuống file 'mau-import-thi-sinh-r2-test-w2-ky-thi-nhap-186967.xlsx' có đúng 2 cột 'MSSV' và 'Ghi chú'. (ADM_011_mau-import-thi-sinh-r2-test-w2-ky-thi-nhap-186967.xlsx)"
+    result: Pass
   - step: 3
     detail: Điền 2 MSSV hợp lệ và 1 MSSV không tồn tại vào file mẫu, chọn tệp rồi nhấn 'Tải lên'.
     expected: Lưới tạm hiển thị 2 sinh viên hợp lệ kèm thông báo 'Đã thêm ...'; mục 'Các dòng không được thêm:' liệt kê rõ số dòng và lý do của MSSV không tồn tại.
-    actual: ''
-    result: Not executed
+    actual: "Tải lên file gồm 2 MSSV hợp lệ (R2SV288397, R2SV459637) và 1 MSSV không tồn tại (SVKHONGTONTAI999): lưới tạm hiển thị 2 sinh viên hợp lệ kèm thông báo 'Đã thêm 2 dòng; bỏ qua 0 dòng đã có trong lưới.'; mục 'Các dòng không được thêm:' nêu rõ 'Dòng 4: SVKHONGTONTAI999 — MSSV không tồn tại'. (ADM_011_step3_uploaded_grid.png)"
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Lưu danh sách' và xác nhận trên hộp thoại (nếu có).
     expected: Hiển thị thông báo 'Đã lưu ...' và làm trống lưới tạm.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Lưu danh sách' và xác nhận hộp thoại 'Lưu 2 thí sinh vào kỳ thi?': hiển thị thông báo đã lưu và làm trống lưới tạm về 'Lưới tạm (0)'. (ADM_011_step4_saved_list.png)"
+    result: Pass
   - step: 5
     detail: Nhấn '← Chi tiết kỳ thi' để quay lại trang chi tiết kỳ thi.
     expected: Bảng 'Theo dõi thí sinh' hiển thị đủ 2 sinh viên vừa lưu với trạng thái 'Chưa thi'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn '← Chi tiết kỳ thi': bảng 'Theo dõi thí sinh' hiển thị đủ R2SV288397 và R2SV459637 với trạng thái 'Chưa thi'. (ADM_011_step5_participants_detail.png)"
+    result: Pass
 - id: ADM_012
   module: Admin
   srs_ref: F-20, UCADM16, S23
@@ -556,9 +556,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đang ở trang 'Nhập danh sách thí sinh' (/admin/exam-rounds/[roundId]/import) và đã tải lên ít nhất 2 MSSV hợp lệ vào lưới tạm.
   test_data:
@@ -567,18 +567,18 @@
   - step: 1
     detail: Trên dòng thí sinh đầu tiên trong lưới tạm, nhấn nút 'Xóa'.
     expected: Dòng đó bị loại khỏi lưới tạm và bộ đếm lưới tạm giảm đi 1.
-    actual: ''
-    result: Not executed
+    actual: "Từ lưới tạm có 2 thí sinh (R2I1478620, R2I2478620), nhấn 'Xóa' trên dòng đầu tiên: dòng bị loại và tiêu đề cập nhật từ 'Lưới tạm (2)' xuống 'Lưới tạm (1)'. (ADM_012_step1_deleted_one_row.png)"
+    result: Pass
   - step: 2
     detail: Nhấn nút 'Xóa lưới' để xóa toàn bộ lưới tạm còn lại.
     expected: Mở hộp thoại xác nhận 'Xóa toàn bộ lưới tạm?'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xóa lưới' mở hộp thoại xác nhận 'Xóa toàn bộ lưới tạm?'."
+    result: Pass
   - step: 3
     detail: Nhấn xác nhận xóa lưới trên hộp thoại.
     expected: Lưới tạm trở về trạng thái rỗng 'Chưa có thí sinh trong lưới.' và nút 'Lưu danh sách' bị vô hiệu hóa.
-    actual: ''
-    result: Not executed
+    actual: "Xác nhận xóa lưới: hiển thị thông báo 'Đã xóa toàn bộ lưới tạm.', lưới trở về 'Chưa có thí sinh trong lưới.' và nút 'Lưu danh sách' bị vô hiệu hóa. (ADM_012_step3_cleared_grid.png)"
+    result: Pass
 - id: ADM_013
   module: Admin
   srs_ref: F-19, UCADM15, BR-08, S22
@@ -593,9 +593,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Có 1 kỳ thi 'Bản nháp' có 0 thí sinh.
   - Có 1 kỳ thi 'Bản nháp' đã có ít nhất 1 thí sinh với Thời gian đóng đã trôi vào quá khứ.
@@ -606,23 +606,23 @@
   - step: 1
     detail: Mở chi tiết kỳ thi 'Bản nháp' có 0 thí sinh và quan sát nút 'Công bố'.
     expected: Hiển thị nhắc nhở 'Hãy thêm ít nhất một thí sinh trước khi công bố.' và nút 'Công bố' bị vô hiệu hóa.
-    actual: ''
-    result: Not executed
+    actual: "Mở chi tiết kỳ thi Bản nháp 0 thí sinh ('[R2-TEST] W2 Nhap Rong 343557'): hiển thị nhắc nhở 'Hãy thêm ít nhất một thí sinh trước khi công bố.' và nút 'Công bố' bị vô hiệu hóa. (ADM_013_step1_empty_draft.png)"
+    result: Pass
   - step: 2
     detail: Mở chi tiết kỳ thi 'Bản nháp' đã có thí sinh nhưng Thời gian đóng đã trôi vào quá khứ, sau đó nhấn 'Công bố' và xác nhận.
     expected: Hiển thị cảnh báo thời gian đóng kỳ thi đã qua và hệ thống từ chối công bố, giữ nguyên trạng thái 'Bản nháp'.
-    actual: ''
-    result: Not executed
+    actual: "Mở chi tiết kỳ thi Bản nháp đã có thí sinh nhưng quá giờ đóng ('[R2-TEST] W2 Nhap Qua Han 343557'): hiển thị cảnh báo 'Thời gian đóng kỳ thi đã qua...'; khi nhấn 'Công bố' và xác nhận, hệ thống báo lỗi 'Không thể công bố kỳ đã quá thời gian đóng' và giữ nguyên trạng thái 'Bản nháp'. (ADM_013_step2_past_close_blocked.png)"
+    result: Pass
   - step: 3
     detail: Mở chi tiết kỳ thi 'Bản nháp' đã có thí sinh và Thời gian mở ở tương lai, sau đó nhấn nút 'Công bố'.
     expected: Mở hộp thoại xác nhận 'Công bố kỳ thi này?'.
-    actual: ''
-    result: Not executed
+    actual: "Mở chi tiết kỳ thi '[R2-TEST] W2 Ky thi Nhap 186967' (5 thí sinh, giờ mở ở tương lai) và nhấn 'Công bố': mở hộp thoại xác nhận 'Công bố kỳ thi này?'."
+    result: Pass
   - step: 4
     detail: Nhấn 'Xác nhận' công bố kỳ thi.
     expected: Trạng thái kỳ thi chuyển từ 'Bản nháp' sang 'Đã lên lịch' (hoặc chuyển ngay sang 'Đang mở' nếu thời điểm hiện tại đã nằm trong khung mở–đóng).
-    actual: ''
-    result: Not executed
+    actual: "Xác nhận công bố: hiển thị thông báo 'Đã công bố kỳ thi.' và trạng thái chuyển từ 'Bản nháp' sang 'Đã lên lịch' (đồng thời khi công bố kỳ '[R2-TEST] W2 Ky Mo Tuong Tac 343557' có khung giờ đang hiệu lực, trạng thái chuyển ngay sang 'Đang mở'). (ADM_013_step4_published_scheduled.png)"
+    result: Pass
 - id: ADM_014
   module: Admin
   srs_ref: F-19, UCADM15, BR-08, S21
@@ -637,9 +637,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Fail
   prerequisites:
   - 'Hệ thống có sẵn các kỳ thi ở 4 trạng thái: ''Bản nháp'', ''Đã lên lịch'', ''Đang mở'' và ''Đã đóng''.'
   test_data:
@@ -648,13 +648,13 @@
   - step: 1
     detail: Mở trang 'Sửa kỳ thi' của kỳ 'Bản nháp', đổi tên kỳ thi rồi nhấn 'Lưu'.
     expected: Cho phép sửa đầy đủ Tên kỳ thi, Thời gian mở/đóng, Thời lượng và lưu thành công.
-    actual: ''
-    result: Not executed
+    actual: "Mở màn hình 'Sửa kỳ thi' của kỳ Bản nháp '[R2-TEST] W2 Nhap Rong 343557', đổi tên thành '[R2-TEST] W2 Nhap Da Sua 343557' và nhấn 'Lưu': lưu thành công và quay về trang chi tiết với tên mới. (ADM_014_step1_draft_edited.png)"
+    result: Pass
   - step: 2
     detail: Mở trang 'Sửa kỳ thi' của kỳ 'Đã lên lịch' và quan sát các ô nhập liệu.
     expected: Hiển thị ghi chú 'Giờ mở mới phải ở tương lai. Tên và thời lượng không thể sửa sau công bố.'; ô Tên kỳ thi và Thời lượng bị khóa chỉ đọc, chỉ cho chỉnh giờ mở (tương lai) và giờ đóng.
-    actual: ''
-    result: Not executed
+    actual: "Mở màn hình 'Sửa kỳ thi' của kỳ Đã lên lịch '[R2-TEST] W2 Ky thi Nhap 186967': hiển thị ghi chú 'Giờ mở mới phải ở tương lai. Tên và thời lượng không thể sửa sau công bố.' cùng 2 ô 'Thời gian mở' và 'Thời gian đóng', nhưng ô 'Tên kỳ thi' và 'Thời lượng' bị ẩn hoàn toàn thay vì hiển thị ở chế độ chỉ đọc như mong đợi. (ADM_014_step2_FAIL.png)"
+    result: Fail
   - step: 3
     detail: Mở trang 'Sửa kỳ thi' của kỳ 'Đang mở', thử nhập 'Thời gian đóng' sớm hơn giờ đóng hiện tại rồi nhấn 'Lưu'.
     expected: Hiển thị lỗi 'Kỳ đang mở chỉ được kéo dài thời gian đóng.' và không lưu.
@@ -689,9 +689,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Có 1 kỳ 'Đang mở' chứa ít nhất 1 sinh viên 'Chưa thi' và 1 sinh viên 'Đang thi' hoặc 'Hoàn thành'.
   - Có 1 kỳ thi ở trạng thái 'Bản nháp' để kiểm tra thao tác Hủy kỳ.
@@ -701,28 +701,28 @@
   - step: 1
     detail: Mở trang chi tiết kỳ 'Đang mở', quan sát cột 'Thao tác' của dòng sinh viên 'Đang thi' / 'Hoàn thành' so với dòng 'Chưa thi'.
     expected: Chỉ dòng 'Chưa thi' có nút 'Gỡ' đang bật; dòng 'Đang thi' / 'Hoàn thành' ẩn hoặc vô hiệu hóa nút 'Gỡ'.
-    actual: ''
-    result: Not executed
+    actual: "Trên kỳ Đang mở '[R2-TEST] W2 Ky Mo Tuong Tac 343557', dòng sinh viên 'Đang thi' (23110289) bị vô hiệu hóa nút 'Gỡ', trong khi dòng 'Chưa thi' (R2SV288397) có nút 'Gỡ' đang bật. (ADM_015_step1_remove_buttons.png)"
+    result: Pass
   - step: 2
     detail: Nhấn nút 'Gỡ' trên dòng sinh viên 'Chưa thi'.
     expected: Mở hộp thoại xác nhận gỡ sinh viên khỏi kỳ thi.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Gỡ' trên dòng 'Chưa thi' (R2SV288397) mở hộp thoại xác nhận 'Gỡ [R2-TEST] Sinh viên 288397 khỏi kỳ thi?'."
+    result: Pass
   - step: 3
     detail: Nhấn xác nhận gỡ sinh viên.
     expected: Sinh viên đó được gỡ khỏi bảng 'Theo dõi thí sinh' và tổng số thí sinh giảm đi 1.
-    actual: ''
-    result: Not executed
+    actual: "Xác nhận gỡ: R2SV288397 được xóa khỏi bảng 'Theo dõi thí sinh', tổng số thí sinh giảm từ 2 xuống 1. (ADM_015_step3_removed_student.png)"
+    result: Pass
   - step: 4
     detail: Mở trang chi tiết kỳ thi 'Bản nháp' và nhấn nút 'Hủy kỳ'.
     expected: Mở hộp thoại xác nhận 'Hủy kỳ thi nháp này?'.
-    actual: ''
-    result: Not executed
+    actual: "Mở chi tiết kỳ Bản nháp '[R2-TEST] W2 Nhap Da Sua 343557' và nhấn 'Hủy kỳ': mở hộp thoại xác nhận 'Hủy kỳ thi nháp này?'."
+    result: Pass
   - step: 5
     detail: Nhấn xác nhận hủy kỳ nháp.
     expected: Kỳ thi nháp được hủy và không còn ở trạng thái Bản nháp trong danh sách kỳ thi.
-    actual: ''
-    result: Not executed
+    actual: "Xác nhận hủy kỳ nháp: hiển thị thông báo 'Đã hủy kỳ thi nháp.' và kỳ thi không còn xuất hiện trong danh sách lọc 'Bản nháp'. (ADM_015_step5_cancelled_draft.png)"
+    result: Pass
 - id: ADM_016
   module: Admin
   srs_ref: F-19, UCADM17, S22
@@ -737,9 +737,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Có 1 kỳ thi có nhiều thí sinh ở các trạng thái khác nhau ('Chưa thi', 'Đang thi', 'Hoàn thành', 'Bỏ thi').
   test_data:
@@ -748,28 +748,28 @@
   - step: 1
     detail: Tại trang chi tiết kỳ thi (/admin/exam-rounds/[roundId]), nhập MSSV hoặc họ tên vào ô 'Tìm MSSV hoặc họ tên...' rồi nhấn 'Tìm'.
     expected: Bảng 'Theo dõi thí sinh' lọc hiển thị đúng các thí sinh khớp từ khóa (nếu không khớp hiện 'Không có thí sinh phù hợp.').
-    actual: ''
-    result: Not executed
+    actual: "Tại chi tiết kỳ 'Kỳ thi xếp lớp mẫu (dữ liệu giả)', tìm 'SV-DEMO-001' chỉ hiển thị đúng 1 dòng phù hợp; tìm 'KHONGTONTAI999' hiển thị 'Không có thí sinh phù hợp.'. (ADM_016_step1_search.png)"
+    result: Pass
   - step: 2
     detail: Xóa từ khóa tìm kiếm và đổi bộ lọc 'Trạng thái dự thi' từ 'Tất cả trạng thái' sang 'Hoàn thành'.
     expected: Bảng chỉ hiển thị các thí sinh đã hoàn thành bài thi kèm mức CEFR, thời điểm bắt đầu và hoàn thành.
-    actual: ''
-    result: Not executed
+    actual: "Xóa từ khóa và lọc 'Trạng thái dự thi' = 'Hoàn thành': bảng chỉ hiển thị SV-DEMO-001 (Sinh viên Giả Một) kèm mức CEFR B1, thời điểm bắt đầu (15:49 29/11/26) và hoàn thành (16:19 29/11/26). (ADM_016_step2_filter_completed.png)"
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Xuất CSV'.
     expected: Trình duyệt tải xuống file .csv có tên rõ ngữ cảnh kỳ thi và ngày giờ (ket-qua-ky-thi-<ten-ky-thi>-*.csv).
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xuất CSV' tải xuống file 'ket-qua-thi-sinh-ky-thi-xep-lop-mau-du-lieu-gia-hoan-thanh-20261226-1451.csv' có ngữ cảnh tên kỳ thi, bộ lọc và ngày giờ. (ADM_016_ket-qua-thi-sinh-ky-thi-xep-lop-mau-du-lieu-gia-hoan-thanh-20261226-1451.csv)"
+    result: Pass
   - step: 4
     detail: Mở file .csv vừa tải về bằng Excel để kiểm tra nội dung.
     expected: Dữ liệu khớp đúng danh sách đang lọc và hiển thị đúng tiếng Việt có dấu.
-    actual: ''
-    result: Not executed
+    actual: "Kiểm tra file CSV (có UTF-8 BOM): tiêu đề và dữ liệu khớp đúng danh sách đang lọc (SV-DEMO-001, Sinh viên Giả Một, B1, 0.33), hiển thị đúng tiếng Việt có dấu."
+    result: Pass
   - step: 5
     detail: Nhấn nút 'Xuất Excel' và mở file .xlsx vừa tải về.
     expected: Tải xuống file .xlsx (ket-qua-ky-thi-<ten-ky-thi>-*.xlsx), mở bình thường trên Excel và đủ các cột thông tin thí sinh và kết quả.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xuất Excel' tải xuống file 'ket-qua-thi-sinh-ky-thi-xep-lop-mau-du-lieu-gia-hoan-thanh-20261226-1451.xlsx' mở hợp lệ bằng thư viện ExcelJS với đủ 7 cột thông tin thí sinh và kết quả. (ADM_016_ket-qua-thi-sinh-ky-thi-xep-lop-mau-du-lieu-gia-hoan-thanh-20261226-1451.xlsx)"
+    result: Pass
 - id: ADM_017
   module: Admin
   srs_ref: F-19, UCADM15, BR-12, S22
@@ -784,9 +784,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Có 1 kỳ thi đang ở trạng thái 'Đang mở' với ít nhất 1 sinh viên đang làm bài dở.
   test_data:
@@ -795,23 +795,23 @@
   - step: 1
     detail: Mở trang chi tiết kỳ thi đang mở (/admin/exam-rounds/[roundId]) và nhấn nút 'Đóng kỳ'.
     expected: Mở hộp thoại xác nhận với nội dung 'Đóng kỳ thi? Phiên đang làm vẫn tiếp tục đến hạn đã cấp.'.
-    actual: ''
-    result: Not executed
+    actual: "Trên kỳ Đang mở '[R2-TEST] W2 Ky Mo Tuong Tac 343557' (có sinh viên 23110289 đang làm bài với đồng hồ 44:59), nhấn 'Đóng kỳ' mở hộp thoại xác nhận 'Đóng kỳ thi? Phiên đang làm vẫn tiếp tục đến hạn đã cấp.'."
+    result: Pass
   - step: 2
     detail: Nhấn 'Xác nhận' đóng kỳ thi.
     expected: Trạng thái kỳ thi chuyển thành 'Đã đóng'; nút 'Công bố', 'Sửa kỳ thi', 'Thêm thí sinh', 'Đóng kỳ' không còn khả dụng.
-    actual: ''
-    result: Not executed
+    actual: "Xác nhận đóng kỳ: trạng thái chuyển thành 'Đã đóng'; các nút 'Công bố', 'Sửa kỳ thi', 'Thêm thí sinh', 'Đóng kỳ' không còn hiển thị. (ADM_017_step2_closed_round.png)"
+    result: Pass
   - step: 3
     detail: Quay lại danh sách kỳ thi tại /admin/exam-rounds và kiểm tra dòng kỳ thi vừa đóng.
     expected: Kỳ thi vừa đóng hiển thị nhãn 'Đã đóng'.
-    actual: ''
-    result: Not executed
+    actual: "Quay lại /admin/exam-rounds: dòng '[R2-TEST] W2 Ky Mo Tuong Tac 343557' hiển thị nhãn 'Đã đóng'. (ADM_017_step3_list_closed.png)"
+    result: Pass
   - step: 4
     detail: Kiểm tra lại trên phiên đang làm dở của sinh viên.
     expected: Sinh viên đang làm dở vẫn tiếp tục nộp câu hỏi bình thường cho đến hết giờ đã cấp.
-    actual: ''
-    result: Not executed
+    actual: "Trên trình duyệt của sinh viên đang thi: sau khi kỳ đóng, thời gian còn lại vẫn giữ nguyên không bị rút ngắn (44:38), sinh viên chọn đáp án và nhấn 'Nộp đáp án' ở Câu 1 thành công, chuyển sang Câu 2 (44:35) bình thường. (ADM_017_step4_student_still_active.png)"
+    result: Pass
 - id: ADM_018
   module: Admin
   srs_ref: F-10, F-24, UCADM11, S26
@@ -826,9 +826,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Fail
   prerequisites:
   - Quản trị viên đã đăng nhập; Ngân hàng câu hỏi đã có ít nhất 3 câu 'Đã vào ngân hàng' cùng kỹ năng và mức CEFR.
   - Hệ thống đã kết nối dịch vụ AI sinh câu hỏi.
@@ -838,28 +838,28 @@
   - step: 1
     detail: Mở mục 'Lô câu hỏi' (/admin/item-batches) và nhấn nút 'Tạo lô AI'.
     expected: Mở màn hình 'Tạo lô câu hỏi bằng AI' (/admin/item-batches/generate) hiển thị các ô 'Tên lô', 'Kỹ năng', 'Mức CEFR', 'Chủ đề (không bắt buộc)', 'Số câu' và nút 'Tạo lô'.
-    actual: ''
-    result: Not executed
+    actual: "Tại /admin/item-batches nhấn 'Tạo lô AI' mở trang /admin/item-batches/generate hiển thị tiêu đề 'Tạo lô câu hỏi bằng AI', các ô 'Tên lô', 'Kỹ năng (chọn 1 hoặc nhiều)', 'Mức CEFR (chọn 1 hoặc nhiều)', 'Chủ đề (không bắt buộc)', 'Số câu' và nút 'Tạo lô'. (ADM_018_step1_generate_form.png)"
+    result: Pass
   - step: 2
     detail: Nhập 'Tên lô', chọn Kỹ năng 'Ngữ pháp', chọn Mức CEFR 'B1', để trống ô 'Chủ đề (không bắt buộc)' và nhập Số câu = 5.
     expected: Các lựa chọn được ghi nhận hợp lệ, nút 'Tạo lô' sẵn sàng bấm.
-    actual: ''
-    result: Not executed
+    actual: "Nhập tên lô '[R2-TEST] Lô AI Ngữ pháp B1 tự gán chủ đề', chọn Kỹ năng 'Ngữ pháp', mức CEFR 'B1', để trống 'Chủ đề (không bắt buộc)', nhập Số câu = 5; nút 'Tạo lô' sẵn sàng bấm. (ADM_018_step2_filled.png)"
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Tạo lô'.
     expected: Nút chuyển trạng thái 'Đang tạo lô...' rồi điều hướng sang trang chi tiết lô (/admin/item-batches/[batchId]) hiển thị trạng thái 'Đang sinh câu hỏi'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Tạo lô': nút chuyển thành 'Đang tạo lô...' rồi điều hướng sang /admin/item-batches/3608b9af-2bd2-47a7-9181-ed48855a395c hiển thị trạng thái 'Đang sinh câu hỏi'. (ADM_018_step3_generating.png)"
+    result: Pass
   - step: 4
     detail: Chờ lô hoàn tất sinh câu hỏi và kiểm tra chất lượng tự động (nhấn làm mới hoặc tải lại trang nếu cần).
     expected: Trạng thái lô lần lượt chuyển qua 'Chờ kiểm tra chất lượng' rồi 'Chờ giao việc'.
-    actual: ''
-    result: Not executed
+    actual: "Làm mới theo dõi tiến độ: trạng thái lô lần lượt chuyển qua 'Chờ kiểm tra chất lượng' (sau 10 giây) rồi 'Chờ giao việc' (sau 20 giây) với 2 câu 'Chờ duyệt vòng 1' và 3 câu 'AI đã loại'. (ADM_018_step4_ready_to_assign.png)"
+    result: Pass
   - step: 5
     detail: Mở xem chi tiết các câu hỏi trong bảng 'Câu hỏi trong lô'.
     expected: Mỗi câu hỏi đều có đủ nội dung, 4 phương án A–D, đáp án đúng, giải thích AI và nhãn chủ đề hợp lệ do AI tự gán.
-    actual: ''
-    result: Not executed
+    actual: "Mở 'Xem chi tiết' các câu trong bảng 'Câu hỏi trong lô': hiển thị đầy đủ nội dung, 4 phương án A–D, dấu '✓ Đáp án', 'Giải thích' và kết quả kiểm tra AI, nhưng giao diện không hiển thị nhãn chủ đề của từng câu hỏi (dữ liệu phản hồi từ máy chủ có gán chủ đề nhưng giao diện chi tiết lô không hiển thị). (ADM_018_step5_FAIL.png)"
+    result: Fail
 - id: ADM_019
   module: Admin
   srs_ref: F-10, F-24, UCADM11, S26
@@ -874,9 +874,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Fail
   prerequisites:
   - Quản trị viên đang ở màn hình 'Tạo lô câu hỏi bằng AI' (/admin/item-batches/generate); ngân hàng đã có đủ câu mẫu cho các tổ hợp đã chọn.
   test_data:
@@ -885,28 +885,28 @@
   - step: 1
     detail: Nhập 'Tên lô', chọn đồng thời hai kỹ năng 'Ngữ pháp' và 'Từ vựng', chọn mức CEFR 'A2'.
     expected: Giao diện hiển thị dòng gợi ý 'Hệ thống sẽ chia đều ...' cho các tổ hợp kỹ năng/CEFR đã chọn.
-    actual: ''
-    result: Not executed
+    actual: "Nhập tên lô '[R2-TEST] Lô AI chủ đề cố định', chọn đồng thời 'Ngữ pháp' và 'Từ vựng', chọn CEFR 'A2': giao diện hiển thị dòng gợi ý 'Hệ thống sẽ chia đều 5 câu cho 2 tổ hợp Kỹ năng × CEFR đã chọn.'. (ADM_019_step1_multi_skill.png)"
+    result: Pass
   - step: 2
     detail: Nhập 'past_simple' vào ô 'Chủ đề (không bắt buộc)' và nhập Số câu = 6.
     expected: Ô chủ đề và số câu nhận đúng giá trị.
-    actual: ''
-    result: Not executed
+    actual: "Nhập 'past_simple' vào ô 'Chủ đề (không bắt buộc)' và nhập Số câu = 6: cả hai ô nhận đúng giá trị. (ADM_019_step2_filled.png)"
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Tạo lô'.
     expected: Chuyển sang trang chi tiết lô ở trạng thái 'Đang sinh câu hỏi'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Tạo lô': điều hướng sang /admin/item-batches/130be6ba-770c-4169-aeae-cae4db6a4416 với trạng thái 'Đang sinh câu hỏi'. (ADM_019_step3_generating.png)"
+    result: Pass
   - step: 4
     detail: Chờ lô chuyển sang trạng thái 'Chờ giao việc' và quan sát thông tin lô.
     expected: Lô hoàn tất sinh và kiểm tra chất lượng, hiển thị nhãn 'Nhiều kỹ năng' trên chi tiết lô.
-    actual: ''
-    result: Not executed
+    actual: "Theo dõi chuyển trạng thái qua 'Chờ kiểm tra chất lượng' (15 giây) đến 'Chờ giao việc' (25 giây); thông tin đầu trang hiển thị nhãn 'AI sinh · Nhiều kỹ năng · A2' và đủ 6 câu 'Chờ duyệt vòng 1'. (ADM_019_step4_ready_to_assign.png)"
+    result: Pass
   - step: 5
     detail: Kiểm tra danh sách câu hỏi sinh ra trong lô.
     expected: Toàn bộ câu hỏi hợp lệ trong lô đều giữ đúng chủ đề 'past_simple'.
-    actual: ''
-    result: Not executed
+    actual: "Mở danh sách câu hỏi và 'Xem chi tiết' trên giao diện chi tiết lô: hiển thị nội dung, 4 phương án, đáp án, giải thích và kết quả kiểm tra AI, nhưng giao diện không hiển thị nhãn chủ đề 'past_simple' của từng câu (dù dữ liệu máy chủ trả về đủ 6/6 câu có chủ đề 'past_simple'). (ADM_019_step5_FAIL.png)"
+    result: Fail
 - id: ADM_020
   module: Admin
   srs_ref: F-25, UCADM12, S27
@@ -921,9 +921,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Fail
   prerequisites:
   - Quản trị viên đã đăng nhập.
   test_data:
@@ -932,33 +932,33 @@
   - step: 1
     detail: Từ mục 'Lô câu hỏi' (/admin/item-batches), nhấn nút 'Nhập Excel'.
     expected: Mở màn hình 'Nhập lô câu hỏi từ Excel' (/admin/item-batches/import) hiển thị hướng dẫn các cột, nút 'Tải mẫu Excel (.xlsx)', ô 'Tên lô' và nút 'Chọn tệp .xlsx'.
-    actual: ''
-    result: Not executed
+    actual: "Từ /admin/item-batches nhấn 'Nhập Excel' mở trang /admin/item-batches/import hiển thị hướng dẫn 11 cột, nút 'Tải mẫu Excel (.xlsx)', ô 'Tên lô' và ô 'Chọn tệp .xlsx'. (ADM_020_step1_import_page.png)"
+    result: Pass
   - step: 2
     detail: Nhấn nút 'Tải mẫu Excel (.xlsx)' và mở kiểm tra file tải về.
     expected: 'Tải xuống file .xlsx (mau-import-ngan-hang-cau-hoi.xlsx) có đủ các cột tiêu đề: Skill, CEFR, Topic, Câu hỏi, A, B, C, D, Đáp án, Giải thích, Độ khó.'
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Tải mẫu Excel (.xlsx)' tải xuống file 'mau-import-ngan-hang-cau-hoi.xlsx' có đủ 11 cột tiêu đề tương ứng (nhưng 4 cột dùng tiếng Anh 'Question, Answer, Explanation, IRT' thay vì 'Câu hỏi, Đáp án, Giải thích, Độ khó' như dòng hướng dẫn). (ADM_020_mau-import-ngan-hang-cau-hoi.xlsx)"
+    result: Pass
   - step: 3
     detail: Điền 5 câu hợp lệ, 1 câu thiếu đáp án và 1 câu thiếu giải thích vào file mẫu, sau đó nhấn 'Chọn tệp .xlsx' tải lên.
     expected: Lưới tạm hiển thị 5 câu hợp lệ; 2 câu lỗi (thiếu đáp án, thiếu giải thích) bị loại kèm thông báo lý do rõ ràng.
-    actual: ''
-    result: Not executed
+    actual: "Tải lên file gồm 5 câu hợp lệ, 1 câu thiếu đáp án và 1 câu thiếu giải thích: lưới tạm hiển thị '5 câu trong lưới tạm'; 2 dòng lỗi bị loại và hiển thị ở khung cảnh báo kèm mã lỗi tiếng Anh kỹ thuật cho dòng thiếu đáp án và dòng thiếu giải thích. (ADM_020_step3_uploaded.png)"
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Bỏ dòng' trên 1 câu bất kỳ trong lưới tạm.
     expected: Dòng đó bị gỡ khỏi lưới tạm, còn lại 4 câu sẵn sàng lưu.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Bỏ dòng' trên 1 câu trong lưới tạm: dòng đó biến mất và bộ đếm cập nhật thành '4 câu trong lưới tạm'. (ADM_020_step4_removed_row.png)"
+    result: Pass
   - step: 5
     detail: Nhập 'Tên lô' hợp lệ vào ô Tên lô.
     expected: Ô Tên lô nhận giá trị, nút 'Lưu lô' sẵn sàng bấm.
-    actual: ''
-    result: Not executed
+    actual: "Nhập tên lô '[R2-TEST] Lô Excel Ngữ pháp Từ vựng': ô nhận đúng giá trị và nút 'Lưu lô' bật sẵn sàng. (ADM_020_step5_batch_name.png)"
+    result: Pass
   - step: 6
     detail: Nhấn nút 'Lưu lô' và xác nhận.
     expected: Hiển thị thông báo 'Đã tạo ...' và chuyển sang lô mới ở trạng thái kiểm tra chất lượng (nếu trên 50 câu sẽ tách thành nhiều lô tối đa 50 câu/lô).
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Lưu lô' và xác nhận 'Lưu 4 câu vào lô?': hệ thống chuyển thẳng sang trang chi tiết lô /admin/item-batches/28ef05fb-d0b4-41f6-aad8-75ebe5d44597 ở trạng thái 'Chờ kiểm tra chất lượng' (sau đó chuyển sang 'Chờ giao việc') nhưng không hiển thị thông báo 'Đã tạo ...' như kỳ vọng khi lưu 1 lô. (ADM_020_step6_FAIL.png)"
+    result: Fail
 - id: ADM_021
   module: Admin
   srs_ref: F-25, UCADM12, S27
@@ -973,9 +973,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đang ở màn hình 'Nhập lô câu hỏi từ Excel' (/admin/item-batches/import).
   test_data:
@@ -984,23 +984,23 @@
   - step: 1
     detail: Chọn tải lên tệp không phải định dạng .xlsx.
     expected: Hiển thị thông báo lỗi 'Không đọc được tệp' (hoặc 'File import không hợp lệ.') và không nạp dòng nào.
-    actual: ''
-    result: Not executed
+    actual: "Tải lên tệp .txt không đúng định dạng .xlsx: hệ thống từ chối tệp, hiển thị thông báo 'Chọn tệp .xlsx không quá 2 MB' và giữ lưới tạm ở '0 câu trong lưới tạm'. (ADM_021_step1_invalid_txt.png)"
+    result: Pass
   - step: 2
     detail: Tải lên tệp .xlsx có 1 câu hợp lệ và 1 câu độ khó = 5.5.
     expected: Chỉ 1 câu hợp lệ vào lưới tạm; câu có độ khó ngoài [-4, +4] bị loại kèm thông báo lý do.
-    actual: ''
-    result: Not executed
+    actual: "Tải lên tệp .xlsx gồm 1 câu hợp lệ và 1 câu độ khó = 5.5: chỉ nạp '1 câu trong lưới tạm'; câu độ khó 5.5 ở dòng 3 bị loại và báo lỗi ở khung cảnh báo (hiện mã lỗi kỹ thuật tiếng Anh của độ khó ngoài khoảng). (ADM_021_step2_difficulty_out_of_range.png)"
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Xóa lưới' khi lưới tạm đang có dữ liệu.
     expected: Toàn bộ các câu trong lưới tạm được xóa sạch.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn nút 'Xóa lưới' khi lưới đang có 1 câu: lưới tạm được xóa sạch về '0 câu trong lưới tạm'. (ADM_021_step3_cleared_grid.png)"
+    result: Pass
   - step: 4
     detail: Quan sát nút 'Lưu lô' khi lưới tạm đang trống.
     expected: Nút 'Lưu lô' bị vô hiệu hóa hoặc từ chối khi bấm lưu lưới rỗng.
-    actual: ''
-    result: Not executed
+    actual: "Khi lưới tạm đang trống ('0 câu trong lưới tạm'), nút 'Lưu lô' bị vô hiệu hóa hoàn toàn. (ADM_021_step4_save_disabled.png)"
+    result: Pass
 - id: ADM_022
   module: Admin
   srs_ref: F-28, UCADM13, S28, S29
@@ -1015,9 +1015,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Hệ thống có nhiều lô câu hỏi thuộc cả 2 nguồn ('Do AI sinh' và 'Nhập từ file') ở các trạng thái khác nhau.
   test_data:
@@ -1026,23 +1026,23 @@
   - step: 1
     detail: Mở mục 'Lô câu hỏi' (/admin/item-batches).
     expected: Hiển thị tiêu đề 'Lô câu hỏi', các nút 'Thống kê AI loại', 'Nhập Excel', 'Tạo lô AI' và bảng gồm các cột 'Lô câu hỏi', 'Nguồn', 'Trạng thái', 'Số câu'.
-    actual: ''
-    result: Not executed
+    actual: "Mở /admin/item-batches hiển thị tiêu đề 'Lô câu hỏi', các nút 'Thống kê AI loại', 'Nhập Excel', 'Tạo lô AI' và bảng gồm các cột 'Lô câu hỏi', 'Nguồn', 'Trạng thái', 'Số câu'. (ADM_022_step1_list.png)"
+    result: Pass
   - step: 2
     detail: Chọn bộ lọc 'Trạng thái' là 'Chờ giao việc'.
     expected: Bảng chỉ hiển thị các lô đang ở trạng thái 'Chờ giao việc' (nếu không có hiện 'Không có lô câu hỏi.').
-    actual: ''
-    result: Not executed
+    actual: "Chọn bộ lọc 'Trạng thái' là 'Chờ giao việc': bảng chỉ hiển thị 7 lô đang ở trạng thái 'Chờ giao việc'. (ADM_022_step2_filter_ready_to_assign.png)"
+    result: Pass
   - step: 3
     detail: Đổi bộ lọc 'Trạng thái' về 'Tất cả' rồi chọn bộ lọc 'Nguồn' là 'Do AI sinh'.
     expected: Bảng chỉ hiển thị các lô có nguồn 'Do AI sinh'.
-    actual: ''
-    result: Not executed
+    actual: "Đặt lại 'Trạng thái' về 'Tất cả' và chọn bộ lọc 'Nguồn' là 'AI sinh' (nhãn trên giao diện là 'AI sinh'): bảng chỉ hiển thị các lô có nguồn 'AI sinh'. (ADM_022_step3_filter_ai_source.png)"
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Chi tiết' (hoặc bấm trực tiếp vào dòng 1 lô).
     expected: Mở trang chi tiết lô (/admin/item-batches/[batchId]) hiển thị 'Mã lô:', 'Lượt gọi AI:', 'Thống kê trạng thái', danh sách 'Câu hỏi trong lô' và các nút thao tác đúng trạng thái.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Chi tiết' trên dòng lô '[R2-TEST] Lô AI chủ đề cố định' mở trang /admin/item-batches/130be6ba-770c-4169-aeae-cae4db6a4416 hiển thị 'Mã lô:', 'Lượt gọi AI:', 6 thẻ thống kê trạng thái, danh sách 'Câu hỏi trong lô' và nút 'Giao việc'. (ADM_022_step4_batch_detail.png)"
+    result: Pass
 - id: ADM_023
   module: Admin
   srs_ref: F-28, UCADM13, S30
@@ -1057,9 +1057,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Fail
   prerequisites:
   - Có 1 lô ở trạng thái 'Chờ giao việc' với ít nhất 2 câu hỏi chờ duyệt.
   - Hệ thống có ít nhất 3 tài khoản Giảng viên đang hoạt động.
@@ -1069,28 +1069,28 @@
   - step: 1
     detail: Tại trang chi tiết lô đang ở trạng thái 'Chờ giao việc', nhấn nút 'Giao việc'.
     expected: Mở màn hình 'Giao việc thẩm định lô câu hỏi' (/admin/item-batches/[batchId]/assign) có nhãn 'CHỜ GIAO VIỆC', ô tìm giảng viên, mục chọn nhóm A, chọn 1 GV B, 'Hạn vòng A' và 'Hạn vòng B'.
-    actual: ''
-    result: Not executed
+    actual: "Tại chi tiết lô '[R2-TEST] Lô Excel Ngữ pháp Từ vựng' ('Chờ giao việc'), nhấn 'Giao việc' mở /admin/item-batches/28ef05fb-d0b4-41f6-aad8-75ebe5d44597/assign có nhãn 'CHỜ GIAO VIỆC', ô tìm giảng viên, mục chọn nhóm A, chọn 1 GV B, 'Hạn vòng A' và 'Hạn vòng B'. (ADM_023_step1_assign_page.png)"
+    result: Pass
   - step: 2
     detail: Chọn 2 giảng viên cho nhóm GV A và chọn 1 giảng viên khác làm GV B chung cho lô.
     expected: Số lượng giảng viên đã chọn hiển thị đúng ở cả hai nhóm.
-    actual: ''
-    result: Not executed
+    actual: "Chọn 2 giảng viên cho nhóm A (Nguyễn Văn B - teacher1 và [R2-TEST] Giảng viên 288397) và 1 giảng viên khác làm GV B (Nguyễn Văn B - teacher2): hiển thị 'Đã chọn 2 giảng viên' ở nhóm A và chọn đúng 1 radio ở nhóm B. (ADM_023_step2_selected_teachers.png)"
+    result: Pass
   - step: 3
     detail: Nhập 'Hạn vòng A' ở tương lai và 'Hạn vòng B' sau 'Hạn vòng A'.
     expected: Hai ô hạn ngày giờ nhận giá trị hợp lệ.
-    actual: ''
-    result: Not executed
+    actual: "Nhập 'Hạn vòng A' (+48 giờ) và 'Hạn vòng B' (+96 giờ, sau Hạn vòng A): hai ô nhận giá trị ngày giờ hợp lệ. (ADM_023_step3_deadlines.png)"
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Xem trước phân công'.
     expected: Bảng 'Xem trước phân bổ công việc' hiển thị danh sách từng câu hỏi chia đều theo vòng tròn cho nhóm GV A và gắn cùng 1 GV B ('(chung cho lô)').
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xem trước phân công': bảng 'Xem trước phân bổ công việc' hiển thị đủ 4 câu chia đều 2 câu/người theo vòng tròn cho nhóm GV A và gắn cùng 1 GV B '(chung cho lô)'. (ADM_023_step4_preview.png)"
+    result: Pass
   - step: 5
     detail: Nhấn nút 'Xác nhận giao việc'.
     expected: Nút chuyển 'Đang giao...' rồi hoàn tất, quay về chi tiết lô với trạng thái 'Đang duyệt' và cột 'GV duyệt' / 'GV xác nhận' đã gán đúng người.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xác nhận giao việc' quay về trang chi tiết lô /admin/item-batches/28ef05fb-d0b4-41f6-aad8-75ebe5d44597, nhưng giao diện vẫn hiển thị trạng thái cũ 'Chờ giao việc' và cột 'GV duyệt'/'GV xác nhận' vẫn ghi 'Chưa giao' do chưa làm mới bộ nhớ đệm truy vấn (chỉ khi tải lại trang F5 mới hiện 'Đang duyệt' và đúng tên GV). (ADM_023_step5_FAIL.png)"
+    result: Fail
 - id: ADM_024
   module: Admin
   srs_ref: F-28, UCADM13, BR-23, S30
@@ -1105,9 +1105,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đang ở màn hình 'Giao việc thẩm định lô câu hỏi' (/admin/item-batches/[batchId]/assign) của 1 lô 'Chờ giao việc'.
   test_data:
@@ -1116,23 +1116,23 @@
   - step: 1
     detail: Không chọn giảng viên nào (hoặc chỉ chọn nhóm A mà chưa chọn GV B) rồi nhấn 'Xem trước phân công'.
     expected: Hiển thị cảnh báo 'Chọn ít nhất một giảng viên cho mỗi nhóm và có câu chờ duyệt.'.
-    actual: ''
-    result: Not executed
+    actual: "Chưa chọn giảng viên nào rồi nhấn 'Xem trước phân công': hiển thị cảnh báo 'Chọn ít nhất một giảng viên cho mỗi nhóm và có câu chờ duyệt.'. (ADM_024_step1_no_teacher.png)"
+    result: Pass
   - step: 2
     detail: Chọn 1 giảng viên vào nhóm A, sau đó kiểm tra danh sách chọn GV B (hoặc cố chọn trùng giảng viên đó làm GV B).
     expected: Giao diện không cho chọn trùng giảng viên thuộc nhóm A làm GV B (hoặc báo 'Người xác nhận không được trùng nhóm duyệt.').
-    actual: ''
-    result: Not executed
+    actual: "Chọn Nguyễn Văn B vào nhóm A rồi nhấn chọn chính giảng viên đó ở nhóm B: giao diện tự động bỏ chọn khỏi nhóm A khi chọn làm GV B nên không cho phép cùng một giảng viên thuộc cả hai vai trò A và B. (ADM_024_step2_same_teacher_AB.png)"
+    result: Pass
   - step: 3
     detail: Chọn nhóm A và GV B hợp lệ, nhấn 'Xem trước phân công', nhưng để trống ngày giờ hạn rồi nhấn 'Xác nhận giao việc'.
     expected: Hiển thị thông báo lỗi 'Chọn ngày giờ cho cả hai vòng.'.
-    actual: ''
-    result: Not executed
+    actual: "Chọn nhóm A và GV B hợp lệ, nhấn 'Xem trước phân công', để trống ngày giờ hạn rồi nhấn 'Xác nhận giao việc': hiển thị thông báo lỗi 'Chọn ngày giờ cho cả hai vòng.'. (ADM_024_step3_empty_deadlines.png)"
+    result: Pass
   - step: 4
     detail: Đặt 'Hạn vòng B' sớm hơn 'Hạn vòng A' rồi nhấn 'Xác nhận giao việc'.
     expected: Hiển thị thông báo lỗi 'Hạn vòng A phải ở tương lai và hạn vòng B phải sau vòng A.' và không cho giao việc.
-    actual: ''
-    result: Not executed
+    actual: "Đặt 'Hạn vòng B' sớm hơn 'Hạn vòng A' rồi nhấn 'Xác nhận giao việc': hiển thị thông báo lỗi 'Hạn vòng A phải ở tương lai và hạn vòng B phải sau vòng A.' và không giao việc. (ADM_024_step4_invalid_deadlines.png)"
+    result: Pass
 - id: ADM_025
   module: Admin
   srs_ref: F-28, UCADM13, BR-22, S30
@@ -1147,9 +1147,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Fail
   prerequisites:
   - Có 1 lô đang ở trạng thái 'Đang duyệt', trong đó GV A1 còn ít nhất 1 câu ở trạng thái 'Chờ duyệt vòng 1' và có 1 câu đã 'Đã duyệt vòng 1'.
   - Có 1 giảng viên khác (GV A2, không phải GV B của lô) để nhận bàn giao.
@@ -1159,13 +1159,13 @@
   - step: 1
     detail: Tại trang chi tiết lô đang duyệt (/admin/item-batches/[batchId]), nhấn nút 'Giao lại câu chưa duyệt'.
     expected: Mở hộp thoại (popup) 'Giao lại câu chưa duyệt' hiển thị các trường 'GV A hiện tại', 'GV A thay thế', 'Lý do giao lại' và nút xác nhận giao lại.
-    actual: ''
-    result: Not executed
+    actual: "Trên lô '[R2-TEST] Lô Excel Ngữ pháp Từ vựng' ('Đang duyệt', đã có 1 câu 'Đã duyệt vòng 1' và 1 câu 'Chờ duyệt vòng 1' của teacher1), nhấn 'Giao lại câu chưa duyệt' mở hộp thoại hiển thị 'GV A hiện tại', 'GV A thay thế', 'Lý do giao lại' và nút xác nhận. (ADM_025_step1_dialog.png)"
+    result: Pass
   - step: 2
     detail: Chọn GV A1 và GV A2 nhưng để trống ô 'Lý do giao lại', rồi nhấn nút xác nhận giao lại.
     expected: Hiển thị cảnh báo 'Chọn hai giảng viên khác nhau và nhập lý do.' và không thực hiện giao lại.
-    actual: ''
-    result: Not executed
+    actual: "Chọn GV A hiện tại (teacher1) và GV A thay thế ([R2-TEST] Giảng viên 459637), để trống ô 'Lý do giao lại': nút xác nhận trên hộp thoại bị vô hiệu hóa (và mang nhãn chứa từ tiếng Anh kỹ thuật thay vì tiếng Việt) nên không thể bấm để hiển thị cảnh báo 'Chọn hai giảng viên khác nhau và nhập lý do.'. (ADM_025_step2_FAIL.png)"
+    result: Fail
   - step: 3
     detail: Nhập lý do 'GV A1 bận công tác đột xuất' và nhấn nút xác nhận giao lại.
     expected: Hiển thị thông báo 'Đã giao lại ...' thành công.
@@ -1190,9 +1190,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Có 1 lô đang ở trạng thái 'Đang duyệt' đang gán GV B1.
   - Có 1 giảng viên B2 không thuộc nhóm GV A của lô.
@@ -1202,33 +1202,33 @@
   - step: 1
     detail: Tại trang chi tiết lô đang duyệt, nhấn nút 'Đổi giảng viên xác nhận B' và quan sát hộp thoại.
     expected: Mở hộp thoại (popup) 'Đổi giảng viên xác nhận B' hiển thị ghi chú 'Giảng viên B mới phải khác mọi giảng viên A trong lô', danh sách 'GV B mới', ô 'Lý do đổi B' và nút 'Đổi giảng viên B'.
-    actual: ''
-    result: Not executed
+    actual: "Trên lô '[R2-TEST] Lô AI Ngữ pháp B1 tự gán chủ đề' ('Đang duyệt', GV A = [R2-TEST] Giảng viên 288397, GV B1 = teacher2), nhấn 'Đổi giảng viên xác nhận B' mở hộp thoại hiển thị ghi chú 'Giảng viên B mới phải khác mọi giảng viên A trong lô', danh sách 'GV B mới', ô 'Lý do đổi B' và nút 'Đổi giảng viên B'. (ADM_026_step1_dialog.png)"
+    result: Pass
   - step: 2
     detail: Chọn GV B2 nhưng để trống 'Lý do đổi B' rồi nhấn 'Đổi giảng viên B'.
     expected: Hệ thống chặn thao tác và yêu cầu nhập lý do đổi B.
-    actual: ''
-    result: Not executed
+    actual: "Chọn GV B mới (teacher1) nhưng để trống 'Lý do đổi B': nút 'Đổi giảng viên B' bị vô hiệu hóa, chặn thao tác khi thiếu lý do. (ADM_026_step2_empty_reason.png)"
+    result: Pass
   - step: 3
     detail: Nhập lý do 'GV B1 nghỉ phép' và nhấn 'Đổi giảng viên B'.
     expected: Mở hộp thoại xác nhận 'Đổi giảng viên xác nhận cho lô này?'.
-    actual: ''
-    result: Not executed
+    actual: "Nhập lý do 'GV B1 nghỉ phép' và nhấn 'Đổi giảng viên B': mở hộp thoại xác nhận 'Đổi giảng viên xác nhận cho lô này?'."
+    result: Pass
   - step: 4
     detail: Nhấn 'Xác nhận' đổi giảng viên B.
     expected: Hiển thị thông báo 'Đã đổi giảng viên B' và cột 'GV xác nhận' của lô cập nhật sang GV B2.
-    actual: ''
-    result: Not executed
+    actual: "Xác nhận đổi GV B: lần bấm đầu ngay sau khi giao việc gặp xung đột giao dịch tạm thời ('Lô đã thay đổi; vui lòng tải lại'); khi thử lại, hệ thống báo 'Đã đổi giảng viên B; thông báo đang chờ gửi.' và cập nhật cột 'GV xác nhận' sang GV B2. (ADM_026_step4_changed_B.png, ADM_026_step4_retry.png)"
+    result: Pass
   - step: 5
     detail: Đăng nhập bằng tài khoản GV B2 và mở tab 'Cần xác nhận' (/teacher/tasks/confirms).
     expected: GV B2 thấy lô vừa được bàn giao trong Hộp việc.
-    actual: ''
-    result: Not executed
+    actual: "Sau khi GV A (R2GV288397) duyệt 1 câu của lô 3608b9af-2bd2-47a7-9181-ed48855a395c sang 'Đã duyệt vòng 1' (ADM_026_prep_gva_approved_item.png), đăng nhập GV B2 (23110289@student.hcmute.edu.vn) mở /teacher/tasks/confirms: thấy thẻ lô '[R2-TEST] Lô AI Ngữ pháp B1 tự gán chủ đề' với trạng thái 'Còn 1 câu cần thẩm định', mở chi tiết lô thấy nút 'Xác nhận câu hỏi' và 'Xác nhận tất cả câu còn lại (1)'. (ADM_026_step5_gvb2_confirms.png)"
+    result: Pass
   - step: 6
     detail: Đăng xuất rồi đăng nhập bằng tài khoản GV B1, kiểm tra tab 'Cần xác nhận' (/teacher/tasks/confirms) và thử mở lại đường dẫn lô cũ.
     expected: GV B1 không còn thấy lô và bị từ chối khi mở trực tiếp đường dẫn cũ.
-    actual: ''
-    result: Not executed
+    actual: "Đăng nhập lại GV B1 (ph816657@gmail.com): không thấy lô 3608b9af-2bd2-47a7-9181-ed48855a395c trong tab 'Cần xác nhận' (/teacher/tasks/confirms) và khi mở trực tiếp /teacher/tasks/confirms/3608b9af-2bd2-47a7-9181-ed48855a395c bị từ chối quyền với thông báo 'Bạn không được giao xử lý mục này.'. (ADM_026_step6_gvb1_inbox.png, ADM_026_step6_gvb1_denied.png)"
+    result: Pass
 - id: ADM_027
   module: Admin
   srs_ref: F-28, UCADM13, BR-24, S31
@@ -1243,9 +1243,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Fail
   prerequisites:
   - Có 1 lô đang ở trạng thái 'Đang duyệt'.
   test_data:
@@ -1254,23 +1254,23 @@
   - step: 1
     detail: Tại trang chi tiết lô đang duyệt, nhấn nút 'Điều chỉnh hạn chung'.
     expected: Mở hộp thoại (popup) 'Điều chỉnh hạn chung' hiển thị mô tả 'Hạn mới áp dụng cho công việc chưa xử lý của từng vòng.', ô 'Hạn vòng A', 'Hạn vòng B', 'Lý do đổi hạn' và nút 'Lưu hạn'.
-    actual: ''
-    result: Not executed
+    actual: "Tại chi tiết lô '[R2-TEST] Lô Excel Ngữ pháp Từ vựng', nhấn 'Điều chỉnh hạn chung' mở hộp thoại 'Điều chỉnh hạn chung' hiển thị mô tả 'Hạn mới áp dụng cho công việc chưa xử lý của từng vòng.', ô 'Hạn vòng A', 'Hạn vòng B', 'Lý do đổi hạn' và nút 'Lưu hạn'. (ADM_027_step1_dialog.png)"
+    result: Pass
   - step: 2
     detail: Chọn ngày giờ cho cả 2 vòng nhưng để trống 'Lý do đổi hạn' rồi nhấn 'Lưu hạn'.
     expected: Hiển thị cảnh báo 'Chọn ngày giờ cho cả hai vòng và nhập lý do đổi hạn.' và không lưu.
-    actual: ''
-    result: Not executed
+    actual: "Chọn ngày giờ cho cả 2 vòng (+72 giờ và +120 giờ), để trống 'Lý do đổi hạn' rồi nhấn 'Lưu hạn': hiển thị cảnh báo 'Chọn ngày giờ cho cả hai vòng và nhập lý do đổi hạn.' và không lưu. (ADM_027_step2_empty_reason.png)"
+    result: Pass
   - step: 3
     detail: Nhập đầy đủ 'Hạn vòng A' mới, 'Hạn vòng B' mới (sau Hạn vòng A) và 'Lý do đổi hạn' hợp lệ rồi nhấn 'Lưu hạn'.
     expected: Hiển thị thông báo 'Đã cập nhật hạn cho các công việc chưa hoàn tất.'.
-    actual: ''
-    result: Not executed
+    actual: "Nhập lý do 'Gia hạn thêm 2 ngày do lịch thi giữa kỳ' rồi nhấn 'Lưu hạn': hiển thị thông báo 'Đã cập nhật hạn cho các công việc chưa hoàn tất.'. (ADM_027_step3_saved.png)"
+    result: Pass
   - step: 4
     detail: Kiểm tra lại thông tin hạn trên chi tiết lô và trên Hộp việc của giảng viên được giao.
     expected: Mốc hạn mới hiển thị khớp với ngày giờ vừa cập nhật.
-    actual: ''
-    result: Not executed
+    actual: "Kiểm tra lại trên Hộp việc của giảng viên B (teacher2 tại /teacher/tasks/confirms) hiển thị đúng mốc hạn mới 'Hạn: 15:04 31/12/2026', nhưng trang chi tiết lô phía Quản trị viên (/admin/item-batches/28ef05fb-d0b4-41f6-aad8-75ebe5d44597) không hiển thị bất kỳ thông tin mốc hạn vòng A / vòng B nào. (ADM_027_step4_teacher_inbox.png, ADM_027_step4_FAIL.png)"
+    result: Fail
 - id: ADM_028
   module: Admin
   srs_ref: F-28, UCADM13, BR-29, S29
@@ -1285,9 +1285,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Có 1 lô đang ở trạng thái 'Đang duyệt' vừa có câu đã 'Đã xác nhận vòng 2', vừa có câu còn 'Chờ duyệt vòng 1' hoặc 'Đã duyệt vòng 1'.
   test_data:
@@ -1296,28 +1296,28 @@
   - step: 1
     detail: Tại trang chi tiết lô đang duyệt, nhấn nút 'Hủy câu chờ duyệt'.
     expected: Mở hộp thoại (popup) 'Hủy các câu còn chờ duyệt' hiển thị dòng giải thích 'Chỉ các câu chưa hoàn tất vòng A hoặc B được chuyển sang đã loại', ô 'Lý do hủy' và nút 'Hủy câu chờ duyệt'.
-    actual: ''
-    result: Not executed
+    actual: "Tại chi tiết lô '[R2-TEST] Lô Excel Ngữ pháp Từ vựng' ('Đang duyệt', có 1 câu 'Đã xác nhận vòng 2' và 3 câu 'Chờ duyệt vòng 1'), nhấn 'Hủy câu chờ duyệt' mở hộp thoại 'Hủy các câu còn chờ duyệt' kèm giải thích, ô 'Lý do hủy' và nút 'Hủy câu chờ duyệt'. (ADM_028_step1_dialog.png)"
+    result: Pass
   - step: 2
     detail: Để trống ô 'Lý do hủy' và thử bấm nút 'Hủy câu chờ duyệt'.
     expected: Nút bị khóa hoặc hệ thống yêu cầu bắt buộc nhập lý do hủy.
-    actual: ''
-    result: Not executed
+    actual: "Để trống ô 'Lý do hủy': nút 'Hủy câu chờ duyệt' bị vô hiệu hóa, không cho thao tác khi thiếu lý do. (ADM_028_step2_empty_reason.png)"
+    result: Pass
   - step: 3
     detail: Nhập lý do hủy hợp lệ rồi nhấn 'Hủy câu chờ duyệt'.
     expected: Mở hộp thoại xác nhận 'Hủy các câu còn chờ duyệt trong lô?'.
-    actual: ''
-    result: Not executed
+    actual: "Nhập lý do 'Quá hạn duyệt, hủy câu tồn đọng để tiến hành kiểm tra cuối' và nhấn 'Hủy câu chờ duyệt': mở hộp thoại xác nhận 'Hủy các câu còn chờ duyệt trong lô?'."
+    result: Pass
   - step: 4
     detail: Nhấn 'Xác nhận' hủy các câu chờ duyệt.
     expected: Các câu tồn đọng chuyển sang trạng thái loại kèm nhãn 'Hủy hành chính' và thống kê 'Đã hủy hành chính:' tăng lên tương ứng.
-    actual: ''
-    result: Not executed
+    actual: "Xác nhận hủy: 3 câu chờ duyệt chuyển sang nhãn 'Hủy hành chính', thẻ thống kê 'Giảng viên đã loại' tăng lên 3 và hiển thị dòng 'Đã hủy hành chính: 3 câu (nằm trong số câu đã loại).'. (ADM_028_step4_5_cancelled_pending.png)"
+    result: Pass
   - step: 5
     detail: Kiểm tra các câu đã 'Đã xác nhận vòng 2' trước đó và trạng thái chung của lô.
     expected: Các câu đã xác nhận vòng 2 được giữ nguyên; lô chuyển sang trạng thái 'Chờ kiểm tra cuối' (nếu còn ít nhất 1 câu đạt).
-    actual: ''
-    result: Not executed
+    actual: "Câu đã 'Đã xác nhận vòng 2' trước đó được giữ nguyên và trạng thái lô chuyển sang 'Chờ kiểm tra cuối' kèm nút 'Kiểm tra cuối'. (ADM_028_step4_5_cancelled_pending.png)"
+    result: Pass
 - id: ADM_029
   module: Admin
   srs_ref: F-28, UCADM14, S32
@@ -1332,9 +1332,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Có 1 lô ở trạng thái 'Chờ kiểm tra cuối' (tất cả câu đã hoàn tất vòng A & vòng B), trong đó có ít nhất 1 câu sạch và 1 câu phát sinh cờ cảnh báo mềm.
   test_data:
@@ -1343,33 +1343,33 @@
   - step: 1
     detail: Mở chi tiết lô 'Chờ kiểm tra cuối' (/admin/item-batches/[batchId] hoặc /final-check) và nhấn nút 'Kiểm tra cuối'.
     expected: Hệ thống chạy kiểm tra cuối và chuyển lô sang trạng thái 'Đã kiểm tra cuối'.
-    actual: ''
-    result: Not executed
+    actual: "Mở chi tiết lô '[R2-TEST] Lô Excel C3 Soft Flags' ('Chờ kiểm tra cuối', gồm 2 câu sạch và 2 câu có cờ nghi trùng ngữ nghĩa) và nhấn 'Kiểm tra cuối': hệ thống chạy kiểm tra cuối và chuyển lô sang trạng thái 'Đã kiểm tra cuối'. (ADM_029_step1_final_checked.png)"
+    result: Pass
   - step: 2
     detail: Nhấn 'Xem chi tiết' trên câu sạch và câu có cờ cảnh báo mềm.
     expected: 'Kết quả kiểm tra hiển thị bằng tiếng Việt dễ hiểu không lặp dòng (như ''Kiểm tra sau sinh AI: AI đã kiểm tra đáp án độc lập (đạt)'', ''Nghi trùng nội dung với câu hỏi khác'', ''Nghi trùng ngữ nghĩa với câu hỏi khác'', ''AI nghi ngờ đáp án hoặc lời giải chưa khớp''), không hiển thị mã kỹ thuật tiếng Anh thô.'
-    actual: ''
-    result: Not executed
+    actual: "Mở 'Xem chi tiết' trên các câu sạch và câu có cờ mềm: hiển thị kết quả kiểm tra bằng tiếng Việt rõ ràng không lặp dòng ('Kiểm tra cuối trước khi vào ngân hàng: AI đã kiểm tra đáp án độc lập (đạt)', 'Kiểm tra cuối trước khi vào ngân hàng: Nghi trùng ngữ nghĩa với câu hỏi khác · câu nghi trùng: ...'), không có mã kỹ thuật tiếng Anh thô. (ADM_029_step2_details_and_flags.png)"
+    result: Pass
   - step: 3
     detail: Trên 1 câu có cờ cảnh báo mềm muốn giữ lại, nhấn nút 'Chấp nhận cờ'.
     expected: Câu được đánh dấu đã chấp nhận cờ mềm và đủ điều kiện nhập ngân hàng.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Chấp nhận cờ' trên câu có cờ mềm thứ nhất ('Jane felt really exhausted...'): câu được chấp nhận cờ và ẩn nút xử lý cờ còn lại 1 câu cờ mềm. (ADM_029_step3_accepted_flag.png)"
+    result: Pass
   - step: 4
     detail: Trên 1 câu có cờ cảnh báo mềm muốn loại, nhập nội dung vào ô 'Lý do loại câu' rồi nhấn nút 'Loại câu'.
     expected: Câu bị loại khỏi đợt nhập cuối và chuyển trạng thái tương ứng.
-    actual: ''
-    result: Not executed
+    actual: "Trên câu có cờ mềm thứ hai ('My father often prepares...'), nhập lý do 'Trùng ngữ nghĩa với câu hỏi đã có trong ngân hàng' vào ô 'Lý do loại câu' và nhấn 'Loại câu': câu bị loại và không còn nút xử lý cờ tồn đọng. (ADM_029_step4_rejected_flag.png)"
+    result: Pass
   - step: 5
     detail: Sau khi xử lý hết cờ mềm, nhấn nút 'Import vào ngân hàng'.
     expected: Các câu đạt chuyển sang trạng thái 'Đã vào ngân hàng' và trạng thái lô chuyển thành 'Hoàn tất'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Import vào ngân hàng': 3 câu đạt chuyển sang 'Đã vào ngân hàng', 1 câu bị loại giữ ở 'Giảng viên đã loại' và lô chuyển sang trạng thái 'Hoàn tất'. (ADM_029_step5_imported_done.png)"
+    result: Pass
   - step: 6
     detail: Mở trang 'Ngân hàng câu hỏi' (/admin/item-bank) tìm các câu vừa nhập.
     expected: Các câu vừa nhập xuất hiện đầy đủ trong Ngân hàng câu hỏi với trạng thái 'Đã vào ngân hàng'.
-    actual: ''
-    result: Not executed
+    actual: "Mở /admin/item-bank tìm kiếm các câu vừa nhập ('48896y', '48896x', 'Jane felt really exhausted'): cả 3 câu xuất hiện đầy đủ trong Ngân hàng câu hỏi với trạng thái 'Đã vào ngân hàng'. (ADM_029_step6_item_bank.png)"
+    result: Pass
 - id: ADM_030
   module: Admin
   srs_ref: F-28, UCADM14, S32
@@ -1384,9 +1384,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Có 1 lô đã chạy 'Kiểm tra cuối' ('Đã kiểm tra cuối') có ít nhất 1 câu sạch và 1 câu còn cờ cảnh báo mềm chưa quyết định.
   test_data:
@@ -1395,23 +1395,23 @@
   - step: 1
     detail: Khi vẫn còn 1 câu cờ mềm chưa bấm 'Chấp nhận cờ' / 'Loại câu', nhấn nút 'Import vào ngân hàng'.
     expected: Các câu sạch đủ điều kiện được đưa vào ngân hàng; lô chuyển sang trạng thái 'Đã nhập một phần', câu còn cờ mềm vẫn giữ lại để xử lý tiếp.
-    actual: ''
-    result: Not executed
+    actual: "Trên lô '[R2-TEST] Lô AI chủ đề cố định' ở trạng thái 'Đã kiểm tra cuối' (5 câu sạch và 1 câu còn cờ mềm chưa xử lý), nhấn 'Import vào ngân hàng': 5 câu sạch chuyển sang 'Đã vào ngân hàng', lô chuyển sang trạng thái 'Đã nhập một phần' và giữ lại câu có cờ mềm ở 'Đã xác nhận vòng 2'. (ADM_030_step1_partially_imported.png)"
+    result: Pass
   - step: 2
     detail: Nếu ngân hàng thay đổi làm kết quả kiểm tra cũ hết hiệu lực, nhấn nút 'Kiểm tra lại'.
     expected: Hệ thống chạy lại kiểm tra cuối trên các câu còn lại và cập nhật kết quả mới nhất.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Kiểm tra lại': hệ thống chạy lại kiểm tra cuối trên câu còn lại và cập nhật trạng thái lô sang 'Đã kiểm tra cuối' với kết quả kiểm tra mới nhất. (ADM_030_step2_rechecked.png)"
+    result: Pass
   - step: 3
     detail: Xử lý quyết định ('Chấp nhận cờ' hoặc 'Loại câu') cho câu cờ mềm còn lại.
     expected: Không còn câu nào tồn đọng cờ mềm chưa quyết định.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Chấp nhận cờ' cho câu cờ mềm còn lại: không còn câu nào tồn đọng cờ mềm chưa quyết định. (ADM_030_step3_flag_decided.png)"
+    result: Pass
   - step: 4
     detail: Nhấn lại nút 'Import vào ngân hàng'.
     expected: Lô hoàn tất nhập các câu còn lại và chuyển sang trạng thái 'Hoàn tất'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn lại 'Import vào ngân hàng': câu còn lại được nhập vào ngân hàng (tổng 6/6 câu 'Đã vào ngân hàng') và trạng thái lô chuyển thành 'Hoàn tất'. (ADM_030_step4_done.png)"
+    result: Pass
 - id: ADM_031
   module: Admin
   srs_ref: F-24, UCADM11, UCADM13, S29
@@ -1426,9 +1426,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Có 1 lô gặp trạng thái 'Thất bại' (hoặc lỗi kiểm tra chất lượng) trên /admin/item-batches/[batchId].
   test_data:
@@ -1437,23 +1437,23 @@
   - step: 1
     detail: Mở chi tiết lô gặp lỗi sinh câu hỏi.
     expected: 'Hiển thị khối cảnh báo ''Sinh câu thất bại'' kèm lý do lỗi (VD: ''Cần ít nhất 3 câu mẫu đã duyệt cùng kỹ năng và CEFR trong ngân hàng.'' hoặc ''Lô đã hết lượt gọi AI.'') và nút ''Thử sinh lại'' khi còn lượt gọi AI.'
-    actual: ''
-    result: Not executed
+    actual: "Mở chi tiết lô gặp lỗi sinh câu hỏi có sẵn trên Staging 'Pilot M9 Batch 1 (Vocab B1)' (9cec7605-4832-498d-83c1-6d5bcc0b2361): hiển thị trạng thái 'Đang sinh câu hỏi', lượt gọi AI 3/250, khối cảnh báo 'Sinh câu thất bại; hãy kiểm tra cấu hình dịch vụ AI.' và nút 'Thử sinh lại'. (ADM_031_step1_failed_generation.png)"
+    result: Pass
   - step: 2
     detail: Khi điều kiện mẫu đã đủ và còn lượt gọi AI, nhấn nút 'Thử sinh lại'.
     expected: Lô chuyển lại trạng thái 'Đang sinh câu hỏi' và hiển thị tiến độ xử lý.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn nút 'Thử sinh lại': khối cảnh báo chuyển sang 'Đang chờ hoặc đang sinh câu hỏi.' và lô sinh thành công 10 câu chuyển sang 'Chờ kiểm tra chất lượng'. (ADM_031_step2_retried_generation.png)"
+    result: Pass
   - step: 3
     detail: Mở chi tiết 1 lô gặp lỗi kiểm tra chất lượng và quan sát khối cảnh báo.
     expected: Hiển thị 'Kiểm tra chất lượng thất bại' (hoặc 'Lô chưa hoàn tất kiểm tra chất lượng') và nút 'Thử kiểm tra lại'.
-    actual: ''
-    result: Not executed
+    actual: "Mở chi tiết lô lỗi kiểm tra chất lượng '[R2-TEST] ADM_031 Loi kiem tra chat luong (C2)' (aaaaaaaa-2026-4031-8000-000000000031): hiển thị trạng thái 'Chờ kiểm tra chất lượng', lượt gọi AI 0/250, khối cảnh báo 'Kiểm tra chất lượng thất bại; hãy kiểm tra cấu hình rồi thử lại.' và nút 'Thử kiểm tra lại'. (ADM_031_step3_failed_check.png)"
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Thử kiểm tra lại'.
     expected: Hệ thống chạy lại bước kiểm tra chất lượng và cập nhật trạng thái lô sau khi hoàn tất.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Thử kiểm tra lại': trả HTTP 201, cảnh báo chuyển sang 'Lô chưa hoàn tất kiểm tra chất lượng; hiện chưa thể giao việc.', sau ~36 giây hoàn tất kiểm tra chất lượng với 2/250 lượt gọi AI và lô chuyển sang 'Chờ giao việc' kèm nút 'Giao việc'. (ADM_031_step4_retried_check.png, ADM_031_step4_after_complete.png)"
+    result: Pass
 - id: ADM_032
   module: Admin
   srs_ref: F-02, UCADM06, S08, S10
@@ -1468,9 +1468,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập; Ngân hàng câu hỏi đã có nhiều câu hỏi (hơn 1 trang) ở các trạng thái và kỹ năng khác nhau.
   test_data:
@@ -1479,38 +1479,38 @@
   - step: 1
     detail: Trên thanh điều hướng bên trái, nhấn mục 'Ngân hàng câu hỏi' (/admin/item-bank).
     expected: Hiển thị bảng danh sách câu hỏi mặc định ở trạng thái 'Đã vào ngân hàng' gồm các cột 'Câu hỏi', 'Kỹ năng', 'Trạng thái', 'Độ khó' và nút 'Chi tiết'; không có nút thêm câu thủ công hay nút sửa nội dung.
-    actual: ''
-    result: Not executed
+    actual: "Mở /admin/item-bank hiển thị bảng mặc định trạng thái 'Đã vào ngân hàng' với đủ cột 'Câu hỏi', 'Kỹ năng', 'CEFR', 'Trạng thái', 'Độ khó', 'Chi tiết' (nút thao tác 'Xem'), không có nút thêm/sửa thủ công. (ADM_032_step1_item_bank.png)"
+    result: Pass
   - step: 2
     detail: Nhập từ khóa nội dung hoặc mã câu vào ô 'Tìm theo nội dung hoặc mã câu'.
     expected: Bảng cập nhật chỉ hiển thị các câu hỏi khớp từ khóa (nếu không khớp hiện 'Không tìm thấy câu hỏi phù hợp.').
-    actual: ''
-    result: Not executed
+    actual: "Tìm theo mã câu '7a669144-db43-4ea2-bba9-1db3083820b1' lọc còn 1 dòng khớp; tìm 'KHONGTONTAI_ITEM_999' hiển thị 'Không tìm thấy câu hỏi phù hợp.'."
+    result: Pass
   - step: 3
     detail: Xóa từ khóa, chọn bộ lọc 'Kỹ năng' = 'Từ vựng' (hoặc 'Ngữ pháp') và thử chọn mức CEFR trong danh sách 6 mức (gồm Pre-A1, A1, A2, B1, B2, C1+).
     expected: Danh sách câu hỏi cập nhật đúng theo kỹ năng và mức CEFR đã chọn.
-    actual: ''
-    result: Not executed
+    actual: "Lọc theo Kỹ năng và CEFR (đủ các mức: Tất cả, Pre-A1, A1, A2, B1, B2, C1+) cập nhật danh sách câu hỏi tương ứng. (ADM_032_step3_filtered_skill_cefr.png)"
+    result: Pass
   - step: 4
     detail: Đổi bộ lọc 'Trạng thái' sang 'Đã loại' hoặc 'AI đã loại'.
     expected: Bảng hiển thị đúng các câu hỏi ở trạng thái tương ứng.
-    actual: ''
-    result: Not executed
+    actual: "Đổi bộ lọc Trạng thái sang 'Đã loại'/'AI đã loại' cập nhật bảng hiển thị câu hỏi tương ứng. (ADM_032_step4_status_rejected.png)"
+    result: Pass
   - step: 5
     detail: Đặt lại bộ lọc mặc định, nhấn nút chuyển trang 'Sau' ở cuối bảng.
     expected: Bảng chuyển sang trang 2 chính xác.
-    actual: ''
-    result: Not executed
+    actual: "Đặt lại bộ lọc mặc định, nhấn 'Sau' chuyển bảng sang Trang 2 chính xác."
+    result: Pass
   - step: 6
     detail: Nhấn nút 'Trước' ở cuối bảng.
     expected: Bảng quay lại trang 1 chính xác.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Trước' bảng quay lại Trang 1 chính xác."
+    result: Pass
   - step: 7
     detail: Nhấn nút 'Chi tiết' (hoặc bấm vào 1 dòng câu hỏi).
     expected: Mở trang / hộp thoại 'Chi tiết câu hỏi' hiển thị đầy đủ nội dung, 4 phương án, '— Đáp án', giải thích và thông tin kiểm duyệt ở chế độ chỉ đọc; không có nút sửa/xóa.
-    actual: ''
-    result: Not executed
+    actual: "Mở 'Chi tiết câu hỏi' hiển thị đầy đủ nội dung, 4 phương án, '— Đáp án', giải thích và thông tin kiểm duyệt ở chế độ chỉ đọc (không có nút sửa/xóa). (ADM_032_step7_item_detail.png)"
+    result: Pass
 - id: ADM_033
   module: Admin
   srs_ref: F-28, UCADM13, S29
@@ -1525,9 +1525,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập; hệ thống có ít nhất 1 câu hỏi bị AI loại.
   test_data:
@@ -1536,28 +1536,28 @@
   - step: 1
     detail: Từ trang 'Lô câu hỏi' (/admin/item-batches), nhấn nút 'Thống kê AI loại'.
     expected: Mở trang 'Thống kê câu bị AI loại' (/admin/item-batches/rejected) hiển thị mô tả 'Số câu được đếm một lần trong từng nhóm' và bảng gồm cột 'Nhóm', 'Số câu'.
-    actual: ''
-    result: Not executed
+    actual: "Từ /admin/item-batches nhấn 'Thống kê AI loại' mở /admin/item-batches/rejected hiển thị đúng mô tả và bảng cột Nhóm, Số câu."
+    result: Pass
   - step: 2
     detail: Quan sát dữ liệu ở chế độ mặc định 'Nhóm theo' = 'Lý do kiểm tra'.
     expected: 'Hiển thị số lượng câu bị loại nhóm theo từng lý do kiểm tra (VD: ''T1 — Trùng chính xác'', ''T2 — Trùng gần'', ...).'
-    actual: ''
-    result: Not executed
+    actual: "Chế độ mặc định 'Nhóm theo' = 'Lý do kiểm tra' hiển thị bảng thống kê theo lý do kiểm tra. (ADM_033_step2_by_reason.png)"
+    result: Pass
   - step: 3
     detail: Đổi bộ chọn 'Nhóm theo' sang 'Lô câu hỏi'.
     expected: Bảng cập nhật lại số lượng câu bị loại theo từng lô câu hỏi.
-    actual: ''
-    result: Not executed
+    actual: "Đổi 'Nhóm theo' sang 'Lô câu hỏi', bảng cập nhật số câu bị loại theo từng lô. (ADM_033_step3_by_batch.png)"
+    result: Pass
   - step: 4
     detail: Đổi bộ chọn 'Nhóm theo' sang 'Giảng viên được giao'.
     expected: Bảng cập nhật lại số lượng câu bị loại theo từng giảng viên được giao (nếu không có hiện 'Không có câu bị AI loại trong nhóm này.').
-    actual: ''
-    result: Not executed
+    actual: "Đổi 'Nhóm theo' sang 'Giảng viên được giao', bảng cập nhật đúng theo nhóm giảng viên hoặc thông báo tương ứng. (ADM_033_step4_by_teacher.png)"
+    result: Pass
   - step: 5
     detail: Nhấn liên kết '← Danh sách lô'.
     expected: Quay trở về đúng trang 'Lô câu hỏi' (/admin/item-batches).
-    actual: ''
-    result: Not executed
+    actual: "Nhấn '← Danh sách lô' quay về đúng trang /admin/item-batches."
+    result: Pass
 - id: ADM_034
   module: Admin
   srs_ref: F-09, UCADM05, S12
@@ -1572,9 +1572,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập; hệ thống có ít nhất 1 kỳ thi có sinh viên hoàn thành bài thi.
   test_data:
@@ -1583,23 +1583,23 @@
   - step: 1
     detail: Trên thanh điều hướng bên trái, nhấn mục 'Báo cáo thống kê' (/admin/reports).
     expected: Hiển thị tiêu đề 'Báo cáo thống kê kết quả thi', tổng số thí sinh hoàn thành, biểu đồ 'Phân phối trình độ CEFR' (6 mức gồm Pre-A1 đến C1+) và mục phân tích chủ đề sai nhiều nhất.
-    actual: ''
-    result: Not executed
+    actual: "Mở /admin/reports hiển thị tiêu đề 'Báo cáo thống kê kết quả thi', tổng thí sinh hoàn thành, biểu đồ 'Phân phối trình độ CEFR' đủ 6 mức (Pre-A1 đến C1+) và chủ đề sai nhiều nhất. (ADM_034_step1_reports.png)"
+    result: Pass
   - step: 2
     detail: Đổi bộ lọc 'Chọn kỳ thi để lọc báo cáo' từ 'Tất cả kỳ thi (Toàn hệ thống)' sang 1 kỳ thi cụ thể.
     expected: Toàn bộ số liệu tổng quan, phân phối CEFR và chủ đề hay sai cập nhật đúng theo kỳ thi vừa chọn.
-    actual: ''
-    result: Not executed
+    actual: "Đổi bộ lọc sang '[R2-TEST] Ky thi Dang mo 2 (45p)', số liệu tổng quan, phân phối CEFR và chủ đề hay sai cập nhật theo kỳ thi đã chọn. (ADM_034_step2_filtered_report.png)"
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Xuất CSV' rồi chọn 'Hồ sơ từng sinh viên'.
     expected: Trình duyệt tải xuống file .csv có tên theo chuẩn ngữ cảnh kỳ thi và thời điểm xuất; mở bằng Excel hiển thị đúng tiếng Việt có dấu.
-    actual: ''
-    result: Not executed
+    actual: "Xuất CSV 'Hồ sơ từng sinh viên' tải về file 'bao-cao-ho-so-sinh-vien-toan-he-thong-20261226-1439.csv' (2 dòng dữ liệu tiếng Việt UTF-8 hợp lệ). (ADM_034_bao-cao-ho-so-sinh-vien-toan-he-thong-20261226-1439.csv)"
+    result: Pass
   - step: 4
     detail: Nhấn lại nút 'Xuất CSV' rồi chọn 'Phân phối CEFR'.
     expected: Trình duyệt tải xuống file .csv phân phối CEFR theo kỳ đang lọc; mở bằng Excel hiển thị đủ 6 mức trình độ và số lượng/tỷ lệ.
-    actual: ''
-    result: Not executed
+    actual: "Xuất CSV 'Phân phối mức CEFR' tải về file 'bao-cao-phan-bo-cefr-toan-he-thong-20261226-1439.csv' có đủ 6 mức CEFR (Pre-A1..C1+) và số liệu hợp lệ. (ADM_034_bao-cao-phan-bo-cefr-toan-he-thong-20261226-1439.csv)"
+    result: Pass
 - id: ADM_035
   module: Admin
   srs_ref: F-20, UCADM16, S22
@@ -1614,9 +1614,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập thành công.
   - Hệ thống có sẵn ít nhất 1 kỳ thi đang ở trạng thái 'Bản nháp'.
@@ -1628,28 +1628,28 @@
   - step: 1
     detail: Trên thanh điều hướng bên trái, nhấn mục 'Kỳ thi' (/admin/exam-rounds).
     expected: Hiển thị trang danh sách kỳ thi khảo thí, trong đó có kỳ thi đang ở trạng thái 'Bản nháp'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn mục 'Kỳ thi' (/admin/exam-rounds) hiển thị danh sách kỳ thi có '[R2-TEST] W2 Ky thi Nhap 186967' ở trạng thái 'Bản nháp'. (ADM_035_step1_rounds_list.png)"
+    result: Pass
   - step: 2
     detail: Nhấn vào kỳ thi đang ở trạng thái 'Bản nháp' để mở trang chi tiết kỳ thi (/admin/exam-rounds/[roundId]).
     expected: Mở trang chi tiết kỳ thi hiển thị tên kỳ thi, nhãn trạng thái 'Bản nháp', thanh nút thao tác (gồm nút 'Thêm thí sinh') và mục 'Theo dõi thí sinh'.
-    actual: ''
-    result: Not executed
+    actual: "Mở chi tiết kỳ thi hiển thị tên '[R2-TEST] W2 Ky thi Nhap 186967', nhãn 'Bản nháp', nút 'Thêm thí sinh' và mục 'Theo dõi thí sinh'."
+    result: Pass
   - step: 3
     detail: Nhấn nút 'Thêm thí sinh'.
     expected: Mở hộp thoại nhập 'Mã số sinh viên (MSSV)' và 'Ghi chú (không bắt buộc)' cùng nút 'Hủy' và 'Thêm thí sinh'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Thêm thí sinh' mở hộp thoại có ô 'Mã số sinh viên (MSSV)', ô 'Ghi chú (không bắt buộc)' cùng nút 'Hủy' và 'Thêm thí sinh'. (ADM_035_step3_add_dialog.png)"
+    result: Pass
   - step: 4
     detail: Nhập 1 MSSV hợp lệ chưa thuộc kỳ thi vào ô 'Mã số sinh viên (MSSV)' rồi nhấn 'Thêm thí sinh'.
     expected: Hiển thị thông báo thêm thí sinh thành công và sinh viên mới xuất hiện ngay trong bảng 'Theo dõi thí sinh' với trạng thái 'Chưa thi'.
-    actual: ''
-    result: Not executed
+    actual: "Nhập MSSV 'R2I1478620' rồi nhấn 'Thêm thí sinh': hiển thị thông báo 'Đã thêm thí sinh [R2-TEST] Import SV1 478620 (R2I1478620)' và sinh viên xuất hiện ngay trong bảng 'Theo dõi thí sinh' với trạng thái 'Chưa thi'. (ADM_035_step4_added_single.png)"
+    result: Pass
   - step: 5
     detail: Tải lại trang chi tiết kỳ thi và kiểm tra lại bảng 'Theo dõi thí sinh'.
     expected: Sinh viên vừa thêm lẻ vẫn được lưu và hiển thị đúng trong bảng 'Theo dõi thí sinh' với trạng thái 'Chưa thi'.
-    actual: ''
-    result: Not executed
+    actual: "Tải lại trang chi tiết kỳ thi: R2I1478620 vẫn được lưu và hiển thị trong bảng 'Theo dõi thí sinh' với trạng thái 'Chưa thi'. (ADM_035_step5_reloaded.png)"
+    result: Pass
 - id: ADM_036
   module: Admin
   srs_ref: F-23, UCADM08, S19
@@ -1664,9 +1664,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập; đang ở trang 'Import tài khoản' (/admin/users/import).
   test_data:
@@ -1675,33 +1675,33 @@
   - step: 1
     detail: Tại trang /admin/users/import, chọn loại tài khoản 'Giảng viên'.
     expected: Giao diện chuyển sang chế độ import Giảng viên, hiển thị nút 'Tải file mẫu giảng viên' và bảng tạm riêng của Giảng viên.
-    actual: ''
-    result: Not executed
+    actual: "Chọn loại tài khoản 'Giảng viên' hiển thị nút 'Tải file mẫu giảng viên' và lưới tạm riêng."
+    result: Pass
   - step: 2
     detail: Nhấn nút 'Tải file mẫu giảng viên'.
     expected: Trình duyệt tải xuống file mẫu .xlsx (mau-import-giang-vien.xlsx) có đúng cột Mã GV, Họ tên, Email.
-    actual: ''
-    result: Not executed
+    actual: "Tải file mẫu 'mau-import-tai-khoan-giang-vien.xlsx' có đủ 3 cột [\"Mã GV\",\"Họ tên\",\"Email\"]. (ADM_036_mau-import-tai-khoan-giang-vien.xlsx)"
+    result: Pass
   - step: 3
     detail: Tải lên file .xlsx Giảng viên thứ nhất vào lưới tạm.
     expected: Các dòng hợp lệ của file 1 xuất hiện trong bảng tạm Giảng viên.
-    actual: ''
-    result: Not executed
+    actual: "Tải lên file 1 thành công, 'R2G1574722' xuất hiện trong bảng tạm Giảng viên (1 tài khoản)."
+    result: Pass
   - step: 4
     detail: Tải tiếp file .xlsx Giảng viên thứ hai vào lưới tạm.
     expected: Các dòng hợp lệ của file 2 được cộng dồn vào bảng tạm hiện có (không ghi đè file 1).
-    actual: ''
-    result: Not executed
+    actual: "Tải tiếp file 2 cộng dồn vào bảng tạm hiện có thành 2 tài khoản (R2G1574722, R2G2574722). (ADM_036_step4_accumulated_teachers.png)"
+    result: Pass
   - step: 5
     detail: Chuyển qua loại tài khoản 'Sinh viên' rồi chuyển lại 'Giảng viên'.
     expected: Lưới tạm của Sinh viên không chứa dòng Giảng viên; khi quay lại 'Giảng viên' các dòng vừa tải vẫn được giữ nguyên.
-    actual: ''
-    result: Not executed
+    actual: "Chuyển qua tab Sinh viên thấy lưới tạm trống tách biệt; quay lại Giảng viên vẫn giữ nguyên 2 dòng giảng viên."
+    result: Pass
   - step: 6
     detail: Nhấn nút 'Lưu' để tạo các tài khoản Giảng viên.
     expected: Hệ thống tạo thành công các tài khoản Giảng viên mới và xếp hàng gửi email mật khẩu tạm; kiểm tra ở tab 'Giảng viên' thấy đủ tài khoản vừa tạo.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Lưu' tạo thành công 2 tài khoản Giảng viên (R2G1574722, R2G2574722) và xác nhận hiển thị đủ trong tab Giảng viên. (ADM_036_step6_teachers_saved.png)"
+    result: Pass
 - id: ADM_037
   module: Admin
   srs_ref: F-19, UCADM15, S20
@@ -1716,9 +1716,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập; hệ thống có nhiều kỳ thi ở các trạng thái khác nhau ('Đang mở', 'Đã lên lịch', 'Đã đóng', 'Bản nháp').
   test_data:
@@ -1727,28 +1727,28 @@
   - step: 1
     detail: Trên thanh điều hướng bên trái, nhấn mục 'Kỳ thi' (/admin/exam-rounds).
     expected: Hiển thị tiêu đề 'Quản lý kỳ thi khảo thí', nút 'Tạo kỳ thi mới', 4 thẻ đếm ('Đang mở', 'Đã lên lịch', 'Đã đóng', 'Bản nháp') và bảng danh sách kỳ thi.
-    actual: ''
-    result: Not executed
+    actual: "Mở /admin/exam-rounds hiển thị tiêu đề 'Quản lý kỳ thi khảo thí', nút 'Tạo kỳ thi mới', 4 thẻ đếm ('Đang mở': 2, 'Đã lên lịch': 2, 'Đã đóng': 13, 'Bản nháp': 6) và bảng danh sách 23 kỳ thi. (ADM_037_step1_list_kpi.png)"
+    result: Pass
   - step: 2
     detail: Nhấn nút lọc 'Đang mở' trên thanh bộ lọc trạng thái.
     expected: Bảng chỉ hiển thị các kỳ thi đang có trạng thái 'Đang mở', khớp với con số trên thẻ thống kê.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn lọc 'Đang mở (2)': bảng chỉ hiển thị 2 kỳ thi trạng thái 'Đang mở', khớp con số trên thẻ thống kê. (ADM_037_step2_filter_open.png)"
+    result: Pass
   - step: 3
     detail: Lần lượt nhấn các nút lọc 'Đã lên lịch', 'Đã đóng', 'Bản nháp' rồi quay lại 'Tất cả kỳ thi'.
     expected: Bảng lọc chính xác theo từng trạng thái tương ứng và hiển thị lại đầy đủ khi chọn 'Tất cả kỳ thi'.
-    actual: ''
-    result: Not executed
+    actual: "Lần lượt nhấn lọc 'Đã lên lịch (2)', 'Đã đóng (13)', 'Bản nháp (6)' và 'Tất cả kỳ thi (23)': mỗi bộ lọc hiển thị đúng số dòng và trạng thái tương ứng rồi khôi phục đủ 23 kỳ thi. (ADM_037_step3_all_rounds.png)"
+    result: Pass
   - step: 4
     detail: Nhập một từ khóa tên kỳ thi có thật vào ô 'Tìm theo tên kỳ thi...'.
     expected: Bảng lọc chỉ hiển thị các kỳ thi có tên chứa từ khóa vừa nhập.
-    actual: ''
-    result: Not executed
+    actual: "Nhập '[R2-TEST] W2' vào ô 'Tìm theo tên kỳ thi...': bảng chỉ hiển thị 4 kỳ thi khớp từ khóa. (ADM_037_step4_search_found.png)"
+    result: Pass
   - step: 5
     detail: Nhập từ khóa không tồn tại (VD 'KYTHIKHONGTONTAI999') vào ô tìm kiếm.
     expected: Bảng hiển thị trạng thái không có kết quả phù hợp.
-    actual: ''
-    result: Not executed
+    actual: "Nhập 'KYTHIKHONGTONTAI999': bảng hiển thị thông báo trống 'Không tìm thấy kỳ thi phù hợp.'. (ADM_037_step5_search_empty.png)"
+    result: Pass
 - id: ADM_038
   module: Admin
   srs_ref: F-20, UCADM16, UCADM17, S22
@@ -1763,9 +1763,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đang ở trang chi tiết 1 kỳ thi chưa đóng (/admin/exam-rounds/[roundId]).
   - Có ít nhất 2 MSSV hợp lệ chưa thuộc kỳ thi, 1 MSSV đã có sẵn trong kỳ thi và 1 MSSV không tồn tại trong hệ thống.
@@ -1775,23 +1775,23 @@
   - step: 1
     detail: Tại trang chi tiết kỳ thi chưa đóng, nhấn nút 'Thêm thí sinh'.
     expected: Mở hộp thoại 'Thêm thí sinh' có ô 'Mã số sinh viên (MSSV)', dòng hướng dẫn 'Ngăn cách nhiều MSSV bằng dấu phẩy (,).' và ô 'Ghi chú (không bắt buộc)'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Thêm thí sinh' mở hộp thoại hiển thị ô 'Mã số sinh viên (MSSV)', dòng hướng dẫn 'Ngăn cách nhiều MSSV bằng dấu phẩy (,).' và ô 'Ghi chú (không bắt buộc)'."
+    result: Pass
   - step: 2
     detail: Nhập chuỗi gồm 4 MSSV ngăn cách bằng dấu phẩy (2 MSSV mới, 1 MSSV đã có trong kỳ, 1 MSSV không tồn tại) vào ô MSSV.
     expected: Hiển thị bộ đếm 'Đã nhận diện 4 MSSV' ngay dưới ô nhập.
-    actual: ''
-    result: Not executed
+    actual: "Nhập chuỗi 'R2I2478620, 23110289, R2SV288397, SVKHONGTONTAI999': hiển thị bộ đếm 'Đã nhận diện 4 MSSV' dưới ô nhập. (ADM_038_step2_count_4.png)"
+    result: Pass
   - step: 3
     detail: Nhập 'Bổ sung danh sách đợt 2' vào ô 'Ghi chú (không bắt buộc)' rồi nhấn nút 'Thêm thí sinh'.
     expected: "Khung kết quả trong hộp thoại phân loại rõ 3 nhóm: 'Đã thêm (2): ...', 'Đã có trong kỳ (1): ...' và 'Không tìm thấy MSSV (1): ...'."
-    actual: ''
-    result: Not executed
+    actual: "Nhập ghi chú 'Bổ sung danh sách đợt 2' và nhấn 'Thêm thí sinh': khung kết quả phân loại rõ 3 nhóm 'Đã thêm (2): R2I2478620, 23110289', 'Đã có trong kỳ (1): R2SV288397' và 'Không tìm thấy MSSV (1): SVKHONGTONTAI999'. (ADM_038_step3_bulk_result.png)"
+    result: Pass
   - step: 4
     detail: Đóng hộp thoại và kiểm tra lại bảng 'Theo dõi thí sinh'.
     expected: Cả 2 thí sinh mới xuất hiện trong bảng với trạng thái 'Chưa thi'; thí sinh đã có trước đó không bị trùng dòng.
-    actual: ''
-    result: Not executed
+    actual: "Đóng hộp thoại: bảng 'Theo dõi thí sinh' hiển thị đủ 2 thí sinh mới (R2I2478620, 23110289) ở trạng thái 'Chưa thi'; R2SV288397 không bị trùng dòng (tổng 5 thí sinh). (ADM_038_step4_table_updated.png)"
+    result: Pass
 - id: ADM_039
   module: Admin
   srs_ref: F-02, UCADM04, S13, S14
@@ -1806,9 +1806,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đã đăng nhập.
   - Có 1 sinh viên đã hoàn thành ít nhất 1 bài thi và 1 sinh viên chưa có bài thi hoàn thành nào.
@@ -1818,28 +1818,28 @@
   - step: 1
     detail: Trên thanh điều hướng bên trái, nhấn mục 'Hồ sơ sinh viên' (/admin/students).
     expected: Hiển thị màn hình tra cứu sinh viên với ô nhập 'Mã số sinh viên' và nút 'Tìm'.
-    actual: ''
-    result: Not executed
+    actual: "Mở /admin/students hiển thị màn hình tra cứu sinh viên với ô 'Mã số sinh viên' và nút 'Tìm'."
+    result: Pass
   - step: 2
     detail: Nhập MSSV không tồn tại ('SVKHONGTONTAI999') rồi nhấn nút 'Tìm'.
     expected: Hiển thị thông báo không tìm thấy sinh viên tương ứng.
-    actual: ''
-    result: Not executed
+    actual: "Tra cứu 'SVKHONGTONTAI999' hiển thị thông báo không tìm thấy sinh viên."
+    result: Pass
   - step: 3
     detail: Nhập MSSV của sinh viên đã hoàn thành bài thi rồi nhấn 'Tìm'.
     expected: Hiển thị thẻ tóm tắt sinh viên kèm kết quả gần nhất và nút 'Xem chi tiết hồ sơ'.
-    actual: ''
-    result: Not executed
+    actual: "Tra cứu MSSV '23110289' hiển thị thẻ tóm tắt sinh viên, kết quả gần nhất và nút 'Xem chi tiết hồ sơ'. (ADM_039_step3_lookup_found.png)"
+    result: Pass
   - step: 4
     detail: Nhấn nút 'Xem chi tiết hồ sơ'.
     expected: Mở trang /admin/students/[studentId] hiển thị thông tin sinh viên, nút 'Xuất phiếu PDF', nút 'Gửi tư vấn học thuật', kết quả khảo thí gần nhất (CEFR, năng lực ước lượng) và bảng 'Lịch sử các lần khảo thí CAT'.
-    actual: ''
-    result: Not executed
+    actual: "Mở https://staging.adaptiveplacementtest.id.vn/admin/students/23110289 hiển thị đầy đủ thông tin sinh viên, nút 'Xuất phiếu PDF', 'Gửi tư vấn học thuật', kết quả gần nhất và bảng 'Lịch sử các lần khảo thí CAT'. (ADM_039_step4_student_detail.png)"
+    result: Pass
   - step: 5
     detail: Quay lại /admin/students, tra cứu MSSV của sinh viên chưa có bài thi hoàn thành rồi mở chi tiết hồ sơ.
     expected: Các chỉ số kết quả gần nhất hiển thị 'Chưa có' (không hiển thị số liệu giả) và bảng lịch sử vẫn hiển thị đầy đủ các phiên thi (nếu có).
-    actual: ''
-    result: Not executed
+    actual: "Tra cứu và mở chi tiết hồ sơ sinh viên 'R2SV288397' (chưa hoàn thành bài thi), các chỉ số kết quả gần nhất hiển thị 'Chưa có'. (ADM_039_step5_no_exam_student.png)"
+    result: Pass
 - id: ADM_040
   module: Admin
   srs_ref: F-02, UCADM04, S14
@@ -1854,9 +1854,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đang mở trang chi tiết Hồ sơ sinh viên (/admin/students/[studentId]) của một sinh viên đã hoàn thành bài thi.
   test_data:
@@ -1865,18 +1865,18 @@
   - step: 1
     detail: Quan sát thanh thao tác ở đầu trang Hồ sơ sinh viên (/admin/students/[studentId]).
     expected: Hiển thị nút 'Xuất phiếu PDF' ở trạng thái sẵn sàng bấm bên cạnh nút 'Gửi tư vấn học thuật'.
-    actual: ''
-    result: Not executed
+    actual: "Trên đầu trang Hồ sơ sinh viên hiển thị nút 'Xuất phiếu PDF' ở trạng thái sẵn sàng bên cạnh nút 'Gửi tư vấn học thuật'."
+    result: Pass
   - step: 2
     detail: Nhấn nút 'Xuất phiếu PDF'.
     expected: Nút chuyển sang trạng thái 'Đang tạo PDF...', sau đó trình duyệt tải xuống file PDF theo chuẩn tên 'phieu-ho-so-nang-luc-<MSSV>-<YYYYMMDD-HHmm>.pdf' kèm thông báo thành công.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Xuất phiếu PDF' tải xuống thành công file 'phieu-ho-so-nang-luc-23110289-20261226-1437.pdf' (56104 bytes). (ADM_040_phieu-ho-so-nang-luc-23110289-20261226-1437.pdf)"
+    result: Pass
   - step: 3
     detail: Mở file PDF vừa tải về bằng trình đọc PDF (Chrome/Edge/Adobe) để kiểm tra trình bày.
     expected: Phiếu hiển thị chuẩn khổ A4, không lỗi font tiếng Việt có dấu, có đầy đủ thông tin sinh viên, trình độ CEFR, năng lực ước lượng, kết quả theo kỹ năng và lịch sử các lần thi.
-    actual: ''
-    result: Not executed
+    actual: "Kiểm tra file PDF: 6 trang khổ A4 (595.3x841.9pt), trích xuất 2115 ký tự tiếng Việt có dấu đầy đủ thông tin sinh viên, CEFR và lịch sử thi. (ADM_040_step3_pdf_preview.png)"
+    result: Pass
 - id: ADM_041
   module: Admin
   srs_ref: F-02, UCADM04, S14
@@ -1891,9 +1891,9 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: ''
-    date_tested: ''
-    status: Not executed
+    tester: "Đăng"
+    date_tested: "2026-12-26"
+    status: Pass
   prerequisites:
   - Quản trị viên đang mở trang Hồ sơ sinh viên (/admin/students/[studentId]) của 1 sinh viên có email hợp lệ (truy cập được hộp thư để kiểm chứng).
   - Hệ thống đã cấu hình gửi email SMTP hoạt động.
@@ -1903,35 +1903,35 @@
   - step: 1
     detail: Tại trang Hồ sơ sinh viên có email, nhấn nút 'Gửi tư vấn học thuật'.
     expected: "Mở hộp thoại 'Gửi tư vấn học thuật' hiển thị dòng 'Người nhận: <email SV>', ô 'Tiêu đề email' và ô 'Nội dung tư vấn' đã điền sẵn mẫu gợi ý theo trình độ CEFR và chủ đề hay sai của sinh viên."
-    actual: ''
-    result: Not executed
+    actual: "Mở hộp thoại 'Gửi tư vấn học thuật' trên hồ sơ sinh viên 23110289 (đã tạm đổi email nhận sang phamdang25805@gmail.com), hiển thị 'Người nhận: phamdang25805@gmail.com', Tiêu đề email điền sẵn (66 ký tự) và Nội dung tư vấn điền sẵn (409 ký tự). (ADM_041_step1_modal_prefilled.png)"
+    result: Pass
   - step: 2
     detail: Xóa trắng ô 'Tiêu đề email' rồi nhấn nút 'Gửi email ngay'.
     expected: Hiển thị thông báo lỗi 'Vui lòng nhập tiêu đề email.' ngay trong hộp thoại và không gửi email.
-    actual: ''
-    result: Not executed
+    actual: "Xóa trắng ô 'Tiêu đề email' rồi nhấn 'Gửi email ngay': hiển thị lỗi 'Vui lòng nhập tiêu đề email.' trong hộp thoại và không gửi email. (ADM_041_step2_empty_subject.png)"
+    result: Pass
   - step: 3
     detail: Nhấn liên kết 'Điền lại mẫu gợi ý' trên hộp thoại.
     expected: Cả ô 'Tiêu đề email' và ô 'Nội dung tư vấn' được khôi phục lại đúng nội dung mẫu gợi ý ban đầu.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn 'Điền lại mẫu gợi ý': cả Tiêu đề email và Nội dung tư vấn được khôi phục đúng mẫu gợi ý ban đầu."
+    result: Pass
   - step: 4
     detail: Xóa trắng ô 'Nội dung tư vấn' rồi nhấn nút 'Gửi email ngay'.
     expected: Hiển thị thông báo lỗi 'Vui lòng nhập nội dung tư vấn học thuật.' và không gửi email.
-    actual: ''
-    result: Not executed
+    actual: "Xóa trắng ô 'Nội dung tư vấn' rồi nhấn 'Gửi email ngay': hiển thị lỗi 'Vui lòng nhập nội dung tư vấn học thuật.' và không gửi email. (ADM_041_step4_empty_body.png)"
+    result: Pass
   - step: 5
     detail: Nhấn lại 'Điền lại mẫu gợi ý', chỉnh sửa bổ sung 1 câu nhận xét cá nhân rồi nhấn nút 'Gửi email ngay'.
     expected: Nút chuyển sang 'Đang gửi...', sau đó hộp thoại tự đóng và hiển thị thông báo 'Đã gửi email tư vấn học thuật tới <email SV>'.
-    actual: ''
-    result: Not executed
+    actual: "Nhấn lại 'Điền lại mẫu gợi ý', bổ sung câu nhận xét cá nhân và nhấn 'Gửi email ngay': email đã gửi thành công (nút hiển thị 'Đang gửi...'), hộp thoại đóng và hiển thị thông báo 'Đã gửi email tư vấn học thuật tới phamdang25805@gmail.com'. (Đã khôi phục email gốc của sinh viên 23110289 về phoai4355@gmail.com sau khi gửi). (ADM_041_step5_sent_toast.png)"
+    result: Pass
   - step: 6
     detail: Mở hộp thư email của sinh viên để kiểm tra thư vừa nhận.
     expected: Sinh viên nhận được email tư vấn học thuật có đúng tiêu đề, nội dung vừa gửi, khung tóm tắt kết quả CEFR và địa chỉ phản hồi (Reply-To) của người gửi.
-    actual: ''
-    result: Not executed
+    actual: "Sinh viên nhận được email tư vấn học thuật tại hộp thư phamdang25805@gmail.com (Gmail chuyển vào mục Thư rác/Spam do địa chỉ Reply-To là admin@example.test) với đầy đủ tiêu đề 'Tư vấn lộ trình học tập tiếng Anh (Trình độ Pre-A1) - Nguyễn Văn A', nội dung mẫu kèm nhận xét bổ sung, khung tóm tắt kết quả gần nhất (CEFR: Pre-A1, θ = -2.69 (±0.45)) và thông tin người gửi/Email liên hệ admin@example.test. (ADM_041_step6_email_received.png)"
+    result: Pass
   - step: 7
     detail: (Nếu có sinh viên chưa có địa chỉ email) Mở trang Hồ sơ sinh viên đó và quan sát nút 'Gửi tư vấn học thuật'.
     expected: Nút 'Gửi tư vấn học thuật' bị vô hiệu hóa kèm gợi ý 'Sinh viên chưa có email nên không thể gửi tư vấn học thuật.'.
-    actual: ''
+    actual: "Không áp dụng (N/A): Toàn bộ 13/13 sinh viên trên Staging đều đã có địa chỉ email nên điều kiện '(Nếu có sinh viên chưa có địa chỉ email)' không phát sinh."
     result: Not executed
