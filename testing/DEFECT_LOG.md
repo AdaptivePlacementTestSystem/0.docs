@@ -1,13 +1,13 @@
 # Danh sách Defect & Báo cáo lỗi chi tiết (Rubric TC2.5 — Bảng 6.2)
 
 - **Nguồn Bug Tracker:** GitHub Issues `AdaptivePlacementTestSystem/0.docs` (label `type:defect`)
-- **Thời điểm tổng hợp:** 2026-12-26 20:47
+- **Thời điểm tổng hợp:** 2026-12-26 21:04
 
 ## 1. Tổng hợp trạng thái Defect
 
 | Tổng số Defect | Open | In Progress | Fixed (chờ verify) | Verified (đã đóng) | Blocker / Critical còn mở |
 |---:|---:|---:|---:|---:|---:|
-| **32** | 0 | 0 | 1 | 31 | **0** |
+| **32** | 0 | 0 | 0 | 32 | **0** |
 
 ## 2. Bảng theo dõi Defect (Bug Tracker Summary)
 
@@ -26,7 +26,7 @@
 | DEF-061 | [#61](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/61) | N/A | BE | [DEFECT][T-H4/T-H5] S11 đếm sai decidedCount/trạng thái; GV B bỏ sót FINAL_APPROVED và lỗi 404 khi mở lô chưa có FIRST_APPROVED | Major | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
 | DEF-062 | [#62](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/62) | N/A | BE | [DEFECT][T-H2] Lộ câu AI_REJECTED cho GV qua TeacherItemAccess, GET /items và hộp việc GV A (vi phạm DC-43) | Major | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
 | DEF-063 | [#63](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/63) | N/A | BE | [DEFECT][S-C1] GET /api/v1/sessions/:id/resume trả raw Redis cacheState, rò rỉ theta, se, lastSkillPicked lúc đang thi | Critical | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
-| DEF-064 | [#64](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/64) | N/A | FE | [DEFECT][A-C1] Vòng lặp redirect vô hạn (ERR_TOO_MANY_REDIRECTS) khi token bị thu hồi server-side nhưng cookie apt_token chưa hết exp | Critical | High | Hphuong01675 | dangpham258 | Fixed | — | — | — |
+| DEF-064 | [#64](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/64) | N/A | FE | [DEFECT][A-C1] Vòng lặp redirect vô hạn (ERR_TOO_MANY_REDIRECTS) khi token bị thu hồi server-side nhưng cookie apt_token chưa hết exp | Critical | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
 | DEF-065 | [#65](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/65) | N/A | FE | [DEFECT][A-C2] 3 route BFF Auth không forward X-Forwarded-For khiến mọi user dùng chung IP Next.js, dễ bị khóa rate-limit toàn hệ thống | Critical | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
 | DEF-066 | [#66](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/66) | N/A | BE | [DEFECT][S-M1] GET /exam-rounds/mine và GET /exam-rounds/:id làm lộ kỳ thi DRAFT chưa công bố cho sinh viên | Major | Medium | Hphuong01675 | dangpham258 | Verified | — | — | — |
 | DEF-067 | [#67](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/67) | N/A | BE | [DEFECT][S-H2] SubmitResponseUseCase không kiểm tra quá hạn expiresAt trước khi chấm/lưu đáp án (lách luật K5) | Major | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
@@ -550,7 +550,7 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Severity** | Critical |
 | **Assigned to** | dangpham258 |
 | **Priority** | High |
-| **Status** | **Fixed** |
+| **Status** | **Verified** |
 | **Fix PR / Commit** | — |
 | **Regression Test Ref** | — |
 | **CI Run Link** | — |
