@@ -1,0 +1,38 @@
+# Schema chuẩn cho bộ Test Case thao tác người dùng (`0.docs/testing/cases/*.yaml`)
+# Khớp 100% các trường cơ bản của mẫu Nhom20_TestCases.xlsx (không chứa trường kỹ thuật code/API)
+
+schema_version: "2.0"
+
+files:
+  - auth.yaml      # Luồng Xác thực & Phân quyền (Phương & Đăng làm chung)
+  - student.yaml   # Luồng Sinh viên (Đăng viết — Phương review)
+  - teacher.yaml   # Luồng Giảng viên (Đăng viết — Phương review)
+  - admin.yaml     # Luồng Quản trị viên (Phương viết — Đăng review)
+
+enums:
+  status:
+    - Not executed
+    - Pass
+    - Fail
+    - Suspended
+    - Crashed
+
+required_fields:
+  - id             # Mã duy nhất (VD: AUTH_001, STU_001, TCH_001, ADM_001)
+  - module         # Nhóm luồng chức năng (Auth | Student | Teacher | Admin)
+  - description    # Mô tả ngắn mục tiêu thao tác cần kiểm thử
+  - created_by     # Người viết ("Phương" hoặc "Đăng")
+  - reviewed_by    # Người rà soát ("Đăng" hoặc "Phương")
+  - version        # Phiên bản TC (VD: "1.0")
+  - qa_log:
+      tester: ""           # Tên người chạy test thực tế
+      date_tested: ""      # Ngày chạy thực tế (YYYY-MM-DD)
+      status: "Not executed"
+  - prerequisites  # Danh sách điều kiện trước khi thao tác (>= 1 mục)
+  - test_data      # Danh sách dữ liệu nhập thử (>= 1 mục)
+  - steps          # Danh sách bước thao tác của người dùng (>= 1 bước):
+                   #   - step: int (1, 2, 3...)
+                   #     detail: str (thao tác người dùng bấm/nhập trên giao diện)
+                   #     expected: str (kết quả hiển thị mong đợi trên màn hình)
+                   #     actual: str ("" khi chưa chạy)
+                   #     result: "Not executed" | "Pass" | "Fail" | "Suspended" | "Crashed"

@@ -1,0 +1,19 @@
+R-05 — Coverage Frontend, artifact `coverage-frontend` của CI run 51961447048 (pipeline, push main@c7d9d25, 2026-12-26)
+Nguồn: Coverage summary in CI log (`npm run test:cov`, vitest v8) — khớp với lcov.info trong artifact.
+
+Statements   : 70.7% ( 2764/3909 )
+Branches     : 67.78% ( 2718/4010 )
+Functions    : 58.86% ( 687/1167 )
+Lines        : 73.87% ( 2551/3453 )
+
+Theo khu vực (tính từ lcov.info):
+area              Lines%   LH/LF       Branches%   BRH/BRF
+src/app                           67.63    328/485     65.68       356/542
+src/features                      75.27    1342/1783   70.80       1547/2185
+src/components                    78.12    150/192     69.29       185/267
+src/lib                           75.15    366/487     72.27       404/559
+src/mocks                         74.19    345/465     51.26       224/437
+src/messages                      86.96    20/23       100.00      2/2
+other (root/proxy/instrumentation) 0.00     0/18        0.00        0/18
+
+Ghi chú: 164 file trong lcov.info; tổng theo lcov khớp CI (Lines 2551/3453, Branches 2718/4010, Functions 687/1167).

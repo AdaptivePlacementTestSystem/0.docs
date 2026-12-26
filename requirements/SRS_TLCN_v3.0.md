@@ -1229,7 +1229,7 @@ API `GET /api/v1/reports/overview?examRoundId=` (chỉ ADMIN). Trả `studentsCo
 |---|---|---|
 | SV đã thi | Số SV khác nhau có ít nhất một `test_sessions` `COMPLETED` (gồm `TIMEOUT`, không gồm `ABANDONED`) | Có |
 | Câu vào ngân hàng | Số `items` có `status = FINAL_APPROVED` | Không |
-| Lô cần xử lý | Số `item_batches` ở `READY_TO_ASSIGN`, `READY_TO_FINALIZE`, `FAILED`, `PARTIAL` (đang chờ Admin; `IN_REVIEW` chờ GV nên không tính) | Không |
+| Lô cần xử lý | Số `item_batches` ở `READY_TO_ASSIGN`, `READY_TO_FINALIZE`, `FINAL_CHECKED`, `FAILED`, `PARTIAL`, `PARTIALLY_IMPORTED` (đang chờ Admin; `IN_REVIEW` chờ GV nên không tính) | Không |
 | Kỳ đang mở | Số kỳ có `effectiveStatus = OPEN` (BR-10) | Không |
 | Phân phối CEFR | Mức CEFR của hồ sơ mới nhất của mỗi SV (mỗi SV một lần) | Có |
 | Thống kê trạng thái câu | Đếm `items` theo 6 giá trị `ItemStatus`; `AI_REJECTED` chỉ hiển thị cho Admin | Không |
