@@ -43,9 +43,15 @@
     result: Pass
   - step: 5
     detail: Nhập email và mật khẩu hợp lệ của tài khoản Giảng viên rồi nhấn nút 'Đăng nhập'.
+<<<<<<< Updated upstream
     expected: Đăng nhập thành công và chuyển sang khu vực Giảng viên (/teacher/items) hiển thị thanh điều hướng gồm 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Tra cứu sinh viên'.
     actual: "Thanh điều hướng Giảng viên trên /teacher/items hiển thị 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Hồ sơ sinh viên' — không khớp nhãn 'Tra cứu sinh viên' trong bước kiểm thử. (AUTH_001_step5_FAIL.png)"
     result: Fail
+=======
+    expected: Đăng nhập thành công và chuyển sang khu vực Giảng viên (/teacher/items) hiển thị thanh điều hướng gồm 'Hộp việc', 'Ngân hàng câu hỏi', 'Báo cáo thống kê', 'Hồ sơ sinh viên'.
+    actual: ''
+    result: Not executed
+>>>>>>> Stashed changes
   - step: 6
     detail: Nhấn nút 'Đăng xuất' trên thanh điều hướng của Giảng viên.
     expected: Phiên đăng nhập kết thúc và trình duyệt quay về trang đăng nhập (/login).
