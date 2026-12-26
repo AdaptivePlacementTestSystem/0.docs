@@ -1,0 +1,83 @@
+flowchart LR
+  classDef browser fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+  classDef bff fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+  classDef guard fill:#fff3e0,stroke:#ef6c00,color:#e65100
+  classDef s1 fill:#f3e5f5,stroke:#6a1b9a,color:#4a148c
+  classDef s2 fill:#e0f7fa,stroke:#00838f,color:#006064
+  classDef s3 fill:#fff8e1,stroke:#f9a825,color:#f57f17
+  classDef s4 fill:#fce4ec,stroke:#c2185b,color:#880e4f
+  classDef s5 fill:#e8eaf6,stroke:#3949ab,color:#1a237e
+  classDef s6 fill:#eceff1,stroke:#546e7a,color:#263238
+
+  Browser["Browser — Next.js App Router (5 route groups, 43 pages)"]:::browser
+
+  subgraph BFF["Next.js BFF — 9 route handlers (frontend/src/app/api/**)"]
+    BFF_AUTH["/api/auth/* — 6 routes<br/>POST login · logout · change-password<br/>POST forgot-password · reset-password<br/>GET session-expired"]:::bff
+    BFF_HEALTH["/api/health* — 2 routes<br/>GET /api/health<br/>GET /api/health/live"]:::bff
+    BFF_PROXY["/api/proxy/[...path] — 1 route<br/>ALL methods → /api/v1/*"]:::bff
+  end
+
+  subgraph GUARDS["NestJS Global Guards"]
+    G1["JwtAuthGuard"]:::guard
+    G2["RolesGuard"]:::guard
+    G3["ThrottlerGuard / AuthThrottlerGuard"]:::guard
+    G4["EduZApiKeyGuard"]:::guard
+    G5["ProfileAccessGuard"]:::guard
+  end
+
+  subgraph BACKEND["NestJS Backend — 88 paths / 97 operations (backend/openapi.json)"]
+    subgraph S1["Auth & Account — 22 ops"]
+      S1_Auth["Auth — 5 ops"]
+      S1_UserAdmin["UserAdmin — 6 ops"]
+      S1_AccountActions["AccountActions — 4 ops"]
+      S1_UserImport["UserImport — 7 ops"]
+    end
+    subgraph S2["Exam Round & Roster — 19 ops"]
+      S2_ExamRound["ExamRound — 13 ops"]
+      S2_RosterGrid["RosterGrid — 6 ops"]
+    end
+    subgraph S3["Item Bank, Generation & Review — 36 ops"]
+      S3_ItemBank["ItemBank — 2 ops"]
+      S3_Teacher_Item_Review["Teacher Item Review — 10 ops"]
+      S3_AdminItemBatches["AdminItemBatches — 3 ops"]
+      S3_AssignBatch["AssignBatch — 5 ops"]
+      S3_CreateAiBatch["CreateAiBatch — 1 ops"]
+      S3_FinalizeBatch["FinalizeBatch — 6 ops"]
+      S3_ImportQuestionBatches["ImportQuestionBatches — 7 ops"]
+      S3_RetryBatchChecks["RetryBatchChecks — 2 ops"]
+    end
+    subgraph S4["Test Session & CAT — 7 ops"]
+      S4_TestSession["TestSession — 7 ops"]
+    end
+    subgraph S5["Language Profile & Reporting — 11 ops"]
+      S5_LanguageProfile["LanguageProfile — 5 ops"]
+      S5_Reporting["Reporting — 6 ops"]
+    end
+    subgraph S6["Health & EduZ M2M — 2 ops"]
+      S6_Health["Health — 2 ops"]
+    end
+  end
+
+  Browser --> BFF_AUTH
+  Browser --> BFF_HEALTH
+  Browser --> BFF_PROXY
+  BFF_AUTH --> G1
+  BFF_AUTH --> G3
+  BFF_HEALTH --> BACKEND
+  BFF_PROXY --> G1
+  G1 --> G2
+  G2 --> G3
+  G3 --> S1
+  G3 --> S2
+  G3 --> S3
+  G3 --> S4
+  G3 --> S5
+  G4 --> S5
+  G5 --> S5
+  BACKEND --> S6
+  class S1 s1
+  class S2 s2
+  class S3 s3
+  class S4 s4
+  class S5 s5
+  class S6 s6

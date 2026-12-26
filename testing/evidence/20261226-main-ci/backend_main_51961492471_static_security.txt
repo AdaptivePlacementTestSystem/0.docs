@@ -1,0 +1,67 @@
+# backend main@251ef59 (GitHub Actions run 51961492471, 2026-12-26) — Static Analysis & Security Evidence
+# URL: https://github.com/AdaptivePlacementTestSystem/backend/actions/runs/51961492471
+# Nguồn: `gh run view 51961492471 --repo AdaptivePlacementTestSystem/backend --log` (đã lọc bỏ env/secret).
+
+## [security] gitleaks 8.18.4
+^[[36;1m./gitleaks detect --source . --redact --verbose^[[0m
+^[[90m2:30PM^[[0m ^[[32mINF^[[0m 48 commits scanned.
+^[[90m2:30PM^[[0m ^[[32mINF^[[0m scan completed in 469ms
+^[[90m2:30PM^[[0m ^[[32mINF^[[0m no leaks found
+
+## [security] npm audit --omit=dev --audit-level=high
+# npm audit report
+uuid  <11.1.1
+Severity: moderate
+uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided - https://github.com/advisories/GHSA-w5hq-g745-h8pq
+fix available via `npm audit fix --force`
+Will install exceljs@3.4.0, which is a breaking change
+node_modules/uuid
+  exceljs  >=3.5.0
+  Depends on vulnerable versions of uuid
+  node_modules/exceljs
+2 moderate severity vulnerabilities
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+## [build-test] oxlint
+> oxlint --type-aware src/ test/ scripts/simulate-cat.ts
+Found 0 warnings and 0 errors.
+Finished in 1.1s on 408 files with 111 rules using 4 threads.
+
+## [build-test] jscpd
+Format      Files analyzed  Total lines  Total tokens  Clones found  Duplicated lines  Duplicated tokens
+typescript  355              41770        239553        109           1218 (2.92%)      7438 (3.10%)
+Total:      355              41770        239553        109           1218 (2.92%)      7438 (3.10%)
+Found 109 clones.
+
+## [build-test] typecheck
+> backend@0.0.1 typecheck
+> tsc --noEmit -p tsconfig.json
+(exit 0 — 0 lỗi kiểu)
+
+## [build-test] format:check
+> backend@0.0.1 format:check
+> prettier --check "src/**/*.ts" "test/**/*.ts" "scripts/simulate-cat.ts"
+Checking formatting...
+All matched files use Prettier code style!
+
+## [build-test] vitest unit (test:cov)
+^[[2m Test Files ^[[22m ^[[1m^[[32m129 passed^[[39m^[[22m^[[90m (129)^[[39m
+^[[2m      Tests ^[[22m ^[[1m^[[32m840 passed^[[39m^[[22m^[[90m (840)^[[39m
+^[[2m   Duration ^[[22m 25.95s^[[2m (transform 3.11s, setup 0ms, import 34.12s, tests 18.97s, environment 11ms)^[[22m
+Coverage summary:
+=============================== Coverage summary ===============================
+Statements   : 80.66% ( 4744/5881 )
+Branches     : 71.56% ( 3173/4434 )
+Functions    : 72.81% ( 766/1052 )
+Lines        : 82.07% ( 4542/5534 )
+
+## [build-test] vitest E2E (test:e2e)
+^[[2m Test Files ^[[22m ^[[1m^[[32m20 passed^[[39m^[[22m^[[90m (20)^[[39m
+^[[2m      Tests ^[[22m ^[[1m^[[32m59 passed^[[39m^[[22m^[[90m (59)^[[39m
+^[[2m   Duration ^[[22m 18.95s^[[2m (transform 886ms, setup 0ms, import 5.62s, tests 11.54s, environment 1ms)^[[22m
+
+## [build-test] OpenAPI contract
+OpenAPI coverage: 97 inventoried operations, 0 explicitly deferred.
+OpenAPI HTTP smoke tests passed: login, start and submit
+ℹ tests 4 / pass 4 / fail 0 (contract) + ℹ tests 5 / pass 5 / fail 0 (HTTP smoke)

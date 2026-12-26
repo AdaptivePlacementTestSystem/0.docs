@@ -1,0 +1,30 @@
+{
+  "backend": {
+    "run_id": 51961492592,
+    "head_branch": "main",
+    "head_sha": "251ef599b319af9feab13cf4297d8b7756ae1cd5",
+    "conclusion": "success",
+    "html_url": "https://github.com/AdaptivePlacementTestSystem/backend/actions/runs/51961492592",
+    "jobs": [
+      {
+        "name": "analyze",
+        "conclusion": "success"
+      }
+    ],
+    "open_code_scanning_alerts": 0
+  },
+  "frontend": {
+    "run_id": 51961447052,
+    "head_branch": "main",
+    "head_sha": "c7d9d25c79d4ce7bdceccd974eec7cb3aa7c9986",
+    "conclusion": "success",
+    "html_url": "https://github.com/AdaptivePlacementTestSystem/frontend/actions/runs/51961447052",
+    "jobs": [
+      {
+        "name": "analyze",
+        "conclusion": "success"
+      }
+    ],
+    "open_code_scanning_alerts": 0
+  }
+}

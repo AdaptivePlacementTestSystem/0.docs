@@ -1,0 +1,70 @@
+# frontend main@c7d9d25 (GitHub Actions run 51961447048, 2026-12-26) — Static Analysis & Security Evidence
+# URL: https://github.com/AdaptivePlacementTestSystem/frontend/actions/runs/51961447048
+# Nguồn: `gh run view 51961447048 --repo AdaptivePlacementTestSystem/frontend --log` (đã lọc bỏ env/secret).
+
+## [security] gitleaks 8.18.4
+^[[36;1m./gitleaks detect --source . --redact --verbose^[[0m
+^[[90m2:30PM^[[0m ^[[32mINF^[[0m 41 commits scanned.
+^[[90m2:30PM^[[0m ^[[32mINF^[[0m scan completed in 369ms
+^[[90m2:30PM^[[0m ^[[32mINF^[[0m no leaks found
+
+## [security] npm audit --omit=dev --audit-level=high
+# npm audit report
+next  16.0.0 - 16.4.4
+Severity: moderate
+Next.js: Information disclosure across root params when a 'use cache' function is called through unstable_cache() - https://github.com/advisories/GHSA-mfr8-8qww-v76h
+Next.js: Cache leak across root param values in nested 'use cache' functions via delayed inner stream metadata - https://github.com/advisories/GHSA-vc7v-qv4w-wrv8
+Next.js: SVG rejection bypass in the image optimization - https://github.com/advisories/GHSA-7qx7-33qx-rqx2
+Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes - https://github.com/advisories/GHSA-f3mh-rxg3-f5g2
+Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses - https://github.com/advisories/GHSA-pc58-hwjq-p385
+Next.js: Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments - https://github.com/advisories/GHSA-rhh4-g77r-r9qj
+Next.js: Cache poisoning of shared fallback shells in Cache Components via request-supplied placeholder route params - https://github.com/advisories/GHSA-vvgp-ww4w-46vf
+fix available via `npm audit fix --force`
+Will install next@16.5.3, which is outside the stated dependency range
+node_modules/next
+1 moderate severity vulnerability
+To address all issues, run:
+  npm audit fix --force
+
+## [build-test] eslint
+> frontend@0.1.0 lint
+> eslint
+(exit 0 — 0 lỗi, 0 cảnh báo; không có output problem nào)
+
+## [build-test] jscpd
+Format      Files analyzed  Total lines  Total tokens  Clones found  Duplicated lines  Duplicated tokens
+tsx         115              16281        93214         31            419 (2.57%)      2519 (2.70%)
+typescript  42               4915         31160         11            80 (1.63%)       816 (2.62%)
+Total:      157              21196        124374        42            499 (2.35%)      3335 (2.68%)
+Found 42 clones.
+
+## [build-test] typecheck
+> frontend@0.1.0 typecheck
+> cross-env API_BASE_URL=http://localhost:3001/api/v1 next typegen && tsc --noEmit
+Generating route types...
+✓ Types generated successfully
+(exit 0 — 0 lỗi kiểu)
+
+## [build-test] format:check
+> frontend@0.1.0 format:check
+> prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+
+## [build-test] vitest unit (test:cov)
+^[[2m Test Files ^[[22m ^[[1m^[[32m54 passed^[[39m^[[22m^[[90m (54)^[[39m
+^[[2m      Tests ^[[22m ^[[1m^[[32m425 passed^[[39m^[[22m^[[90m (425)^[[39m
+^[[2m   Duration ^[[22m 33.67s^[[2m (environment 42%, tests 26%, import 18%, setup 6%, transform 4%, worker 3%)^[[22m
+Coverage summary:
+=============================== Coverage summary ===============================
+Statements   : 70.7% ( 2764/3909 )
+Branches     : 67.78% ( 2718/4010 )
+Functions    : 58.86% ( 687/1167 )
+Lines        : 73.87% ( 2551/3453 )
+
+## [e2e] Playwright
+Running 6 tests using 1 worker
+6 passed (16.8s)
+
+## [build-test] OpenAPI types check
+API type check passed; 30 existing manual-type calls remain in the debt baseline.
