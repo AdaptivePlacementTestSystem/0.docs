@@ -338,17 +338,10 @@
     actual: "Hiển thị 'Đã thu hồi quyền Admin.', tài khoản 'R2GV288397' trở về giảng viên thường (nút quay lại 'Nâng lên Admin')."
     result: Pass
   - step: 6
-<<<<<<< Updated upstream
-    detail: Tìm dòng của chính tài khoản Admin đang đăng nhập (hoặc Admin duy nhất còn lại) và quan sát các nút thao tác.
-    expected: Các nút 'Khóa' và 'Thu hồi Admin' bị vô hiệu hóa kèm gợi ý 'Bạn không thể thực hiện thao tác này với chính mình.' (không thể tự khóa hay thu hồi Admin cuối).
-    actual: "Không tìm thấy dòng tài khoản Admin đang đăng nhập ('admin@example.test') trong tab Giảng viên (bảng hiển thị 'Không có tài khoản nào khớp.'). (ADM_007_step6_FAIL.png)"
-    result: Fail
-=======
     detail: Tìm email của chính tài khoản Admin đang đăng nhập trong ô tìm kiếm của tab 'Giảng viên'.
     expected: Danh sách chủ động ẩn chính tài khoản Admin đang đăng nhập (tránh tự khóa / tự thu hồi quyền trên UI), hiển thị 'Không có tài khoản nào khớp.' (khi có 2 Admin khác nhau, Admin còn lại hiển thị bình thường với nút Khóa/Gửi lại mật khẩu tạm bị vô hiệu hóa).
-    actual: ''
-    result: Not executed
->>>>>>> Stashed changes
+    actual: "Không tìm thấy dòng tài khoản Admin đang đăng nhập ('admin@example.test') trong tab Giảng viên (bảng hiển thị 'Không có tài khoản nào khớp.'). (ADM_007_step6_FAIL.png)"
+    result: Fail
 - id: ADM_008
   module: Admin
   srs_ref: F-23, UCADM08, S19
