@@ -36,7 +36,7 @@
 
 ## Vướng mắc / rủi ro phát sinh
 - **Hạn nộp sớm Mục 14 (`09:54 31/12/2026` — cần GVHD duyệt):** Bản PDF nén đã sẵn sàng (`Nhom06_BaoCao_TLCN.pdf`, `2,08 MB ≤ 5 MB`), cần nộp sớm ngày `27–28/12` và nhắn GVHD xác nhận duyệt.
-- **Nhánh `0.docs@develop` (`370f4c6`) chưa merge `main` (`e44536a`):** Còn `12` commit (gồm QA Đợt 2 `114/114`, `DEFECT_LOG`, log `26/12`) cần mở PR phát hành `develop → main` trước khi gửi link cổng.
+- **Nhánh `0.docs@develop` (`370f4c6`) chưa merge `main` (`e44536a`):** Còn `12` commit trước nhánh này (`370f4c6..e44536a`), và sẽ là `13` commit chờ merge `develop → main` sau khi PR `docs/sync-submission-evidence-20261226` được squash-merge vào `develop` (gồm QA Đợt 2 `114/114`, `DEFECT_LOG`, log `26/12`); cần hoàn tất trước khi gửi link cổng.
 - **Mục 13 (Kết quả nổi bật — TC6):** Nhóm đã bỏ khỏi báo cáo cuối theo hướng dẫn Khoa; cần xác nhận cách đóng mục với GVHD trước `22:36 31/12`.
 - **Nợ đồng bộ tài liệu:** `requirements/SRS_TLCN_v3.0.docx` và sơ đồ chưa xuất lại cho 2 tính năng mới ngày `25/12` (đã cập nhật đầy đủ trên `SRS_TLCN_v3.0.md`).
 - **Cảnh báo moderate `next@16.4.3` (`ISS-009`):** Đóng băng có chủ đích `[KL]` để giữ ổn định bản Production đã kiểm thử `114/114 PASS`; nâng cấp ở nhánh hậu tiểu luận.

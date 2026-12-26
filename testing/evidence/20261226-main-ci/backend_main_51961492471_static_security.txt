@@ -3,10 +3,10 @@
 # Nguồn: `gh run view 51961492471 --repo AdaptivePlacementTestSystem/backend --log` (đã lọc bỏ env/secret).
 
 ## [security] gitleaks 8.18.4
-^[[36;1m./gitleaks detect --source . --redact --verbose^[[0m
-^[[90m2:30PM^[[0m ^[[32mINF^[[0m 48 commits scanned.
-^[[90m2:30PM^[[0m ^[[32mINF^[[0m scan completed in 469ms
-^[[90m2:30PM^[[0m ^[[32mINF^[[0m no leaks found
+./gitleaks detect --source . --redact --verbose
+2:30PM INF 48 commits scanned.
+2:30PM INF scan completed in 469ms
+2:30PM INF no leaks found
 
 ## [security] npm audit --omit=dev --audit-level=high
 # npm audit report
@@ -46,9 +46,9 @@ Checking formatting...
 All matched files use Prettier code style!
 
 ## [build-test] vitest unit (test:cov)
-^[[2m Test Files ^[[22m ^[[1m^[[32m129 passed^[[39m^[[22m^[[90m (129)^[[39m
-^[[2m      Tests ^[[22m ^[[1m^[[32m840 passed^[[39m^[[22m^[[90m (840)^[[39m
-^[[2m   Duration ^[[22m 25.95s^[[2m (transform 3.11s, setup 0ms, import 34.12s, tests 18.97s, environment 11ms)^[[22m
+ Test Files  129 passed (129)
+      Tests  840 passed (840)
+   Duration  25.95s (transform 3.11s, setup 0ms, import 34.12s, tests 18.97s, environment 11ms)
 Coverage summary:
 =============================== Coverage summary ===============================
 Statements   : 80.66% ( 4744/5881 )
@@ -57,9 +57,9 @@ Functions    : 72.81% ( 766/1052 )
 Lines        : 82.07% ( 4542/5534 )
 
 ## [build-test] vitest E2E (test:e2e)
-^[[2m Test Files ^[[22m ^[[1m^[[32m20 passed^[[39m^[[22m^[[90m (20)^[[39m
-^[[2m      Tests ^[[22m ^[[1m^[[32m59 passed^[[39m^[[22m^[[90m (59)^[[39m
-^[[2m   Duration ^[[22m 18.95s^[[2m (transform 886ms, setup 0ms, import 5.62s, tests 11.54s, environment 1ms)^[[22m
+ Test Files  20 passed (20)
+      Tests  59 passed (59)
+   Duration  18.95s (transform 886ms, setup 0ms, import 5.62s, tests 11.54s, environment 1ms)
 
 ## [build-test] OpenAPI contract
 OpenAPI coverage: 97 inventoried operations, 0 explicitly deferred.

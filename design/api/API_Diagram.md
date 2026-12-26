@@ -18,73 +18,86 @@ flowchart LR
   classDef s4 fill:#fce4ec,stroke:#c2185b,color:#880e4f
   classDef s5 fill:#e8eaf6,stroke:#3949ab,color:#1a237e
   classDef s6 fill:#eceff1,stroke:#546e7a,color:#263238
+  classDef ext fill:#fafafa,stroke:#455a64,color:#263238
 
   Browser["Browser — Next.js App Router (5 route groups, 43 pages)"]:::browser
+  EDUZ["EduZ M2M Client"]:::ext
+  MONITOR["UptimeRobot / Monitor"]:::ext
 
   subgraph BFF["Next.js BFF — 9 route handlers (frontend/src/app/api/**)"]
     BFF_AUTH["/api/auth/* — 6 routes<br/>POST login · logout · change-password<br/>POST forgot-password · reset-password<br/>GET session-expired"]:::bff
-    BFF_HEALTH["/api/health* — 2 routes<br/>GET /api/health<br/>GET /api/health/live"]:::bff
     BFF_PROXY["/api/proxy/[...path] — 1 route<br/>ALL methods → /api/v1/*"]:::bff
+    BFF_H_LIVE["/api/health/live (BFF local 200)<br/>liveness probe — no Backend call"]:::bff
+    BFF_H_READY["/api/health (readiness proxy)<br/>public — bypasses JWT / Roles / Throttler guards"]:::bff
   end
 
   subgraph GUARDS["NestJS Global Guards"]
     G1["JwtAuthGuard"]:::guard
     G2["RolesGuard"]:::guard
     G3["ThrottlerGuard / AuthThrottlerGuard"]:::guard
-    G4["EduZApiKeyGuard"]:::guard
+    G4["EduZApiKeyGuard (fail-closed)"]:::guard
     G5["ProfileAccessGuard"]:::guard
   end
 
   subgraph BACKEND["NestJS Backend — 88 paths / 97 operations (backend/openapi.json)"]
-    subgraph S1["Auth & Account — 22 ops"]
+    subgraph S1["S1 — Auth & Account — 22 ops"]
       S1_Auth["Auth — 5 ops"]
       S1_UserAdmin["UserAdmin — 6 ops"]
       S1_AccountActions["AccountActions — 4 ops"]
       S1_UserImport["UserImport — 7 ops"]
     end
-    subgraph S2["Exam Round & Roster — 19 ops"]
+    subgraph S2["S2 — Exam Round & Roster — 19 ops"]
       S2_ExamRound["ExamRound — 13 ops"]
       S2_RosterGrid["RosterGrid — 6 ops"]
     end
-    subgraph S3["Item Bank, Generation & Review — 36 ops"]
+    subgraph S3["S3 — Item Bank, Generation & Review — 36 ops"]
       S3_ItemBank["ItemBank — 2 ops"]
       S3_Teacher_Item_Review["Teacher Item Review — 10 ops"]
       S3_AdminItemBatches["AdminItemBatches — 3 ops"]
       S3_AssignBatch["AssignBatch — 5 ops"]
-      S3_CreateAiBatch["CreateAiBatch — 1 ops"]
+      S3_CreateAiBatch["CreateAiBatch — 1 op"]
       S3_FinalizeBatch["FinalizeBatch — 6 ops"]
       S3_ImportQuestionBatches["ImportQuestionBatches — 7 ops"]
       S3_RetryBatchChecks["RetryBatchChecks — 2 ops"]
     end
-    subgraph S4["Test Session & CAT — 7 ops"]
+    subgraph S4["S4 — Test Session & CAT — 7 ops"]
       S4_TestSession["TestSession — 7 ops"]
     end
-    subgraph S5["Language Profile & Reporting — 11 ops"]
-      S5_LanguageProfile["LanguageProfile — 5 ops"]
+    subgraph S5["S5 — Language Profile & Reporting — 11 ops"]
+      S5_LanguageProfile["LanguageProfile — 5 ops<br/>incl. GET /api/v1/placement-profiles/{studentCode}/eduz-export (EduZ M2M)"]
       S5_Reporting["Reporting — 6 ops"]
     end
-    subgraph S6["Health & EduZ M2M — 2 ops"]
-      S6_Health["Health — 2 ops"]
+    subgraph S6["S6 — Health & Readiness — 2 ops"]
+      S6_Health["Health — 2 ops<br/>GET /api/v1/health · GET /api/v1/ready"]
     end
   end
 
   Browser --> BFF_AUTH
-  Browser --> BFF_HEALTH
   Browser --> BFF_PROXY
+  Browser --> BFF_H_LIVE
+  Browser --> BFF_H_READY
+
   BFF_AUTH --> G1
   BFF_AUTH --> G3
-  BFF_HEALTH --> BACKEND
   BFF_PROXY --> G1
+
+  EDUZ -->|X-API-Key| G4
+  MONITOR -->|public probes: /api/v1/health, /api/v1/ready| S6
+
+  BFF_H_READY -->|public readiness proxy — bypasses JWT / Roles / Throttler guards| S6
+
   G1 --> G2
   G2 --> G3
+  G2 --> G5
+
   G3 --> S1
   G3 --> S2
   G3 --> S3
   G3 --> S4
-  G3 --> S5
+
   G4 --> S5
   G5 --> S5
-  BACKEND --> S6
+
   class S1 s1
   class S2 s2
   class S3 s3
@@ -97,8 +110,11 @@ flowchart LR
 
 1. **Browser** (Next.js App Router, 5 route groups `(auth)`, `(student)`, `(exam)`, `(teacher)`, `(admin)`) gọi các route BFF nội bộ thay vì gọi trực tiếp backend.
 2. **Next.js BFF** gồm `9` route handlers: `6` route `/api/auth/*` (đăng nhập/đăng xuất/đổi mật khẩu/quên mật khẩu/đặt lại mật khẩu/hết phiên), `2` route `/api/health*` và `1` route proxy `/api/proxy/[...path]` chuyển tiếp mọi phương thức tới backend `/api/v1/*`.
-3. **NestJS Global Guards** xử lý xác thực/phân quyền: `JwtAuthGuard`, `RolesGuard`, `ThrottlerGuard`/`AuthThrottlerGuard`, `EduZApiKeyGuard` (M2M) và `ProfileAccessGuard` (chủ hồ sơ/ADMIN/TEACHER/EDUZ_SERVICE).
-4. **Backend** chia thành 5 phân hệ nghiệp vụ + Health/EduZ M2M, tổng cộng `18` controller và `97` operations trên `88` paths.
+   - `GET /api/health/live` trả `200` trực tiếp tại BFF (liveness probe — **không** gọi Backend).
+   - `GET /api/health` là readiness proxy công khai gọi Backend `GET /api/v1/ready` (`S6 — Health & Readiness`), bypass `JwtAuthGuard`/`RolesGuard`/`ThrottlerGuard`.
+3. **NestJS Global Guards** xử lý xác thực/phân quyền: `JwtAuthGuard` → `RolesGuard` → `ThrottlerGuard`/`AuthThrottlerGuard` rẽ nhánh độc lập tới `S1`, `S2`, `S3`, `S4`; `RolesGuard` → `ProfileAccessGuard` → `S5`; `EduZApiKeyGuard` (fail-closed) nhận `X-API-Key` trực tiếp từ `EduZ M2M Client` (không qua BFF) → `S5` (`GET /api/v1/placement-profiles/{studentCode}/eduz-export`).
+4. **Backend** chia thành 5 phân hệ nghiệp vụ + `S6 — Health & Readiness`, tổng cộng `18` controller và `97` operations trên `88` paths. `S6` chỉ gồm `Health (2)`: `GET /api/v1/health`, `GET /api/v1/ready` (Public; `UptimeRobot / Monitor` probe trực tiếp vào `S6`).
+5. **Không có lời gọi chéo giữa các phân hệ** trong sơ đồ: mỗi phân hệ `S1`–`S4` nhận nhánh độc lập từ bus Guards; `S5` nhận `ProfileAccessGuard` và `EduZApiKeyGuard`; `S6` chỉ nhận luồng công khai (BFF `/api/health` và `UptimeRobot / Monitor`).
 
 ### Phân bổ operations theo phân hệ
 
@@ -109,7 +125,7 @@ flowchart LR
 | `S3` | Item Bank, Generation & Review | Ngân hàng câu hỏi & sinh/duyệt AI | 8 | **36** |
 | `S4` | Test Session & CAT | CAT & phiên thi | 1 | **7** |
 | `S5` | Language Profile & Reporting | Kết quả, hồ sơ & báo cáo | 2 | **11** |
-| `S6` | Health & EduZ M2M | Health & tích hợp EduZ | 1 | **2** |
+| `S6` | Health & Readiness | Sức khỏe & sẵn sàng | 1 | **2** |
 | | **Tổng** | | **18** | **97** |
 
 ### BFF routes (9 route handlers)
@@ -122,8 +138,8 @@ flowchart LR
 | 4 | `/api/auth/forgot-password` | `POST` | `src/app/api/auth/forgot-password/route.ts` | Yêu cầu OTP quên mật khẩu |
 | 5 | `/api/auth/reset-password` | `POST` | `src/app/api/auth/reset-password/route.ts` | Đặt lại mật khẩu bằng OTP |
 | 6 | `/api/auth/session-expired` | `GET` | `src/app/api/auth/session-expired/route.ts` | Xóa cookie và chuyển hướng `/login?reason=expired` |
-| 7 | `/api/health` | `GET` | `src/app/api/health/route.ts` | Health check BFF |
-| 8 | `/api/health/live` | `GET` | `src/app/api/health/live/route.ts` | Liveness check cho Docker HEALTHCHECK |
+| 7 | `/api/health` | `GET` | `src/app/api/health/route.ts` | Readiness proxy công khai tới Backend `GET /api/v1/ready` (`S6`), bypass guards |
+| 8 | `/api/health/live` | `GET` | `src/app/api/health/live/route.ts` | Liveness trả `200` trực tiếp tại BFF (không gọi Backend) cho Docker `HEALTHCHECK` |
 | 9 | `/api/proxy/[...path]` | `ALL` | `src/app/api/proxy/[...path]/route.ts` | Proxy có kiểm soát tới backend `/api/v1/*` |
 
 ## 2. Danh mục đầy đủ 97 operations (theo controller)
@@ -307,7 +323,7 @@ flowchart LR
 | 2 | `GET` | `/api/v1/placement-profiles/{studentCode}/history` | JWT + ProfileAccessGuard (ADMIN/TEACHER any; STUDENT own) | Lịch sử kết quả của sinh viên |
 | 3 | `GET` | `/api/v1/placement-profiles/{studentCode}/pdf` | JWT + ProfileAccessGuard (ADMIN/TEACHER any; STUDENT own) | Xuất phiếu hồ sơ năng lực PDF A4 |
 | 4 | `POST` | `/api/v1/placement-profiles/{studentCode}/advice` | JWT + ProfileAccessGuard (ADMIN/TEACHER any; STUDENT own) | Gửi tư vấn học thuật qua email |
-| 5 | `GET` | `/api/v1/placement-profiles/{studentCode}/eduz-export` | EduZApiKey (M2M) + ProfileAccessGuard | Xuất LanguageProfile JSON v1 cho EduZ (M2M) |
+| 5 | `GET` | `/api/v1/placement-profiles/{studentCode}/eduz-export` | `EduZApiKeyGuard` (fail-closed) + `ProfileAccessGuard` | Xuất LanguageProfile JSON v1 cho EduZ (M2M) |
 
 #### `Reporting` — 6 operations
 
@@ -320,7 +336,7 @@ flowchart LR
 | 5 | `GET` | `/api/v1/reports/exam-rounds` | TEACHER, ADMIN | Danh sách kỳ thi có báo cáo |
 | 6 | `GET` | `/api/v1/reports/export-csv` | TEACHER, ADMIN | Xuất báo cáo CSV |
 
-### S6 — Health & EduZ M2M (Health & tích hợp EduZ) — 2 operations
+### S6 — Health & Readiness (Sức khỏe & sẵn sàng) — 2 operations
 
 #### `Health` — 2 operations
 
@@ -334,4 +350,6 @@ flowchart LR
 - `backend/openapi.json`: **88 paths**, **97 operations**, **18 tags/controllers**.
 - `frontend/src/app/api/**/route.ts`: **9 route handlers** (`6` auth + `2` health + `1` proxy).
 - Tổng operations theo phân hệ: `22 + 19 + 36 + 7 + 11 + 2 = 97`.
+- `S6 — Health & Readiness` chỉ gồm `Health` (`2` ops: `GET /api/v1/health`, `GET /api/v1/ready`); `eduz-export` thuộc `LanguageProfile` trong `S5 — Language Profile & Reporting` (`11` ops).
+- Định tuyến đã kiểm chứng: `GET /api/health/live` trả `200` cục bộ tại BFF (không có Backend call); `GET /api/health` và `UptimeRobot / Monitor` gọi công khai vào `S6`; `EduZ M2M Client` gọi trực tiếp `EduZApiKeyGuard` → `S5`; Guards rẽ nhánh độc lập tới từng phân hệ (không nối `S1 → S2`, `S3 → S4`, `S5 → S6`).
 - Không có operation nào bị bỏ sót hoặc thêm ngoài `openapi.json`; bảng được sinh trực tiếp từ `openapi.json`.

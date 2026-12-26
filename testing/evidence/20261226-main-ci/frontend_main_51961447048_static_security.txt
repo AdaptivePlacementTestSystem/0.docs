@@ -3,10 +3,10 @@
 # Nguồn: `gh run view 51961447048 --repo AdaptivePlacementTestSystem/frontend --log` (đã lọc bỏ env/secret).
 
 ## [security] gitleaks 8.18.4
-^[[36;1m./gitleaks detect --source . --redact --verbose^[[0m
-^[[90m2:30PM^[[0m ^[[32mINF^[[0m 41 commits scanned.
-^[[90m2:30PM^[[0m ^[[32mINF^[[0m scan completed in 369ms
-^[[90m2:30PM^[[0m ^[[32mINF^[[0m no leaks found
+./gitleaks detect --source . --redact --verbose
+2:30PM INF 41 commits scanned.
+2:30PM INF scan completed in 369ms
+2:30PM INF no leaks found
 
 ## [security] npm audit --omit=dev --audit-level=high
 # npm audit report
@@ -52,9 +52,9 @@ Checking formatting...
 All matched files use Prettier code style!
 
 ## [build-test] vitest unit (test:cov)
-^[[2m Test Files ^[[22m ^[[1m^[[32m54 passed^[[39m^[[22m^[[90m (54)^[[39m
-^[[2m      Tests ^[[22m ^[[1m^[[32m425 passed^[[39m^[[22m^[[90m (425)^[[39m
-^[[2m   Duration ^[[22m 33.67s^[[2m (environment 42%, tests 26%, import 18%, setup 6%, transform 4%, worker 3%)^[[22m
+ Test Files  54 passed (54)
+      Tests  425 passed (425)
+   Duration  33.67s (environment 42%, tests 26%, import 18%, setup 6%, transform 4%, worker 3%)
 Coverage summary:
 =============================== Coverage summary ===============================
 Statements   : 70.7% ( 2764/3909 )
