@@ -1442,7 +1442,7 @@
   qa_log:
     tester: Antigravity (Staging QA)
     date_tested: '2026-12-26'
-    status: Fail
+    status: Pass
   prerequisites:
   - Giảng viên đang mở trang chi tiết Hồ sơ sinh viên (/teacher/students/[studentId]) của một sinh viên đã hoàn thành bài thi.
   test_data:
@@ -1456,13 +1456,13 @@
   - step: 2
     detail: Nhấn nút 'Xuất phiếu PDF'.
     expected: Nút chuyển sang trạng thái 'Đang tạo PDF...', sau đó trình duyệt tải xuống file PDF theo chuẩn tên 'phieu-ho-so-nang-luc-<MSSV>-<YYYYMMDD-HHmm>.pdf' kèm thông báo 'Đã xuất phiếu hồ sơ năng lực (...)'.
-    actual: Bấm 'Xuất phiếu PDF' chuyển trạng thái 'Đang tạo PDF...', tải xuống file 'phieu-ho-so-nang-luc-23110289-20261226-1347.pdf' kèm thông báo thành công.
+    actual: Tải xuống file phieu-ho-so-nang-luc-23110289-20261226-1823.pdf đúng chuẩn tên kèm thông báo Đã xuất phiếu hồ sơ năng lực.
     result: Pass
   - step: 3
     detail: Mở file PDF vừa tải về bằng trình đọc PDF (Chrome/Edge/Adobe) để kiểm tra trình bày.
     expected: Phiếu hiển thị chuẩn khổ A4, không lỗi font tiếng Việt có dấu, có đầy đủ thông tin sinh viên, trình độ CEFR, năng lực ước lượng, kết quả theo kỹ năng và lịch sử các lần thi.
-    actual: 'Mở file PDF kiểm tra trực quan phát hiện 4 lỗi trình bày: (1) File bị tràn thành 6 trang (4 trang cuối gần như trắng chỉ dính chân trang ''Trang 1 / 2'', ''Trang 2 / 2'' do tự ngắt trang ở footer); (2) Mất ký tự ''θ'' (''Rasch  ± SE''); (3) Dòng thời gian hoàn thành đè nhẹ lên dòng ''Độ tin cậy'' và tên kỳ thi dài bị cắt ở đáy ô bảng; (4) Danh sách chủ đề hay sai còn hiện mã tiếng Anh gạch dưới thô (academic_vocabulary, grammar_other_function...).'
-    result: Fail
+    actual: 'Re-test sau sửa lỗi Issue #78: phiếu đúng 2 trang A4 (không còn trang trắng footer), hiển thị rõ Rasch Theta ± SE, không chồng chữ hay cắt dòng tên kỳ thi, lặp tiêu đề bảng ở Trang 2 và toàn bộ chủ đề hay sai đã hiển thị nhãn tiếng Việt rõ ràng.'
+    result: Pass
 - id: TCH_027
   module: Teacher
   srs_ref: F-02, UCGV09, S14
