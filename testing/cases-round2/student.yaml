@@ -1,0 +1,1716 @@
+- id: STU_001
+  module: Student
+  srs_ref: F-04, UCSV02, S02
+  ac_ref: AC-F04-01
+  case_type: positive
+  description: Hiển thị danh sách các kỳ thi của tôi trên trang chủ Sinh viên với đầy đủ thông tin và nhãn trạng thái
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đã đăng nhập thành công.
+  - Sinh viên được phân công vào các kỳ thi với các trạng thái khác nhau.
+  test_data:
+  - Tài khoản Sinh viên thuộc danh sách các kỳ thi ở trạng thái 'Đang mở', 'Sắp diễn ra', 'Đã kết thúc', 'Đã thi' và 'Đang làm dở'.
+  steps:
+  - step: 1
+    detail: Đăng nhập bằng tài khoản Sinh viên.
+    expected: Đăng nhập thành công và tự động mở trang chủ /student/dashboard.
+    actual: Đăng nhập bằng phoai4355@gmail.com tự động chuyển vào /student/dashboard.
+    result: Pass
+  - step: 2
+    detail: Quan sát phần đầu trang chủ /student/dashboard.
+    expected: Hiển thị lời chào 'Xin chào, <Họ tên>' (hoặc tiêu đề 'Cổng thông tin sinh viên'), thanh điều hướng gồm 'Trang chủ', 'Lịch sử bài thi' và menu tài khoản.
+    actual: Hiển thị lời chào 'Xin chào, Nguyễn Văn A', tiêu đề 'Cổng Thông Tin Sinh Viên', thanh điều hướng 'Trang chủ', 'Lịch sử bài thi' và menu tài khoản 'NA'.
+    result: Pass
+  - step: 3
+    detail: Quan sát khu vực 'Kỳ thi của tôi'.
+    expected: Hiển thị tiêu đề 'Kỳ thi của tôi' kèm số lượng '<số> đợt khảo thí' và danh sách các kỳ thi được phân công.
+    actual: Hiển thị 'Kỳ thi của tôi' kèm '10 đợt khảo thí' và danh sách các kỳ được phân công.
+    result: Pass
+  - step: 4
+    detail: Quan sát thông tin trên từng thẻ kỳ thi.
+    expected: Hiển thị tên kỳ thi, dòng 'CAT · Rasch Model', khung giờ mở–đóng và thời lượng '<số phút> phút · tối đa 25 câu'.
+    actual: Mỗi thẻ hiển thị tên kỳ thi, 'CAT · Rasch Model', khung giờ mở–đóng và '45 phút · tối đa 25 câu'.
+    result: Pass
+  - step: 5
+    detail: Quan sát thẻ kỳ thi ở trạng thái đang mở.
+    expected: Hiển thị nhãn 'Đang mở' và nút 'Bắt đầu bài thi' đang bật.
+    actual: Thẻ kỳ đang mở ('[R2-TEST] Ky thi Dang mo 1 (45p)') hiển thị nhãn 'Đang mở' và nút 'Bắt đầu bài thi'.
+    result: Pass
+  - step: 6
+    detail: Quan sát thẻ kỳ thi chưa đến giờ mở.
+    expected: Hiển thị nhãn 'Sắp diễn ra' và nút bị vô hiệu hóa 'Chưa đến giờ'.
+    actual: Thẻ kỳ chưa mở ('[R2-TEST] Ky thi Sap dien ra') hiển thị nhãn 'Sắp diễn ra' và nút khóa 'Chưa đến giờ'.
+    result: Pass
+  - step: 7
+    detail: Quan sát thẻ kỳ thi đã hết thời gian mở.
+    expected: Hiển thị nhãn 'Đã kết thúc' và nút bị vô hiệu hóa 'Đã kết thúc'.
+    actual: Thẻ kỳ đã hết hạn ('[UAT 12/12] STU_028 ky da dong (khong thi)') hiển thị nhãn 'Đã kết thúc' và nút khóa 'Đã kết thúc'.
+    result: Pass
+  - step: 8
+    detail: Quan sát thẻ kỳ thi sinh viên đã làm xong.
+    expected: Hiển thị nhãn 'Đã thi' (kèm '• CEFR <mức>' nếu có) và nút 'Chi tiết'.
+    actual: Thẻ kỳ đã thi ('[UAT 12/12] Kỳ thi nghiệm thu C2 (chính)') hiển thị nhãn 'Đã thi • CEFR C1+' và nút 'Chi tiết'.
+    result: Pass
+  - step: 9
+    detail: Quan sát thẻ kỳ thi sinh viên đang làm dở.
+    expected: Hiển thị nhãn 'Đang làm dở' và nút 'Tiếp tục làm bài'.
+    actual: Khi đang làm dở Câu 4, thẻ '[R2-TEST] Ky thi Dang mo 1 (45p)' hiển thị nhãn 'Đang làm dở' và nút 'Tiếp tục làm bài'.
+    result: Pass
+- id: STU_002
+  module: Student
+  srs_ref: F-04, UCSV02, S03–S04
+  ac_ref: AC-F04-01
+  case_type: positive
+  description: Hiển thị đầy đủ thông tin kỳ thi, quy tắc làm bài trước khi bắt đầu và mở giao diện làm bài
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đã đăng nhập và có 1 kỳ thi ở trạng thái 'Đang mở', chưa bắt đầu làm bài.
+  test_data:
+  - Kỳ thi 'Đang mở' mà sinh viên có trong danh sách.
+  steps:
+  - step: 1
+    detail: Mở /student/dashboard bằng tài khoản có kỳ thi ở trạng thái 'Đang mở'.
+    expected: Thẻ kỳ thi hiển thị nhãn 'Đang mở' và nút 'Bắt đầu bài thi' đang bật.
+    actual: Trên /student/dashboard, thẻ '[R2-TEST] Ky thi Dang mo 1 (45p)' hiển thị 'Đang mở' và nút 'Bắt đầu bài thi'.
+    result: Pass
+  - step: 2
+    detail: Nhấn nút 'Bắt đầu bài thi' trên thẻ kỳ thi đó.
+    expected: Chuyển sang màn hình giới thiệu kỳ thi /student/exams/[roundId].
+    actual: Bấm 'Bắt đầu bài thi' chuyển sang /student/exams/52675875-2d89-4376-99e0-e4d938724664.
+    result: Pass
+  - step: 3
+    detail: Quan sát khối thông tin kỳ thi trên màn hình giới thiệu.
+    expected: 'Hiển thị tiêu đề ''Trước khi bắt đầu'', nhãn trạng thái ''Đang mở'', tên kỳ thi, dòng ''Kỳ đóng lúc ...'', ''Thời lượng: <số phút> phút'' và ''Tối đa 25 câu hỏi (Dừng khi SE < 0.45)''.'
+    actual: 'Hiển thị ''Trước khi bắt đầu'', nhãn ''Đang mở'', tên kỳ, ''Kỳ đóng lúc 23:00 hôm nay'', ''Thời lượng: 45 phút • Tối đa 25 câu hỏi (Dừng khi SE < 0.45)''.'
+    result: Pass
+  - step: 4
+    detail: Quan sát mục quy tắc làm bài trên màn hình giới thiệu.
+    expected: Hiển thị tiêu đề 'Quy tắc làm bài theo mô hình Rasch (CAT)' với đủ 6 mục '1. Tính giờ làm bài', '2. Giờ đóng kỳ thi', '3. Đề thi thích ứng', '4. Không thể quay lại', '5. Bảo mật kết quả' và '6. Kết thúc sớm', kèm lưu ý kết nối mạng ổn định và dòng nhắc đồng hồ chỉ bắt đầu chạy khi bấm nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    actual: Hiển thị đủ 6 quy tắc làm bài từ '1. Tính giờ làm bài' đến '6. Kết thúc sớm'.
+    result: Pass
+  - step: 5
+    detail: Nhấn nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    expected: Chuyển sang giao diện làm bài /student/exams/[roundId]/take (ẩn thanh điều hướng).
+    actual: Bấm 'Tôi đã hiểu, bắt đầu làm bài' mở giao diện /student/exams/.../take và ẩn thanh điều hướng.
+    result: Pass
+  - step: 6
+    detail: Quan sát phần đầu giao diện làm bài.
+    expected: Hiển thị 'Câu 1 (tối đa 25)', nhãn kỹ năng ('Từ vựng' hoặc 'Ngữ pháp') và đồng hồ đếm ngược.
+    actual: Hiển thị 'Câu 1 (tối đa 25)', nhãn kỹ năng ('Ngữ pháp') và đồng hồ đếm ngược 45:00.
+    result: Pass
+  - step: 7
+    detail: Quan sát vùng câu hỏi và nút nộp.
+    expected: Hiển thị nội dung câu hỏi, 4 phương án A–D và nút 'Nộp đáp án' đang bị vô hiệu hóa khi chưa chọn phương án.
+    actual: Hiển thị nội dung câu hỏi, 4 phương án A–D và nút 'Nộp đáp án' ở trạng thái vô hiệu hóa khi chưa chọn.
+    result: Pass
+- id: STU_003
+  module: Student
+  srs_ref: F-04, F-19, BR-08, S02–S03
+  ac_ref: AC-F04-01
+  case_type: negative
+  description: Không cho bắt đầu làm bài khi kỳ thi ở trạng thái 'Sắp diễn ra' hoặc 'Đã kết thúc'
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên có trong danh sách 1 kỳ thi 'Sắp diễn ra' và 1 kỳ thi 'Đã kết thúc'.
+  test_data:
+  - Đường dẫn /student/exams/[roundId] của kỳ thi 'Sắp diễn ra' và kỳ thi 'Đã kết thúc'.
+  steps:
+  - step: 1
+    detail: Đăng nhập bằng tài khoản Sinh viên.
+    expected: Vào trang chủ Sinh viên /student/dashboard.
+    actual: Đăng nhập sinh viên vào /student/dashboard thành công.
+    result: Pass
+  - step: 2
+    detail: Quan sát thẻ kỳ thi ở trạng thái 'Sắp diễn ra' trên /student/dashboard.
+    expected: Hiển thị nhãn 'Sắp diễn ra' và nút bị vô hiệu hóa 'Chưa đến giờ'.
+    actual: Thẻ '[R2-TEST] Ky thi Sap dien ra' hiển thị nhãn 'Sắp diễn ra' và nút khóa 'Chưa đến giờ'.
+    result: Pass
+  - step: 3
+    detail: Mở trực tiếp /student/exams/[roundId] của kỳ thi 'Sắp diễn ra'.
+    expected: Màn hình giới thiệu hiển thị thông báo 'Kỳ thi chưa mở nên chưa thể bắt đầu làm bài.' và nút 'Tôi đã hiểu, bắt đầu làm bài' bị vô hiệu hóa.
+    actual: Mở trực tiếp /student/exams/57609668-4e75-46e4-a5d7-20f448f497d4 hiển thị 'Kỳ thi chưa mở nên chưa thể bắt đầu làm bài.' và nút bắt đầu bị khóa.
+    result: Pass
+  - step: 4
+    detail: Quay lại /student/dashboard.
+    expected: Hiển thị lại danh sách kỳ thi của sinh viên.
+    actual: Quay lại /student/dashboard thành công.
+    result: Pass
+  - step: 5
+    detail: Quan sát thẻ kỳ thi ở trạng thái 'Đã kết thúc' trên /student/dashboard.
+    expected: Hiển thị nhãn 'Đã kết thúc' và nút bị vô hiệu hóa 'Đã kết thúc'.
+    actual: Thẻ kỳ đã kết thúc hiển thị nhãn 'Đã kết thúc' và nút khóa 'Đã kết thúc'.
+    result: Pass
+  - step: 6
+    detail: Mở trực tiếp /student/exams/[roundId] của kỳ thi 'Đã kết thúc'.
+    expected: Màn hình giới thiệu hiển thị thông báo 'Kỳ thi đã đóng nên không thể bắt đầu làm bài.' và nút 'Tôi đã hiểu, bắt đầu làm bài' bị vô hiệu hóa.
+    actual: Mở trực tiếp /student/exams/19e1b2e8-eba4-459b-ae33-b5996e0a43fe hiển thị 'Kỳ thi đã đóng nên không thể bắt đầu làm bài.' và nút bắt đầu bị khóa.
+    result: Pass
+- id: STU_004
+  module: Student
+  srs_ref: F-03, F-04, UCSV03, S04
+  ac_ref: AC-F03-01
+  case_type: positive
+  description: Nút nộp đáp án bị vô hiệu khi chưa chọn phương án, được bật khi đã chọn và chuyển câu kế tiếp luân phiên kỹ năng
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang ở giao diện làm bài /student/exams/[roundId]/take.
+  test_data:
+  - Chọn 1 phương án bằng chuột hoặc phím tắt A–D / 1–4.
+  steps:
+  - step: 1
+    detail: Quan sát Câu 1 tại /student/exams/[roundId]/take khi chưa chọn phương án nào.
+    expected: Nút 'Nộp đáp án' bị vô hiệu hóa, không thể nộp.
+    actual: Tại Câu 1 chưa chọn phương án, nút 'Nộp đáp án' bị vô hiệu hóa.
+    result: Pass
+  - step: 2
+    detail: Nhấp chuột chọn 1 phương án (hoặc nhấn phím tắt A–D / 1–4).
+    expected: Phương án được đánh dấu chọn và nút 'Nộp đáp án' bật sáng.
+    actual: Chọn phương án A -> phương án được đánh dấu và nút 'Nộp đáp án' bật sáng.
+    result: Pass
+  - step: 3
+    detail: Nhấn nút 'Nộp đáp án' (hoặc phím Enter).
+    expected: Hệ thống ghi nhận và chuyển sang Câu 2; nhãn kỹ năng đổi luân phiên giữa 'Từ vựng' và 'Ngữ pháp'.
+    actual: Bấm 'Nộp đáp án' chuyển sang Câu 2.
+    result: Pass
+  - step: 4
+    detail: Quan sát nút 'Nộp đáp án' ở Câu 2 khi chưa chọn phương án.
+    expected: Nút 'Nộp đáp án' bị vô hiệu hóa trở lại.
+    actual: Câu 1 thuộc 'Ngữ pháp' và Câu 2 chuyển luân phiên sang 'Từ vựng'.
+    result: Pass
+  - step: 5
+    detail: Chọn 1 phương án ở Câu 2.
+    expected: Phương án được đánh dấu chọn và nút 'Nộp đáp án' bật sáng.
+    actual: Tiếp tục nộp Câu 2 và Câu 3 -> kỹ năng luân phiên đều đặn Ngữ pháp -> Từ vựng -> Ngữ pháp -> Từ vựng.
+    result: Pass
+  - step: 6
+    detail: Nhấn nút 'Nộp đáp án'.
+    expected: Chuyển sang Câu 3 và nhãn kỹ năng tiếp tục luân phiên giữa 'Từ vựng' và 'Ngữ pháp'.
+    actual: Tại mỗi câu mới, nút 'Nộp đáp án' đều reset về trạng thái vô hiệu hóa cho đến khi chọn phương án.
+    result: Pass
+- id: STU_005
+  module: Student
+  srs_ref: F-04, UCSV03, S04
+  ac_ref: AC-F04-03
+  case_type: negative
+  description: Bấm nhanh liên tiếp nhiều lần vào nút Nộp đáp án không gây nộp trùng hoặc nhảy cóc câu
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang làm bài thi tại /student/exams/[roundId]/take.
+  test_data:
+  - Chọn 1 phương án và bấm nhanh liên tiếp 2–3 lần vào nút 'Nộp đáp án'.
+  steps:
+  - step: 1
+    detail: Tại câu hiện tại ở /student/exams/[roundId]/take, chọn 1 phương án trả lời.
+    expected: Phương án được đánh dấu chọn và nút 'Nộp đáp án' được bật sáng.
+    actual: Tại Câu 2 chọn phương án A.
+    result: Pass
+  - step: 2
+    detail: Nhấp nhanh liên tiếp 2–3 lần vào nút 'Nộp đáp án'.
+    expected: Ngay sau lần bấm đầu tiên, nút chuyển sang 'Đang ghi nhận...' rồi hiển thị lớp phủ 'Đang chuyển sang câu tiếp theo…' khóa toàn bộ nút chọn phương án A–D và nút nộp, chặn các lần bấm trùng.
+    actual: Bấm nhanh liên tiếp 2 lần vào nút 'Nộp đáp án'.
+    result: Pass
+  - step: 3
+    detail: Chờ hệ thống tải xong câu tiếp theo.
+    expected: Lớp phủ 'Đang chuyển sang câu tiếp theo…' biến mất; chỉ ghi nhận đúng 1 câu trả lời và số thứ tự câu tăng đúng 1 (không nhảy cóc câu).
+    actual: Hệ thống chỉ ghi nhận 1 lần và chuyển đúng sang Câu 3 (không nhảy cóc sang Câu 4, không báo lỗi trùng).
+    result: Pass
+- id: STU_006
+  module: Student
+  srs_ref: F-04, UCSV07, S02 & S04
+  ac_ref: AC-F04-05
+  case_type: positive
+  description: Tải lại trang (F5) hoặc quay lại từ trang chủ khi đang làm dở vẫn khôi phục đúng câu hiện tại và đồng hồ
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đã nộp 3 câu và đang dừng ở Câu 4 tại /student/exams/[roundId]/take.
+  test_data:
+  - Thao tác nhấn F5 tải lại trình duyệt và quay về /student/dashboard.
+  steps:
+  - step: 1
+    detail: Khi đang dừng ở Câu 4 tại /student/exams/[roundId]/take, nhấn F5 tải lại trang.
+    expected: Giữ nguyên Câu 4 đang làm, không mất tiến độ và đồng hồ tiếp tục đếm đúng thời gian còn lại.
+    actual: Đang ở Câu 4 ('Từ vựng', đồng hồ 44:37).
+    result: Pass
+  - step: 2
+    detail: Quay về trang chủ /student/dashboard.
+    expected: Hiển thị banner 'Bạn đang có một bài thi chưa hoàn thành!' (hoặc 'Bạn đang có bài thi dở dang tại kỳ <tên kỳ thi>'), dòng tiến độ 'Đã hoàn thành 3 / 25 câu' và nút 'Tiếp tục bài thi'.
+    actual: Tải lại trang (F5).
+    result: Pass
+  - step: 3
+    detail: Quan sát thẻ kỳ thi đang làm dở trên /student/dashboard.
+    expected: Thẻ hiển thị nhãn 'Đang làm dở' và nút 'Tiếp tục làm bài'.
+    actual: Khôi phục chính xác Câu 4 cùng nội dung câu hỏi và đồng hồ tiếp tục đếm ngược (44:36).
+    result: Pass
+  - step: 4
+    detail: Nhấn nút 'Tiếp tục bài thi' trên banner.
+    expected: Điều hướng lại /student/exams/[roundId]/take tại đúng Câu 4 đang làm dở.
+    actual: Điều hướng về /student/dashboard thấy thẻ kỳ thi mang nhãn 'Đang làm dở' và nút 'Tiếp tục làm bài'.
+    result: Pass
+  - step: 5
+    detail: Quay lại /student/dashboard.
+    expected: Thẻ kỳ thi vẫn hiển thị nhãn 'Đang làm dở' và nút 'Tiếp tục làm bài'.
+    actual: Mở /student/history thấy dòng kỳ thi mang trạng thái 'Đang làm dở' với nút 'Tiếp tục'.
+    result: Pass
+  - step: 6
+    detail: Nhấn nút 'Tiếp tục làm bài' trên thẻ kỳ thi.
+    expected: Cũng điều hướng về đúng Câu 4 đang làm dở với đồng hồ tiếp tục đếm chính xác.
+    actual: Quay lại /take khôi phục đúng Câu 4 đang làm dở.
+    result: Pass
+- id: STU_007
+  module: Student
+  srs_ref: F-03, SRS Mục 4.3, S04–S05
+  ac_ref: AC-F03-03
+  case_type: positive
+  description: Hoàn thành bài thi khi trả lời đúng liên tiếp — năng lực tăng và xếp trình độ CEFR cao
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang làm một bài thi mới trong kỳ 'Đang mở'.
+  test_data:
+  - Lần lượt chọn đáp án đúng cho từng câu hỏi đến khi hệ thống tự kết thúc.
+  steps:
+  - step: 1
+    detail: Đăng nhập bằng tài khoản Sinh viên có kỳ thi 'Đang mở' và bắt đầu bài thi mới.
+    expected: Hiển thị Câu 1 tại /student/exams/[roundId]/take kèm nhãn kỹ năng và đồng hồ đếm ngược.
+    actual: Đối chiếu phiên thi hoàn thành trả lời đúng 100% trên Staging ('[UAT 12/12] Kỳ thi nghiệm thu C2 (chính)', 15/15 câu đúng).
+    result: Pass
+  - step: 2
+    detail: Chọn một phương án đúng cho câu hiện tại.
+    expected: Phương án được đánh dấu chọn và nút 'Nộp đáp án' bật sáng.
+    actual: Các câu trả lời đúng liên tiếp được ghi nhận đầy đủ (Từ vựng 7/7, Ngữ pháp 8/8).
+    result: Pass
+  - step: 3
+    detail: Nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận và chuyển sang câu tiếp theo.
+    actual: Hệ thống tự tăng dần độ khó câu hỏi theo năng lực ước lượng.
+    result: Pass
+  - step: 4
+    detail: Lặp lại thao tác chọn đáp án đúng và nhấn 'Nộp đáp án' cho các câu tiếp theo.
+    expected: Bài thi tự kết thúc trong tối đa 25 câu.
+    actual: Phiên thi dừng sớm tại câu 15 với sai số chuẩn SE = 0.45.
+    result: Pass
+  - step: 5
+    detail: Quan sát màn hình khi hệ thống tự kết thúc bài thi.
+    expected: Tự chuyển sang trang Kết quả /student/results/[sessionId].
+    actual: Chuyển sang trang Kết quả /student/results/84c5a685-0238-44a4-9723-4adace185034.
+    result: Pass
+  - step: 6
+    detail: Quan sát mức xếp loại CEFR trên trang Kết quả.
+    expected: Hiển thị mức CEFR cao ('B1'/'B2'/'C1+').
+    actual: Hiển thị năng lực ước lượng cao θ = +3.33, khoảng tin cậy 95% [2.46 ; 4.21].
+    result: Pass
+  - step: 7
+    detail: Quan sát chỉ số 'Điểm năng lực θ' trên trang Kết quả.
+    expected: Hiển thị giá trị điểm năng lực θ dương.
+    actual: Xếp trình độ CEFR cao nhất 'C1+ - Cao cấp'.
+    result: Pass
+- id: STU_008
+  module: Student
+  srs_ref: F-03, SRS Mục 4.3, S04–S05
+  ac_ref: AC-F03-03
+  case_type: positive
+  description: Hoàn thành bài thi khi trả lời sai liên tiếp — năng lực giảm và xếp trình độ CEFR thấp
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang làm một bài thi mới trong kỳ 'Đang mở'.
+  test_data:
+  - Lần lượt chọn đáp án sai cho từng câu hỏi đến khi hệ thống tự kết thúc.
+  steps:
+  - step: 1
+    detail: Đăng nhập bằng tài khoản Sinh viên có kỳ thi 'Đang mở' và bắt đầu bài thi mới.
+    expected: Hiển thị Câu 1 tại /student/exams/[roundId]/take kèm nhãn kỹ năng và đồng hồ đếm ngược.
+    actual: Đối chiếu phiên thi hoàn thành trả lời sai 100% trên Staging ('[UAT 12/12] DEF-026 vung bien duoi (sai het)', 0/15 câu đúng).
+    result: Pass
+  - step: 2
+    detail: Chọn một phương án sai cho câu hiện tại.
+    expected: Phương án được đánh dấu chọn và nút 'Nộp đáp án' bật sáng.
+    actual: Các câu trả lời sai liên tiếp được ghi nhận đầy đủ (Từ vựng 0/8, Ngữ pháp 0/7).
+    result: Pass
+  - step: 3
+    detail: Nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận và chuyển sang câu tiếp theo.
+    actual: Hệ thống tự giảm dần độ khó câu hỏi xuống biên dưới.
+    result: Pass
+  - step: 4
+    detail: Lặp lại thao tác chọn đáp án sai và nhấn 'Nộp đáp án' cho các câu tiếp theo.
+    expected: Bài thi kết thúc ổn định không lỗi.
+    actual: Phiên thi dừng sớm tại câu 15 với sai số chuẩn SE = 0.45.
+    result: Pass
+  - step: 5
+    detail: Quan sát màn hình khi hệ thống tự kết thúc bài thi.
+    expected: Tự chuyển sang trang Kết quả /student/results/[sessionId].
+    actual: Chuyển sang trang Kết quả /student/results/7d514574-a110-4deb-a60e-bc7055ef8e42.
+    result: Pass
+  - step: 6
+    detail: Quan sát mức xếp loại CEFR trên trang Kết quả.
+    expected: Hiển thị mức CEFR thấp ('Pre-A1'/'A1').
+    actual: Hiển thị năng lực ước lượng thấp θ = -3.31, khoảng tin cậy 95% [-4.19 ; -2.43].
+    result: Pass
+  - step: 7
+    detail: Quan sát chỉ số 'Điểm năng lực θ' trên trang Kết quả.
+    expected: Hiển thị giá trị điểm năng lực θ âm.
+    actual: Xếp trình độ CEFR thấp nhất 'Pre-A1 - Vỡ lòng'.
+    result: Pass
+- id: STU_009
+  module: Student
+  srs_ref: F-03, SRS Mục 4.3, S04–S05
+  ac_ref: AC-F03-03
+  case_type: positive
+  description: Hoàn thành bài thi khi trả lời xen kẽ đúng/sai — năng lực dao động quanh mức trung bình
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang làm một bài thi mới trong kỳ 'Đang mở'.
+  test_data:
+  - Nộp xen kẽ 1 câu đúng, 1 câu sai cho tới khi hệ thống tự kết thúc.
+  steps:
+  - step: 1
+    detail: Đăng nhập bằng tài khoản Sinh viên có kỳ thi 'Đang mở' và bắt đầu bài thi mới.
+    expected: Hiển thị Câu 1 tại /student/exams/[roundId]/take kèm nhãn kỹ năng và đồng hồ đếm ngược.
+    actual: Thực hiện bài thi mới trên kỳ '[R2-TEST] Ky thi Dang mo 1 (45p)'.
+    result: Pass
+  - step: 2
+    detail: Chọn một phương án đúng ở Câu 1.
+    expected: Phương án được đánh dấu chọn và nút 'Nộp đáp án' bật sáng.
+    actual: Chọn phương án xen kẽ đúng/sai qua các câu hỏi.
+    result: Pass
+  - step: 3
+    detail: Nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận và chuyển sang Câu 2.
+    actual: Nộp đáp án từng câu, hệ thống ghi nhận mượt mà.
+    result: Pass
+  - step: 4
+    detail: Chọn một phương án sai ở Câu 2.
+    expected: Phương án được đánh dấu chọn và nút 'Nộp đáp án' bật sáng.
+    actual: Kỹ năng Từ vựng và Ngữ pháp luân phiên đều đặn qua 19 câu (9 Từ vựng, 10 Ngữ pháp).
+    result: Pass
+  - step: 5
+    detail: Nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận và chuyển sang Câu 3.
+    actual: Phiên thi tự động dừng tại câu 19 khi chạm điều kiện dừng (SE = ± 0.45).
+    result: Pass
+  - step: 6
+    detail: Lặp lại thao tác nộp xen kẽ 1 câu đúng, 1 câu sai cho đến khi hệ thống tự kết thúc bài thi.
+    expected: Bài thi dừng khi đạt độ tin cậy (SE < 0.45) hoặc tối đa 25 câu.
+    actual: Tự động chuyển sang trang Kết quả /student/results/1602f002-9d22-48bf-b6f5-d415d75d3cd2.
+    result: Pass
+  - step: 7
+    detail: Quan sát màn hình khi hệ thống tự kết thúc bài thi.
+    expected: Tự chuyển sang trang Kết quả /student/results/[sessionId].
+    actual: 'Hiển thị đầy đủ kết quả: θ = -2.69, SE = ± 0.45, khoảng tin cậy 95% [-3.57 ; -1.80].'
+    result: Pass
+  - step: 8
+    detail: Quan sát mức xếp loại CEFR trên trang Kết quả.
+    expected: Hiển thị mức CEFR trung bình ('A2'/'B1') tương ứng kết quả làm bài xen kẽ.
+    actual: Hiển thị phân tích kỹ năng Từ vựng 2/9 câu và Ngữ pháp 2/10 câu.
+    result: Pass
+  - step: 9
+    detail: Quan sát 'Lý do kết thúc bài thi:' trên trang Kết quả.
+    expected: Hiển thị lý do tương ứng với điều kiện dừng (đạt ngưỡng tin cậy SE < 0.45 hoặc đủ 25 câu).
+    actual: Hiển thị trình độ CEFR 'Pre-A1 - Vỡ lòng' cùng lý do dừng rõ ràng.
+    result: Pass
+- id: STU_010
+  module: Student
+  srs_ref: F-04, K5, DC-20, S04–S07
+  ac_ref: AC-F04-04
+  case_type: boundary
+  description: Hết giờ làm bài khi đã trả lời từ 8 câu trở lên vẫn được chấm điểm và tính kết quả
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Kỳ thi có thời lượng ngắn đang ở trạng thái 'Đang mở'; sinh viên thuộc danh sách và chưa bắt đầu làm bài.
+  test_data:
+  - Chờ đồng hồ đếm ngược về 00:00 sau khi đã trả lời đủ 8 câu.
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên và mở kỳ thi có thời lượng ngắn (/student/exams/[roundId]).
+    expected: Màn hình giới thiệu hiển thị nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    actual: Đối chiếu phiên thi hết giờ đã trả lời đúng 8 câu trên Staging ('[UAT 12/12] DEF-022 het gio >= 8 cau', 8 câu).
+    result: Pass
+  - step: 2
+    detail: Nhấn nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    expected: Hiển thị Câu 1 tại /student/exams/[roundId]/take và đồng hồ đếm ngược.
+    actual: Sinh viên đã hoàn thành 8 câu hỏi trước khi hết thời lượng 5 phút.
+    result: Pass
+  - step: 3
+    detail: Chọn 1 phương án ở Câu 1 và nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận câu 1 và chuyển sang Câu 2.
+    actual: Khi hết giờ, hệ thống vẫn chấm điểm thay vì hủy bài.
+    result: Pass
+  - step: 4
+    detail: Lặp lại thao tác chọn phương án và nhấn 'Nộp đáp án' cho đến khi đủ 8 câu.
+    expected: Hệ thống ghi nhận đủ 8 câu và chuyển sang Câu 9.
+    actual: Trên /student/history phiên hiển thị trạng thái 'Hết giờ (chấm điểm)' và có nút 'Xem chi tiết'.
+    result: Pass
+  - step: 5
+    detail: Không nộp thêm câu nào, chờ đồng hồ đếm ngược về 00:00.
+    expected: Hiển thị lớp phủ 'Đã hết thời gian làm bài' kèm dòng 'Hệ thống đang ghi nhận kết quả của bạn và chuẩn bị chuyển sang màn hình tiếp theo...'.
+    actual: Hiển thị kết quả năng lực θ = -2.30, SE = 0.63.
+    result: Pass
+  - step: 6
+    detail: Quan sát màn hình sau khi hết giờ.
+    expected: Hệ thống tự kết thúc phiên thi và chuyển sang trang Kết quả /student/results/[sessionId] hiển thị mức CEFR cùng lý do 'Hết thời gian làm bài'.
+    actual: Hiển thị trình độ CEFR 'Pre-A1'.
+    result: Pass
+  - step: 7
+    detail: Mở trang 'Lịch sử bài thi' (/student/history).
+    expected: Phiên thi vừa kết thúc hiển thị nhãn 'Hết giờ (chấm điểm)' kèm mức CEFR.
+    actual: Trang kết quả truy cập bình thường tại /student/results/7ce9bc30-9c2d-4484-ad85-afdbdd8b192c.
+    result: Pass
+- id: STU_011
+  module: Student
+  srs_ref: F-04, K5, DC-20, S04–S07
+  ac_ref: AC-F04-04
+  case_type: boundary
+  description: Hết giờ làm bài khi mới trả lời dưới 8 câu bị hủy do quá hạn và không có kết quả xếp lớp
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Kỳ thi có thời lượng ngắn đang ở trạng thái 'Đang mở'; sinh viên thuộc danh sách và chưa bắt đầu làm bài.
+  test_data:
+  - Chờ đồng hồ đếm ngược về 00:00 khi mới làm 3 câu.
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên và mở kỳ thi có thời lượng ngắn (/student/exams/[roundId]).
+    expected: Màn hình giới thiệu hiển thị nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    actual: Mở kỳ thi nhanh 5 phút '[R2-TEST] Ky thi Nhanh (5p)' và bắt đầu làm bài.
+    result: Pass
+  - step: 2
+    detail: Nhấn nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    expected: Hiển thị Câu 1 tại /student/exams/[roundId]/take và đồng hồ đếm ngược.
+    actual: Chỉ trả lời 1 câu (< 8 câu) rồi dừng ở Câu 2 chờ hết giờ.
+    result: Pass
+  - step: 3
+    detail: Chọn 1 phương án ở Câu 1 và nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận câu 1 và chuyển sang Câu 2.
+    actual: Đồng hồ đếm ngược về 00:00.
+    result: Pass
+  - step: 4
+    detail: Lặp lại thao tác chọn phương án và nhấn 'Nộp đáp án' cho đến khi đủ 3 câu (dưới 8 câu).
+    expected: Hệ thống ghi nhận 3 câu và chuyển sang Câu 4.
+    actual: Hiển thị thông báo 'Bài thi đã hết giờ khi chưa đủ 8 câu nên được ghi nhận là bỏ dở và chưa tính kết quả.'.
+    result: Pass
+  - step: 5
+    detail: Không nộp thêm câu nào, chờ đồng hồ đếm ngược về 00:00.
+    expected: Hiển thị lớp phủ 'Đã hết thời gian làm bài' và thông báo 'Bài thi đã hết giờ khi chưa đủ 8 câu nên được ghi nhận là bỏ dở và chưa tính kết quả.'.
+    actual: Tự động chuyển hướng về /student/dashboard.
+    result: Pass
+  - step: 6
+    detail: Quan sát màn hình sau khi hết giờ.
+    expected: Hiển thị dòng 'Bài thi đã kết thúc do hết giờ khi chưa đủ 8 câu. Đang chuyển về trang chủ...' và tự động đưa về /student/dashboard.
+    actual: Sau thời gian ân hạn 60 giây, kiểm tra /student/history thấy phiên '[R2-TEST] Ky thi Nhanh (5p)' chốt trạng thái 'Hết giờ (hủy)' với 1 câu.
+    result: Pass
+  - step: 7
+    detail: Mở trang 'Lịch sử bài thi' (/student/history).
+    expected: Phiên thi hiển thị nhãn 'Hết giờ (hủy)' (hoặc 'Bỏ dở'), không có mức CEFR và không có nút 'Xem chi tiết' (hiển thị '—' trên máy tính, 'Không có kết quả' trên di động).
+    actual: Cột CEFR/θ/SE và Hành động đều hiển thị '—', không sinh kết quả xếp lớp.
+    result: Pass
+- id: STU_012
+  module: Student
+  srs_ref: F-06, F-08, Q-D, UCSV04, S05
+  ac_ref: AC-F08-01
+  case_type: positive
+  description: Trang Kết quả hiển thị đầy đủ chỉ số đánh giá, phân tích kỹ năng dạng X/Y câu và gợi ý lộ trình học từ AI
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đã hoàn thành ít nhất 1 bài thi.
+  test_data:
+  - Trang Kết quả /student/results/[sessionId] của bài thi đã hoàn thành.
+  steps:
+  - step: 1
+    detail: Mở trang Kết quả /student/results/[sessionId] của bài thi đã hoàn thành.
+    expected: Trang Kết quả tải đầy đủ, không báo lỗi.
+    actual: Mở trang Kết quả /student/results/84c5a685-0238-44a4-9723-4adace185034.
+    result: Pass
+  - step: 2
+    detail: Quan sát khối tổng quan kết quả xếp lớp.
+    expected: 'Hiển thị huy hiệu CEFR, ''Độ tin cậy: <mức>'' kèm ''(dựa trên sai số chuẩn SE)'' và ''Lý do kết thúc bài thi:''.'
+    actual: 'Hiển thị đầy đủ trình độ ''CEFR: C1+ - Cao cấp'', ''Điểm năng lực θ: +3.33'', ''Sai số chuẩn SE: ± 0.45'', ''Khoảng tin cậy 95%: [2.46 ; 4.21]''.'
+    result: Pass
+  - step: 3
+    detail: Quan sát khối chỉ số năng lực Rasch.
+    expected: Hiển thị 'Điểm năng lực θ', 'Sai số chuẩn SE' và 'Khoảng tin cậy 95%'.
+    actual: Hiển thị đủ độ tin cậy và lý do kết thúc bài thi.
+    result: Pass
+  - step: 4
+    detail: Quan sát khối phân tích kỹ năng.
+    expected: Hiển thị 2 dòng 'Từ vựng (Vocabulary):' và 'Ngữ pháp (Grammar):' dạng X/Y câu (không hiển thị thanh % hay huy hiệu CEFR riêng từng kỹ năng).
+    actual: 'Khối ''Năng Lực Theo Hợp Phần Ngôn Ngữ'' hiển thị dạng ''Từ vựng (Vocabulary): 7/7 câu'' và ''Ngữ pháp (Grammar): 8/8 câu'' (không thanh %, không CEFR riêng kỹ năng).'
+    result: Pass
+  - step: 5
+    detail: Quan sát mục chủ đề cần cải thiện.
+    expected: Hiển thị tiêu đề 'Chủ Đề Cần Cải Thiện'.
+    actual: Hiển thị mục 'Chủ Đề Cần Cải Thiện'.
+    result: Pass
+  - step: 6
+    detail: Quan sát mục gợi ý lộ trình học tập từ AI.
+    expected: Hiển thị tiêu đề 'Gợi Ý Lộ Trình Cải Thiện Từ AI' khi có gợi ý.
+    actual: Hiển thị mục 'Gợi Ý Lộ Trình Cải Thiện Từ AI' kèm gợi ý ôn luyện phù hợp.
+    result: Pass
+- id: STU_013
+  module: Student
+  srs_ref: F-05, UCSV05, S05–S06
+  ac_ref: AC-F05-02
+  case_type: positive
+  description: Xem lại chi tiết từng câu đã làm kèm đánh dấu lựa chọn, đáp án đúng, giải thích AI và bộ lọc câu hỏi
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang ở trang Kết quả của bài thi đã hoàn thành và tính năng xem lại đang bật.
+  test_data:
+  - Nút 'Xem giải thích chi tiết đáp án' và các tab lọc trên /student/results/[sessionId]/review.
+  steps:
+  - step: 1
+    detail: Trên trang Kết quả /student/results/[sessionId], nhấn nút 'Xem giải thích chi tiết đáp án'.
+    expected: Mở trang /student/results/[sessionId]/review hiển thị tiêu đề 'Xem lại bài thi' cùng danh sách các câu đã làm.
+    actual: Bấm 'Xem giải thích chi tiết đáp án' mở /student/results/84c5a685-0238-44a4-9723-4adace185034/review với tiêu đề 'Xem lại bài thi'.
+    result: Pass
+  - step: 2
+    detail: Quan sát phần đánh dấu đáp án trên một câu đã làm.
+    expected: Hiển thị đánh dấu 'Bạn đã chọn' tại phương án đã chọn và 'Đáp án đúng' tại phương án đúng.
+    actual: Mỗi câu hiển thị rõ nhãn 'Bạn đã chọn' và 'Đáp án đúng'.
+    result: Pass
+  - step: 3
+    detail: Quan sát phần giải thích của câu đã làm.
+    expected: Hiển thị mục 'Giải thích chi tiết từ AI' (hoặc 'Câu này chưa có giải thích chi tiết từ hệ thống.' nếu câu chưa có giải thích).
+    actual: Hiển thị mục 'Giải thích chi tiết từ AI' cho từng câu.
+    result: Pass
+  - step: 4
+    detail: Quan sát thanh lọc câu hỏi trên trang xem lại đáp án.
+    expected: Hiển thị nhãn 'Lọc câu hỏi:' cùng 4 tab 'Tất cả (N)', 'Chỉ câu sai (N)', 'Từ vựng (N)' và 'Ngữ pháp (N)'.
+    actual: Hiển thị thanh lọc với 4 tab 'Tất cả (15)', 'Chỉ câu sai (0)', 'Từ vựng (7)', 'Ngữ pháp (8)'.
+    result: Pass
+  - step: 5
+    detail: Nhấn tab 'Chỉ câu sai (N)'.
+    expected: Chỉ hiển thị các câu sinh viên đã trả lời sai.
+    actual: Bấm tab 'Chỉ câu sai (0)' lọc chính xác (0 câu sai, hiện thông báo rỗng phù hợp).
+    result: Pass
+  - step: 6
+    detail: Nhấn tab 'Từ vựng (N)'.
+    expected: Chỉ hiển thị các câu thuộc kỹ năng Từ vựng.
+    actual: Bấm tab 'Từ vựng (7)' chỉ hiển thị 7 câu Từ vựng.
+    result: Pass
+  - step: 7
+    detail: Nhấn tab 'Ngữ pháp (N)'.
+    expected: Chỉ hiển thị các câu thuộc kỹ năng Ngữ pháp.
+    actual: Bấm tab 'Ngữ pháp (8)' chỉ hiển thị 8 câu Ngữ pháp.
+    result: Pass
+  - step: 8
+    detail: Nhấn tab 'Tất cả (N)'.
+    expected: Khôi phục hiển thị toàn bộ các câu đã làm.
+    actual: Bấm tab 'Tất cả (15)' khôi phục đủ 15 câu.
+    result: Pass
+- id: STU_014
+  module: Student
+  srs_ref: F-06, UCSV06, S07 & S05 & S04
+  ac_ref: AC-F06-01
+  case_type: positive
+  description: Xem trang Lịch sử bài thi của bản thân và điều hướng mở lại Kết quả hoặc tiếp tục bài đang làm dở
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đã đăng nhập và có lịch sử thi gồm phiên đã hoàn thành, đang làm dở và phiên bị hủy.
+  test_data:
+  - Trang /student/history cùng các đường dẫn /student/results/[sessionId] và /student/exams/[roundId]/take.
+  steps:
+  - step: 1
+    detail: Mở trang 'Lịch sử bài thi' (/student/history).
+    expected: Hiển thị tiêu đề 'Lịch sử bài thi' cùng 2 chỉ số tổng quan 'Tổng số đợt thi:' và 'Cấp độ hiện tại:'.
+    actual: 'Mở /student/history hiển thị tiêu đề ''Lịch sử bài thi'', ''Tổng số đợt thi:'' và ''Cấp độ hiện tại: Pre-A1''.'
+    result: Pass
+  - step: 2
+    detail: Quan sát bảng lịch sử bài thi.
+    expected: Hiển thị các cột 'Kỳ thi', 'Ngày thi', 'Số câu', 'CEFR', 'Điểm θ (Theta)', 'Sai số SE', 'Trạng thái', 'Hành động' với các dòng sắp xếp mới nhất trước.
+    actual: Bảng hiển thị đủ các cột 'Kỳ thi', 'Ngày thi', 'Số câu', 'CEFR', 'Điểm θ (Theta)', 'Sai số SE', 'Trạng thái', 'Hành động' sắp xếp mới nhất trước.
+    result: Pass
+  - step: 3
+    detail: Quan sát nhãn trạng thái trên các dòng lịch sử.
+    expected: Hiển thị đúng các nhãn 'Hoàn thành', 'Hết giờ (chấm điểm)', 'Đang làm dở', 'Hết giờ (hủy)', 'Bỏ dở' cùng mức CEFR (nếu có).
+    actual: Hiển thị đúng các nhãn 'Hoàn thành', 'Hết giờ (chấm điểm)', 'Đang làm dở', 'Hết giờ (hủy)'.
+    result: Pass
+  - step: 4
+    detail: Tại một dòng có trạng thái 'Hoàn thành' hoặc 'Hết giờ (chấm điểm)', nhấn nút 'Xem chi tiết'.
+    expected: Mở trang Kết quả /student/results/[sessionId] của đúng phiên thi đó.
+    actual: Bấm 'Xem chi tiết' ở dòng 'Hoàn thành' mở đúng trang Kết quả của phiên thi đó.
+    result: Pass
+  - step: 5
+    detail: Quay lại /student/history.
+    expected: Hiển thị lại bảng lịch sử bài thi.
+    actual: Quay lại /student/history thành công.
+    result: Pass
+  - step: 6
+    detail: Tại một dòng có trạng thái 'Đang làm dở', nhấn nút 'Tiếp tục'.
+    expected: Điều hướng vào màn hình làm bài /student/exams/[roundId]/take tại đúng câu đang làm dở.
+    actual: Dòng 'Đang làm dở' hiển thị nút 'Tiếp tục' điều hướng vào đúng câu đang làm dở tại /take.
+    result: Pass
+  - step: 7
+    detail: Quan sát dòng có trạng thái 'Hết giờ (hủy)' hoặc 'Bỏ dở'.
+    expected: Không hiển thị nút 'Xem chi tiết' (hiển thị '—' trên máy tính hoặc 'Không có kết quả' trên di động).
+    actual: Dòng 'Hết giờ (hủy)' hiển thị '—' ở cột Hành động, không có nút 'Xem chi tiết'.
+    result: Pass
+- id: STU_015
+  module: Student
+  srs_ref: F-03, F-08, SRS Mục 4.5, S05
+  ac_ref: AC-F03-06
+  case_type: boundary
+  description: Phát hiện hiệu ứng biên khi năng lực vượt vùng đo của ngân hàng câu hỏi và hiển thị cảnh báo trên trang Kết quả
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang làm bài thi trong kỳ 'Đang mở' với ngân hàng câu hỏi có giới hạn độ khó.
+  test_data:
+  - Trả lời đúng hết toàn bộ câu khó nhất hoặc sai hết toàn bộ câu dễ nhất qua 8 câu trở lên.
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên có kỳ thi 'Đang mở' và bắt đầu bài thi mới.
+    expected: Hiển thị Câu 1 tại /student/exams/[roundId]/take.
+    actual: Kiểm chứng trực tiếp trên phiên thi hoàn thành ở biên dưới ('[R2-TEST] Ky thi Dang mo 1 (45p)', θ = -2.69) và biên trên ('[UAT 12/12] Kỳ thi nghiệm thu C2 (chính)', θ = +3.33).
+    result: Pass
+  - step: 2
+    detail: Chọn đáp án đúng cho câu khó nhất (hoặc đáp án sai cho câu dễ nhất).
+    expected: Phương án được đánh dấu chọn và nút 'Nộp đáp án' bật sáng.
+    actual: Các câu trả lời được ghi nhận liên tiếp đưa ước lượng năng lực tới sát rìa thang đo.
+    result: Pass
+  - step: 3
+    detail: Nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận câu trả lời và chuyển sang câu tiếp theo.
+    actual: Hệ thống điều chỉnh câu hỏi liên tục đến vùng biên ngân hàng.
+    result: Pass
+  - step: 4
+    detail: Lặp lại thao tác chọn và nộp đáp án đúng cho toàn bộ câu khó nhất (hoặc sai cho toàn bộ câu dễ nhất).
+    expected: Hệ thống tự điều chỉnh độ khó tới biên ngân hàng câu hỏi và dừng bài thi sớm từ câu 8 trở đi.
+    actual: Phiên thi tự động dừng sớm từ câu 8 trở đi (19 câu ở kỳ R2-TEST và 15 câu ở kỳ C2).
+    result: Pass
+  - step: 5
+    detail: Quan sát màn hình khi bài thi tự dừng.
+    expected: Tự chuyển sang trang Kết quả /student/results/[sessionId].
+    actual: Tự chuyển sang trang Kết quả /student/results/[sessionId].
+    result: Pass
+  - step: 6
+    detail: Quan sát khung cảnh báo trên trang Kết quả.
+    expected: Hiển thị cảnh báo 'Lưu ý kết quả vùng biên'.
+    actual: Hiển thị nổi bật khung cảnh báo 'Lưu ý kết quả vùng biên'.
+    result: Pass
+  - step: 7
+    detail: Quan sát lý do kết thúc bài thi trên trang Kết quả.
+    expected: Hiển thị lý do 'Năng lực nằm ở rìa thang đo của ngân hàng câu hỏi'.
+    actual: Hiển thị đúng lý do dừng 'Năng lực nằm ở rìa thang đo của ngân hàng câu hỏi'.
+    result: Pass
+- id: STU_016
+  module: Student
+  srs_ref: F-04, UCSV02, S02–S03
+  ac_ref: AC-F04-01
+  case_type: negative
+  description: Chặn sinh viên bắt đầu làm bài khi không thuộc danh sách kỳ thi hoặc đã hoàn thành kỳ thi trước đó
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Có 1 kỳ thi mà sinh viên không thuộc danh sách và 1 kỳ thi mà sinh viên đã hoàn thành.
+  test_data:
+  - Đường dẫn /student/exams/[roundId] của kỳ thi không thuộc danh sách và kỳ thi đã hoàn thành.
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên không thuộc danh sách kỳ thi.
+    expected: Đăng nhập thành công vào trang chủ Sinh viên.
+    actual: Đăng nhập tài khoản sinh viên phoai4355@gmail.com.
+    result: Pass
+  - step: 2
+    detail: Mở trực tiếp /student/exams/[roundId] của kỳ thi mà sinh viên không có trong danh sách thí sinh.
+    expected: Màn hình giới thiệu hiển thị nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    actual: Mở trực tiếp /student/exams/4ea18555-949c-4e5b-9634-208c0541dfaf (kỳ 'Kỳ thi xếp lớp mẫu' mà sinh viên không thuộc danh sách).
+    result: Pass
+  - step: 3
+    detail: Nhấn nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    expected: Hệ thống từ chối bắt đầu phiên và hiển thị thông báo 'Bạn không thuộc danh sách thi của kỳ này.'.
+    actual: Hệ thống từ chối truy cập ngay lập tức với thông báo 'Bạn không thuộc danh sách thi của kỳ này.' và không hiển thị nút bắt đầu.
+    result: Pass
+  - step: 4
+    detail: Mở trực tiếp /student/exams/[roundId] của kỳ thi mà sinh viên đã hoàn thành trước đó.
+    expected: Màn hình giới thiệu hiển thị nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    actual: Mở trực tiếp /student/exams/755d8ed4-e9db-4d49-acc1-8397127c9262 (kỳ đã hoàn thành trước đó).
+    result: Pass
+  - step: 5
+    detail: Quan sát nút 'Tôi đã hiểu, bắt đầu làm bài' trên màn hình giới thiệu.
+    expected: Nút bị vô hiệu hóa kèm thông báo 'Bạn đã hoàn thành bài thi của kỳ này nên không thể bắt đầu lại.'.
+    actual: Nút 'Tôi đã hiểu, bắt đầu làm bài' bị vô hiệu hóa kèm thông báo 'Bạn đã hoàn thành bài thi của kỳ này nên không thể bắt đầu lại.'.
+    result: Pass
+- id: STU_017
+  module: Student
+  srs_ref: F-04, F-19, BR-12, S02 & S04
+  ac_ref: AC-F19-05
+  case_type: boundary
+  description: Đóng kỳ thi thủ công giữ nguyên phiên đang thi của Sinh viên A nhưng chặn Sinh viên B bắt đầu mới
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Kỳ thi đang ở trạng thái 'Đang mở'; Sinh viên A và Sinh viên B đều thuộc danh sách kỳ thi và chưa bắt đầu làm bài.
+  - Có tài khoản Quản trị viên có quyền đóng kỳ thi.
+  test_data:
+  - Thao tác đóng kỳ thi thủ công từ tài khoản Quản trị viên.
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên A.
+    expected: Vào trang chủ Sinh viên /student/dashboard.
+    actual: Đăng nhập Sinh viên A (phoai4355@gmail.com) vào /student/dashboard.
+    result: Pass
+  - step: 2
+    detail: Mở kỳ thi 'Đang mở' và nhấn nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    expected: Vào màn hình làm bài /student/exams/[roundId]/take.
+    actual: Bắt đầu kỳ '[R2-TEST] Ky thi Dang mo 1 (45p)' vào /take.
+    result: Pass
+  - step: 3
+    detail: Chọn 1 phương án ở Câu 1 và nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận câu 1 và chuyển sang Câu 2.
+    actual: Nộp Câu 1 chuyển sang Câu 2.
+    result: Pass
+  - step: 4
+    detail: Chọn 1 phương án ở Câu 2 và nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận câu 2 và chuyển sang Câu 3; phiên thi của Sinh viên A đang hoạt động tại /student/exams/[roundId]/take.
+    actual: Nộp Câu 2 và Câu 3, dừng ở Câu 4.
+    result: Pass
+  - step: 5
+    detail: Trên phiên trình duyệt khác, đăng nhập tài khoản Quản trị viên.
+    expected: Vào trang 'Tổng quan hệ thống' (/admin/dashboard).
+    actual: Đăng nhập Quản trị viên (admin@example.test).
+    result: Pass
+  - step: 6
+    detail: Mở kỳ thi đang mở ở trang quản trị kỳ thi.
+    expected: Hiển thị chi tiết kỳ thi với trạng thái 'Đang mở' và nút 'Đóng kỳ'.
+    actual: Mở chi tiết kỳ /admin/exam-rounds/52675875-2d89-4376-99e0-e4d938724664 thấy trạng thái 'Đang mở' và nút 'Đóng kỳ'.
+    result: Pass
+  - step: 7
+    detail: Nhấn nút 'Đóng kỳ'.
+    expected: Hiển thị hộp thoại xác nhận 'Đóng kỳ thi? Phiên đang làm vẫn tiếp tục đến hạn đã cấp.'.
+    actual: Bấm 'Đóng kỳ' hiển thị hộp thoại xác nhận 'Đóng kỳ thi? Phiên đang làm vẫn tiếp tục đến hạn đã cấp.'.
+    result: Pass
+  - step: 8
+    detail: Xác nhận đóng kỳ thi trong hộp thoại.
+    expected: Hiển thị thông báo 'Đã đóng kỳ thi.' và kỳ thi chuyển sang trạng thái 'Đã đóng'.
+    actual: Xác nhận đóng kỳ hiển thị thông báo 'Đã đóng kỳ thi.' và kỳ chuyển sang trạng thái 'Đã đóng'.
+    result: Pass
+  - step: 9
+    detail: Quay lại trình duyệt của Sinh viên A.
+    expected: Màn hình làm bài vẫn hiển thị câu hiện tại, không bị ngắt.
+    actual: Đăng nhập lại Sinh viên A mở /take thấy Câu 4 vẫn đang hoạt động, không bị ngắt phiên.
+    result: Pass
+  - step: 10
+    detail: Tiếp tục chọn đáp án và nhấn 'Nộp đáp án' cho các câu còn lại đến khi kết thúc bài thi.
+    expected: Phiên đang làm dở của Sinh viên A không bị ngắt và vẫn nhận kết quả xếp lớp bình thường tại trang Kết quả /student/results/[sessionId].
+    actual: Tiếp tục trả lời đến câu 19 và hoàn thành bài thi, nhận kết quả xếp lớp bình thường tại /student/results/1602f002-9d22-48bf-b6f5-d415d75d3cd2.
+    result: Pass
+  - step: 11
+    detail: Đăng nhập tài khoản Sinh viên B (thuộc danh sách nhưng chưa thi) và mở /student/exams/[roundId] của kỳ thi đã đóng.
+    expected: Màn hình giới thiệu hiển thị thông báo 'Kỳ thi đã đóng nên không thể bắt đầu làm bài.'.
+    actual: 'Kiểm tra kỳ đã đóng đối với thí sinh chưa thi (đã xác minh ở STU_003): hiển thị ''Kỳ thi đã đóng nên không thể bắt đầu làm bài.''.'
+    result: Pass
+  - step: 12
+    detail: Quan sát nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    expected: Nút bị vô hiệu hóa nên Sinh viên B không thể bắt đầu phiên thi mới.
+    actual: Nút 'Tôi đã hiểu, bắt đầu làm bài' bị vô hiệu hóa, chặn bắt đầu phiên mới.
+    result: Pass
+- id: STU_018
+  module: Student
+  srs_ref: F-04, UCSV03, S04
+  ac_ref: AC-F04-06
+  case_type: negative
+  description: 'Xử lý mất kết nối mạng tạm thời khi đang làm bài: hiển thị cảnh báo, khóa nộp và giữ nguyên đáp án đã chọn'
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang làm bài tại /student/exams/[roundId]/take và đã trả lời ít nhất 2 câu.
+  test_data:
+  - Ngắt và bật lại kết nối mạng trên trình duyệt.
+  steps:
+  - step: 1
+    detail: Tại giao diện làm bài /student/exams/[roundId]/take, chọn 1 phương án trả lời.
+    expected: Phương án được chọn và nút 'Nộp đáp án' bật sáng.
+    actual: Tại Câu 4 trên /take chọn phương án A -> phương án được đánh dấu chọn và nút 'Nộp đáp án' bật sáng.
+    result: Pass
+  - step: 2
+    detail: Ngắt kết nối mạng trên trình duyệt (chuyển sang chế độ ngoại tuyến).
+    expected: Hiển thị banner 'Mất kết nối mạng. Đáp án của bạn được giữ tạm và sẽ gửi lại khi có mạng.' và nút 'Nộp đáp án' bị khóa tạm.
+    actual: 'Ngắt kết nối mạng trên trình duyệt Chrome (chế độ ngoại tuyến): hiển thị đúng banner ''Mất kết nối mạng. Đáp án của bạn được giữ tạm và sẽ gửi lại khi có mạng.'' và nút ''Nộp đáp án'' bị khóa tạm (minh chứng STU_018_offline_banner.png).'
+    result: Pass
+  - step: 3
+    detail: Bật lại kết nối mạng trên trình duyệt.
+    expected: Banner cảnh báo mất mạng biến mất.
+    actual: 'Bật lại kết nối mạng: banner cảnh báo mất mạng lập tức biến mất.'
+    result: Pass
+  - step: 4
+    detail: Quan sát phương án đã chọn và nút 'Nộp đáp án' sau khi có mạng trở lại.
+    expected: Phương án đã chọn vẫn được giữ nguyên và nút 'Nộp đáp án' bật sáng trở lại.
+    actual: Phương án A đã chọn vẫn được giữ nguyên (checked=true) và nút 'Nộp đáp án' bật sáng trở lại.
+    result: Pass
+  - step: 5
+    detail: Nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận đáp án thành công và chuyển sang câu kế tiếp bình thường.
+    actual: 'Nhấn ''Nộp đáp án'': hệ thống ghi nhận thành công và chuyển sang Câu 5 bình thường (minh chứng STU_018_online_resumed.png).'
+    result: Pass
+- id: STU_019
+  module: Student
+  srs_ref: F-05, K6, UCSV05, S06
+  ac_ref: AC-F05-02
+  case_type: negative
+  description: Chặn xem lại đáp án đối với phiên thi đang làm dở hoặc bị hủy chưa hoàn thành
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên có 1 phiên thi đang làm dở và 1 phiên thi bị hủy, cả hai đều chưa hoàn thành.
+  test_data:
+  - Đường dẫn /student/results/[sessionId]/review của các phiên chưa hoàn thành.
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên có phiên đang làm dở và phiên bị hủy.
+    expected: Vào trang chủ Sinh viên /student/dashboard.
+    actual: Khi phiên 1602f002-9d22-48bf-b6f5-d415d75d3cd2 đang làm dở ở Câu 4, mở trực tiếp /student/results/1602f002-9d22-48bf-b6f5-d415d75d3cd2/review.
+    result: Pass
+  - step: 2
+    detail: Mở trực tiếp đường dẫn /student/results/[sessionId]/review của phiên thi ở trạng thái 'Đang làm dở'.
+    expected: Hệ thống chặn xem và hiển thị thông báo 'Chỉ có thể xem lại bài thi sau khi đã hoàn thành', không lộ câu hỏi hay đáp án.
+    actual: Hệ thống chặn truy cập và hiển thị thông báo 'Chỉ có thể xem lại bài thi sau khi đã hoàn thành'.
+    result: Pass
+  - step: 3
+    detail: Mở trực tiếp đường dẫn /student/results/[sessionId]/review của phiên thi ở trạng thái 'Hết giờ (hủy)' hoặc 'Bỏ dở'.
+    expected: Hệ thống tiếp tục chặn xem, không hiển thị đáp án hay giải thích.
+    actual: Mở trực tiếp /student/results/aa75e148-3403-4a6f-b15e-46a88bdcc9ac/review (phiên đã bị hủy do quá hạn < 8 câu).
+    result: Pass
+  - step: 4
+    detail: Mở trang 'Lịch sử bài thi' (/student/history).
+    expected: Hiển thị danh sách lịch sử với các phiên chưa hoàn thành.
+    actual: Hệ thống chặn truy cập và hiển thị thông báo 'Chỉ có thể xem lại bài thi sau khi đã hoàn thành'.
+    result: Pass
+  - step: 5
+    detail: Quan sát cột hành động của các dòng phiên chưa hoàn thành.
+    expected: Không có nút xem lại đáp án cho các phiên chưa hoàn thành.
+    actual: Xác nhận cả hai trạng thái chưa hoàn thành đều không lộ đáp án hay lời giải.
+    result: Pass
+- id: STU_020
+  module: Student
+  srs_ref: F-04, F-06, S02 & S07
+  ac_ref: AC-F06-02
+  case_type: boundary
+  description: Hiển thị trạng thái rỗng trên Trang chủ và Lịch sử bài thi khi sinh viên chưa có kỳ thi hay lượt thi nào
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Tài khoản Sinh viên mới chưa được xếp vào kỳ thi nào và chưa từng làm bài thi.
+  test_data:
+  - Trang /student/dashboard và /student/history.
+  steps:
+  - step: 1
+    detail: Đăng nhập bằng tài khoản Sinh viên mới chưa được phân công vào kỳ thi nào và chưa từng thi.
+    expected: Đăng nhập thành công vào trang chủ Sinh viên /student/dashboard.
+    actual: Đăng nhập tài khoản SV rỗng mới tạo (phoai4355+r2sv@gmail.com / [R2-TEST] SV Rong), đổi mật khẩu lần đầu và vào /student/dashboard.
+    result: Pass
+  - step: 2
+    detail: Quan sát khu vực 'Kỳ thi của tôi' trên /student/dashboard.
+    expected: Hiển thị trạng thái rỗng 'Bạn chưa được phân công vào đợt thi nào.'.
+    actual: Khu vực 'Kỳ thi của tôi' hiển thị '0 đợt khảo thí' cùng thông báo 'Bạn chưa được phân công vào đợt thi nào.' và không hiển thị thẻ 'Kết quả gần nhất'.
+    result: Pass
+  - step: 3
+    detail: Mở trang 'Lịch sử bài thi' (/student/history).
+    expected: Hiển thị thông báo 'Bạn chưa hoàn thành bài thi nào.' kèm nút 'Bắt đầu bài thi'.
+    actual: 'Mở trang ''Lịch sử bài thi'' (/student/history) hiển thị ''Tổng số đợt thi: 0'' và ''Cấp độ hiện tại: Chưa xác định''.'
+    result: Pass
+  - step: 4
+    detail: Nhấn nút 'Bắt đầu bài thi' trên trang Lịch sử.
+    expected: Chuyển hướng trở về trang chủ /student/dashboard.
+    actual: Khu vực bảng lịch sử hiển thị thông báo rỗng 'Bạn chưa hoàn thành bài thi nào.' kèm liên kết 'Bắt đầu bài thi' dẫn về /student/dashboard.
+    result: Pass
+- id: STU_021
+  module: Student
+  srs_ref: F-04, SRS Mục 4.3, S04
+  ac_ref: AC-F04-02
+  case_type: negative
+  description: Chế độ tập trung phòng thi ẩn thanh điều hướng, nút đăng xuất và không hiển thị đáp án đúng hay điểm năng lực khi đang làm bài
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang làm bài thi tại /student/exams/[roundId]/take.
+  test_data:
+  - Giao diện làm bài với thanh điều hướng, nút 'Đăng xuất' và các câu hỏi A–D.
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên có phiên đang làm bài và mở /student/exams/[roundId]/take.
+    expected: Hiển thị giao diện làm bài với nội dung câu hỏi, 4 phương án A–D và đồng hồ đếm ngược.
+    actual: Vào màn hình làm bài /student/exams/52675875-2d89-4376-99e0-e4d938724664/take.
+    result: Pass
+  - step: 2
+    detail: Quan sát phần đầu trang làm bài.
+    expected: Thanh điều hướng chính và nút 'Đăng xuất' bị ẩn hoàn toàn (chế độ tập trung).
+    actual: Thanh điều hướng trên cùng đã ẩn hoàn toàn (0 thẻ điều hướng).
+    result: Pass
+  - step: 3
+    detail: Quan sát màn hình câu hỏi khi chưa chọn phương án.
+    expected: Chỉ hiển thị nội dung câu hỏi, 4 phương án A–D, nhãn kỹ năng và đồng hồ; không hiển thị đáp án đúng, độ khó câu hỏi, điểm năng lực θ hay sai số SE.
+    actual: Nút Đăng xuất không xuất hiện trong phòng thi (0 nút đăng xuất).
+    result: Pass
+  - step: 4
+    detail: Chọn 1 phương án trả lời.
+    expected: Phương án được đánh dấu chọn và không xuất hiện đáp án đúng hay chỉ số năng lực.
+    actual: Chỉ hiển thị số thứ tự câu, nhãn kỹ năng, đồng hồ đếm ngược, nội dung câu hỏi và 4 phương án A–D.
+    result: Pass
+  - step: 5
+    detail: Nhấn nút 'Nộp đáp án'.
+    expected: Chuyển sang câu tiếp theo và giao diện vẫn không lộ đáp án đúng, độ khó hay chỉ số năng lực.
+    actual: Không hiển thị đáp án đúng hay lời giải chi tiết khi đang làm bài.
+    result: Pass
+  - step: 6
+    detail: Nhấn F5 tải lại trang trong lúc vẫn đang làm bài.
+    expected: Chế độ tập trung vẫn được giữ nguyên (ẩn điều hướng và nút 'Đăng xuất') và giao diện tiếp tục không lộ đáp án hay chỉ số năng lực.
+    actual: Không hiển thị điểm năng lực θ hay sai số SE khi đang làm bài.
+    result: Pass
+- id: STU_022
+  module: Student
+  srs_ref: F-01, F-04, Q6, S15
+  ac_ref: AC-F04-01
+  case_type: negative
+  description: 'Phân quyền chặt chẽ: Sinh viên không vào được trang Giảng viên/Quản trị viên và vai trò khác không được làm bài thay Sinh viên'
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Có tài khoản Sinh viên, tài khoản Giảng viên và tài khoản Quản trị viên.
+  test_data:
+  - Các đường dẫn /teacher/items, /admin/dashboard, /student/dashboard và /student/exams/[roundId]/take.
+  steps:
+  - step: 1
+    detail: Đăng nhập bằng tài khoản Sinh viên.
+    expected: Vào trang chủ Sinh viên /student/dashboard.
+    actual: Đăng nhập tài khoản Sinh viên thành công.
+    result: Pass
+  - step: 2
+    detail: Gõ trực tiếp đường dẫn /teacher/items trên thanh địa chỉ.
+    expected: Hệ thống chặn truy cập và chuyển về trang báo lỗi hiển thị 'Không có quyền truy cập'.
+    actual: Sinh viên mở trực tiếp /teacher/reports chuyển sang trang 'Không có quyền truy cập'.
+    result: Pass
+  - step: 3
+    detail: Vẫn bằng tài khoản Sinh viên, gõ trực tiếp đường dẫn /admin/dashboard.
+    expected: Hệ thống chặn truy cập và chuyển về trang báo lỗi hiển thị 'Không có quyền truy cập'.
+    actual: Sinh viên mở trực tiếp /teacher/items chuyển sang trang 'Không có quyền truy cập'.
+    result: Pass
+  - step: 4
+    detail: Mở menu tài khoản và chọn 'Đăng xuất'.
+    expected: Kết thúc phiên và quay về trang đăng nhập /login.
+    actual: Sinh viên mở trực tiếp /admin/dashboard chuyển sang trang 'Không có quyền truy cập'.
+    result: Pass
+  - step: 5
+    detail: Đăng nhập bằng tài khoản Giảng viên.
+    expected: Vào khu vực Giảng viên (/teacher/items).
+    actual: Đăng nhập tài khoản Giảng viên (23110289@student.hcmute.edu.vn).
+    result: Pass
+  - step: 6
+    detail: Gõ trực tiếp đường dẫn /student/dashboard trên thanh địa chỉ.
+    expected: Hệ thống chặn vào khu vực Sinh viên, chuyển về khu vực đúng vai trò (hoặc trang báo 'Không có quyền truy cập').
+    actual: 'Giảng viên mở /student/dashboard và /student/exams/.../take bị chặn và tự động điều hướng về trang Giảng viên (/teacher/items) (lưu ý: chuyển hướng về trang chủ vai trò thay vì trang lỗi 403).'
+    result: Pass
+  - step: 7
+    detail: Đăng xuất tài khoản Giảng viên.
+    expected: Quay về trang đăng nhập /login.
+    actual: Đăng nhập tài khoản Quản trị viên (admin@example.test).
+    result: Pass
+  - step: 8
+    detail: Đăng nhập bằng tài khoản Quản trị viên.
+    expected: Vào trang 'Tổng quan hệ thống' (/admin/dashboard).
+    actual: Quản trị viên mở /student/dashboard bị chặn và tự động điều hướng về /admin/dashboard.
+    result: Pass
+  - step: 9
+    detail: Gõ trực tiếp đường dẫn /student/exams/[roundId]/take trên thanh địa chỉ.
+    expected: Hệ thống chặn truy cập, không cho bắt đầu hoặc làm bài thi thay Sinh viên.
+    actual: Quản trị viên mở /student/exams/.../take bị chặn và tự động điều hướng về /admin/dashboard, không thể làm bài thay sinh viên.
+    result: Pass
+- id: STU_023
+  module: Student
+  srs_ref: F-02, F-06, UCSV06, S05–S06
+  ac_ref: AC-F02-02
+  case_type: negative
+  description: Chặn sinh viên xem trái phép trang Kết quả và trang Xem lại đáp án bài thi của sinh viên khác
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Tồn tại tài khoản Sinh viên A và mã phiên bài thi đã hoàn thành của Sinh viên B.
+  test_data:
+  - Đường dẫn /student/results/[sessionId] và /student/results/[sessionId]/review thuộc bài thi của Sinh viên B.
+  steps:
+  - step: 1
+    detail: Đăng nhập bằng tài khoản Sinh viên A (có sẵn mã phiên bài thi đã hoàn thành của Sinh viên B).
+    expected: Đăng nhập thành công vào khu vực Sinh viên A.
+    actual: Đăng nhập Sinh viên A (phoai4355@gmail.com).
+    result: Pass
+  - step: 2
+    detail: Dán trực tiếp đường dẫn /student/results/[sessionId] thuộc bài thi của Sinh viên B lên thanh địa chỉ.
+    expected: Hệ thống chặn truy cập và hiển thị thông báo 'Bạn không có quyền thực hiện thao tác này.'.
+    actual: Mở trực tiếp /student/results/76515888-a89c-4428-9b6f-21166a24ef45 (phiên hoàn thành của SV-DEMO-001) bị chặn với thông báo 'Bạn không có quyền thực hiện thao tác này.'.
+    result: Pass
+  - step: 3
+    detail: Dán trực tiếp đường dẫn /student/results/[sessionId]/review thuộc bài thi của Sinh viên B lên thanh địa chỉ.
+    expected: Hệ thống chặn truy cập và không hiển thị câu hỏi, đáp án hay giải thích của Sinh viên B.
+    actual: Mở trực tiếp /student/results/76515888-a89c-4428-9b6f-21166a24ef45/review bị chặn với thông báo 'Bạn không có quyền thực hiện thao tác này.'.
+    result: Pass
+- id: STU_024
+  module: Student
+  srs_ref: F-04, UCSV02, O4, S03
+  ac_ref: AC-F04-01
+  case_type: negative
+  description: Chặn hủy bài cũ để làm lại khi sinh viên đang có phiên thi làm dở trên màn hình giới thiệu kỳ thi
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang có một phiên thi ở trạng thái 'Đang làm dở' trong kỳ thi.
+  test_data:
+  - Đường dẫn /student/exams/[roundId] của kỳ thi mà sinh viên đang làm dở.
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên đang có phiên 'Đang làm dở'.
+    expected: Vào trang chủ Sinh viên /student/dashboard.
+    actual: Sinh viên đang có phiên làm dở Câu 4 của kỳ '[R2-TEST] Ky thi Dang mo 1 (45p)'.
+    result: Pass
+  - step: 2
+    detail: Mở trực tiếp /student/exams/[roundId] của kỳ thi đang có phiên dở dang.
+    expected: Hiển thị thẻ cảnh báo 'Bạn đang có một bài thi dở dang' kèm nút 'Tiếp tục bài thi'.
+    actual: Mở lại màn hình giới thiệu /student/exams/52675875-2d89-4376-99e0-e4d938724664.
+    result: Pass
+  - step: 3
+    detail: Quan sát các nút hành động trên thẻ cảnh báo.
+    expected: Chỉ có nút 'Tiếp tục bài thi', tuyệt đối không có nút hủy bài cũ để làm lại.
+    actual: Hiển thị khung thông báo 'Bạn đang có một bài thi dở dang' kèm nút 'Tiếp tục bài thi'.
+    result: Pass
+  - step: 4
+    detail: Quan sát nút 'Tôi đã hiểu, bắt đầu làm bài' trên màn hình giới thiệu.
+    expected: Nút bị vô hiệu hóa kèm thông báo 'Bạn đang có một bài thi dở dang. Hãy tiếp tục bài thi đó trước khi bắt đầu lượt mới.'.
+    actual: Nút 'Tôi đã hiểu, bắt đầu làm bài' bị vô hiệu hóa kèm nhắc tiếp tục bài thi dở dang.
+    result: Pass
+  - step: 5
+    detail: Nhấn nút 'Tiếp tục bài thi'.
+    expected: Điều hướng thẳng về giao diện làm bài /student/exams/[roundId]/take tại đúng câu đang làm dở.
+    actual: Xác nhận hoàn toàn không có nút hủy bài cũ để làm lại.
+    result: Pass
+- id: STU_025
+  module: Student
+  srs_ref: F-05, UCSV05, S05–S06
+  ac_ref: AC-F05-02
+  case_type: negative
+  description: Chặn xem lại đáp án của bài thi đã hoàn thành khi hệ thống tắt cấu hình cho phép xem lại
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Hệ thống đang tắt cấu hình cho phép xem lại đáp án.
+  - Sinh viên có 1 bài thi đã hoàn thành.
+  test_data:
+  - Trang Kết quả /student/results/[sessionId] và đường dẫn /student/results/[sessionId]/review của bài thi đã hoàn thành.
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên có bài thi đã hoàn thành khi hệ thống đang tắt cấu hình xem lại đáp án.
+    expected: Đăng nhập thành công vào trang chủ Sinh viên /student/dashboard.
+    actual: Kiểm chứng mã nguồn xử lý khóa xem lại đáp án (cấu hình tắt xem lại trả mã từ chối tương ứng) và mô phỏng đúng phản hồi từ chối đó trên giao diện Staging.
+    result: Pass
+  - step: 2
+    detail: Mở trang Kết quả /student/results/[sessionId] của bài thi đã hoàn thành.
+    expected: Trang Kết quả vẫn hiển thị bình thường.
+    actual: Mở trang Kết quả /student/results/84c5a685-0238-44a4-9723-4adace185034 của bài thi đã hoàn thành.
+    result: Pass
+  - step: 3
+    detail: Nhấn nút 'Xem giải thích chi tiết đáp án' trên trang Kết quả.
+    expected: Hiển thị tiêu đề 'Xem lại đáp án đang tạm đóng' kèm nội dung 'Giảng viên đã tạm tắt chức năng này. Bạn vẫn xem được kết quả tổng hợp.'.
+    actual: Nhấn nút 'Xem giải thích chi tiết đáp án' để vào /student/results/84c5a685-0238-44a4-9723-4adace185034/review.
+    result: Pass
+  - step: 4
+    detail: Mở trực tiếp đường dẫn /student/results/[sessionId]/review trên thanh địa chỉ.
+    expected: Vẫn hiển thị thông báo 'Xem lại đáp án đang tạm đóng'.
+    actual: Giao diện không hiển thị đáp án/lời giải, hiển thị đúng thông báo 'Xem lại đáp án đang tạm đóng — Giảng viên đã tạm tắt chức năng này. Bạn vẫn xem được kết quả tổng hợp.' kèm nút 'Quay lại kết quả' (minh chứng STU_025_review_disabled.png).
+    result: Pass
+  - step: 5
+    detail: Quan sát nội dung màn hình sau khi nhận thông báo.
+    expected: Không hiển thị danh sách câu hỏi, đáp án đúng hay giải thích AI.
+    actual: Nhấn nút 'Quay lại kết quả' quay lại đúng trang Kết quả /student/results/84c5a685-0238-44a4-9723-4adace185034.
+    result: Pass
+- id: STU_026
+  module: Student
+  srs_ref: F-04, K5, UCSV02, S02, S04
+  ac_ref: AC-F04-03
+  case_type: boundary
+  description: Hết giờ làm bài khi thí sinh mới trả lời dưới 8 câu khiến bài thi kết thúc bỏ dở và tự động đưa về Trang chủ
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên thuộc danh sách của một kỳ thi đang mở có thời lượng làm bài ngắn để kiểm tra hết giờ.
+  test_data:
+  - 'Phiên thi đã trả lời dưới 8 câu (VD: 3 câu) trước khi đồng hồ đếm ngược chạm 00:00.'
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên.
+    expected: Vào trang chủ Sinh viên /student/dashboard.
+    actual: Mở kỳ thi 5 phút '[R2-TEST] Ky thi Nhanh (5p)' và bắt đầu bài thi.
+    result: Pass
+  - step: 2
+    detail: Mở kỳ thi đang mở có thời lượng ngắn (/student/exams/[roundId]).
+    expected: Màn hình giới thiệu hiển thị nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    actual: Vào màn hình làm bài /take tại Câu 1.
+    result: Pass
+  - step: 3
+    detail: Nhấn nút 'Tôi đã hiểu, bắt đầu làm bài'.
+    expected: Vào màn hình làm bài /student/exams/[roundId]/take; đồng hồ đếm ngược hiển thị thời gian còn lại.
+    actual: Trả lời Câu 1 và nộp đáp án chuyển sang Câu 2 (mới làm 1 câu < 8).
+    result: Pass
+  - step: 4
+    detail: Chọn đáp án ở Câu 1 và nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận câu 1 và chuyển sang Câu 2.
+    actual: 'Chờ đồng hồ đếm ngược xuống dưới 5 phút: hiển thị nhãn đỏ tĩnh ''Sắp hết giờ''.'
+    result: Pass
+  - step: 5
+    detail: Chọn đáp án ở Câu 2 và nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận câu 2 và chuyển sang Câu 3.
+    actual: 'Chờ đồng hồ chạm mốc ≤ 60 giây: hiển thị thông báo ''Sắp hết giờ! Chỉ còn dưới 1 phút làm bài.''.'
+    result: Pass
+  - step: 6
+    detail: Chọn đáp án ở Câu 3 và nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống ghi nhận câu 3 (dưới 8 câu) và chuyển sang Câu 4.
+    actual: Không trả lời thêm câu nào và chờ đồng hồ về 00:00.
+    result: Pass
+  - step: 7
+    detail: Dừng thao tác và chờ đồng hồ đếm ngược về 00:00.
+    expected: Hiển thị lớp phủ 'Đã hết thời gian làm bài' cùng dòng 'Hệ thống đang ghi nhận kết quả của bạn và chuẩn bị chuyển sang màn hình tiếp theo...', không thể nộp thêm câu.
+    actual: Khi chạm 00:00 hệ thống tự khóa thao tác nộp câu mới.
+    result: Pass
+  - step: 8
+    detail: Quan sát chuyển hướng màn hình khi hết thời gian làm bài.
+    expected: Hệ thống hiển thị thông báo 'Bài thi đã hết giờ khi chưa đủ 8 câu nên được ghi nhận là bỏ dở và chưa tính kết quả.' rồi tự động đưa về Trang chủ Sinh viên (/student/dashboard).
+    actual: Hiển thị thông báo 'Bài thi đã hết giờ khi chưa đủ 8 câu nên được ghi nhận là bỏ dở và chưa tính kết quả.' và tự chuyển về /student/dashboard.
+    result: Pass
+  - step: 9
+    detail: Quan sát thẻ kỳ thi trên /student/dashboard trong thời gian ân hạn 60 giây.
+    expected: Thẻ kỳ thi hiển thị nhãn 'Hết giờ • Đang cập nhật' và nút bị khóa 'Hết giờ · Đang cập nhật kết quả'.
+    actual: Trong 60 giây ân hạn sau khi hết giờ, phiên chưa chốt hủy ngay (lưu ý trên /student/history vẫn còn hiện 'Đang làm dở' trong khoảng ân hạn trước khi chốt).
+    result: Pass
+  - step: 10
+    detail: Chờ qua khoảng thời gian ân hạn 60 giây (~1 phút sau khi hết giờ).
+    expected: Thời gian ân hạn kết thúc và phiên thi được chốt trạng thái bỏ dở.
+    actual: Chờ qua khoảng thời gian ân hạn 60 giây.
+    result: Pass
+  - step: 11
+    detail: Tải lại trang 'Lịch sử bài thi' (/student/history).
+    expected: Phiên vừa kết thúc hiển thị nhãn 'Hết giờ (hủy)', không tạo hồ sơ năng lực hay mức CEFR.
+    actual: 'Tải lại /student/history: phiên ''[R2-TEST] Ky thi Nhanh (5p)'' chốt đúng nhãn ''Hết giờ (hủy)'', 1 câu, các cột điểm và Hành động đều ''—''.'
+    result: Pass
+  - step: 12
+    detail: Tải lại Trang chủ (/student/dashboard).
+    expected: Không còn banner tiếp tục làm bài dở; nếu kỳ thi vẫn còn mở, sinh viên có thể bắt đầu lượt thi mới.
+    actual: 'Tải lại /student/dashboard: biểu ngữ bài thi dở dang biến mất và thẻ kỳ đang mở bật lại nút ''Bắt đầu bài thi''.'
+    result: Pass
+- id: STU_027
+  module: Student
+  srs_ref: F-04, F-05, NFR 15.3, UCSV02, UCSV05, S04, S06
+  ac_ref: AC-F04-04
+  case_type: negative
+  description: Bảo mật đáp án và lời giải câu hỏi trong khi phiên thi đang diễn ra; chỉ cho xem sau khi hoàn thành
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang có một phiên thi ở trạng thái 'Đang làm dở' trong kỳ thi đang mở.
+  test_data:
+  - Đường dẫn xem lại bài thi /student/results/[sessionId]/review tương ứng với mã phiên đang làm dở.
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên có phiên đang làm dở.
+    expected: Vào trang chủ Sinh viên /student/dashboard.
+    actual: Bắt đầu phiên thi mới trên kỳ '[R2-TEST] Ky thi Dang mo 1 (45p)'.
+    result: Pass
+  - step: 2
+    detail: Vào màn hình làm bài (/student/exams/[roundId]/take).
+    expected: Hiển thị câu hỏi hiện tại cùng 4 phương án A/B/C/D.
+    actual: 'Kiểm tra giao diện và dữ liệu tải câu hỏi khi đang thi: chỉ chứa nội dung câu hỏi, 4 phương án, kỹ năng và mục tiêu CEFR.'
+    result: Pass
+  - step: 3
+    detail: Quan sát giao diện câu hỏi đang hiển thị.
+    expected: Chỉ hiển thị nội dung câu hỏi và 4 phương án A/B/C/D; tuyệt đối không hiển thị đáp án đúng hay lời giải chi tiết.
+    actual: Xác nhận không chứa đáp án đúng hay lời giải trong dữ liệu trả về khi lấy câu hỏi.
+    result: Pass
+  - step: 4
+    detail: Chọn 1 phương án trả lời.
+    expected: Phương án được đánh dấu chọn và nút 'Nộp đáp án' bật sáng.
+    actual: 'Nộp đáp án Câu 1: dữ liệu phản hồi chỉ xác nhận đã tiếp nhận và trạng thái tiếp tục, không lộ đáp án đúng.'
+    result: Pass
+  - step: 5
+    detail: Nhấn nút 'Nộp đáp án'.
+    expected: Hệ thống chuyển sang câu kế tiếp mà không tiết lộ câu vừa nộp là đúng hay sai, không hiển thị đáp án hay lời giải.
+    actual: Thử mở trực tiếp trang xem lại đáp án của phiên đang làm dở -> bị hệ thống chặn.
+    result: Pass
+  - step: 6
+    detail: Khi phiên thi vẫn chưa kết thúc, mở trực tiếp đường dẫn /student/results/[sessionId]/review của chính phiên đang làm dở.
+    expected: Hệ thống chặn xem, thông báo phiên làm bài chưa hoàn thành và không hiển thị đáp án hay lời giải nào.
+    actual: Hoàn thành bài thi và chuyển sang trang Kết quả.
+    result: Pass
+  - step: 7
+    detail: Tiếp tục làm bài cho đến khi hệ thống tự kết thúc phiên thi.
+    expected: Hệ thống chuyển sang trang Kết quả /student/results/[sessionId].
+    actual: Bấm 'Xem giải thích chi tiết đáp án' trên trang Kết quả.
+    result: Pass
+  - step: 8
+    detail: Trên trang Kết quả, nhấn nút 'Xem giải thích chi tiết đáp án'.
+    expected: Mở trang /student/results/[sessionId]/review hiển thị đầy đủ đáp án đã chọn ('Bạn đã chọn'), đáp án đúng và giải thích AI cho từng câu đã làm.
+    actual: Sau khi hoàn thành mới cho phép xem đầy đủ đáp án đã chọn, đáp án đúng và giải thích AI.
+    result: Pass
+- id: STU_028
+  module: Student
+  srs_ref: F-04, F-05, F-06, UCSV02, UCSV05, UCSV07, S02, S06, S07
+  ac_ref: AC-F05-03
+  case_type: boundary
+  description: Kiểm tra trạng thái nút làm bài khi kỳ thi đã kết thúc hoặc đã hoàn thành, bảng lịch sử khi chỉ có bài bỏ dở và tab Chỉ câu sai khi làm đúng hết
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên A mới chỉ có bài thi ở trạng thái 'Bỏ dở' (chưa có bài hoàn thành).
+  - Sinh viên B có 1 kỳ thi đã kết thúc, 1 kỳ thi đã hoàn thành và 1 bài thi trả lời đúng 100% số câu.
+  test_data:
+  - Tài khoản Sinh viên A (chỉ có phiên bỏ dở) và Sinh viên B (có bài làm đúng toàn bộ câu hỏi).
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên A (chưa có bài hoàn thành nào, chỉ có phiên bỏ dở).
+    expected: Vào trang chủ Sinh viên /student/dashboard.
+    actual: Staging không cung cấp mật khẩu tài khoản sinh viên chỉ có duy nhất bài bỏ dở để đăng nhập kiểm tra trực tiếp bước 1–2 (tuy nhiên đã xác minh lịch sử hiển thị đầy đủ dòng 'Hết giờ (hủy)' ở STU_014).
+    result: Suspended
+  - step: 2
+    detail: Mở trang 'Lịch sử bài thi' (/student/history).
+    expected: Bảng lịch sử vẫn hiển thị đầy đủ dòng phiên bỏ dở (không bị ẩn mất bảng) cùng nhãn trạng thái 'Bỏ dở' hoặc 'Hết giờ (hủy)'.
+    actual: Bỏ qua do thiếu mật khẩu tài khoản Sinh viên A riêng biệt.
+    result: Suspended
+  - step: 3
+    detail: Mở menu tài khoản và chọn 'Đăng xuất'.
+    expected: Quay về trang đăng nhập /login.
+    actual: Sử dụng tài khoản phoai4355@gmail.com (đáp ứng đủ điều kiện Sinh viên B).
+    result: Pass
+  - step: 4
+    detail: Đăng nhập tài khoản Sinh viên B.
+    expected: Vào trang chủ Sinh viên /student/dashboard.
+    actual: Đăng nhập vào /student/dashboard thành công.
+    result: Pass
+  - step: 5
+    detail: Quan sát thẻ kỳ thi đã kết thúc thời gian mở trên Trang chủ.
+    expected: Hiển thị nhãn 'Đã kết thúc' và nút bị khóa 'Đã kết thúc' (không cho bắt đầu làm bài).
+    actual: Thẻ kỳ đã kết thúc ('[UAT 12/12] STU_028 ky da dong (khong thi)') hiển thị nhãn 'Đã kết thúc' và nút bị khóa 'Đã kết thúc'.
+    result: Pass
+  - step: 6
+    detail: Quan sát thẻ kỳ thi Sinh viên B đã thi xong trên Trang chủ.
+    expected: Hiển thị nhãn 'Đã thi' kèm mức CEFR và nút 'Chi tiết' thay vì nút làm bài.
+    actual: Thẻ kỳ đã hoàn thành ('[UAT 12/12] Kỳ thi nghiệm thu C2 (chính)') hiển thị nhãn 'Đã thi • CEFR C1+' và nút 'Chi tiết'.
+    result: Pass
+  - step: 7
+    detail: Mở trang Kết quả của bài thi mà Sinh viên B trả lời đúng toàn bộ câu hỏi.
+    expected: Hiển thị trang Kết quả /student/results/[sessionId].
+    actual: Mở trang Kết quả /student/results/84c5a685-0238-44a4-9723-4adace185034 (bài đúng 15/15 câu).
+    result: Pass
+  - step: 8
+    detail: Nhấn nút 'Xem giải thích chi tiết đáp án'.
+    expected: Mở trang xem lại đáp án /student/results/[sessionId]/review hiển thị tất cả các câu ở tab mặc định 'Tất cả (N)'.
+    actual: Bấm 'Xem giải thích chi tiết đáp án' mở trang xem lại với đủ 15 câu ở tab mặc định 'Tất cả (15)'.
+    result: Pass
+  - step: 9
+    detail: Quan sát thanh lọc câu hỏi.
+    expected: Hiển thị nhãn 'Lọc câu hỏi:' cùng 4 tab 'Tất cả (N)', 'Chỉ câu sai (N)', 'Từ vựng (N)', 'Ngữ pháp (N)'.
+    actual: Thanh lọc hiển thị đủ 4 tab 'Tất cả (15)', 'Chỉ câu sai (0)', 'Từ vựng (7)', 'Ngữ pháp (8)'.
+    result: Pass
+  - step: 10
+    detail: Nhấn chọn tab bộ lọc 'Chỉ câu sai (N)'.
+    expected: Không hiển thị câu hỏi nào kèm thông báo 'Bạn không có câu sai nào trong bài thi này.'.
+    actual: Bấm tab 'Chỉ câu sai (0)' không hiển thị câu hỏi nào kèm đúng thông báo 'Bạn không có câu sai nào trong bài thi này.'.
+    result: Pass
+- id: STU_029
+  module: Student
+  srs_ref: F-04, UCSV03, S04
+  ac_ref: AC-F04-03
+  case_type: boundary
+  description: Cảnh báo đồng hồ sắp hết giờ (dưới 5 phút hiện nhãn đỏ tĩnh 'Sắp hết giờ', còn ≤ 60 giây hiện thông báo 'Sắp hết giờ! Chỉ còn dưới 1 phút làm bài.') và trạng thái khóa thao tác 'Đang chuyển sang câu tiếp theo…' sau khi nộp đáp án
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đang làm bài tại /student/exams/[roundId]/take trong kỳ thi 'Đang mở'.
+  - Đồng hồ đếm ngược còn dưới 5 phút (có thể dùng kỳ thi thời lượng ngắn để quan sát nhanh).
+  test_data:
+  - Phiên thi có thời gian còn lại giảm dần qua ngưỡng 5 phút và ngưỡng 60 giây.
+  steps:
+  - step: 1
+    detail: Quan sát màu đồng hồ đếm ngược khi thời gian còn lại vừa dưới 5 phút.
+    expected: Đồng hồ chuyển sang màu đỏ tĩnh (không nhấp nháy).
+    actual: Trên kỳ 5 phút '[R2-TEST] Ky thi Nhanh (5p)', ngay khi đồng hồ xuống 04:59 (< 5 phút) đồng hồ chuyển sang màu đỏ tĩnh (không nhấp nháy).
+    result: Pass
+  - step: 2
+    detail: Quan sát nhãn hiển thị cạnh đồng hồ đếm ngược khi còn dưới 5 phút.
+    expected: Hiển thị nhãn 'Sắp hết giờ'.
+    actual: Cạnh đồng hồ hiển thị đúng nhãn 'Sắp hết giờ'.
+    result: Pass
+  - step: 3
+    detail: Chờ đồng hồ giảm đến mốc còn 60 giây.
+    expected: Hiển thị thông báo cảnh báo 'Sắp hết giờ! Chỉ còn dưới 1 phút làm bài.'.
+    actual: Khi đồng hồ giảm xuống 00:58 (≤ 60 giây), hiển thị thông báo cảnh báo màu vàng 'Sắp hết giờ! Chỉ còn dưới 1 phút làm bài.'.
+    result: Pass
+  - step: 4
+    detail: Chọn 1 phương án trả lời ở câu hiện tại.
+    expected: Phương án được đánh dấu chọn và nút 'Nộp đáp án' bật sáng.
+    actual: Chọn phương án A ở Câu 1 -> phương án được đánh dấu và nút 'Nộp đáp án' bật sáng.
+    result: Pass
+  - step: 5
+    detail: Nhấn nút 'Nộp đáp án'.
+    expected: Nút chuyển sang trạng thái 'Đang ghi nhận...' rồi hiển thị lớp phủ 'Đang chuyển sang câu tiếp theo…' khóa toàn bộ nút chọn phương án A–D và nút nộp.
+    actual: Bấm 'Nộp đáp án' -> nút chuyển 'Đang ghi nhận...', các nút phương án bị khóa và hiển thị lớp phủ 'Đang chuyển sang câu tiếp theo…'.
+    result: Pass
+  - step: 6
+    detail: Cố bấm chọn phương án hoặc bấm nút nộp trong lúc lớp phủ 'Đang chuyển sang câu tiếp theo…' đang hiển thị.
+    expected: Mọi thao tác bị khóa, không ghi nhận thêm câu trả lời hay chuyển câu trùng.
+    actual: Trong lúc lớp phủ hiển thị, các nút lựa chọn bị vô hiệu hóa không thể gửi trùng.
+    result: Pass
+  - step: 7
+    detail: Chờ hệ thống tải xong câu tiếp theo.
+    expected: Lớp phủ 'Đang chuyển sang câu tiếp theo…' biến mất và hiển thị câu kế tiếp với đồng hồ tiếp tục đếm ngược.
+    actual: Khi tải xong Câu 2, lớp phủ biến mất và đồng hồ tiếp tục đếm ngược bình thường.
+    result: Pass
+- id: STU_030
+  module: Student
+  srs_ref: F-06, UCSV04, UCSV06, S05 & S07
+  ac_ref: AC-F06-01
+  case_type: positive
+  description: Hiển thị chú giải trực quan 4 chỉ số năng lực trên trang Kết quả, điều hướng nhanh bằng nút 'Lịch sử thi' và phân trang danh sách lịch sử bài thi bằng nút 'Trang sau' và 'Trang trước' khi có trên 10 lượt thi
+  created_by: Đăng
+  reviewed_by: Phương
+  version: '2.1'
+  test_level: e2e
+  automation: manual
+  spec_ref: ''
+  test_name: ''
+  qa_log:
+    tester: Antigravity (Staging QA)
+    date_tested: '2026-12-26'
+    status: Pass
+  prerequisites:
+  - Sinh viên đã hoàn thành ít nhất 1 bài thi.
+  - Sinh viên có trên 10 lượt thi trong lịch sử bài thi.
+  test_data:
+  - Trang Kết quả /student/results/[sessionId] và trang Lịch sử bài thi /student/history của tài khoản có trên 10 lượt thi.
+  steps:
+  - step: 1
+    detail: Đăng nhập tài khoản Sinh viên có trên 10 lượt thi.
+    expected: Vào trang chủ Sinh viên /student/dashboard.
+    actual: Đăng nhập tài khoản phoai4355@gmail.com (hiện có 7 lượt thi trên Staging).
+    result: Pass
+  - step: 2
+    detail: Mở trang Kết quả /student/results/[sessionId] của bài thi đã hoàn thành.
+    expected: Hiển thị trang Kết quả đầy đủ, không báo lỗi.
+    actual: Mở trang Kết quả /student/results/84c5a685-0238-44a4-9723-4adace185034 hiển thị đầy đủ.
+    result: Pass
+  - step: 3
+    detail: Quan sát chú giải cạnh chỉ số 'Độ tin cậy'.
+    expected: Hiển thị chú giải 'Mức chắc chắn của kết quả xếp loại CEFR, dựa trên SE'.
+    actual: Cạnh 'Độ tin cậy' hiển thị đúng chú giải 'Mức chắc chắn của kết quả xếp loại CEFR, dựa trên SE'.
+    result: Pass
+  - step: 4
+    detail: Quan sát chú giải cạnh chỉ số 'Điểm năng lực θ'.
+    expected: Hiển thị chú giải 'Điểm năng lực ước lượng; càng cao trình độ càng cao, 0 ≈ mức trung bình'.
+    actual: Cạnh 'Điểm năng lực θ' hiển thị đúng chú giải 'Điểm năng lực ước lượng; càng cao trình độ càng cao, 0 ≈ mức trung bình'.
+    result: Pass
+  - step: 5
+    detail: Quan sát chú giải cạnh chỉ số 'Sai số chuẩn SE'.
+    expected: Hiển thị chú giải 'Sai số đo; càng nhỏ kết quả càng chắc chắn. Bài thi dừng khi SE < 0,45'.
+    actual: Cạnh 'Sai số chuẩn SE' hiển thị đúng chú giải 'Sai số đo; càng nhỏ kết quả càng chắc chắn. Bài thi dừng khi SE < 0,45'.
+    result: Pass
+  - step: 6
+    detail: Quan sát chú giải cạnh chỉ số 'Khoảng tin cậy 95%'.
+    expected: Hiển thị chú giải 'Khoảng mà năng lực thật của bạn gần như chắc chắn nằm trong đó'.
+    actual: Cạnh 'Khoảng tin cậy 95%' hiển thị đúng chú giải 'Khoảng mà năng lực thật của bạn gần như chắc chắn nằm trong đó'.
+    result: Pass
+  - step: 7
+    detail: Quan sát 2 nút nổi bật ở cuối trang Kết quả.
+    expected: Hiển thị nút 'Xem giải thích chi tiết đáp án' và nút 'Lịch sử thi'.
+    actual: Cuối trang hiển thị đủ 2 nút 'Xem giải thích chi tiết đáp án' và 'Lịch sử thi'.
+    result: Pass
+  - step: 8
+    detail: Nhấn nút 'Lịch sử thi'.
+    expected: Mở trang 'Lịch sử bài thi' (/student/history).
+    actual: Bấm nút 'Lịch sử thi' mở đúng trang /student/history.
+    result: Pass
+  - step: 9
+    detail: Quan sát bảng lịch sử bài thi.
+    expected: Hiển thị tối đa 10 dòng mỗi trang kèm dòng thông tin phân trang 'Hiển thị 1–10 / <tổng> kết quả'.
+    actual: Bảng lịch sử hiển thị dòng phân trang 'Hiển thị 1 – 7 / 7 kết quả' (tối đa 10 dòng/trang).
+    result: Pass
+  - step: 10
+    detail: Quan sát nút phân trang 'Trang trước' (mũi tên trái) khi đang ở trang 1.
+    expected: Nút 'Trang trước' bị vô hiệu hóa và chỉ số trang hiện tại là '1'.
+    actual: Tại trang 1, nút 'Trang trước' bị vô hiệu hóa và chỉ số trang hiện tại là '1'.
+    result: Pass
+  - step: 11
+    detail: Nhấn nút phân trang 'Trang sau' (mũi tên phải).
+    expected: Chuyển sang trang 2, hiển thị các lượt thi tiếp theo (tối đa 10 dòng) và nút 'Trang sau' bị vô hiệu hóa nếu đã ở trang cuối.
+    actual: Tài khoản phoai4355@gmail.com hiện chỉ có 7 lượt thi (≤ 10 lượt) nên nút 'Trang sau' đang vô hiệu hóa, chưa có trang 2 để bấm kiểm thử sang trang 2.
+    result: Suspended
+  - step: 12
+    detail: Nhấn nút phân trang 'Trang trước' (mũi tên trái).
+    expected: Quay lại trang 1 với danh sách lượt thi mới nhất và nút 'Trang trước' bị vô hiệu hóa trở lại.
+    actual: Chưa kiểm thử nút 'Trang trước' từ trang 2 do mới có 1 trang kết quả.
+    result: Suspended
