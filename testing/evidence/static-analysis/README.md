@@ -18,3 +18,14 @@
 | **Quét secret (`gitleaks 8.18.4`)** | `0` secret | `no leaks found` (`0` secret) | `no leaks found` (`0` secret) | Như trên |
 | **Lỗ hổng phụ thuộc (`npm audit --omit=dev --audit-level=high`)** | `0` High/Critical | `0` High/Critical (`6` moderate; không fail ngưỡng chặn) | `0` High/Critical (`1` moderate ở `next@16.4.3`, đã ghi nợ có chủ đích `ISS-009`) | Như trên |
 | **Kiểm thử tự động cuối** | `100%` pass | `771/771` unit + `59/59` E2E (`0` skipped) | `384/384` unit + `6/6` Playwright E2E | Như trên |
+
+---
+
+## Cập nhật 2026-12-26 — Snapshot CI `main` mới nhất
+
+Snapshot lịch sử ngày `2026-12-16` ở trên được giữ nguyên. Bằng chứng CI mới nhất trên nhánh `main` ngày `2026-12-26` được lưu tại [`../20261226-main-ci/`](../20261226-main-ci/README.md):
+
+- **Backend `main@251ef59`** — pipeline run [`51961492471`](https://github.com/AdaptivePlacementTestSystem/backend/actions/runs/51961492471), CodeQL run [`51961492592`](https://github.com/AdaptivePlacementTestSystem/backend/actions/runs/51961492592): `oxlint` `0` lỗi/`0` cảnh báo (`408` tệp), `jscpd` `2.92%` dòng (`109` clones), `typecheck`/`format:check` PASS, `840/840` unit + `59/59` E2E, OpenAPI `97` operations, `gitleaks` `no leaks found`, `npm audit` `2` moderate (`0` High/Critical), CodeQL `0` open alerts, coverage Lines `82.07%` (`4542/5534`) — `7/7` module lõi `>= 70%`.
+- **Frontend `main@c7d9d25`** — pipeline run [`51961447048`](https://github.com/AdaptivePlacementTestSystem/frontend/actions/runs/51961447048), CodeQL run [`51961447052`](https://github.com/AdaptivePlacementTestSystem/frontend/actions/runs/51961447052): `eslint` `0` lỗi/`0` cảnh báo, `jscpd` `2.35%` dòng (`42` clones), `typecheck`/`format:check` PASS, `425/425` unit + `6/6` Playwright, `gitleaks` `no leaks found`, `npm audit` `1` moderate (`0` High/Critical), CodeQL `0` open alerts, coverage Lines `73.87%` (`2551/3453`), Statements `70.7%`, Branches `67.78%`, Functions `58.86%`.
+
+Xem bảng tổng hợp đầy đủ và danh mục tệp tại [`../20261226-main-ci/README.md`](../20261226-main-ci/README.md).

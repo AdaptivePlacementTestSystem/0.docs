@@ -1,0 +1,14 @@
+R-05 — M4 coverage theo module, artifact `coverage-backend` của CI run 51961492471 (pipeline, push main@251ef59, 2026-12-26)
+module            Lines%   LH/LF       Branches%
+auth              93.04    334/359     88.24
+cat-engine        92.38    97/105      86.11
+exam-round        81.09    416/513     79.94
+item-generation   74.49    1159/1556   66.03
+test-session      97.17    619/637     81.23
+user-admin        98.16    160/163     90.79
+user-import       88.99    291/327     75.76
+(tham khảo) item-bank 82.29, language-profile 78.24, llm-gateway 88.20, mail 84.62, reporting 97.17, health 74.29
+TOTAL             83.89    4400/5245   72.02
+Kết luận: 7/7 module lõi >= 70% Lines -> PASS
+
+Ghi chú: TOTAL ở trên = 7 module lõi + 6 module tham khảo (đúng quy ước file 20261212). Toàn bộ 245 file trong lcov.info (gồm shared/config/openapi/ai-explainer/app.module): Lines 82.07% (4542/5534), Branches 71.56% (3173/4434) — khớp Coverage summary của CI (Lines 82.07%, Branches 71.56%).
