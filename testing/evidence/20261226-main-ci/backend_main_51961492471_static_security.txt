@@ -64,4 +64,4 @@ Lines        : 82.07% ( 4542/5534 )
 ## [build-test] OpenAPI contract
 OpenAPI coverage: 97 inventoried operations, 0 explicitly deferred.
 OpenAPI HTTP smoke tests passed: login, start and submit
-ℹ tests 4 / pass 4 / fail 0 (contract) + ℹ tests 5 / pass 5 / fail 0 (HTTP smoke)
+ℹ tests 4 / pass 4 / fail 0 (coverage) + ℹ tests 5 / pass 5 / fail 0 (breaking-change)

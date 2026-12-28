@@ -21,7 +21,7 @@ flowchart LR
     BFF_H_READY["/api/health (readiness proxy)<br/>public — bypasses JWT / Roles / Throttler guards"]:::bff
   end
 
-  subgraph GUARDS["NestJS Global Guards"]
+  subgraph GUARDS["NestJS Guards"]
     G1["JwtAuthGuard"]:::guard
     G2["RolesGuard"]:::guard
     G3["ThrottlerGuard / AuthThrottlerGuard"]:::guard
