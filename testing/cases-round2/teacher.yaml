@@ -1519,5 +1519,5 @@
   - step: 7
     detail: (Nếu có sinh viên chưa có địa chỉ email) Mở trang Hồ sơ sinh viên đó và quan sát nút 'Gửi tư vấn học thuật'.
     expected: Nút 'Gửi tư vấn học thuật' bị vô hiệu hóa kèm gợi ý 'Sinh viên chưa có email nên không thể gửi tư vấn học thuật.'.
-    actual: Trên Staging hiện không có tài khoản sinh viên thiếu email để kiểm tra trạng thái khóa nút.
-    result: Suspended
+    actual: "Không áp dụng (N/A): email là trường bắt buộc và duy nhất trong cơ sở dữ liệu nên không có sinh viên thiếu email. Nhánh phòng hờ đã có unit test ở Frontend (student-profile-view.test.tsx) và Backend (send-academic-advice.use-case.spec.ts)."
+    result: Not executed
