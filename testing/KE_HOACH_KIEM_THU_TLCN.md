@@ -3,7 +3,7 @@
 
 - **Mã tài liệu:** `TP-TLCN-v1.0`
 - **Ngày ban hành:** 2026-11-28
-- **Nhóm thực hiện:** Huỳnh Hoài Phương & Đăng (Nhóm 2 thành viên — 12 tuần Tiểu luận)
+- **Nhóm thực hiện:** Huỳnh Hoài Phương & Đăng (Nhóm 2 thành viên — 15 tuần Tiểu luận)
 - **Nguồn đối chiếu:**
   - `0.docs/requirements/SRS_TLCN_v3.0.md` (22 chức năng Tiểu luận `F-01..F-10`, `F-18..F-29`; Business Rules `BR-01..BR-30`; NFR Mục 15.1–15.3)
   - `0.docs/decisions/20261128_BAN_CHOT_QUYET_DINH_THONG_NHAT_NHOM.md` (Q1–Q8 & thống nhất kỹ thuật)
@@ -33,7 +33,7 @@ Xác minh tính đúng đắn nghiệp vụ, độ chính xác học thuật c�
 ### 3.1.3. Giới thiệu hệ thống được kiểm thử
 - **Backend (`backend/`):** NestJS (TypeScript), Clean Architecture, PostgreSQL + Prisma (Source of Truth), Redis (State machine CAT, lưới tạm TTL 30 phút, OTP, rate-limit), LLM Gateway (OpenAI-compatible / Gemini), Nodemailer/Brevo SMTP.
 - **Frontend (`frontend/`):** Next.js (App Router) + React + TypeScript + BFF Proxy (`/api/proxy/[...path]`, `/api/auth/*`).
-- **Tài liệu & Quản lý kiểm thử (`0.docs/`):** YAML Test Cases (`0.docs/testing/cases/*.yaml`) → `TLCN_TestCases.xlsx`, và GitHub Issues tập trung `AdaptivePlacementTestSystem/0.docs` → `DEFECT_LOG.md`.
+- **Tài liệu & Quản lý kiểm thử (`0.docs/`):** YAML Test Cases Đợt 1 (`0.docs/testing/cases/*.yaml` — `101` TC) → `TLCN_TestCases.xlsx` và Đợt 2 (`0.docs/testing/cases-round2/*.yaml` — `114` TC) → `TLCN_TestCases_Round2.xlsx`, cùng GitHub Issues tập trung `AdaptivePlacementTestSystem/0.docs` → `DEFECT_LOG.md`.
 
 ---
 
@@ -72,7 +72,7 @@ Xác minh tính đúng đắn nghiệp vụ, độ chính xác học thuật c�
 
 ---
 
-## 3.4. Test Milestones (Lộ trình B2 → B7)
+## 3.4. Test Milestones (Lộ trình B2 → B8)
 
 | Chặng | Nội dung chính | Hạn dự kiến | Tiêu chí hoàn thành |
 |---|---|---|---|
@@ -82,6 +82,7 @@ Xác minh tính đúng đắn nghiệp vụ, độ chính xác học thuật c�
 | **B5** | Bù Line coverage ≥ 70% cho toàn bộ core BE & FE (exclude `src/mocks/**`), dọn `features/items` legacy, đưa Playwright `flows.spec.ts` vào CI | 2026-12-12 *(Hoàn thành)* | 7/7 module lõi BE ≥ 70% Lines (`80,11%` tổng); Playwright `flows.spec.ts` `6/6` pass trên CI |
 | **B6** | Thực thi bộ `101 TC` trên Staging/Local, quản lý 11 Defect + Regression trên `0.docs`, chạy full regression CI cuối | 2026-12-13 *(101/101 Pass)* | `TLCN_TestCases.xlsx` 101 TC (**`101/101 Pass`**, `0 Suspended`: `AUTH_013` bước 3–4, `STU_028` bước 1 và `TCH_025` bước 4 pass Playwright local `13/12`); `DEFECT_LOG.md` `11/11 Verified`, `0` Blocker/Critical mở; CI cuối `771/771` unit + `59/59` E2E BE, `380/380` unit + `6/6` Playwright FE |
 | **B7** | Cập nhật `TRACKING.md`, `evidence-checklist.md` (mục 8), `AI_USAGE_LOG.md`, `weekly-log`, tổng hợp minh chứng bảo vệ | 2026-12-13 *(Đồng bộ xong)* | Đủ minh chứng TC2.5 sẵn sàng bảo vệ |
+| **B8** | Kiểm thử mở rộng Đợt 2 & Nghiệm thu cuối `26/12/2026`: thực thi `114` TC trong `testing/cases-round2/*.yaml` → `testing/output/TLCN_TestCases_Round2.xlsx`, lưu `312` tệp minh chứng tại `testing/evidence/20261226-round2/`, xử lý `24` lỗi Đợt 2 (`#59..#75, #78, #80..#85`, `DEF-059..DEF-075, DEF-078, DEF-080..DEF-085`) đều `Verified`, tổng `35/35` defect đã đóng, chạy full regression CI `main` | 2026-12-26 *(Hoàn thành)* | UAT Đợt 2 **`114/114 PASS`** (`312` tệp minh chứng); `24` lỗi Đợt 2 đều `Verified`, tổng **`35/35` defect `Verified`** (`32/32` GitHub Issues + `3` tiền-GitHub), `0` Blocker/Critical mở; CI `main` `26/12`: BE **`840` unit + `59` E2E** (`51961492471`), FE **`425` unit + `6` Playwright** (`51961447048`), coverage BE **`83,89%`** (13 module) / **`82,07%`** (245 tệp), FE **`73,87%`** Lines |
 
 ---
 

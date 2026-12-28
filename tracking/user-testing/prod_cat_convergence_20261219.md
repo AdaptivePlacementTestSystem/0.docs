@@ -9,7 +9,7 @@
 | **Nguồn dữ liệu** | PostgreSQL Production (`apt-production-postgres-1`, CSDL `placement_test_db`) |
 | **Thời điểm trích xuất** | `19/12/2026 00:15:25 (UTC+7)` |
 | **Chế độ truy vấn** | Giao dịch chỉ đọc `BEGIN READ ONLY; ... ROLLBACK;` — bảo toàn nguyên vẹn 100% dữ liệu Production |
-| **Phạm vi & Tách biệt `TC2.7`** | Hồ sơ này ghi nhận snapshot **35 phiên `COMPLETED`** trên cả 3 kỳ (`Kỳ thi thử lần 1`, `Kỳ thi thử lần 2`, `Kỳ thi thử lần 3`) sau khi bổ sung 10 câu sạch `PRE_A1`/`C1_PLUS`. Hồ sơ thực nghiệm ghép cặp người dùng thật `TC2.7` (`N = 10`, `20` phiên Đợt 1–2 và khảo sát SUS V1–V2) vẫn giữ nguyên tại [tc27_prod_query_20261217.md](tc27_prod_query_20261217.md). |
+| **Phạm vi & Tách biệt `TC2.7`** | Hồ sơ này ghi nhận snapshot **35 phiên `COMPLETED`** trên cả 3 kỳ (`Kỳ thi thử lần 1`, `Kỳ thi thử lần 2`, `Kỳ thi thử lần 3`) sau khi bổ sung 10 câu biên sạch `PRE_A1`/`C1_PLUS` (`4 PRE_A1`, `6 C1_PLUS`). **`Kỳ thi thử lần 3` (`15` phiên, `18–19/12/2026`, `14/15 = 93,33%` `SE_THRESHOLD`) do `15` sinh viên ngoài nhóm (sinh viên ngoài nhóm phát triển) thực hiện**, tách biệt với `20` phiên ghép cặp thực nghiệm người dùng thật `TC2.7` (`N = 10`, Vòng 1–2 và khảo sát SUS V1–V2) vẫn giữ nguyên tại [tc27_prod_query_20261217.md](tc27_prod_query_20261217.md). |
 | **Bảo vệ PII** | Chỉ ghi nhận số liệu tổng hợp cấp lô/kỳ thi và phân bố CEFR, không lưu chi tiết từng phiên hay thông tin cá nhân thí sinh. |
 
 ---
@@ -49,6 +49,7 @@
 | **Tổng cộng Production** | — | — | **`35 / 35` (`100%`)** | **`30`** | **`5`** | **`85,71%`** ✅ | **`18,29` (`15–21`)** | `4,27` phút (`3,61`p) | **`0,4498`** |
 
 - Toàn bộ `35/35` phiên đều đạt `COMPLETED` (`0 ABANDONED`, `0 TIMEOUT`, `0 MAX_ITEMS_REACHED`), với `30` phiên độ tin cậy `HIGH` và `5` phiên độ tin cậy `MEDIUM`.
+- **Ghi chú về `Kỳ thi thử lần 3` (`15` phiên, `18–19/12/2026`, `14/15 = 93,33%` `SE_THRESHOLD`):** do **`15` sinh viên ngoài nhóm** (`sinh viên ngoài nhóm phát triển`) thực hiện sau khi bổ sung 10 câu biên sạch `PRE_A1`/`C1_PLUS` (`4 PRE_A1`, `6 C1_PLUS`), **tách biệt** với `20` phiên ghép cặp `TC2.7` UX (`N = 10`, Vòng 1–2).
 
 ---
 
