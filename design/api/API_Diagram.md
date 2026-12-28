@@ -31,7 +31,7 @@ flowchart LR
     BFF_H_READY["/api/health (readiness proxy)<br/>public — bypasses JWT / Roles / Throttler guards"]:::bff
   end
 
-  subgraph GUARDS["NestJS Global Guards"]
+  subgraph GUARDS["NestJS Guards"]
     G1["JwtAuthGuard"]:::guard
     G2["RolesGuard"]:::guard
     G3["ThrottlerGuard / AuthThrottlerGuard"]:::guard
@@ -113,7 +113,7 @@ flowchart LR
 2. **Next.js BFF** gồm `9` route handlers: `6` route `/api/auth/*` (đăng nhập/đăng xuất/đổi mật khẩu/quên mật khẩu/đặt lại mật khẩu/hết phiên), `2` route `/api/health*` và `1` route proxy `/api/proxy/[...path]` chuyển tiếp mọi phương thức tới backend `/api/v1/*`.
    - `GET /api/health/live` trả `200` trực tiếp tại BFF (liveness probe — **không** gọi Backend).
    - `GET /api/health` là readiness proxy công khai gọi Backend `GET /api/v1/ready` (`S6 — Health & Readiness`), bypass `JwtAuthGuard`/`RolesGuard`/`ThrottlerGuard`.
-3. **NestJS Global Guards** xử lý xác thực/phân quyền: `JwtAuthGuard` → `RolesGuard` → `ThrottlerGuard`/`AuthThrottlerGuard` rẽ nhánh độc lập tới `S1`, `S2`, `S3`, `S4` và **`S5` (`Reporting`, 6 ops)**; `RolesGuard` → `ProfileAccessGuard` → **`S5` (`LanguageProfile`, 5 ops)**; `EduZApiKeyGuard` (fail-closed) nhận `X-API-Key` trực tiếp từ `EduZ M2M Client` (không qua BFF) → **`S5`** (`GET /api/v1/placement-profiles/{studentCode}/eduz-export`).
+3. **NestJS Guards** xử lý xác thực/phân quyền: `JwtAuthGuard` → `RolesGuard` → `ThrottlerGuard`/`AuthThrottlerGuard` rẽ nhánh độc lập tới `S1`, `S2`, `S3`, `S4` và **`S5` (`Reporting`, 6 ops)**; `RolesGuard` → `ProfileAccessGuard` → **`S5` (`LanguageProfile`, 5 ops)**; `EduZApiKeyGuard` (fail-closed) nhận `X-API-Key` trực tiếp từ `EduZ M2M Client` (không qua BFF) → **`S5`** (`GET /api/v1/placement-profiles/{studentCode}/eduz-export`).
 4. **Backend** chia thành 5 phân hệ nghiệp vụ + `S6 — Health & Readiness`, tổng cộng `18` controller và `97` operations trên `88` paths. `S6` chỉ gồm `Health (2)`: `GET /api/v1/health`, `GET /api/v1/ready` (Public; `UptimeRobot / Monitor` probe trực tiếp vào `S6`).
 5. **Không có lời gọi chéo giữa các phân hệ** trong sơ đồ: mỗi phân hệ `S1`–`S4` nhận nhánh độc lập từ bus Guards; `S5` nhận nhánh `ThrottlerGuard` cho `Reporting (6 ops)`, `ProfileAccessGuard` cho `LanguageProfile (5 ops)` và `EduZApiKeyGuard` cho `eduz-export`; `S6` chỉ nhận luồng công khai (BFF `/api/health` và `UptimeRobot / Monitor`).
 
