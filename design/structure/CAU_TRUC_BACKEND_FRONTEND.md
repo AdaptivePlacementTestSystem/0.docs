@@ -1,6 +1,6 @@
 # Sơ đồ cấu trúc `backend` và `frontend`
 
-Cập nhật: 2026-12-13 (đối chiếu trực tiếp mã nguồn hiện hành tại `AdaptivePlacementTestSystem/backend` và `AdaptivePlacementTestSystem/frontend`, đồng bộ với `app.module.ts`, `frontend/src/app` và SRS v3.0).
+Cập nhật: 2026-12-28 (đối chiếu trực tiếp mã nguồn hiện hành tại `AdaptivePlacementTestSystem/backend` và `AdaptivePlacementTestSystem/frontend`, đồng bộ với `app.module.ts`, `frontend/src/app` và SRS v3.0).
 Chú thích trạng thái: ✅ đã triển khai · 🟡 giữ chỗ / đang hoàn thiện có chủ đích · 🗄️ giữ tham khảo nội bộ (`_legacy`), không gắn route public.
 
 ---
@@ -79,7 +79,7 @@ AdaptivePlacementTestSystem/backend
 | `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `vitest.config.mts`, `playwright*.config.ts`, `components.json` | Cấu hình build, lint và kiểm thử |
 | `Dockerfile`, `.dockerignore`, `.github/`, `sonar-project.properties`, `.jscpd.json`, `openapi.json`, `OPENAPI.md`, `TECH_DEBT.md` | CI/CD, chất lượng mã, hợp đồng OpenAPI |
 
-### 2.2 Route `src/app` (43 `page.tsx`, 5 route groups + root/error, và 8 BFF routes)
+### 2.2 Route `src/app` (43 `page.tsx`, 5 route groups + root/error, và 9 route API trong `src/app/api/`: 7 BFF routes + 2 health routes)
 
 > Đã xóa 3 route cũ của mô hình trước (`teacher/items/new`, `teacher/items/[id]/edit`, `teacher/review-queue`).
 
@@ -120,7 +120,7 @@ AdaptivePlacementTestSystem/backend
 | `(admin)` | `/admin/users/students`, `/admin/users/teachers` | `(admin)/admin/users/students/page.tsx`, `teachers/page.tsx` | S24 Quản lý tài khoản SV & GV | ✅ |
 | `(admin)` | `/admin/reports` | `(admin)/admin/reports/page.tsx` | S12 Báo cáo thống kê (Admin) | ✅ |
 | `(admin)` | `/admin/students`, `/admin/students/[studentId]` | `(admin)/admin/students/page.tsx`, `[studentId]/page.tsx` | S13, S14 Tra cứu & Hồ sơ SV (Admin) | ✅ |
-| `api/` *(8 BFF routes)* | `/api/auth/login`, `/logout`, `/change-password`, `/forgot-password`, `/reset-password`, `/api/health`, `/api/health/live`, `/api/proxy/[...path]` | `api/*/route.ts` | BFF cookie `httpOnly`, proxy REST sang backend, healthcheck | ✅ |
+| `api/` *(9 routes: 7 BFF + 2 health)* | `/api/auth/login`, `/logout`, `/change-password`, `/forgot-password`, `/reset-password`, `/session-expired`, `/api/proxy/[...path]`, `/api/health`, `/api/health/live` | `api/*/route.ts` | BFF cookie `httpOnly`, proxy REST sang backend, xóa cookie phiên hết hạn (`/api/auth/session-expired`), healthcheck | ✅ |
 
 ### 2.3 Phần còn lại của `src`
 
@@ -139,7 +139,7 @@ AdaptivePlacementTestSystem/backend
 AdaptivePlacementTestSystem/frontend
 ├─ src/
 │  ├─ app/           page.tsx · 403/ · error.tsx · not-found.tsx
-│  │                 (auth)/ (4) · (student)/ (5) · (exam)/ (1) · (teacher)/ (10) · (admin)/ (21) · api/ (8 BFF)
+│  │                 (auth)/ (4) · (student)/ (5) · (exam)/ (1) · (teacher)/ (10) · (admin)/ (21) · api/ (9 routes: 7 BFF + 2 health)
 │  ├─ features/      admin-exam-rounds · admin-import · admin-item-batches · admin-overview · admin-users
 │  │                 auth · exam · history · items · reports · result
 │  ├─ components/    layout · ui · providers.tsx

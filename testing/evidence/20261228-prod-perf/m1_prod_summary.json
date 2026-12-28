@@ -1,0 +1,170 @@
+{
+  "measuredAt": "2026-12-28T10:03:42.881Z",
+  "environment": "Production (https://adaptiveplacementtest.id.vn)",
+  "baseline": {
+    "backend": "main@251ef59",
+    "frontend": "main@c7d9d25"
+  },
+  "protocol": "R-01: Lighthouse desktop, performance only, 1 warmup + 5 runs, p75 = sorted[3]",
+  "pages": {
+    "login": {
+      "url": "https://adaptiveplacementtest.id.vn/login",
+      "runs": [
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/login",
+          "lcpMs": 424.37,
+          "fcpMs": 424.37,
+          "ttfbMs": 126,
+          "score": 100,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/login",
+          "lcpMs": 401.62,
+          "fcpMs": 401.62,
+          "ttfbMs": 144,
+          "score": 100,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/login",
+          "lcpMs": 388.47,
+          "fcpMs": 388.47,
+          "ttfbMs": 149,
+          "score": 100,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/login",
+          "lcpMs": 356.39,
+          "fcpMs": 356.39,
+          "ttfbMs": 172,
+          "score": 100,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/login",
+          "lcpMs": 318.96,
+          "fcpMs": 318.96,
+          "ttfbMs": 118,
+          "score": 100,
+          "retries": 0
+        }
+      ],
+      "sortedLcpMs": [
+        318.96,
+        356.39,
+        388.47,
+        401.62,
+        424.37
+      ],
+      "p75Ms": 401.62
+    },
+    "dashboard": {
+      "url": "https://adaptiveplacementtest.id.vn/student/dashboard",
+      "runs": [
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/student/dashboard",
+          "lcpMs": 1026.36,
+          "fcpMs": 324.02,
+          "ttfbMs": 149,
+          "score": 98,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/student/dashboard",
+          "lcpMs": 997.07,
+          "fcpMs": 318.66,
+          "ttfbMs": 158,
+          "score": 98,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/student/dashboard",
+          "lcpMs": 1024.99,
+          "fcpMs": 316.91,
+          "ttfbMs": 129,
+          "score": 98,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/student/dashboard",
+          "lcpMs": 923.78,
+          "fcpMs": 275.16,
+          "ttfbMs": 122,
+          "score": 99,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/student/dashboard",
+          "lcpMs": 986.73,
+          "fcpMs": 311.98,
+          "ttfbMs": 138,
+          "score": 98,
+          "retries": 0
+        }
+      ],
+      "sortedLcpMs": [
+        923.78,
+        986.73,
+        997.07,
+        1024.99,
+        1026.36
+      ],
+      "p75Ms": 1024.99
+    },
+    "take": {
+      "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+      "runs": [
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+          "lcpMs": 814.11,
+          "fcpMs": 814.11,
+          "ttfbMs": 154,
+          "score": 99,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+          "lcpMs": 793.5,
+          "fcpMs": 793.5,
+          "ttfbMs": 137,
+          "score": 99,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+          "lcpMs": 804.18,
+          "fcpMs": 804.18,
+          "ttfbMs": 142,
+          "score": 99,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+          "lcpMs": 811.34,
+          "fcpMs": 811.34,
+          "ttfbMs": 125,
+          "score": 99,
+          "retries": 0
+        },
+        {
+          "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+          "lcpMs": 675.39,
+          "fcpMs": 675.39,
+          "ttfbMs": 122,
+          "score": 100,
+          "retries": 0
+        }
+      ],
+      "sortedLcpMs": [
+        675.39,
+        793.5,
+        804.18,
+        811.34,
+        814.11
+      ],
+      "p75Ms": 811.34
+    }
+  }
+}
