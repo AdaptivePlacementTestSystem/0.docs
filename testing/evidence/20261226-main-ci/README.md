@@ -23,7 +23,7 @@
 | **Quét secret (`gitleaks 8.18.4`)** | `0` secret | `no leaks found` (`48` commits scanned) | `no leaks found` (`41` commits scanned) | Như trên |
 | **Lỗ hổng phụ thuộc (`npm audit --omit=dev --audit-level=high`)** | `0` High/Critical | `0` High/Critical (`2` moderate: `uuid` qua `exceljs`) | `0` High/Critical (`1` moderate: `next@16.0.0–16.4.4`) | Như trên |
 | **Kiểm thử tự động** | `100%` pass | `129` file / **`840/840`** unit + `20` file / **`59/59`** E2E (`0` skipped) | `54` file / **`425/425`** unit + **`6/6`** Playwright E2E | Như trên |
-| **OpenAPI contract** | Đạt | `97` inventoried operations, `0` deferred; `4/4` contract + `5/5` HTTP smoke | `API type check passed` (`30` manual-type calls trong debt baseline) | Như trên |
+| **OpenAPI contract** | Đạt | `97` inventoried operations, `0` deferred; `4/4` kiểm thử độ phủ hợp đồng, `5/5` kiểm thử phát hiện thay đổi phá vỡ, smoke test HTTP `3` luồng (đăng nhập, bắt đầu thi, nộp bài) | `API type check passed` (`30` manual-type calls trong debt baseline) | Như trên |
 
 ## 3. Coverage
 
