@@ -1,0 +1,5395 @@
+{
+  "lighthouseVersion": "13.9.1",
+  "requestedUrl": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+  "mainDocumentUrl": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+  "finalDisplayedUrl": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+  "finalUrl": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+  "fetchTime": "2026-12-28T10:02:31.356Z",
+  "gatherMode": "navigation",
+  "runWarnings": [],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "environment": {
+    "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "benchmarkIndex": 1005,
+    "credits": {}
+  },
+  "audits": {
+    "first-contentful-paint": {
+      "id": "first-contentful-paint",
+      "title": "First Contentful Paint",
+      "description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
+      "score": 0.92,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 882.4609999999998,
+      "numericUnit": "millisecond",
+      "displayValue": "0.9 s",
+      "scoringOptions": {
+        "p10": 934,
+        "median": 1600
+      }
+    },
+    "largest-contentful-paint": {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+      "score": 0.97,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 882.4609999999998,
+      "numericUnit": "millisecond",
+      "displayValue": "0.9 s",
+      "scoringOptions": {
+        "p10": 1200,
+        "median": 2400
+      }
+    },
+    "speed-index": {
+      "id": "speed-index",
+      "title": "Speed Index",
+      "description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
+      "score": 0.98,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 882.4609999999998,
+      "numericUnit": "millisecond",
+      "displayValue": "0.9 s",
+      "scoringOptions": {
+        "p10": 1311,
+        "median": 2300
+      }
+    },
+    "screenshot-thumbnails": {
+      "id": "screenshot-thumbnails",
+      "title": "Screenshot Thumbnails",
+      "description": "This is what the load of your site looked like.",
+      "score": 1,
+      "scoreDisplayMode": "informative"
+    },
+    "final-screenshot": {
+      "id": "final-screenshot",
+      "title": "Final Screenshot",
+      "description": "The last screenshot captured of the pageload.",
+      "score": 1,
+      "scoreDisplayMode": "informative"
+    },
+    "total-blocking-time": {
+      "id": "total-blocking-time",
+      "title": "Total Blocking Time",
+      "description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms, expressed in milliseconds. [Learn more about the Total Blocking Time metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/).",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 29,
+      "numericUnit": "millisecond",
+      "displayValue": "30 ms",
+      "scoringOptions": {
+        "p10": 150,
+        "median": 350
+      }
+    },
+    "max-potential-fid": {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "description": "The maximum potential First Input Delay that your users could experience is the duration of the longest task. [Learn more about the Maximum Potential First Input Delay metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-max-potential-fid/).",
+      "score": 0.99,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 79,
+      "numericUnit": "millisecond",
+      "displayValue": "80 ms"
+    },
+    "cumulative-layout-shift": {
+      "id": "cumulative-layout-shift",
+      "title": "Cumulative Layout Shift",
+      "description": "Cumulative Layout Shift measures the movement of visible elements within the viewport. [Learn more about the Cumulative Layout Shift metric](https://web.dev/articles/cls).",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 0.0008419274253567988,
+      "numericUnit": "unitless",
+      "displayValue": "0.001",
+      "scoringOptions": {
+        "p10": 0.1,
+        "median": 0.25
+      },
+      "details": {
+        "type": "debugdata",
+        "items": [
+          {
+            "cumulativeLayoutShiftMainFrame": 0.0008419274253567988,
+            "newEngineResult": {
+              "cumulativeLayoutShift": 0.0008419274253567988,
+              "cumulativeLayoutShiftMainFrame": 0.0008419274253567988
+            },
+            "newEngineResultDiffered": false
+          }
+        ]
+      }
+    },
+    "server-response-time": {
+      "id": "server-response-time",
+      "title": "Initial server response time was short",
+      "description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/).",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 180,
+      "numericUnit": "millisecond",
+      "displayValue": "Root document took 180 ms",
+      "metricSavings": {
+        "FCP": 100,
+        "LCP": 100
+      },
+      "details": {
+        "type": "opportunity",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          },
+          {
+            "key": "responseTime",
+            "valueType": "timespanMs",
+            "label": "Time Spent"
+          }
+        ],
+        "items": [
+          {
+            "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+            "responseTime": 180
+          }
+        ],
+        "overallSavingsMs": 80
+      },
+      "guidanceLevel": 1
+    },
+    "interactive": {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "description": "Time to Interactive is the amount of time it takes for the page to become fully interactive. [Learn more about the Time to Interactive metric](https://developer.chrome.com/docs/lighthouse/performance/interactive/).",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 1097.6960000000001,
+      "numericUnit": "millisecond",
+      "displayValue": "1.1 s"
+    },
+    "user-timings": {
+      "id": "user-timings",
+      "title": "User Timing marks and measures",
+      "description": "Consider instrumenting your app with the User Timing API to measure your app's real-world performance during key user experiences. [Learn more about User Timing marks](https://developer.chrome.com/docs/lighthouse/performance/user-timings/).",
+      "score": null,
+      "scoreDisplayMode": "notApplicable",
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "name",
+            "valueType": "text",
+            "label": "Name"
+          },
+          {
+            "key": "timingType",
+            "valueType": "text",
+            "label": "Type"
+          },
+          {
+            "key": "startTime",
+            "valueType": "ms",
+            "granularity": 0.01,
+            "label": "Start Time"
+          },
+          {
+            "key": "duration",
+            "valueType": "ms",
+            "granularity": 0.01,
+            "label": "Duration"
+          }
+        ],
+        "items": []
+      },
+      "guidanceLevel": 2
+    },
+    "redirects": {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "description": "Redirects introduce additional delays before the page can be loaded. [Learn how to avoid page redirects](https://developer.chrome.com/docs/lighthouse/performance/redirects/).",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 0,
+      "numericUnit": "millisecond",
+      "displayValue": "",
+      "metricSavings": {
+        "LCP": 0,
+        "FCP": 0
+      },
+      "details": {
+        "type": "opportunity",
+        "headings": [],
+        "items": [],
+        "overallSavingsMs": 0
+      },
+      "guidanceLevel": 2
+    },
+    "mainthread-work-breakdown": {
+      "id": "mainthread-work-breakdown",
+      "title": "Minimizes main-thread work",
+      "description": "Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to minimize main-thread work](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown/)",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 477.5489999999995,
+      "numericUnit": "millisecond",
+      "displayValue": "0.5 s",
+      "metricSavings": {
+        "TBT": 50
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "groupLabel",
+            "valueType": "text",
+            "label": "Category"
+          },
+          {
+            "key": "duration",
+            "valueType": "ms",
+            "granularity": 1,
+            "label": "Time Spent"
+          }
+        ],
+        "items": [
+          {
+            "group": "scriptEvaluation",
+            "groupLabel": "Script Evaluation",
+            "duration": 215.2179999999992
+          },
+          {
+            "group": "other",
+            "groupLabel": "Other",
+            "duration": 149.33200000000033
+          },
+          {
+            "group": "styleLayout",
+            "groupLabel": "Style & Layout",
+            "duration": 81.17899999999997
+          },
+          {
+            "group": "scriptParseCompile",
+            "groupLabel": "Script Parsing & Compilation",
+            "duration": 20.613000000000017
+          },
+          {
+            "group": "parseHTML",
+            "groupLabel": "Parse HTML & CSS",
+            "duration": 6.8640000000000025
+          },
+          {
+            "group": "paintCompositeRender",
+            "groupLabel": "Rendering",
+            "duration": 4.342999999999999
+          }
+        ],
+        "sortedBy": [
+          "duration"
+        ]
+      },
+      "guidanceLevel": 1
+    },
+    "bootup-time": {
+      "id": "bootup-time",
+      "title": "JavaScript execution time",
+      "description": "Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to reduce Javascript execution time](https://developer.chrome.com/docs/lighthouse/performance/bootup-time/).",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 207.52400000000017,
+      "numericUnit": "millisecond",
+      "displayValue": "0.2 s",
+      "metricSavings": {
+        "TBT": 50
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          },
+          {
+            "key": "total",
+            "granularity": 1,
+            "valueType": "ms",
+            "label": "Total CPU Time"
+          },
+          {
+            "key": "scripting",
+            "granularity": 1,
+            "valueType": "ms",
+            "label": "Script Evaluation"
+          },
+          {
+            "key": "scriptParseCompile",
+            "granularity": 1,
+            "valueType": "ms",
+            "label": "Script Parse"
+          }
+        ],
+        "items": [
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+            "total": 127.85400000000008,
+            "scripting": 114.14600000000009,
+            "scriptParseCompile": 5.5200000000000005
+          },
+          {
+            "url": "Unattributable",
+            "total": 120.67700000000045,
+            "scripting": 2.652,
+            "scriptParseCompile": 0
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+            "total": 112.273,
+            "scripting": 5.951999999999997,
+            "scriptParseCompile": 2.4179999999999997
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/0-o74znen4827.js",
+            "total": 76.99500000000012,
+            "scripting": 76.35000000000011,
+            "scriptParseCompile": 0.486
+          }
+        ],
+        "summary": {
+          "wastedMs": 207.52400000000017
+        },
+        "sortedBy": [
+          "total"
+        ]
+      },
+      "guidanceLevel": 1
+    },
+    "diagnostics": {
+      "id": "diagnostics",
+      "title": "Diagnostics",
+      "description": "Collection of useful page vitals.",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "details": {
+        "type": "debugdata",
+        "items": [
+          {
+            "numRequests": 34,
+            "numScripts": 14,
+            "numStylesheets": 3,
+            "numFonts": 12,
+            "numTasks": 1013,
+            "numTasksOver10ms": 9,
+            "numTasksOver25ms": 3,
+            "numTasksOver50ms": 2,
+            "numTasksOver100ms": 0,
+            "numTasksOver500ms": 0,
+            "rtt": 0,
+            "throughput": 54688132.545930244,
+            "maxRtt": 84.162,
+            "maxServerLatency": 69.77799999999999,
+            "totalByteWeight": 4418097,
+            "totalTaskTime": 477.5490000000004,
+            "mainDocumentTransferSize": 5650
+          }
+        ]
+      }
+    },
+    "network-requests": {
+      "id": "network-requests",
+      "title": "Network Requests",
+      "description": "Lists the network requests that were made during page load.",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          },
+          {
+            "key": "protocol",
+            "valueType": "text",
+            "label": "Protocol"
+          },
+          {
+            "key": "networkRequestTime",
+            "valueType": "ms",
+            "granularity": 1,
+            "label": "Network Request Time"
+          },
+          {
+            "key": "networkEndTime",
+            "valueType": "ms",
+            "granularity": 1,
+            "label": "Network End Time"
+          },
+          {
+            "key": "transferSize",
+            "valueType": "bytes",
+            "displayUnit": "kb",
+            "granularity": 1,
+            "label": "Transfer Size"
+          },
+          {
+            "key": "resourceSize",
+            "valueType": "bytes",
+            "displayUnit": "kb",
+            "granularity": 1,
+            "label": "Resource Size"
+          },
+          {
+            "key": "statusCode",
+            "valueType": "text",
+            "label": "Status Code"
+          },
+          {
+            "key": "mimeType",
+            "valueType": "text",
+            "label": "MIME Type"
+          },
+          {
+            "key": "resourceType",
+            "valueType": "text",
+            "label": "Resource Type"
+          }
+        ],
+        "items": [
+          {
+            "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 0,
+            "networkRequestTime": 1.660000003874302,
+            "networkEndTime": 262.6570000052452,
+            "finished": true,
+            "transferSize": 5650,
+            "resourceSize": 16765,
+            "statusCode": 200,
+            "mimeType": "text/html",
+            "resourceType": "Document",
+            "priority": "VeryHigh",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 278.722000002861,
+            "networkRequestTime": 280.3750000074506,
+            "networkEndTime": 364.25100000202656,
+            "finished": true,
+            "transferSize": 23658,
+            "resourceSize": 23108,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "High",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/25d341d5876d8ede-s.p.2wu4yy186g04j.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 279.43300000578165,
+            "networkRequestTime": 281.0509999990463,
+            "networkEndTime": 371.3140000104904,
+            "finished": true,
+            "transferSize": 13975,
+            "resourceSize": 13428,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "High",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/6ac706d910f2bd04-s.p.25pbmqxk8u2s7.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 279.6200000047684,
+            "networkRequestTime": 281.3900000080466,
+            "networkEndTime": 368.7199999988079,
+            "finished": true,
+            "transferSize": 5671,
+            "resourceSize": 5124,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "High",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/6bf0d8dd0c866b9f-s.p.10uaeld2xxvpt.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 279.8020000010729,
+            "networkRequestTime": 281.63100000470877,
+            "networkEndTime": 347.30300000309944,
+            "finished": true,
+            "transferSize": 5680,
+            "resourceSize": 5132,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "High",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/77d9a04c69f7b11b-s.p.1uklb5el4zgvl.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 279.9670000076294,
+            "networkRequestTime": 283.68300000578165,
+            "networkEndTime": 358.84900000691414,
+            "finished": true,
+            "transferSize": 5261,
+            "resourceSize": 4720,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "High",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/7f1976624c2b6255-s.p.1hvvd1t-trplq.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 280.1620000079274,
+            "networkRequestTime": 283.9890000075102,
+            "networkEndTime": 372.72700000554323,
+            "finished": true,
+            "transferSize": 13879,
+            "resourceSize": 13324,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "High",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/83940f62350fcaa7-s.p.13y-iz2lazqtb.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 280.3560000061989,
+            "networkRequestTime": 284.25900000333786,
+            "networkEndTime": 381.36500000208616,
+            "finished": true,
+            "transferSize": 13889,
+            "resourceSize": 13348,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "High",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/b4fb5dfe9580f890-s.p.1zvg0ggiaivzo.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 280.50999999791384,
+            "networkRequestTime": 285.79800000041723,
+            "networkEndTime": 359.7030000016093,
+            "finished": true,
+            "transferSize": 5648,
+            "resourceSize": 5100,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "High",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/dd018b41519c2d93-s.p.2g-0we2o5_ngd.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 280.6609999984503,
+            "networkRequestTime": 286.1410000026226,
+            "networkEndTime": 409.5410000011325,
+            "finished": true,
+            "transferSize": 13451,
+            "resourceSize": 12908,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "High",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2-9yqdn8_k5zd.css",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 280.81400000303984,
+            "networkRequestTime": 295.90300000458956,
+            "networkEndTime": 372.9880000054836,
+            "finished": true,
+            "transferSize": 1714,
+            "resourceSize": 6085,
+            "statusCode": 200,
+            "mimeType": "text/css",
+            "resourceType": "Stylesheet",
+            "priority": "VeryHigh",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2em5swdkexits.css",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 281.02300000935793,
+            "networkRequestTime": 296.4350000023842,
+            "networkEndTime": 394.1130000054836,
+            "finished": true,
+            "transferSize": 19964,
+            "resourceSize": 114112,
+            "statusCode": 200,
+            "mimeType": "text/css",
+            "resourceType": "Stylesheet",
+            "priority": "VeryHigh",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/0-o74znen4827.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 283.0590000078082,
+            "networkRequestTime": 304.0130000039935,
+            "networkEndTime": 417.4160000011325,
+            "finished": true,
+            "transferSize": 4267,
+            "resourceSize": 13269,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3srfjz42u14tx.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 283.27000000327826,
+            "networkRequestTime": 304.39200000464916,
+            "networkEndTime": 419.16200000047684,
+            "finished": true,
+            "transferSize": 8717,
+            "resourceSize": 29981,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 283.402000002563,
+            "networkRequestTime": 304.72900000959635,
+            "networkEndTime": 397.87900000810623,
+            "finished": true,
+            "transferSize": 72560,
+            "resourceSize": 229820,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/1mdaa1iqcd9pl.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 283.538000009954,
+            "networkRequestTime": 306.7309999987483,
+            "networkEndTime": 412.9730000048876,
+            "finished": true,
+            "transferSize": 44818,
+            "resourceSize": 159197,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/turbopack-3-ry682tkyiqk.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 283.6630000025034,
+            "networkRequestTime": 307.2870000079274,
+            "networkEndTime": 417.0130000039935,
+            "finished": true,
+            "transferSize": 4508,
+            "resourceSize": 10030,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/0umf92h1sb77c.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 283.8020000010729,
+            "networkRequestTime": 308.77000000327826,
+            "networkEndTime": 419.51700000464916,
+            "finished": true,
+            "transferSize": 4091,
+            "resourceSize": 13822,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2lr_6121gj1g1.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 283.92000000178814,
+            "networkRequestTime": 309.18100000172853,
+            "networkEndTime": 423.58799999952316,
+            "finished": true,
+            "transferSize": 11320,
+            "resourceSize": 38296,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3fmkw9kovrcmi.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 284.0570000037551,
+            "networkRequestTime": 310.1770000010729,
+            "networkEndTime": 419.86800000071526,
+            "finished": true,
+            "transferSize": 4829,
+            "resourceSize": 13058,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2j3f4ew5gtfwp.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 284.17500000447035,
+            "networkRequestTime": 310.66700000315905,
+            "networkEndTime": 421.02200000733137,
+            "finished": true,
+            "transferSize": 16665,
+            "resourceSize": 48006,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/1e8gjktmi8333.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 284.28100000321865,
+            "networkRequestTime": 311.0180000066757,
+            "networkEndTime": 421.78600000590086,
+            "finished": true,
+            "transferSize": 14026,
+            "resourceSize": 33419,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/1iz0l6_sbtaja.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 284.39200000464916,
+            "networkRequestTime": 312.68300000578165,
+            "networkEndTime": 422.83799999952316,
+            "finished": true,
+            "transferSize": 3875,
+            "resourceSize": 7820,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/15jpxo4ob5_sl.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 284.499000005424,
+            "networkRequestTime": 312.9910000041127,
+            "networkEndTime": 429.2900000065565,
+            "finished": true,
+            "transferSize": 9660,
+            "resourceSize": 28785,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/375fjew9oci_h.js",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 284.5930000022054,
+            "networkRequestTime": 314.2900000065565,
+            "networkEndTime": 470.76500000059605,
+            "finished": true,
+            "transferSize": 17652,
+            "resourceSize": 42985,
+            "statusCode": 200,
+            "mimeType": "application/javascript",
+            "resourceType": "Script",
+            "priority": "Low",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap",
+            "sessionTargetType": "page",
+            "protocol": "h2",
+            "cache": "none",
+            "rendererStartTime": 284.7170000076294,
+            "networkRequestTime": 297.10999999940395,
+            "networkEndTime": 610.8530000001192,
+            "finished": true,
+            "transferSize": 857,
+            "resourceSize": 658,
+            "statusCode": 200,
+            "mimeType": "text/css",
+            "resourceType": "Stylesheet",
+            "priority": "VeryHigh",
+            "isLinkPreload": true,
+            "experimentalFromMainFrame": true,
+            "entity": "Google Fonts"
+          },
+          {
+            "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "sessionTargetType": "page",
+            "protocol": "h2",
+            "cache": "none",
+            "rendererStartTime": 284.96900000423193,
+            "networkRequestTime": 297.75,
+            "networkEndTime": 547.2440000027418,
+            "finished": true,
+            "transferSize": 10474,
+            "resourceSize": 31853,
+            "statusCode": 200,
+            "mimeType": "text/javascript",
+            "resourceType": "Script",
+            "priority": "High",
+            "experimentalFromMainFrame": true,
+            "entity": "Cloudflare"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/cdn-cgi/rum?",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 728.179999999702,
+            "networkRequestTime": 728.9910000041127,
+            "networkEndTime": 779.5950000062585,
+            "finished": true,
+            "transferSize": 492,
+            "resourceSize": 0,
+            "statusCode": 204,
+            "mimeType": "text/plain",
+            "resourceType": "XHR",
+            "priority": "High",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/favicon.ico?favicon.1157ckhu51dad.ico",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 736.402000002563,
+            "networkRequestTime": 737.1750000044703,
+            "networkEndTime": 845.4750000014901,
+            "finished": true,
+            "transferSize": 10520,
+            "resourceSize": 9896,
+            "statusCode": 200,
+            "mimeType": "image/x-icon",
+            "resourceType": "Other",
+            "priority": "High",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/api/proxy/exam-rounds/a0561dd6-f66c-4ca7-9c19-59035114eeeb/session/current",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 795.6190000027418,
+            "networkRequestTime": 797.8090000078082,
+            "networkEndTime": 914.7260000035167,
+            "finished": true,
+            "transferSize": 759,
+            "resourceSize": 293,
+            "statusCode": 200,
+            "mimeType": "application/json",
+            "resourceType": "Fetch",
+            "priority": "High",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/api/proxy/sessions/c5b6517b-bfd6-4ef6-bc42-9d2f3d2098c2/next-item",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 929.2019999995828,
+            "networkRequestTime": 931.7410000041127,
+            "networkEndTime": 1054.0509999990463,
+            "finished": true,
+            "transferSize": 831,
+            "resourceSize": 380,
+            "statusCode": 200,
+            "mimeType": "application/json",
+            "resourceType": "Fetch",
+            "priority": "High",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://fonts.gstatic.com/s/materialsymbolsoutlined/v391/kJEhBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oFsLjBuVY.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 1078.6040000021458,
+            "networkRequestTime": 1132.774000003934,
+            "networkEndTime": 1759.219000004232,
+            "finished": true,
+            "transferSize": 4033618,
+            "resourceSize": 4032976,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "VeryHigh",
+            "experimentalFromMainFrame": true,
+            "entity": "Google Fonts"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/d81b50f8e1aba043-s.05i4gb4p0piv4.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 1090.609999999404,
+            "networkRequestTime": 1134.1150000020862,
+            "networkEndTime": 1190.0200000032783,
+            "finished": true,
+            "transferSize": 7422,
+            "resourceSize": 6880,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "VeryHigh",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/3c61b7007b1b2764-s.0n_ln9vqskgts.woff2",
+            "sessionTargetType": "page",
+            "protocol": "h3",
+            "cache": "none",
+            "rendererStartTime": 1121.4230000004172,
+            "networkRequestTime": 1134.4030000045896,
+            "networkEndTime": 1190.3230000063777,
+            "finished": true,
+            "transferSize": 7696,
+            "resourceSize": 7152,
+            "statusCode": 200,
+            "mimeType": "font/woff2",
+            "resourceType": "Font",
+            "priority": "VeryHigh",
+            "experimentalFromMainFrame": true,
+            "entity": "adaptiveplacementtest.id.vn"
+          }
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "networkStartTimeTs": 63777109138,
+          "initiators": [
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 484
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 545
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 615
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 685
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 765
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 835
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 905
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 975
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 1045
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 1115
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 1185
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 1255
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 1325
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 1507
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+              "lineNumber": 0,
+              "columnNumber": 16647
+            },
+            {
+              "type": "parser",
+              "url": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2-9yqdn8_k5zd.css"
+            },
+            {
+              "type": "parser",
+              "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2-9yqdn8_k5zd.css"
+            }
+          ]
+        }
+      }
+    },
+    "network-rtt": {
+      "id": "network-rtt",
+      "title": "Network Round Trip Times",
+      "description": "Network round trip times (RTT) have a large impact on performance. If the RTT to an origin is high, it's an indication that servers closer to the user could improve performance. [Learn more about the Round Trip Time](https://hpbn.co/primer-on-latency-and-bandwidth/).",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "numericValue": 84.162,
+      "numericUnit": "millisecond",
+      "displayValue": "80 ms",
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "origin",
+            "valueType": "text",
+            "label": "URL"
+          },
+          {
+            "key": "rtt",
+            "valueType": "ms",
+            "granularity": 1,
+            "label": "Time Spent"
+          }
+        ],
+        "items": [
+          {
+            "origin": "https://fonts.googleapis.com",
+            "rtt": 84.162
+          },
+          {
+            "origin": "https://static.cloudflareinsights.com",
+            "rtt": 68.707
+          },
+          {
+            "origin": "https://adaptiveplacementtest.id.vn",
+            "rtt": 60.226
+          },
+          {
+            "origin": "https://fonts.gstatic.com",
+            "rtt": 0
+          }
+        ],
+        "sortedBy": [
+          "rtt"
+        ]
+      }
+    },
+    "network-server-latency": {
+      "id": "network-server-latency",
+      "title": "Server Backend Latencies",
+      "description": "Server latencies can impact web performance. If the server latency of an origin is high, it's an indication the server is overloaded or has poor backend performance. [Learn more about server response time](https://hpbn.co/primer-on-web-performance/#analyzing-the-resource-waterfall).",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "numericValue": 69.77799999999999,
+      "numericUnit": "millisecond",
+      "displayValue": "70 ms",
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "origin",
+            "valueType": "text",
+            "label": "URL"
+          },
+          {
+            "key": "serverResponseTime",
+            "valueType": "ms",
+            "granularity": 1,
+            "label": "Time Spent"
+          }
+        ],
+        "items": [
+          {
+            "origin": "https://fonts.gstatic.com",
+            "serverResponseTime": 69.77799999999999
+          },
+          {
+            "origin": "https://adaptiveplacementtest.id.vn",
+            "serverResponseTime": 36.662000000000006
+          },
+          {
+            "origin": "https://fonts.googleapis.com",
+            "serverResponseTime": 0
+          },
+          {
+            "origin": "https://static.cloudflareinsights.com",
+            "serverResponseTime": 0
+          }
+        ],
+        "sortedBy": [
+          "serverResponseTime"
+        ]
+      }
+    },
+    "main-thread-tasks": {
+      "id": "main-thread-tasks",
+      "title": "Tasks",
+      "description": "Lists the toplevel main thread tasks that executed during page load.",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "startTime",
+            "valueType": "ms",
+            "granularity": 1,
+            "label": "Start Time"
+          },
+          {
+            "key": "duration",
+            "valueType": "ms",
+            "granularity": 1,
+            "label": "End Time"
+          }
+        ],
+        "items": [
+          {
+            "duration": 16.822,
+            "startTime": 258.003
+          },
+          {
+            "duration": 20.001,
+            "startTime": 274.872
+          },
+          {
+            "duration": 6.279,
+            "startTime": 403.694
+          },
+          {
+            "duration": 8.202,
+            "startTime": 615.546
+          },
+          {
+            "duration": 78.674,
+            "startTime": 626.744
+          },
+          {
+            "duration": 8.702,
+            "startTime": 707.03
+          },
+          {
+            "duration": 6.316,
+            "startTime": 716.714
+          },
+          {
+            "duration": 5.597,
+            "startTime": 731.075
+          },
+          {
+            "duration": 13.695,
+            "startTime": 738.365
+          },
+          {
+            "duration": 5.29,
+            "startTime": 754.682
+          },
+          {
+            "duration": 7.914,
+            "startTime": 760.82
+          },
+          {
+            "duration": 5.886,
+            "startTime": 769.701
+          },
+          {
+            "duration": 9.059,
+            "startTime": 777.941
+          },
+          {
+            "duration": 7.963,
+            "startTime": 792.988
+          },
+          {
+            "duration": 16.144,
+            "startTime": 919.847
+          },
+          {
+            "duration": 14.769,
+            "startTime": 1058.628
+          },
+          {
+            "duration": 56.571,
+            "startTime": 1076.185
+          },
+          {
+            "duration": 29.266,
+            "startTime": 1936.07
+          },
+          {
+            "duration": 11.988,
+            "startTime": 1965.407
+          }
+        ]
+      }
+    },
+    "metrics": {
+      "id": "metrics",
+      "title": "Metrics",
+      "description": "Collects all available metrics.",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "numericValue": 1098,
+      "numericUnit": "millisecond",
+      "details": {
+        "type": "debugdata",
+        "items": [
+          {
+            "firstContentfulPaint": 882,
+            "largestContentfulPaint": 882,
+            "interactive": 1098,
+            "speedIndex": 882,
+            "totalBlockingTime": 29,
+            "maxPotentialFID": 79,
+            "cumulativeLayoutShift": 0.0008419274253567988,
+            "cumulativeLayoutShiftMainFrame": 0.0008419274253567988,
+            "timeToFirstByte": 247,
+            "observedTimeOrigin": 0,
+            "observedTimeOriginTs": 63777107533,
+            "observedNavigationStart": 0,
+            "observedNavigationStartTs": 63777107533,
+            "observedFirstPaint": 655,
+            "observedFirstPaintTs": 63777762114,
+            "observedFirstContentfulPaint": 1182,
+            "observedFirstContentfulPaintTs": 63778289487,
+            "observedFirstContentfulPaintAllFrames": 1182,
+            "observedFirstContentfulPaintAllFramesTs": 63778289487,
+            "observedLargestContentfulPaint": 1182,
+            "observedLargestContentfulPaintTs": 63778289487,
+            "observedLargestContentfulPaintAllFrames": 1182,
+            "observedLargestContentfulPaintAllFramesTs": 63778289487,
+            "observedTraceEnd": 3155,
+            "observedTraceEndTs": 63780262413,
+            "observedLoad": 715,
+            "observedLoadTs": 63777822327,
+            "observedDomContentLoaded": 0,
+            "observedDomContentLoadedTs": 63777107659,
+            "observedCumulativeLayoutShift": 0.0008419274253567988,
+            "observedCumulativeLayoutShiftMainFrame": 0.0008419274253567988,
+            "observedFirstVisualChange": 655,
+            "observedFirstVisualChangeTs": 63777762533,
+            "observedLastVisualChange": 3127,
+            "observedLastVisualChangeTs": 63780234533,
+            "observedSpeedIndex": 712,
+            "observedSpeedIndexTs": 63777819221
+          },
+          {
+            "lcpInvalidated": false
+          }
+        ]
+      }
+    },
+    "resource-summary": {
+      "id": "resource-summary",
+      "title": "Resources Summary",
+      "description": "Aggregates all network requests and groups them by type. The \"Third-party\" row overlaps with the others: its requests are also counted in their resource type rows and in \"Total\".",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "label",
+            "valueType": "text",
+            "label": "Resource Type"
+          },
+          {
+            "key": "requestCount",
+            "valueType": "numeric",
+            "label": "Requests"
+          },
+          {
+            "key": "transferSize",
+            "valueType": "bytes",
+            "label": "Transfer Size"
+          }
+        ],
+        "items": [
+          {
+            "resourceType": "total",
+            "label": "Total",
+            "requestCount": 34,
+            "transferSize": 4418097
+          },
+          {
+            "resourceType": "font",
+            "label": "Font",
+            "requestCount": 12,
+            "transferSize": 4149848
+          },
+          {
+            "resourceType": "script",
+            "label": "Script",
+            "requestCount": 14,
+            "transferSize": 227462
+          },
+          {
+            "resourceType": "stylesheet",
+            "label": "Stylesheet",
+            "requestCount": 3,
+            "transferSize": 22535
+          },
+          {
+            "resourceType": "other",
+            "label": "Other",
+            "requestCount": 4,
+            "transferSize": 12602
+          },
+          {
+            "resourceType": "document",
+            "label": "Document",
+            "requestCount": 1,
+            "transferSize": 5650
+          },
+          {
+            "resourceType": "image",
+            "label": "Image",
+            "requestCount": 0,
+            "transferSize": 0
+          },
+          {
+            "resourceType": "media",
+            "label": "Media",
+            "requestCount": 0,
+            "transferSize": 0
+          },
+          {
+            "resourceType": "third-party",
+            "label": "Third-party",
+            "requestCount": 3,
+            "transferSize": 4044949
+          }
+        ]
+      }
+    },
+    "layout-shifts": {
+      "id": "layout-shifts",
+      "title": "Avoid large layout shifts",
+      "description": "These are the largest layout shifts observed on the page. Each table item represents a single layout shift, and shows the element that shifted the most. Below each item are possible root causes that led to the layout shift. Some of these layout shifts may not be included in the CLS metric value due to [windowing](https://web.dev/articles/cls#what_is_cls). [Learn how to improve CLS](https://web.dev/articles/optimize-cls)",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "displayValue": "1 layout shift found",
+      "metricSavings": {
+        "CLS": 0.001
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "node",
+            "valueType": "node",
+            "subItemsHeading": {
+              "key": "extra"
+            },
+            "label": "Element"
+          },
+          {
+            "key": "score",
+            "valueType": "numeric",
+            "subItemsHeading": {
+              "key": "cause",
+              "valueType": "text"
+            },
+            "granularity": 0.001,
+            "label": "Layout shift score"
+          }
+        ],
+        "items": [
+          {
+            "node": {
+              "type": "node",
+              "lhId": "page-1-DIV",
+              "path": "1,HTML,1,BODY,1,MAIN,4,DIV,0,DIV,1,DIV",
+              "selector": "main.w-full > div.mx-auto > div.flex > div.flex",
+              "boundingRect": {
+                "top": 57,
+                "bottom": 95,
+                "left": 839,
+                "right": 1050,
+                "width": 211,
+                "height": 38
+              },
+              "snippet": "<div class=\"flex items-center gap-3\">",
+              "nodeLabel": "Ngữ pháp\ntimer\n42:13"
+            },
+            "score": 0.0008419274253567988,
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "extra": {
+                    "type": "url",
+                    "value": "https://fonts.gstatic.com/s/materialsymbolsoutlined/v391/kJEhBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oFsLjBuVY.woff2"
+                  },
+                  "cause": "Web font loaded"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "guidanceLevel": 2
+    },
+    "long-tasks": {
+      "id": "long-tasks",
+      "title": "Avoid long main-thread tasks",
+      "description": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. [Learn how to avoid long main-thread tasks](https://web.dev/articles/optimize-long-tasks)",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "displayValue": "1 long task found",
+      "metricSavings": {
+        "TBT": 50
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          },
+          {
+            "key": "startTime",
+            "valueType": "ms",
+            "granularity": 1,
+            "label": "Start Time"
+          },
+          {
+            "key": "duration",
+            "valueType": "ms",
+            "granularity": 1,
+            "label": "Duration"
+          }
+        ],
+        "items": [
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/0-o74znen4827.js",
+            "duration": 79,
+            "startTime": 1018.6959999999999
+          }
+        ],
+        "sortedBy": [
+          "duration"
+        ],
+        "skipSumming": [
+          "startTime"
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "urls": [
+            "https://adaptiveplacementtest.id.vn/_next/static/chunks/0-o74znen4827.js"
+          ],
+          "tasks": [
+            {
+              "urlIndex": 0,
+              "startTime": 1018.7,
+              "duration": 79,
+              "other": 79,
+              "scriptEvaluation": 0
+            }
+          ]
+        }
+      },
+      "guidanceLevel": 1
+    },
+    "non-composited-animations": {
+      "id": "non-composited-animations",
+      "title": "Avoid non-composited animations",
+      "description": "Animations which are not composited can be janky and increase CLS. [Learn how to avoid non-composited animations](https://developer.chrome.com/docs/lighthouse/performance/non-composited-animations/)",
+      "score": null,
+      "scoreDisplayMode": "notApplicable",
+      "metricSavings": {
+        "CLS": 0
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "node",
+            "valueType": "node",
+            "subItemsHeading": {
+              "key": "failureReason",
+              "valueType": "text"
+            },
+            "label": "Element"
+          }
+        ],
+        "items": []
+      },
+      "guidanceLevel": 2
+    },
+    "unsized-images": {
+      "id": "unsized-images",
+      "title": "Image elements have explicit `width` and `height`",
+      "description": "Set an explicit width and height on image elements to reduce layout shifts and improve CLS. [Learn how to set image dimensions](https://web.dev/articles/optimize-cls#images_without_dimensions)",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "metricSavings": {
+        "CLS": 0
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "node",
+            "valueType": "node",
+            "label": ""
+          },
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          }
+        ],
+        "items": []
+      },
+      "guidanceLevel": 4
+    },
+    "script-treemap-data": {
+      "id": "script-treemap-data",
+      "title": "Script Treemap Data",
+      "description": "Used for treemap app",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "details": {
+        "type": "treemap-data",
+        "nodes": [
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+            "resourceBytes": 229820,
+            "unusedBytes": 84351,
+            "encodedBytes": 71991
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/1mdaa1iqcd9pl.js",
+            "resourceBytes": 159197,
+            "unusedBytes": 87714,
+            "encodedBytes": 44251
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/turbopack-3-ry682tkyiqk.js",
+            "resourceBytes": 10030,
+            "unusedBytes": 4000,
+            "encodedBytes": 3942
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/0umf92h1sb77c.js",
+            "resourceBytes": 13820,
+            "unusedBytes": 5483,
+            "encodedBytes": 3516
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3fmkw9kovrcmi.js",
+            "resourceBytes": 13058,
+            "unusedBytes": 8636,
+            "encodedBytes": 4254
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3srfjz42u14tx.js",
+            "resourceBytes": 29981,
+            "unusedBytes": 13704,
+            "encodedBytes": 8144
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/1iz0l6_sbtaja.js",
+            "resourceBytes": 7820,
+            "unusedBytes": 7648,
+            "encodedBytes": 3308
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/1e8gjktmi8333.js",
+            "resourceBytes": 33274,
+            "unusedBytes": 4594,
+            "encodedBytes": 13455
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2lr_6121gj1g1.js",
+            "resourceBytes": 38296,
+            "unusedBytes": 17235,
+            "encodedBytes": 10754
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/15jpxo4ob5_sl.js",
+            "resourceBytes": 28446,
+            "unusedBytes": 10701,
+            "encodedBytes": 9092
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2j3f4ew5gtfwp.js",
+            "resourceBytes": 44133,
+            "unusedBytes": 8297,
+            "encodedBytes": 16097
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/375fjew9oci_h.js",
+            "resourceBytes": 42813,
+            "unusedBytes": 34884,
+            "encodedBytes": 17083
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+            "resourceBytes": 13130,
+            "children": [
+              {
+                "name": "(inline) (globalThis[\"TU…",
+                "resourceBytes": 243,
+                "unusedBytes": 0
+              },
+              {
+                "name": "(inline) (self.__next_f=…",
+                "resourceBytes": 43,
+                "unusedBytes": 0
+              },
+              {
+                "name": "(inline) self.__next_f.p…",
+                "resourceBytes": 12844,
+                "unusedBytes": 0
+              }
+            ],
+            "unusedBytes": 0,
+            "encodedBytes": 3139
+          },
+          {
+            "name": "https://adaptiveplacementtest.id.vn/_next/static/chunks/0-o74znen4827.js",
+            "resourceBytes": 13267,
+            "unusedBytes": 3262,
+            "encodedBytes": 3704
+          },
+          {
+            "name": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "resourceBytes": 31853,
+            "unusedBytes": 8641,
+            "encodedBytes": 7549
+          }
+        ]
+      }
+    },
+    "total-byte-weight": {
+      "id": "total-byte-weight",
+      "title": "Avoid enormous network payloads",
+      "description": "Large network payloads cost users real money and are highly correlated with long load times. [Learn how to reduce payload sizes](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/).",
+      "score": 0.5,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 4418097,
+      "numericUnit": "byte",
+      "displayValue": "Total size was 4,315 KiB",
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          },
+          {
+            "key": "totalBytes",
+            "valueType": "bytes",
+            "label": "Transfer Size"
+          }
+        ],
+        "items": [
+          {
+            "url": "https://fonts.gstatic.com/s/materialsymbolsoutlined/v391/kJEhBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oFsLjBuVY.woff2",
+            "totalBytes": 4033618
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+            "totalBytes": 72560
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/1mdaa1iqcd9pl.js",
+            "totalBytes": 44818
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2",
+            "totalBytes": 23658
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2em5swdkexits.css",
+            "totalBytes": 19964
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/375fjew9oci_h.js",
+            "totalBytes": 17652
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2j3f4ew5gtfwp.js",
+            "totalBytes": 16665
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/1e8gjktmi8333.js",
+            "totalBytes": 14026
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/25d341d5876d8ede-s.p.2wu4yy186g04j.woff2",
+            "totalBytes": 13975
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/media/83940f62350fcaa7-s.p.13y-iz2lazqtb.woff2",
+            "totalBytes": 13889
+          }
+        ],
+        "sortedBy": [
+          "totalBytes"
+        ]
+      },
+      "guidanceLevel": 1
+    },
+    "unminified-css": {
+      "id": "unminified-css",
+      "title": "Minify CSS",
+      "description": "Minifying CSS files can reduce network payload sizes. [Learn how to minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css/).",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 0,
+      "numericUnit": "millisecond",
+      "displayValue": "",
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "details": {
+        "type": "opportunity",
+        "headings": [],
+        "items": [],
+        "overallSavingsMs": 0,
+        "overallSavingsBytes": 0,
+        "sortedBy": [
+          "wastedBytes"
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "metricSavings": {
+            "FCP": 0,
+            "LCP": 0
+          }
+        }
+      },
+      "guidanceLevel": 3
+    },
+    "unminified-javascript": {
+      "id": "unminified-javascript",
+      "title": "Minify JavaScript",
+      "description": "Minifying JavaScript files can reduce payload sizes and script parse time. [Learn how to minify JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript/).",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 0,
+      "numericUnit": "millisecond",
+      "displayValue": "",
+      "warnings": [],
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "details": {
+        "type": "opportunity",
+        "headings": [],
+        "items": [],
+        "overallSavingsMs": 0,
+        "overallSavingsBytes": 0,
+        "sortedBy": [
+          "wastedBytes"
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "metricSavings": {
+            "FCP": 0,
+            "LCP": 0
+          }
+        }
+      },
+      "guidanceLevel": 3
+    },
+    "unused-css-rules": {
+      "id": "unused-css-rules",
+      "title": "Reduce unused CSS",
+      "description": "Reduce unused rules from stylesheets and defer CSS not used for above-the-fold content to decrease bytes consumed by network activity. [Learn how to reduce unused CSS](https://developer.chrome.com/docs/lighthouse/performance/unused-css-rules/).",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 0,
+      "numericUnit": "millisecond",
+      "displayValue": "",
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "details": {
+        "type": "opportunity",
+        "headings": [],
+        "items": [],
+        "overallSavingsMs": 0,
+        "overallSavingsBytes": 0,
+        "sortedBy": [
+          "wastedBytes"
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "metricSavings": {
+            "FCP": 0,
+            "LCP": 0
+          }
+        }
+      },
+      "guidanceLevel": 1
+    },
+    "unused-javascript": {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/).",
+      "score": 0.5,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 0,
+      "numericUnit": "millisecond",
+      "displayValue": "Est savings of 50 KiB",
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "details": {
+        "type": "opportunity",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "subItemsHeading": {
+              "key": "source",
+              "valueType": "code"
+            },
+            "label": "URL"
+          },
+          {
+            "key": "totalBytes",
+            "valueType": "bytes",
+            "subItemsHeading": {
+              "key": "sourceBytes"
+            },
+            "label": "Transfer Size"
+          },
+          {
+            "key": "wastedBytes",
+            "valueType": "bytes",
+            "subItemsHeading": {
+              "key": "sourceWastedBytes"
+            },
+            "label": "Est Savings"
+          }
+        ],
+        "items": [
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+            "totalBytes": 71991,
+            "wastedBytes": 26423,
+            "wastedPercent": 36.70307196936733
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/1mdaa1iqcd9pl.js",
+            "totalBytes": 44251,
+            "wastedBytes": 24381,
+            "wastedPercent": 55.09777194293862
+          }
+        ],
+        "overallSavingsMs": 0,
+        "overallSavingsBytes": 50804,
+        "sortedBy": [
+          "wastedBytes"
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "metricSavings": {
+            "FCP": 0,
+            "LCP": 0
+          }
+        }
+      },
+      "guidanceLevel": 1
+    },
+    "bf-cache": {
+      "id": "bf-cache",
+      "title": "Page didn't prevent back/forward cache restoration",
+      "description": "Many navigations are performed by going back to a previous page, or forwards again. The back/forward cache (bfcache) can speed up these return navigations. [Learn more about the bfcache](https://developer.chrome.com/docs/lighthouse/performance/bf-cache/)",
+      "score": 1,
+      "scoreDisplayMode": "binary",
+      "guidanceLevel": 4
+    },
+    "cache-insight": {
+      "id": "cache-insight",
+      "title": "Use efficient cache lifetimes",
+      "description": "A long cache lifetime can speed up repeat visits to your page. [Learn more about caching](https://developer.chrome.com/docs/performance/insights/cache).",
+      "score": 0.5,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 4189.6,
+      "numericUnit": "byte",
+      "displayValue": "Est savings of 4 KiB",
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "Request"
+          },
+          {
+            "key": "cacheLifetimeMs",
+            "valueType": "ms",
+            "label": "Cache TTL",
+            "displayUnit": "duration"
+          },
+          {
+            "key": "totalBytes",
+            "valueType": "bytes",
+            "label": "Transfer Size",
+            "displayUnit": "kb",
+            "granularity": 1
+          }
+        ],
+        "items": [
+          {
+            "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "cacheLifetimeMs": 86400000,
+            "totalBytes": 10474,
+            "wastedBytes": 4189.6
+          }
+        ],
+        "sortedBy": [
+          "wastedBytes"
+        ],
+        "skipSumming": [
+          "cacheLifetimeMs"
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "wastedBytes": 4189.6
+        }
+      },
+      "guidanceLevel": 3
+    },
+    "cls-culprits-insight": {
+      "id": "cls-culprits-insight",
+      "title": "Layout shift culprits",
+      "description": "Layout shifts occur when elements move absent any user interaction. [Investigate the causes of layout shifts](https://developer.chrome.com/docs/performance/insights/cls-culprit), such as elements being added, removed, or their fonts changing as the page loads.",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "metricSavings": {
+        "CLS": 0
+      },
+      "details": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "node",
+                "valueType": "node",
+                "subItemsHeading": {
+                  "key": "extra"
+                },
+                "label": "Element"
+              },
+              {
+                "key": "score",
+                "valueType": "numeric",
+                "subItemsHeading": {
+                  "key": "cause",
+                  "valueType": "text"
+                },
+                "granularity": 0.001,
+                "label": "Layout shift score"
+              }
+            ],
+            "items": [
+              {
+                "node": {
+                  "type": "text",
+                  "value": "Total"
+                },
+                "score": 0.0008419274253567988
+              },
+              {
+                "node": {
+                  "type": "node",
+                  "lhId": "page-1-DIV",
+                  "path": "1,HTML,1,BODY,1,MAIN,4,DIV,0,DIV,1,DIV",
+                  "selector": "main.w-full > div.mx-auto > div.flex > div.flex",
+                  "boundingRect": {
+                    "top": 57,
+                    "bottom": 95,
+                    "left": 839,
+                    "right": 1050,
+                    "width": 211,
+                    "height": 38
+                  },
+                  "snippet": "<div class=\"flex items-center gap-3\">",
+                  "nodeLabel": "Ngữ pháp\ntimer\n42:13"
+                },
+                "score": 0.0008419274253567988,
+                "subItems": {
+                  "type": "subitems",
+                  "items": [
+                    {
+                      "extra": {
+                        "type": "url",
+                        "value": "https://fonts.gstatic.com/s/materialsymbolsoutlined/v391/kJEhBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oFsLjBuVY.woff2"
+                      },
+                      "cause": "Web font"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "guidanceLevel": 3
+    },
+    "document-latency-insight": {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "description": "Your first network request is the most important. [Reduce its latency](https://developer.chrome.com/docs/performance/insights/document-latency) by avoiding redirects, ensuring a fast server response, and enabling text compression.",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 0,
+      "numericUnit": "millisecond",
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "details": {
+        "type": "checklist",
+        "items": {
+          "noRedirects": {
+            "label": "Avoids redirects",
+            "value": true
+          },
+          "serverResponseIsFast": {
+            "label": "Server responds quickly (observed 180 ms)",
+            "value": true
+          },
+          "usesCompression": {
+            "label": "Applies text compression",
+            "value": true
+          }
+        },
+        "debugData": {
+          "type": "debugdata",
+          "redirectDuration": 0,
+          "serverResponseTime": 180,
+          "uncompressedResponseBytes": 0,
+          "wastedBytes": 0
+        }
+      },
+      "guidanceLevel": 3
+    },
+    "dom-size-insight": {
+      "id": "dom-size-insight",
+      "title": "Optimize DOM size",
+      "description": "A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "numericValue": 63,
+      "numericUnit": "element",
+      "metricSavings": {
+        "INP": 0
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "statistic",
+            "valueType": "text",
+            "label": "Statistic"
+          },
+          {
+            "key": "node",
+            "valueType": "node",
+            "label": "Element"
+          },
+          {
+            "key": "value",
+            "valueType": "numeric",
+            "label": "Value"
+          }
+        ],
+        "items": [
+          {
+            "statistic": "Total elements",
+            "value": {
+              "type": "numeric",
+              "granularity": 1,
+              "value": 63
+            }
+          },
+          {
+            "statistic": "DOM depth",
+            "node": {
+              "type": "node",
+              "lhId": "page-8-KBD",
+              "path": "1,HTML,1,BODY,1,MAIN,4,DIV,1,SECTION,2,DIV,0,DIV,0,DIV,1,SPAN,1,KBD",
+              "selector": "div.flex > div.flex > span > kbd.rounded",
+              "boundingRect": {
+                "top": 578,
+                "bottom": 596,
+                "left": 467,
+                "right": 486,
+                "width": 19,
+                "height": 18
+              },
+              "snippet": "<kbd class=\"rounded bg-surface-container px-1.5 py-0.5 font-mono text-[11px] font-semi…\">",
+              "nodeLabel": "A"
+            },
+            "value": {
+              "type": "numeric",
+              "granularity": 1,
+              "value": 9
+            }
+          },
+          {
+            "statistic": "Most children",
+            "node": {
+              "type": "node",
+              "lhId": "page-7-BODY",
+              "path": "1,HTML,1,BODY",
+              "selector": "body.min-h-full",
+              "boundingRect": {
+                "top": 0,
+                "bottom": 940,
+                "left": 0,
+                "right": 1350,
+                "width": 1350,
+                "height": 940
+              },
+              "snippet": "<body class=\"min-h-full flex flex-col bg-surface text-on-surface\">",
+              "nodeLabel": "body.min-h-full"
+            },
+            "value": {
+              "type": "numeric",
+              "granularity": 1,
+              "value": 9
+            }
+          }
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "totalElements": 63,
+          "maxChildren": 9,
+          "maxDepth": 9
+        }
+      },
+      "guidanceLevel": 3
+    },
+    "duplicated-javascript-insight": {
+      "id": "duplicated-javascript-insight",
+      "title": "Duplicated JavaScript",
+      "description": "Remove large, [duplicate JavaScript modules](https://developer.chrome.com/docs/performance/insights/duplicated-javascript) from bundles to reduce unnecessary bytes consumed by network activity",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 0,
+      "numericUnit": "byte",
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "source",
+            "valueType": "code",
+            "subItemsHeading": {
+              "key": "url",
+              "valueType": "url"
+            },
+            "label": "Source"
+          },
+          {
+            "key": "wastedBytes",
+            "valueType": "bytes",
+            "subItemsHeading": {
+              "key": "sourceTransferBytes"
+            },
+            "granularity": 10,
+            "label": "Duplicated bytes"
+          }
+        ],
+        "items": [],
+        "debugData": {
+          "type": "debugdata",
+          "wastedBytes": 0
+        }
+      },
+      "guidanceLevel": 2
+    },
+    "font-display-insight": {
+      "id": "font-display-insight",
+      "title": "Font display",
+      "description": "Consider setting [font-display](https://developer.chrome.com/docs/performance/insights/font-display) to swap or optional to ensure text is consistently visible. swap can be further optimized to mitigate layout shifts with [font metric overrides](https://developer.chrome.com/blog/font-fallbacks).",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 0,
+      "numericUnit": "millisecond",
+      "metricSavings": {
+        "INP": 0
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          },
+          {
+            "key": "wastedMs",
+            "valueType": "ms",
+            "label": "Est Savings"
+          }
+        ],
+        "items": [],
+        "skipSumming": [
+          "wastedMs"
+        ]
+      },
+      "guidanceLevel": 3
+    },
+    "forced-reflow-insight": {
+      "id": "forced-reflow-insight",
+      "title": "Forced reflow",
+      "description": "A forced reflow occurs when JavaScript queries geometric properties (such as offsetWidth) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about [forced reflows](https://developer.chrome.com/docs/performance/insights/forced-reflow) and possible mitigations.",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "details": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "source",
+                "valueType": "source-location",
+                "label": "Source"
+              },
+              {
+                "key": "reflowTime",
+                "valueType": "ms",
+                "granularity": 1,
+                "label": "Total reflow time"
+              }
+            ],
+            "items": []
+          }
+        ]
+      },
+      "guidanceLevel": 3
+    },
+    "image-delivery-insight": {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "description": "Reducing the download time of images can improve the perceived load time of the page and LCP. [Learn more about optimizing image size](https://developer.chrome.com/docs/performance/insights/image-delivery).",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 0,
+      "numericUnit": "byte",
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "node",
+            "valueType": "node",
+            "label": ""
+          },
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL",
+            "subItemsHeading": {
+              "key": "reason",
+              "valueType": "text"
+            }
+          },
+          {
+            "key": "totalBytes",
+            "valueType": "bytes",
+            "label": "Resource Size"
+          },
+          {
+            "key": "wastedBytes",
+            "valueType": "bytes",
+            "label": "Est Savings",
+            "subItemsHeading": {
+              "key": "wastedBytes",
+              "valueType": "bytes"
+            }
+          }
+        ],
+        "items": [],
+        "debugData": {
+          "type": "debugdata",
+          "wastedBytes": 0
+        }
+      },
+      "guidanceLevel": 3
+    },
+    "inp-breakdown-insight": {
+      "id": "inp-breakdown-insight",
+      "title": "INP breakdown",
+      "description": "Start investigating [how to improve INP](https://developer.chrome.com/docs/performance/insights/inp-breakdown) by looking at the longest subpart",
+      "score": null,
+      "scoreDisplayMode": "notApplicable",
+      "guidanceLevel": 3
+    },
+    "lcp-breakdown-insight": {
+      "id": "lcp-breakdown-insight",
+      "title": "LCP breakdown",
+      "description": "Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "metricSavings": {
+        "LCP": 0
+      },
+      "details": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "label",
+                "valueType": "text",
+                "label": "Subpart"
+              },
+              {
+                "key": "duration",
+                "valueType": "ms",
+                "label": "Duration"
+              }
+            ],
+            "items": [
+              {
+                "subpart": "timeToFirstByte",
+                "label": "Time to first byte",
+                "duration": 246.803
+              },
+              {
+                "subpart": "elementRenderDelay",
+                "label": "Element render delay",
+                "duration": 935.151
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "lhId": "page-0-H1",
+            "path": "1,HTML,1,BODY,1,MAIN,4,DIV,1,SECTION,0,DIV,0,H1",
+            "selector": "div.mx-auto > section.relative > div.py-2 > h1.font-headline-md",
+            "boundingRect": {
+              "top": 173,
+              "bottom": 212,
+              "left": 308,
+              "right": 1042,
+              "width": 734,
+              "height": 39
+            },
+            "snippet": "[REDACTED_ITEM_CONTENT]",
+            "nodeLabel": "[REDACTED_ITEM_CONTENT]"
+          }
+        ]
+      },
+      "guidanceLevel": 3
+    },
+    "lcp-discovery-insight": {
+      "id": "lcp-discovery-insight",
+      "title": "LCP request discovery",
+      "description": "[Optimize LCP](https://developer.chrome.com/docs/performance/insights/lcp-discovery) by making the LCP image discoverable from the HTML immediately, and avoiding lazy-loading",
+      "score": null,
+      "scoreDisplayMode": "notApplicable",
+      "guidanceLevel": 3
+    },
+    "legacy-javascript-insight": {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "description": "Polyfills and transforms enable older browsers to use new JavaScript features. However, many aren’t necessary for modern browsers. Consider modifying your JavaScript build process to not transpile [Baseline](https://web.dev/articles/baseline-and-polyfills) features, unless you know you must support older browsers. [Learn why most sites can deploy ES6+ code without transpiling](https://developer.chrome.com/docs/performance/insights/legacy-javascript).",
+      "score": 0.5,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 24426,
+      "numericUnit": "byte",
+      "displayValue": "Est savings of 24 KiB",
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "subItemsHeading": {
+              "key": "location",
+              "valueType": "source-location"
+            },
+            "label": "URL"
+          },
+          {
+            "key": null,
+            "valueType": "code",
+            "subItemsHeading": {
+              "key": "signal"
+            },
+            "label": ""
+          },
+          {
+            "key": "wastedBytes",
+            "valueType": "bytes",
+            "label": "Wasted bytes"
+          }
+        ],
+        "items": [
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+            "wastedBytes": 13947,
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "signal": "Array.prototype.at",
+                  "location": {
+                    "type": "source-location",
+                    "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+                    "urlProvider": "network",
+                    "line": 0,
+                    "column": 229428
+                  }
+                },
+                {
+                  "signal": "Array.prototype.flat",
+                  "location": {
+                    "type": "source-location",
+                    "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+                    "urlProvider": "network",
+                    "line": 0,
+                    "column": 228816
+                  }
+                },
+                {
+                  "signal": "Array.prototype.flatMap",
+                  "location": {
+                    "type": "source-location",
+                    "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+                    "urlProvider": "network",
+                    "line": 0,
+                    "column": 228929
+                  }
+                },
+                {
+                  "signal": "Object.fromEntries",
+                  "location": {
+                    "type": "source-location",
+                    "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+                    "urlProvider": "network",
+                    "line": 0,
+                    "column": 229305
+                  }
+                },
+                {
+                  "signal": "Object.hasOwn",
+                  "location": {
+                    "type": "source-location",
+                    "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+                    "urlProvider": "network",
+                    "line": 0,
+                    "column": 229563
+                  }
+                },
+                {
+                  "signal": "String.prototype.trimEnd",
+                  "location": {
+                    "type": "source-location",
+                    "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+                    "urlProvider": "network",
+                    "line": 0,
+                    "column": 228558
+                  }
+                },
+                {
+                  "signal": "String.prototype.trimStart",
+                  "location": {
+                    "type": "source-location",
+                    "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/3wbm-994r45kr.js",
+                    "urlProvider": "network",
+                    "line": 0,
+                    "column": 228473
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+            "wastedBytes": 10479,
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "signal": "Array.prototype.at",
+                  "location": {
+                    "type": "source-location",
+                    "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+                    "urlProvider": "network",
+                    "line": 0,
+                    "column": 1118
+                  }
+                },
+                {
+                  "signal": "Array.prototype.findLast",
+                  "location": {
+                    "type": "source-location",
+                    "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+                    "urlProvider": "network",
+                    "line": 0,
+                    "column": 888
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "wastedBytes": 24426
+        }
+      },
+      "guidanceLevel": 2
+    },
+    "modern-http-insight": {
+      "id": "modern-http-insight",
+      "title": "Modern HTTP",
+      "description": "HTTP/2 and HTTP/3 offer many benefits over HTTP/1.1, such as multiplexing. [Learn more about using modern HTTP](https://developer.chrome.com/docs/performance/insights/modern-http).",
+      "score": 1,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 0,
+      "numericUnit": "millisecond",
+      "metricSavings": {
+        "FCP": 0,
+        "LCP": 0
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          },
+          {
+            "key": "protocol",
+            "valueType": "text",
+            "label": "Protocol"
+          }
+        ],
+        "items": []
+      },
+      "guidanceLevel": 3
+    },
+    "network-dependency-tree-insight": {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "description": "[Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load",
+      "score": 0,
+      "scoreDisplayMode": "numeric",
+      "metricSavings": {
+        "LCP": 0
+      },
+      "details": {
+        "type": "list",
+        "items": [
+          {
+            "type": "list-section",
+            "value": {
+              "type": "network-tree",
+              "chains": {
+                "C237E9359ECCE5201F55E7A7F735182D": {
+                  "url": "https://adaptiveplacementtest.id.vn/student/exams/a0561dd6-f66c-4ca7-9c19-59035114eeeb/take",
+                  "navStartToEndTime": 297,
+                  "transferSize": 5650,
+                  "isLongest": true,
+                  "children": {
+                    "26044.31": {
+                      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+                      "navStartToEndTime": 552,
+                      "transferSize": 10474,
+                      "isLongest": true,
+                      "children": {
+                        "26044.79": {
+                          "url": "https://adaptiveplacementtest.id.vn/cdn-cgi/rum?",
+                          "navStartToEndTime": 786,
+                          "transferSize": 492,
+                          "isLongest": true,
+                          "children": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "longestChain": {
+                "duration": 786
+              }
+            }
+          },
+          {
+            "type": "list-section",
+            "title": "Preconnected origins",
+            "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.",
+            "value": {
+              "type": "text",
+              "value": "No origins were preconnected"
+            }
+          },
+          {
+            "type": "list-section",
+            "title": "Preconnect candidates",
+            "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4",
+            "value": {
+              "type": "text",
+              "value": "No additional origins are good candidates for preconnecting"
+            }
+          }
+        ]
+      },
+      "guidanceLevel": 1
+    },
+    "render-blocking-insight": {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "description": "Requests are blocking the page’s initial render, which may delay LCP. [Deferring or inlining](https://developer.chrome.com/docs/performance/insights/render-blocking) can move these network requests out of the critical path.",
+      "score": 0,
+      "scoreDisplayMode": "metricSavings",
+      "numericValue": 476,
+      "numericUnit": "millisecond",
+      "displayValue": "Est savings of 480 ms",
+      "metricSavings": {
+        "FCP": 500,
+        "LCP": 500
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "url",
+            "valueType": "url",
+            "label": "URL"
+          },
+          {
+            "key": "totalBytes",
+            "valueType": "bytes",
+            "label": "Transfer Size"
+          },
+          {
+            "key": "wastedMs",
+            "valueType": "timespanMs",
+            "label": "Duration"
+          }
+        ],
+        "items": [
+          {
+            "url": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap",
+            "totalBytes": 857,
+            "wastedMs": 482
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2em5swdkexits.css",
+            "totalBytes": 19964
+          },
+          {
+            "url": "https://adaptiveplacementtest.id.vn/_next/static/chunks/2-9yqdn8_k5zd.css",
+            "totalBytes": 1714,
+            "wastedMs": 100
+          }
+        ]
+      },
+      "guidanceLevel": 3
+    },
+    "third-parties-insight": {
+      "id": "third-parties-insight",
+      "title": "3rd parties",
+      "description": "3rd party code can significantly impact load performance. [Reduce and defer loading of 3rd party code](https://developer.chrome.com/docs/performance/insights/third-parties) to prioritize your page’s content.",
+      "score": 1,
+      "scoreDisplayMode": "informative",
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "entity",
+            "valueType": "text",
+            "label": "3rd party",
+            "subItemsHeading": {
+              "key": "url",
+              "valueType": "url"
+            }
+          },
+          {
+            "key": "transferSize",
+            "granularity": 1,
+            "valueType": "bytes",
+            "label": "Transfer size",
+            "subItemsHeading": {
+              "key": "transferSize"
+            }
+          },
+          {
+            "key": "mainThreadTime",
+            "granularity": 1,
+            "valueType": "ms",
+            "label": "Main thread time",
+            "subItemsHeading": {
+              "key": "mainThreadTime"
+            }
+          }
+        ],
+        "items": [
+          {
+            "entity": "Cloudflare",
+            "mainThreadTime": 15.562,
+            "transferSize": 10474,
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+                  "mainThreadTime": 15.562,
+                  "transferSize": 10474
+                }
+              ]
+            }
+          },
+          {
+            "entity": "Google Fonts",
+            "mainThreadTime": 0.116,
+            "transferSize": 4034475,
+            "subItems": {
+              "type": "subitems",
+              "items": [
+                {
+                  "url": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap",
+                  "mainThreadTime": 0.116,
+                  "transferSize": 857
+                },
+                {
+                  "url": "https://fonts.gstatic.com/s/materialsymbolsoutlined/v391/kJEhBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oFsLjBuVY.woff2",
+                  "mainThreadTime": 0,
+                  "transferSize": 4033618
+                }
+              ]
+            }
+          }
+        ],
+        "isEntityGrouped": true
+      },
+      "guidanceLevel": 3
+    },
+    "viewport-insight": {
+      "id": "viewport-insight",
+      "title": "Optimize viewport for mobile",
+      "description": "Tap interactions may be [delayed by up to 300 ms](https://developer.chrome.com/docs/performance/insights/viewport) if the viewport isn’t optimized for mobile",
+      "score": 1,
+      "scoreDisplayMode": "numeric",
+      "numericValue": 0,
+      "numericUnit": "millisecond",
+      "metricSavings": {
+        "INP": 0
+      },
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "node",
+            "valueType": "node",
+            "label": ""
+          }
+        ],
+        "items": [
+          {
+            "node": {
+              "type": "node",
+              "lhId": "page-6-META",
+              "path": "1,HTML,0,HEAD,1,META",
+              "selector": "head > meta",
+              "boundingRect": {
+                "top": 0,
+                "bottom": 0,
+                "left": 0,
+                "right": 0,
+                "width": 0,
+                "height": 0
+              },
+              "snippet": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+              "nodeLabel": "head > meta"
+            }
+          }
+        ]
+      },
+      "guidanceLevel": 3
+    }
+  },
+  "configSettings": {
+    "output": [
+      "json"
+    ],
+    "maxWaitForFcp": 30000,
+    "maxWaitForLoad": 45000,
+    "pauseAfterFcpMs": 1000,
+    "pauseAfterLoadMs": 1000,
+    "networkQuietThresholdMs": 1000,
+    "cpuQuietThresholdMs": 1000,
+    "formFactor": "desktop",
+    "throttling": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "throttlingMethod": "simulate",
+    "screenEmulation": {
+      "mobile": false,
+      "width": 1350,
+      "height": 940,
+      "deviceScaleFactor": 1,
+      "disabled": false
+    },
+    "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+    "auditMode": false,
+    "gatherMode": false,
+    "clearStorageTypes": [
+      "file_systems",
+      "shader_cache",
+      "service_workers",
+      "cache_storage"
+    ],
+    "disableStorageReset": false,
+    "debugNavigation": false,
+    "channel": "cli",
+    "usePassiveGathering": false,
+    "disableFullPageScreenshot": false,
+    "skipAboutBlank": false,
+    "blankPage": "about:blank",
+    "ignoreStatusCode": false,
+    "locale": "en-US",
+    "blockedUrlPatterns": null,
+    "additionalTraceCategories": null,
+    "precomputedLanternData": null,
+    "onlyAudits": null,
+    "onlyCategories": [
+      "performance"
+    ],
+    "skipAudits": null
+  },
+  "categories": {
+    "performance": {
+      "title": "Performance",
+      "supportedModes": [
+        "navigation",
+        "timespan",
+        "snapshot"
+      ],
+      "auditRefs": [
+        {
+          "id": "first-contentful-paint",
+          "weight": 10,
+          "group": "metrics",
+          "acronym": "FCP"
+        },
+        {
+          "id": "largest-contentful-paint",
+          "weight": 25,
+          "group": "metrics",
+          "acronym": "LCP"
+        },
+        {
+          "id": "total-blocking-time",
+          "weight": 30,
+          "group": "metrics",
+          "acronym": "TBT"
+        },
+        {
+          "id": "cumulative-layout-shift",
+          "weight": 25,
+          "group": "metrics",
+          "acronym": "CLS"
+        },
+        {
+          "id": "speed-index",
+          "weight": 10,
+          "group": "metrics",
+          "acronym": "SI"
+        },
+        {
+          "id": "cache-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "cls-culprits-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "document-latency-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "dom-size-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "duplicated-javascript-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "font-display-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "forced-reflow-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "image-delivery-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "inp-breakdown-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "lcp-breakdown-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "lcp-discovery-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "modern-http-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "render-blocking-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "third-parties-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "viewport-insight",
+          "weight": 0,
+          "group": "insights"
+        },
+        {
+          "id": "interactive",
+          "weight": 0,
+          "group": "hidden",
+          "acronym": "TTI"
+        },
+        {
+          "id": "max-potential-fid",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "unminified-css",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "unminified-javascript",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "unused-css-rules",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "unused-javascript",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "total-byte-weight",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "user-timings",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "bootup-time",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "mainthread-work-breakdown",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "long-tasks",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "non-composited-animations",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "unsized-images",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "bf-cache",
+          "weight": 0,
+          "group": "diagnostics"
+        },
+        {
+          "id": "network-requests",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "network-rtt",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "network-server-latency",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "main-thread-tasks",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "diagnostics",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "metrics",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "screenshot-thumbnails",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "final-screenshot",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "script-treemap-data",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "resource-summary",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "redirects",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "server-response-time",
+          "weight": 0,
+          "group": "hidden"
+        },
+        {
+          "id": "layout-shifts",
+          "weight": 0,
+          "group": "hidden"
+        }
+      ],
+      "id": "performance",
+      "score": 0.98
+    }
+  },
+  "categoryGroups": {
+    "metrics": {
+      "title": "Metrics"
+    },
+    "insights": {
+      "title": "Insights",
+      "description": "These insights are also available in the Chrome DevTools Performance Panel - [record a trace](https://developer.chrome.com/docs/devtools/performance/reference) to view more detailed information."
+    },
+    "diagnostics": {
+      "title": "Diagnostics",
+      "description": "More information about the performance of your application. These numbers don't [directly affect](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) the Performance score."
+    },
+    "a11y-aria": {
+      "title": "ARIA",
+      "description": "These are opportunities to improve the usage of ARIA in your application which may enhance the experience for users of assistive technology, like a screen reader."
+    },
+    "a11y-names-labels": {
+      "title": "Names and labels",
+      "description": "These are opportunities to improve the semantics of the controls in your application. This may enhance the experience for users of assistive technology, like a screen reader."
+    },
+    "a11y-best-practices": {
+      "title": "Best practices",
+      "description": "These items highlight common accessibility best practices."
+    },
+    "a11y-audio-video": {
+      "title": "Audio and video",
+      "description": "These are opportunities to provide alternative content for audio and video. This may improve the experience for users with hearing or vision impairments."
+    },
+    "a11y-navigation": {
+      "title": "Navigation",
+      "description": "These are opportunities to improve keyboard navigation in your application."
+    },
+    "a11y-color-contrast": {
+      "title": "Contrast",
+      "description": "These are opportunities to improve the legibility of your content."
+    },
+    "a11y-tables-lists": {
+      "title": "Tables and lists",
+      "description": "These are opportunities to improve the experience of reading tabular or list data using assistive technology, like a screen reader."
+    },
+    "a11y-language": {
+      "title": "Internationalization and localization",
+      "description": "These are opportunities to improve the interpretation of your content by users in different locales."
+    },
+    "seo-crawl": {
+      "title": "Crawling and Indexing",
+      "description": "To appear in search results, crawlers need access to your app."
+    },
+    "seo-content": {
+      "title": "Content Best Practices",
+      "description": "Format your HTML in a way that enables crawlers to better understand your app’s content."
+    },
+    "seo-mobile": {
+      "title": "Mobile Friendly",
+      "description": "Make sure your pages are mobile friendly so users don’t have to pinch or zoom in order to read the content pages. [Learn how to make pages mobile-friendly](https://developers.google.com/search/mobile-sites/)."
+    },
+    "best-practices-trust-safety": {
+      "title": "Trust and Safety"
+    },
+    "best-practices-general": {
+      "title": "General"
+    },
+    "best-practices-ux": {
+      "title": "User Experience"
+    },
+    "best-practices-browser-compat": {
+      "title": "Browser Compatibility"
+    },
+    "agent-accessibility": {
+      "title": "Agent Accessibility",
+      "description": "These audits highlight best practices for improving the accessibility of the website for AI agents."
+    },
+    "webmcp": {
+      "title": "WebMCP",
+      "description": "Audits validating WebMCP integration."
+    },
+    "agent-discoverability": {
+      "title": "Agent Discoverability",
+      "description": "These audits validate that websites expose discoverable resources, documentation, and catalogs for AI agents."
+    },
+    "hidden": {
+      "title": ""
+    }
+  },
+  "stackPacks": [],
+  "entities": [
+    {
+      "name": "adaptiveplacementtest.id.vn",
+      "origins": [
+        "https://adaptiveplacementtest.id.vn"
+      ],
+      "isFirstParty": true,
+      "isUnrecognized": true
+    },
+    {
+      "name": "Google Fonts",
+      "homepage": "https://fonts.google.com/",
+      "origins": [
+        "https://fonts.googleapis.com",
+        "https://fonts.gstatic.com"
+      ],
+      "category": "cdn"
+    },
+    {
+      "name": "Cloudflare",
+      "homepage": "https://www.cloudflare.com/website-optimization/",
+      "origins": [
+        "https://static.cloudflareinsights.com"
+      ],
+      "category": "utility"
+    }
+  ],
+  "timing": {
+    "entries": [
+      {
+        "startTime": 2723.77,
+        "name": "lh:config",
+        "duration": 1533.37,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 2728.21,
+        "name": "lh:config:resolveArtifactsToDefns",
+        "duration": 274.27,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 4257.46,
+        "name": "lh:runner:gather",
+        "duration": 7166.99,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 4417.28,
+        "name": "lh:driver:connect",
+        "duration": 15.62,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 4433.38,
+        "name": "lh:driver:navigate",
+        "duration": 18.12,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 4452.15,
+        "name": "lh:gather:getBenchmarkIndex",
+        "duration": 1026.34,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5478.72,
+        "name": "lh:gather:getVersion",
+        "duration": 2.46,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5481.56,
+        "name": "lh:gather:getDevicePixelRatio",
+        "duration": 2.85,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5486.86,
+        "name": "lh:prepare:navigationMode",
+        "duration": 154.05,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5488.78,
+        "name": "lh:gather:getVersion",
+        "duration": 1.05,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5531.02,
+        "name": "lh:storage:clearDataForOrigin",
+        "duration": 47.84,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5579.15,
+        "name": "lh:storage:clearBrowserCaches",
+        "duration": 55.26,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5636.62,
+        "name": "lh:gather:prepareThrottlingAndNetwork",
+        "duration": 4.27,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 5832.64,
+        "name": "lh:driver:navigate",
+        "duration": 3162.88,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9853.06,
+        "name": "lh:computed:NetworkRecords",
+        "duration": 3.57,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9857.48,
+        "name": "lh:gather:getArtifact:DevtoolsLog",
+        "duration": 0.06,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9857.55,
+        "name": "lh:gather:getArtifact:Trace",
+        "duration": 0.03,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9861.84,
+        "name": "lh:gather:getArtifact:CSSUsage",
+        "duration": 76.78,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9942.73,
+        "name": "lh:gather:getArtifact:ImageElements",
+        "duration": 7.41,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9954.87,
+        "name": "lh:gather:getArtifact:JsUsage",
+        "duration": 0.23,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9959.16,
+        "name": "lh:gather:getArtifact:NetworkUserAgent",
+        "duration": 0.14,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9959.35,
+        "name": "lh:gather:getArtifact:Scripts",
+        "duration": 5.88,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9965.29,
+        "name": "lh:gather:getArtifact:SourceMaps",
+        "duration": 0.14,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9969.59,
+        "name": "lh:gather:getArtifact:Stacks",
+        "duration": 30.53,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 9969.83,
+        "name": "lh:gather:collectStacks",
+        "duration": 30.27,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10004.59,
+        "name": "lh:gather:getArtifact:Stylesheets",
+        "duration": 26.63,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10035.56,
+        "name": "lh:gather:getArtifact:TraceElements",
+        "duration": 802.36,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10036.03,
+        "name": "lh:computed:TraceEngineResult",
+        "duration": 655.42,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10036.2,
+        "name": "lh:computed:ProcessedTrace",
+        "duration": 63.68,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10105.61,
+        "name": "lh:computed:TraceEngineResult:total",
+        "duration": 578.87,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10105.65,
+        "name": "lh:computed:TraceEngineResult:parse",
+        "duration": 430.5,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10107.13,
+        "name": "lh:computed:TraceEngineResult:parse:handleEvent",
+        "duration": 116.92,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10224.13,
+        "name": "lh:computed:TraceEngineResult:parse:Meta:finalize",
+        "duration": 2.25,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10226.75,
+        "name": "lh:computed:TraceEngineResult:parse:Animations:finalize",
+        "duration": 8.58,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10235.4,
+        "name": "lh:computed:TraceEngineResult:parse:Samples:finalize",
+        "duration": 14.57,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10250.05,
+        "name": "lh:computed:TraceEngineResult:parse:NetworkRequests:finalize",
+        "duration": 22.33,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10272.45,
+        "name": "lh:computed:TraceEngineResult:parse:Renderer:finalize",
+        "duration": 22.96,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10295.5,
+        "name": "lh:computed:TraceEngineResult:parse:Flows:finalize",
+        "duration": 23.53,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10319.11,
+        "name": "lh:computed:TraceEngineResult:parse:AsyncJSCalls:finalize",
+        "duration": 9.23,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10328.42,
+        "name": "lh:computed:TraceEngineResult:parse:DOMStats:finalize",
+        "duration": 14.35,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10342.87,
+        "name": "lh:computed:TraceEngineResult:parse:ImagePainting:finalize",
+        "duration": 16.3,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10359.35,
+        "name": "lh:computed:TraceEngineResult:parse:Initiators:finalize",
+        "duration": 15.67,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10375.18,
+        "name": "lh:computed:TraceEngineResult:parse:PageLoadMetrics:finalize",
+        "duration": 16.55,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10391.79,
+        "name": "lh:computed:TraceEngineResult:parse:LargestImagePaint:finalize",
+        "duration": 13.57,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10405.41,
+        "name": "lh:computed:TraceEngineResult:parse:Screenshots:finalize",
+        "duration": 15.72,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10421.22,
+        "name": "lh:computed:TraceEngineResult:parse:LayoutShifts:finalize",
+        "duration": 17.54,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10438.81,
+        "name": "lh:computed:TraceEngineResult:parse:Scripts:finalize",
+        "duration": 14.9,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10453.77,
+        "name": "lh:computed:TraceEngineResult:parse:SelectorStats:finalize",
+        "duration": 14.62,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10468.45,
+        "name": "lh:computed:TraceEngineResult:parse:UserInteractions:finalize",
+        "duration": 17.04,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10485.56,
+        "name": "lh:computed:TraceEngineResult:parse:UserTimings:finalize",
+        "duration": 14.34,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10499.95,
+        "name": "lh:computed:TraceEngineResult:parse:Workers:finalize",
+        "duration": 15.59,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10515.59,
+        "name": "lh:computed:TraceEngineResult:parse:Warnings:finalize",
+        "duration": 18.55,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10534.18,
+        "name": "lh:computed:TraceEngineResult:parse:handler.data()",
+        "duration": 1.91,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10536.16,
+        "name": "lh:computed:TraceEngineResult:insights",
+        "duration": 148.15,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10537.08,
+        "name": "lh:computed:TraceEngineResult:insights:CLSCulprits",
+        "duration": 1.33,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10538.43,
+        "name": "lh:computed:TraceEngineResult:insights:Cache",
+        "duration": 0.5,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10538.94,
+        "name": "lh:computed:TraceEngineResult:insights:CharacterSet",
+        "duration": 0.24,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10539.18,
+        "name": "lh:computed:TraceEngineResult:insights:DOMSize",
+        "duration": 1.43,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10540.63,
+        "name": "lh:computed:TraceEngineResult:insights:DocumentLatency",
+        "duration": 0.33,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10540.96,
+        "name": "lh:computed:TraceEngineResult:insights:DuplicatedJavaScript",
+        "duration": 1.03,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10542.01,
+        "name": "lh:computed:TraceEngineResult:insights:FontDisplay",
+        "duration": 0.33,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10542.35,
+        "name": "lh:computed:TraceEngineResult:insights:ForcedReflow",
+        "duration": 0.4,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10542.76,
+        "name": "lh:computed:TraceEngineResult:insights:INPBreakdown",
+        "duration": 0.45,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10543.23,
+        "name": "lh:computed:TraceEngineResult:insights:ImageDelivery",
+        "duration": 0.71,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10543.95,
+        "name": "lh:computed:TraceEngineResult:insights:LCPBreakdown",
+        "duration": 0.3,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10544.26,
+        "name": "lh:computed:TraceEngineResult:insights:LCPDiscovery",
+        "duration": 0.3,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10544.57,
+        "name": "lh:computed:TraceEngineResult:insights:LegacyJavaScript",
+        "duration": 0.51,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10545.1,
+        "name": "lh:computed:TraceEngineResult:insights:ModernHTTP",
+        "duration": 0.47,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10545.58,
+        "name": "lh:computed:TraceEngineResult:insights:NetworkDependencyTree",
+        "duration": 0.49,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10546.09,
+        "name": "lh:computed:TraceEngineResult:insights:RenderBlocking",
+        "duration": 0.37,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10546.53,
+        "name": "lh:computed:TraceEngineResult:insights:SlowCSSSelector",
+        "duration": 0.59,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10547.15,
+        "name": "lh:computed:TraceEngineResult:insights:ThirdParties",
+        "duration": 3.46,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10550.62,
+        "name": "lh:computed:TraceEngineResult:insights:Viewport",
+        "duration": 0.37,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10551.48,
+        "name": "lh:computed:TraceEngineResult:insights:createLanternContext",
+        "duration": 83.03,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10634.61,
+        "name": "lh:computed:TraceEngineResult:insights:CLSCulprits",
+        "duration": 2.6,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10637.23,
+        "name": "lh:computed:TraceEngineResult:insights:Cache",
+        "duration": 4.6,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10641.85,
+        "name": "lh:computed:TraceEngineResult:insights:CharacterSet",
+        "duration": 0.56,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10642.42,
+        "name": "lh:computed:TraceEngineResult:insights:DOMSize",
+        "duration": 0.41,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10642.84,
+        "name": "lh:computed:TraceEngineResult:insights:DocumentLatency",
+        "duration": 0.6,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10643.45,
+        "name": "lh:computed:TraceEngineResult:insights:DuplicatedJavaScript",
+        "duration": 0.74,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10644.2,
+        "name": "lh:computed:TraceEngineResult:insights:FontDisplay",
+        "duration": 0.18,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10644.39,
+        "name": "lh:computed:TraceEngineResult:insights:ForcedReflow",
+        "duration": 0.05,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10644.45,
+        "name": "lh:computed:TraceEngineResult:insights:INPBreakdown",
+        "duration": 0.04,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10644.49,
+        "name": "lh:computed:TraceEngineResult:insights:ImageDelivery",
+        "duration": 0.13,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10644.63,
+        "name": "lh:computed:TraceEngineResult:insights:LCPBreakdown",
+        "duration": 0.46,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10645.1,
+        "name": "lh:computed:TraceEngineResult:insights:LCPDiscovery",
+        "duration": 0.06,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10645.16,
+        "name": "lh:computed:TraceEngineResult:insights:LegacyJavaScript",
+        "duration": 14.77,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10659.95,
+        "name": "lh:computed:TraceEngineResult:insights:ModernHTTP",
+        "duration": 4.12,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10664.09,
+        "name": "lh:computed:TraceEngineResult:insights:NetworkDependencyTree",
+        "duration": 5.44,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10669.54,
+        "name": "lh:computed:TraceEngineResult:insights:RenderBlocking",
+        "duration": 2.18,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10671.73,
+        "name": "lh:computed:TraceEngineResult:insights:SlowCSSSelector",
+        "duration": 0.07,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10671.81,
+        "name": "lh:computed:TraceEngineResult:insights:ThirdParties",
+        "duration": 10.72,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10682.54,
+        "name": "lh:computed:TraceEngineResult:insights:Viewport",
+        "duration": 0.14,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10699.87,
+        "name": "lh:computed:CumulativeLayoutShift",
+        "duration": 81.83,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 10843.02,
+        "name": "lh:gather:getArtifact:FullPageScreenshot",
+        "duration": 247.17,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11085.64,
+        "name": "lh:gather:getVersion",
+        "duration": 1.19,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11095.48,
+        "name": "lh:gather:getArtifact:BFCacheFailures",
+        "duration": 290.74,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11425.07,
+        "name": "lh:runner:audit",
+        "duration": 662.41,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11425.3,
+        "name": "lh:runner:auditing",
+        "duration": 661.15,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11427.22,
+        "name": "lh:audit:first-contentful-paint",
+        "duration": 23.68,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11428.13,
+        "name": "lh:computed:FirstContentfulPaint",
+        "duration": 18.54,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11428.45,
+        "name": "lh:computed:ProcessedNavigation",
+        "duration": 3.57,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11432.49,
+        "name": "lh:computed:LanternFirstContentfulPaint",
+        "duration": 14.16,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11432.8,
+        "name": "lh:computed:PageDependencyGraph",
+        "duration": 10.85,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11443.74,
+        "name": "lh:computed:LoadSimulator",
+        "duration": 1.04,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11443.91,
+        "name": "lh:computed:NetworkAnalysis",
+        "duration": 0.78,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11451.33,
+        "name": "lh:audit:largest-contentful-paint",
+        "duration": 5.27,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11452.14,
+        "name": "lh:computed:LargestContentfulPaint",
+        "duration": 2.55,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11452.32,
+        "name": "lh:computed:LanternLargestContentfulPaint",
+        "duration": 2.37,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11457.03,
+        "name": "lh:audit:speed-index",
+        "duration": 337.68,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11457.7,
+        "name": "lh:computed:SpeedIndex",
+        "duration": 335.61,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11457.89,
+        "name": "lh:computed:LanternSpeedIndex",
+        "duration": 335.41,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11457.97,
+        "name": "lh:computed:Speedline",
+        "duration": 327.95,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11794.79,
+        "name": "lh:audit:screenshot-thumbnails",
+        "duration": 0.92,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11795.74,
+        "name": "lh:audit:final-screenshot",
+        "duration": 3.07,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11795.92,
+        "name": "lh:computed:Screenshots",
+        "duration": 2.7,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11799.59,
+        "name": "lh:audit:total-blocking-time",
+        "duration": 11.09,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11800.26,
+        "name": "lh:computed:TotalBlockingTime",
+        "duration": 9,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11800.4,
+        "name": "lh:computed:LanternTotalBlockingTime",
+        "duration": 8.85,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11800.49,
+        "name": "lh:computed:LanternInteractive",
+        "duration": 4.87,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11811.27,
+        "name": "lh:audit:max-potential-fid",
+        "duration": 6.61,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11811.97,
+        "name": "lh:computed:MaxPotentialFID",
+        "duration": 3.73,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11812.12,
+        "name": "lh:computed:LanternMaxPotentialFID",
+        "duration": 3.58,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11818.24,
+        "name": "lh:audit:cumulative-layout-shift",
+        "duration": 1.43,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11820.17,
+        "name": "lh:audit:server-response-time",
+        "duration": 3.04,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11820.91,
+        "name": "lh:computed:NavigationInsights",
+        "duration": 0.39,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11823.73,
+        "name": "lh:audit:interactive",
+        "duration": 1.91,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11824.29,
+        "name": "lh:computed:Interactive",
+        "duration": 0.15,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11826.12,
+        "name": "lh:audit:user-timings",
+        "duration": 4.92,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11826.78,
+        "name": "lh:computed:UserTimings",
+        "duration": 2.69,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11831.36,
+        "name": "lh:audit:redirects",
+        "duration": 3.78,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11835.73,
+        "name": "lh:audit:mainthread-work-breakdown",
+        "duration": 19.65,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11836.64,
+        "name": "lh:computed:MainThreadTasks",
+        "duration": 15.61,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11855.82,
+        "name": "lh:audit:bootup-time",
+        "duration": 13.33,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11859.33,
+        "name": "lh:computed:TBTImpactTasks",
+        "duration": 5.33,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11869.19,
+        "name": "lh:audit:diagnostics",
+        "duration": 1.97,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11869.58,
+        "name": "lh:computed:MainResource",
+        "duration": 0.18,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11871.18,
+        "name": "lh:audit:network-requests",
+        "duration": 6.52,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11871.59,
+        "name": "lh:computed:EntityClassification",
+        "duration": 5.06,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11878.31,
+        "name": "lh:audit:network-rtt",
+        "duration": 2.29,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11881.09,
+        "name": "lh:audit:network-server-latency",
+        "duration": 2.36,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11883.48,
+        "name": "lh:audit:main-thread-tasks",
+        "duration": 0.55,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11884.05,
+        "name": "lh:audit:metrics",
+        "duration": 5.38,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11884.3,
+        "name": "lh:computed:TimingSummary",
+        "duration": 4.87,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11884.82,
+        "name": "lh:computed:FirstContentfulPaintAllFrames",
+        "duration": 0.16,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11885.02,
+        "name": "lh:computed:LargestContentfulPaintAllFrames",
+        "duration": 0.12,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11885.23,
+        "name": "lh:computed:LCPBreakdown",
+        "duration": 2.82,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11885.49,
+        "name": "lh:computed:TimeToFirstByte",
+        "duration": 0.41,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11885.92,
+        "name": "lh:computed:LCPNetworkRecord",
+        "duration": 2.08,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11889.45,
+        "name": "lh:audit:resource-summary",
+        "duration": 2.72,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11889.76,
+        "name": "lh:computed:ResourceSummary",
+        "duration": 0.85,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11892.72,
+        "name": "lh:audit:layout-shifts",
+        "duration": 4.84,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11898.01,
+        "name": "lh:audit:long-tasks",
+        "duration": 9.77,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11908.1,
+        "name": "lh:audit:non-composited-animations",
+        "duration": 1.73,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11910.46,
+        "name": "lh:audit:unsized-images",
+        "duration": 2.06,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11912.53,
+        "name": "lh:audit:script-treemap-data",
+        "duration": 40.95,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11913.46,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 10.99,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11924.57,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 3.79,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11928.43,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 0.34,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11928.8,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 0.38,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11929.21,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 0.43,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11929.69,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 0.77,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11930.5,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 0.25,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11930.79,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 14.24,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11945.13,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 0.99,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11946.18,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 1.54,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11947.79,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 1.13,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11948.97,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 1.07,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11950.1,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 0.1,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11950.25,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 0.09,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11950.38,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 0.32,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11950.75,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 0.45,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11951.26,
+        "name": "lh:computed:UnusedJavascriptSummary",
+        "duration": 0.81,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11954.33,
+        "name": "lh:audit:total-byte-weight",
+        "duration": 2.57,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11957.19,
+        "name": "lh:audit:unminified-css",
+        "duration": 14.78,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 11972.28,
+        "name": "lh:audit:unminified-javascript",
+        "duration": 52.76,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12025.34,
+        "name": "lh:audit:unused-css-rules",
+        "duration": 4.54,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12025.93,
+        "name": "lh:computed:UnusedCSS",
+        "duration": 1.5,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12030.17,
+        "name": "lh:audit:unused-javascript",
+        "duration": 6.42,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12031.22,
+        "name": "lh:computed:JSBundles",
+        "duration": 0.25,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12037.02,
+        "name": "lh:audit:bf-cache",
+        "duration": 1.84,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12039.26,
+        "name": "lh:audit:cache-insight",
+        "duration": 2.87,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12042.53,
+        "name": "lh:audit:cls-culprits-insight",
+        "duration": 2.72,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12045.69,
+        "name": "lh:audit:document-latency-insight",
+        "duration": 1.43,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12047.54,
+        "name": "lh:audit:dom-size-insight",
+        "duration": 1.96,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12049.89,
+        "name": "lh:audit:duplicated-javascript-insight",
+        "duration": 1.61,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12051.89,
+        "name": "lh:audit:font-display-insight",
+        "duration": 1.48,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12053.86,
+        "name": "lh:audit:forced-reflow-insight",
+        "duration": 1.7,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12056.01,
+        "name": "lh:audit:image-delivery-insight",
+        "duration": 1.69,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12058.08,
+        "name": "lh:audit:inp-breakdown-insight",
+        "duration": 1.48,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12059.94,
+        "name": "lh:audit:lcp-breakdown-insight",
+        "duration": 2.11,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12062.49,
+        "name": "lh:audit:lcp-discovery-insight",
+        "duration": 1.45,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12064.44,
+        "name": "lh:audit:legacy-javascript-insight",
+        "duration": 2.57,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12067.58,
+        "name": "lh:audit:modern-http-insight",
+        "duration": 1.54,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12069.51,
+        "name": "lh:audit:network-dependency-tree-insight",
+        "duration": 2.3,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12072.21,
+        "name": "lh:audit:render-blocking-insight",
+        "duration": 2.16,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12074.76,
+        "name": "lh:audit:third-parties-insight",
+        "duration": 9.56,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12084.79,
+        "name": "lh:audit:viewport-insight",
+        "duration": 1.64,
+        "entryType": "measure"
+      },
+      {
+        "startTime": 12086.48,
+        "name": "lh:runner:generate",
+        "duration": 1,
+        "entryType": "measure"
+      }
+    ],
+    "total": 7829.4
+  },
+  "i18n": {
+    "rendererFormattedStrings": {
+      "calculatorLink": "See calculator.",
+      "collapseView": "Collapse view",
+      "crcInitialNavigation": "Initial Navigation",
+      "crcLongestDurationLabel": "Maximum critical path latency:",
+      "dropdownCopyJSON": "Copy JSON",
+      "dropdownDarkTheme": "Toggle Dark Theme",
+      "dropdownPrintExpanded": "Print Expanded",
+      "dropdownPrintSummary": "Print Summary",
+      "dropdownSaveGist": "Save as Gist",
+      "dropdownSaveHTML": "Save as HTML",
+      "dropdownSaveJSON": "Save as JSON",
+      "dropdownViewUnthrottledTrace": "View Unthrottled Trace",
+      "dropdownViewer": "Open in Viewer",
+      "errorLabel": "Error!",
+      "errorMissingAuditInfo": "Report error: no audit information",
+      "expandView": "Expand view",
+      "firstPartyChipLabel": "1st party",
+      "footerIssue": "File an issue",
+      "hide": "Hide",
+      "labDataTitle": "Lab Data",
+      "lsPerformanceCategoryDescription": "[Lighthouse](https://developers.google.com/web/tools/lighthouse/) analysis of the current page on an emulated mobile network. Values are estimated and may vary.",
+      "manualAuditsGroupTitle": "Additional items to manually check",
+      "notApplicableAuditsGroupTitle": "Not applicable",
+      "openInANewTabTooltip": "Open in a new tab",
+      "opportunityResourceColumnLabel": "Opportunity",
+      "opportunitySavingsColumnLabel": "Estimated Savings",
+      "passedAuditsGroupTitle": "Passed audits",
+      "runtimeAnalysisWindow": "Initial page load",
+      "runtimeAnalysisWindowSnapshot": "Point-in-time snapshot",
+      "runtimeAnalysisWindowTimespan": "User interactions timespan",
+      "runtimeCustom": "Custom throttling",
+      "runtimeDesktopEmulation": "Emulated Desktop",
+      "runtimeMobileEmulation": "Emulated Moto G Power",
+      "runtimeNoEmulation": "No emulation",
+      "runtimeSettingsArdVersion": "ARD version",
+      "runtimeSettingsAxeVersion": "Axe version",
+      "runtimeSettingsBenchmark": "Unthrottled CPU/Memory Power",
+      "runtimeSettingsCPUThrottling": "CPU throttling",
+      "runtimeSettingsDevice": "Device",
+      "runtimeSettingsNetworkThrottling": "Network throttling",
+      "runtimeSettingsScreenEmulation": "Screen emulation",
+      "runtimeSettingsUANetwork": "User agent (network)",
+      "runtimeSingleLoad": "Single page session",
+      "runtimeSingleLoadTooltip": "This data is taken from a single page session, as opposed to field data summarizing many sessions.",
+      "runtimeSlow4g": "Slow 4G throttling",
+      "runtimeUnknown": "Unknown",
+      "show": "Show",
+      "showRelevantAudits": "Show audits relevant to:",
+      "snippetCollapseButtonLabel": "Collapse snippet",
+      "snippetExpandButtonLabel": "Expand snippet",
+      "thirdPartyResourcesLabel": "Show 3rd-party resources",
+      "throttlingProvided": "Provided by environment",
+      "toplevelWarningsMessage": "There were issues affecting this run of Lighthouse:",
+      "unattributable": "Unattributable",
+      "unscoredLabel": "Unscored",
+      "unscoredTitle": "This audit does not contribute to the overall category score.",
+      "varianceDisclaimer": "Values are estimated and may vary. The [performance score is calculated](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/) directly from these metrics.",
+      "viewTraceLabel": "View Trace",
+      "viewTreemapLabel": "View Treemap",
+      "warningAuditsGroupTitle": "Passed audits but with warnings",
+      "warningHeader": "Warnings: "
+    },
+    "icuMessagePaths": {
+      "core/lib/i18n/i18n.js | firstContentfulPaintMetric": [
+        "audits[first-contentful-paint].title"
+      ],
+      "core/audits/metrics/first-contentful-paint.js | description": [
+        "audits[first-contentful-paint].description"
+      ],
+      "core/lib/i18n/i18n.js | seconds": [
+        {
+          "values": {
+            "timeInMs": 882.4609999999998
+          },
+          "path": "audits[first-contentful-paint].displayValue"
+        },
+        {
+          "values": {
+            "timeInMs": 882.4609999999998
+          },
+          "path": "audits[largest-contentful-paint].displayValue"
+        },
+        {
+          "values": {
+            "timeInMs": 882.4609999999998
+          },
+          "path": "audits[speed-index].displayValue"
+        },
+        {
+          "values": {
+            "timeInMs": 1097.6960000000001
+          },
+          "path": "audits.interactive.displayValue"
+        },
+        {
+          "values": {
+            "timeInMs": 477.5489999999995
+          },
+          "path": "audits[mainthread-work-breakdown].displayValue"
+        },
+        {
+          "values": {
+            "timeInMs": 207.52400000000017
+          },
+          "path": "audits[bootup-time].displayValue"
+        }
+      ],
+      "core/lib/i18n/i18n.js | largestContentfulPaintMetric": [
+        "audits[largest-contentful-paint].title"
+      ],
+      "core/audits/metrics/largest-contentful-paint.js | description": [
+        "audits[largest-contentful-paint].description"
+      ],
+      "core/lib/i18n/i18n.js | speedIndexMetric": [
+        "audits[speed-index].title"
+      ],
+      "core/audits/metrics/speed-index.js | description": [
+        "audits[speed-index].description"
+      ],
+      "core/lib/i18n/i18n.js | totalBlockingTimeMetric": [
+        "audits[total-blocking-time].title"
+      ],
+      "core/audits/metrics/total-blocking-time.js | description": [
+        "audits[total-blocking-time].description"
+      ],
+      "core/lib/i18n/i18n.js | ms": [
+        {
+          "values": {
+            "timeInMs": 29
+          },
+          "path": "audits[total-blocking-time].displayValue"
+        },
+        {
+          "values": {
+            "timeInMs": 79
+          },
+          "path": "audits[max-potential-fid].displayValue"
+        },
+        {
+          "values": {
+            "timeInMs": 84.162
+          },
+          "path": "audits[network-rtt].displayValue"
+        },
+        {
+          "values": {
+            "timeInMs": 69.77799999999999
+          },
+          "path": "audits[network-server-latency].displayValue"
+        }
+      ],
+      "core/lib/i18n/i18n.js | maxPotentialFIDMetric": [
+        "audits[max-potential-fid].title"
+      ],
+      "core/audits/metrics/max-potential-fid.js | description": [
+        "audits[max-potential-fid].description"
+      ],
+      "core/lib/i18n/i18n.js | cumulativeLayoutShiftMetric": [
+        "audits[cumulative-layout-shift].title"
+      ],
+      "core/audits/metrics/cumulative-layout-shift.js | description": [
+        "audits[cumulative-layout-shift].description"
+      ],
+      "core/audits/server-response-time.js | title": [
+        "audits[server-response-time].title"
+      ],
+      "core/audits/server-response-time.js | description": [
+        "audits[server-response-time].description"
+      ],
+      "core/audits/server-response-time.js | displayValue": [
+        {
+          "values": {
+            "timeInMs": 180
+          },
+          "path": "audits[server-response-time].displayValue"
+        }
+      ],
+      "core/lib/i18n/i18n.js | columnURL": [
+        "audits[server-response-time].details.headings[0].label",
+        "audits[bootup-time].details.headings[0].label",
+        "audits[network-rtt].details.headings[0].label",
+        "audits[network-server-latency].details.headings[0].label",
+        "audits[long-tasks].details.headings[0].label",
+        "audits[unsized-images].details.headings[1].label",
+        "audits[total-byte-weight].details.headings[0].label",
+        "audits[unused-javascript].details.headings[0].label",
+        "audits[font-display-insight].details.headings[0].label",
+        "audits[image-delivery-insight].details.headings[1].label",
+        "audits[legacy-javascript-insight].details.headings[0].label",
+        "audits[modern-http-insight].details.headings[0].label",
+        "audits[render-blocking-insight].details.headings[0].label"
+      ],
+      "core/lib/i18n/i18n.js | columnTimeSpent": [
+        "audits[server-response-time].details.headings[1].label",
+        "audits[mainthread-work-breakdown].details.headings[1].label",
+        "audits[network-rtt].details.headings[1].label",
+        "audits[network-server-latency].details.headings[1].label"
+      ],
+      "core/lib/i18n/i18n.js | interactiveMetric": [
+        "audits.interactive.title"
+      ],
+      "core/audits/metrics/interactive.js | description": [
+        "audits.interactive.description"
+      ],
+      "core/audits/user-timings.js | title": [
+        "audits[user-timings].title"
+      ],
+      "core/audits/user-timings.js | description": [
+        "audits[user-timings].description"
+      ],
+      "core/lib/i18n/i18n.js | columnName": [
+        "audits[user-timings].details.headings[0].label"
+      ],
+      "core/audits/user-timings.js | columnType": [
+        "audits[user-timings].details.headings[1].label"
+      ],
+      "core/lib/i18n/i18n.js | columnStartTime": [
+        "audits[user-timings].details.headings[2].label",
+        "audits[long-tasks].details.headings[1].label"
+      ],
+      "core/lib/i18n/i18n.js | columnDuration": [
+        "audits[user-timings].details.headings[3].label",
+        "audits[long-tasks].details.headings[2].label",
+        "audits[lcp-breakdown-insight].details.items[0].headings[1].label",
+        "audits[render-blocking-insight].details.headings[2].label"
+      ],
+      "core/audits/redirects.js | title": [
+        "audits.redirects.title"
+      ],
+      "core/audits/redirects.js | description": [
+        "audits.redirects.description"
+      ],
+      "core/audits/mainthread-work-breakdown.js | title": [
+        "audits[mainthread-work-breakdown].title"
+      ],
+      "core/audits/mainthread-work-breakdown.js | description": [
+        "audits[mainthread-work-breakdown].description"
+      ],
+      "core/audits/mainthread-work-breakdown.js | columnCategory": [
+        "audits[mainthread-work-breakdown].details.headings[0].label"
+      ],
+      "core/audits/bootup-time.js | title": [
+        "audits[bootup-time].title"
+      ],
+      "core/audits/bootup-time.js | description": [
+        "audits[bootup-time].description"
+      ],
+      "core/audits/bootup-time.js | columnTotal": [
+        "audits[bootup-time].details.headings[1].label"
+      ],
+      "core/audits/bootup-time.js | columnScriptEval": [
+        "audits[bootup-time].details.headings[2].label"
+      ],
+      "core/audits/bootup-time.js | columnScriptParse": [
+        "audits[bootup-time].details.headings[3].label"
+      ],
+      "core/audits/network-rtt.js | title": [
+        "audits[network-rtt].title"
+      ],
+      "core/audits/network-rtt.js | description": [
+        "audits[network-rtt].description"
+      ],
+      "core/audits/network-server-latency.js | title": [
+        "audits[network-server-latency].title"
+      ],
+      "core/audits/network-server-latency.js | description": [
+        "audits[network-server-latency].description"
+      ],
+      "core/lib/i18n/i18n.js | columnResourceType": [
+        "audits[resource-summary].details.headings[0].label"
+      ],
+      "core/lib/i18n/i18n.js | columnRequests": [
+        "audits[resource-summary].details.headings[1].label"
+      ],
+      "core/lib/i18n/i18n.js | columnTransferSize": [
+        "audits[resource-summary].details.headings[2].label",
+        "audits[total-byte-weight].details.headings[1].label",
+        "audits[unused-javascript].details.headings[1].label",
+        "audits[cache-insight].details.headings[2].label",
+        "audits[render-blocking-insight].details.headings[1].label"
+      ],
+      "core/lib/i18n/i18n.js | total": [
+        "audits[resource-summary].details.items[0].label",
+        "audits[cls-culprits-insight].details.items[0].items[0].node.value"
+      ],
+      "core/lib/i18n/i18n.js | fontResourceType": [
+        "audits[resource-summary].details.items[1].label"
+      ],
+      "core/lib/i18n/i18n.js | scriptResourceType": [
+        "audits[resource-summary].details.items[2].label"
+      ],
+      "core/lib/i18n/i18n.js | stylesheetResourceType": [
+        "audits[resource-summary].details.items[3].label"
+      ],
+      "core/lib/i18n/i18n.js | otherResourceType": [
+        "audits[resource-summary].details.items[4].label"
+      ],
+      "core/lib/i18n/i18n.js | documentResourceType": [
+        "audits[resource-summary].details.items[5].label"
+      ],
+      "core/lib/i18n/i18n.js | imageResourceType": [
+        "audits[resource-summary].details.items[6].label"
+      ],
+      "core/lib/i18n/i18n.js | mediaResourceType": [
+        "audits[resource-summary].details.items[7].label"
+      ],
+      "core/lib/i18n/i18n.js | thirdPartyResourceType": [
+        "audits[resource-summary].details.items[8].label"
+      ],
+      "core/audits/layout-shifts.js | title": [
+        "audits[layout-shifts].title"
+      ],
+      "core/audits/layout-shifts.js | description": [
+        "audits[layout-shifts].description"
+      ],
+      "core/audits/layout-shifts.js | displayValueShiftsFound": [
+        {
+          "values": {
+            "shiftCount": 1
+          },
+          "path": "audits[layout-shifts].displayValue"
+        }
+      ],
+      "core/lib/i18n/i18n.js | columnElement": [
+        "audits[layout-shifts].details.headings[0].label",
+        "audits[non-composited-animations].details.headings[0].label",
+        "audits[cls-culprits-insight].details.items[0].headings[0].label",
+        "audits[dom-size-insight].details.headings[1].label"
+      ],
+      "core/audits/layout-shifts.js | columnScore": [
+        "audits[layout-shifts].details.headings[1].label"
+      ],
+      "core/audits/layout-shifts.js | rootCauseFontChanges": [
+        "audits[layout-shifts].details.items[0].subItems.items[0].cause"
+      ],
+      "core/audits/long-tasks.js | title": [
+        "audits[long-tasks].title"
+      ],
+      "core/audits/long-tasks.js | description": [
+        "audits[long-tasks].description"
+      ],
+      "core/audits/long-tasks.js | displayValue": [
+        {
+          "values": {
+            "itemCount": 1
+          },
+          "path": "audits[long-tasks].displayValue"
+        }
+      ],
+      "core/audits/non-composited-animations.js | title": [
+        "audits[non-composited-animations].title"
+      ],
+      "core/audits/non-composited-animations.js | description": [
+        "audits[non-composited-animations].description"
+      ],
+      "core/audits/unsized-images.js | title": [
+        "audits[unsized-images].title"
+      ],
+      "core/audits/unsized-images.js | description": [
+        "audits[unsized-images].description"
+      ],
+      "core/audits/byte-efficiency/total-byte-weight.js | failureTitle": [
+        "audits[total-byte-weight].title"
+      ],
+      "core/audits/byte-efficiency/total-byte-weight.js | description": [
+        "audits[total-byte-weight].description"
+      ],
+      "core/audits/byte-efficiency/total-byte-weight.js | displayValue": [
+        {
+          "values": {
+            "totalBytes": 4418097
+          },
+          "path": "audits[total-byte-weight].displayValue"
+        }
+      ],
+      "core/audits/byte-efficiency/unminified-css.js | title": [
+        "audits[unminified-css].title"
+      ],
+      "core/audits/byte-efficiency/unminified-css.js | description": [
+        "audits[unminified-css].description"
+      ],
+      "core/audits/byte-efficiency/unminified-javascript.js | title": [
+        "audits[unminified-javascript].title"
+      ],
+      "core/audits/byte-efficiency/unminified-javascript.js | description": [
+        "audits[unminified-javascript].description"
+      ],
+      "core/audits/byte-efficiency/unused-css-rules.js | title": [
+        "audits[unused-css-rules].title"
+      ],
+      "core/audits/byte-efficiency/unused-css-rules.js | description": [
+        "audits[unused-css-rules].description"
+      ],
+      "core/audits/byte-efficiency/unused-javascript.js | title": [
+        "audits[unused-javascript].title"
+      ],
+      "core/audits/byte-efficiency/unused-javascript.js | description": [
+        "audits[unused-javascript].description"
+      ],
+      "core/lib/i18n/i18n.js | displayValueByteSavings": [
+        {
+          "values": {
+            "wastedBytes": 50804
+          },
+          "path": "audits[unused-javascript].displayValue"
+        },
+        {
+          "values": {
+            "wastedBytes": 4189.6
+          },
+          "path": "audits[cache-insight].displayValue"
+        },
+        {
+          "values": {
+            "wastedBytes": 24426
+          },
+          "path": "audits[legacy-javascript-insight].displayValue"
+        }
+      ],
+      "core/lib/i18n/i18n.js | columnWastedBytes": [
+        "audits[unused-javascript].details.headings[2].label",
+        "audits[font-display-insight].details.headings[1].label",
+        "audits[image-delivery-insight].details.headings[3].label"
+      ],
+      "core/audits/bf-cache.js | title": [
+        "audits[bf-cache].title"
+      ],
+      "core/audits/bf-cache.js | description": [
+        "audits[bf-cache].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/Cache.js | title": [
+        "audits[cache-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/Cache.js | description": [
+        "audits[cache-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/Cache.js | requestColumn": [
+        "audits[cache-insight].details.headings[0].label"
+      ],
+      "core/lib/i18n/i18n.js | columnCacheTTL": [
+        "audits[cache-insight].details.headings[1].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/CLSCulprits.js | title": [
+        "audits[cls-culprits-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/CLSCulprits.js | description": [
+        "audits[cls-culprits-insight].description"
+      ],
+      "core/audits/insights/cls-culprits-insight.js | columnScore": [
+        "audits[cls-culprits-insight].details.items[0].headings[1].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/CLSCulprits.js | webFont": [
+        "audits[cls-culprits-insight].details.items[0].items[1].subItems.items[0].cause"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DocumentLatency.js | title": [
+        "audits[document-latency-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DocumentLatency.js | description": [
+        "audits[document-latency-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DocumentLatency.js | passingRedirects": [
+        "audits[document-latency-insight].details.items.noRedirects.label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DocumentLatency.js | passingServerResponseTime": [
+        {
+          "values": {
+            "PH1": "180 ms"
+          },
+          "path": "audits[document-latency-insight].details.items.serverResponseIsFast.label"
+        }
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DocumentLatency.js | passingTextCompression": [
+        "audits[document-latency-insight].details.items.usesCompression.label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DOMSize.js | title": [
+        "audits[dom-size-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DOMSize.js | description": [
+        "audits[dom-size-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DOMSize.js | statistic": [
+        "audits[dom-size-insight].details.headings[0].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DOMSize.js | value": [
+        "audits[dom-size-insight].details.headings[2].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DOMSize.js | totalElements": [
+        "audits[dom-size-insight].details.items[0].statistic"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DOMSize.js | maxDOMDepth": [
+        "audits[dom-size-insight].details.items[1].statistic"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DOMSize.js | maxChildren": [
+        "audits[dom-size-insight].details.items[2].statistic"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DuplicatedJavaScript.js | title": [
+        "audits[duplicated-javascript-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DuplicatedJavaScript.js | description": [
+        "audits[duplicated-javascript-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DuplicatedJavaScript.js | columnSource": [
+        "audits[duplicated-javascript-insight].details.headings[0].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/DuplicatedJavaScript.js | columnDuplicatedBytes": [
+        "audits[duplicated-javascript-insight].details.headings[1].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/FontDisplay.js | title": [
+        "audits[font-display-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/FontDisplay.js | description": [
+        "audits[font-display-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ForcedReflow.js | title": [
+        "audits[forced-reflow-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ForcedReflow.js | description": [
+        "audits[forced-reflow-insight].description"
+      ],
+      "core/lib/i18n/i18n.js | columnSource": [
+        "audits[forced-reflow-insight].details.items[0].headings[0].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ForcedReflow.js | totalReflowTime": [
+        "audits[forced-reflow-insight].details.items[0].headings[1].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ImageDelivery.js | title": [
+        "audits[image-delivery-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ImageDelivery.js | description": [
+        "audits[image-delivery-insight].description"
+      ],
+      "core/lib/i18n/i18n.js | columnResourceSize": [
+        "audits[image-delivery-insight].details.headings[2].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/INPBreakdown.js | title": [
+        "audits[inp-breakdown-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/INPBreakdown.js | description": [
+        "audits[inp-breakdown-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/LCPBreakdown.js | title": [
+        "audits[lcp-breakdown-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/LCPBreakdown.js | description": [
+        "audits[lcp-breakdown-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/LCPBreakdown.js | subpart": [
+        "audits[lcp-breakdown-insight].details.items[0].headings[0].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/LCPBreakdown.js | timeToFirstByte": [
+        "audits[lcp-breakdown-insight].details.items[0].items[0].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/LCPBreakdown.js | elementRenderDelay": [
+        "audits[lcp-breakdown-insight].details.items[0].items[1].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/LCPDiscovery.js | title": [
+        "audits[lcp-discovery-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/LCPDiscovery.js | description": [
+        "audits[lcp-discovery-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/LegacyJavaScript.js | title": [
+        "audits[legacy-javascript-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/LegacyJavaScript.js | description": [
+        "audits[legacy-javascript-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/LegacyJavaScript.js | columnWastedBytes": [
+        "audits[legacy-javascript-insight].details.headings[2].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ModernHTTP.js | title": [
+        "audits[modern-http-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ModernHTTP.js | description": [
+        "audits[modern-http-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ModernHTTP.js | protocol": [
+        "audits[modern-http-insight].details.headings[1].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/NetworkDependencyTree.js | title": [
+        "audits[network-dependency-tree-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/NetworkDependencyTree.js | description": [
+        "audits[network-dependency-tree-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/NetworkDependencyTree.js | preconnectOriginsTableTitle": [
+        "audits[network-dependency-tree-insight].details.items[1].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/NetworkDependencyTree.js | preconnectOriginsTableDescription": [
+        "audits[network-dependency-tree-insight].details.items[1].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/NetworkDependencyTree.js | noPreconnectOrigins": [
+        "audits[network-dependency-tree-insight].details.items[1].value.value"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/NetworkDependencyTree.js | estSavingTableTitle": [
+        "audits[network-dependency-tree-insight].details.items[2].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/NetworkDependencyTree.js | estSavingTableDescription": [
+        "audits[network-dependency-tree-insight].details.items[2].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/NetworkDependencyTree.js | noPreconnectCandidates": [
+        "audits[network-dependency-tree-insight].details.items[2].value.value"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/RenderBlocking.js | title": [
+        "audits[render-blocking-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/RenderBlocking.js | description": [
+        "audits[render-blocking-insight].description"
+      ],
+      "core/lib/i18n/i18n.js | displayValueMsSavings": [
+        {
+          "values": {
+            "wastedMs": 476
+          },
+          "path": "audits[render-blocking-insight].displayValue"
+        }
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ThirdParties.js | title": [
+        "audits[third-parties-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ThirdParties.js | description": [
+        "audits[third-parties-insight].description"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ThirdParties.js | columnThirdParty": [
+        "audits[third-parties-insight].details.headings[0].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ThirdParties.js | columnTransferSize": [
+        "audits[third-parties-insight].details.headings[1].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/ThirdParties.js | columnMainThreadTime": [
+        "audits[third-parties-insight].details.headings[2].label"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/Viewport.js | title": [
+        "audits[viewport-insight].title"
+      ],
+      "node_modules/@paulirish/trace_engine/models/trace/insights/Viewport.js | description": [
+        "audits[viewport-insight].description"
+      ],
+      "core/config/default-config.js | performanceCategoryTitle": [
+        "categories.performance.title"
+      ],
+      "core/config/default-config.js | metricGroupTitle": [
+        "categoryGroups.metrics.title"
+      ],
+      "core/config/default-config.js | insightsGroupTitle": [
+        "categoryGroups.insights.title"
+      ],
+      "core/config/default-config.js | insightsGroupDescription": [
+        "categoryGroups.insights.description"
+      ],
+      "core/config/default-config.js | diagnosticsGroupTitle": [
+        "categoryGroups.diagnostics.title"
+      ],
+      "core/config/default-config.js | diagnosticsGroupDescription": [
+        "categoryGroups.diagnostics.description"
+      ],
+      "core/config/default-config.js | a11yAriaGroupTitle": [
+        "categoryGroups[a11y-aria].title"
+      ],
+      "core/config/default-config.js | a11yAriaGroupDescription": [
+        "categoryGroups[a11y-aria].description"
+      ],
+      "core/config/default-config.js | a11yNamesLabelsGroupTitle": [
+        "categoryGroups[a11y-names-labels].title"
+      ],
+      "core/config/default-config.js | a11yNamesLabelsGroupDescription": [
+        "categoryGroups[a11y-names-labels].description"
+      ],
+      "core/config/default-config.js | a11yBestPracticesGroupTitle": [
+        "categoryGroups[a11y-best-practices].title"
+      ],
+      "core/config/default-config.js | a11yBestPracticesGroupDescription": [
+        "categoryGroups[a11y-best-practices].description"
+      ],
+      "core/config/default-config.js | a11yAudioVideoGroupTitle": [
+        "categoryGroups[a11y-audio-video].title"
+      ],
+      "core/config/default-config.js | a11yAudioVideoGroupDescription": [
+        "categoryGroups[a11y-audio-video].description"
+      ],
+      "core/config/default-config.js | a11yNavigationGroupTitle": [
+        "categoryGroups[a11y-navigation].title"
+      ],
+      "core/config/default-config.js | a11yNavigationGroupDescription": [
+        "categoryGroups[a11y-navigation].description"
+      ],
+      "core/config/default-config.js | a11yColorContrastGroupTitle": [
+        "categoryGroups[a11y-color-contrast].title"
+      ],
+      "core/config/default-config.js | a11yColorContrastGroupDescription": [
+        "categoryGroups[a11y-color-contrast].description"
+      ],
+      "core/config/default-config.js | a11yTablesListsVideoGroupTitle": [
+        "categoryGroups[a11y-tables-lists].title"
+      ],
+      "core/config/default-config.js | a11yTablesListsVideoGroupDescription": [
+        "categoryGroups[a11y-tables-lists].description"
+      ],
+      "core/config/default-config.js | a11yLanguageGroupTitle": [
+        "categoryGroups[a11y-language].title"
+      ],
+      "core/config/default-config.js | a11yLanguageGroupDescription": [
+        "categoryGroups[a11y-language].description"
+      ],
+      "core/config/default-config.js | seoCrawlingGroupTitle": [
+        "categoryGroups[seo-crawl].title"
+      ],
+      "core/config/default-config.js | seoCrawlingGroupDescription": [
+        "categoryGroups[seo-crawl].description"
+      ],
+      "core/config/default-config.js | seoContentGroupTitle": [
+        "categoryGroups[seo-content].title"
+      ],
+      "core/config/default-config.js | seoContentGroupDescription": [
+        "categoryGroups[seo-content].description"
+      ],
+      "core/config/default-config.js | seoMobileGroupTitle": [
+        "categoryGroups[seo-mobile].title"
+      ],
+      "core/config/default-config.js | seoMobileGroupDescription": [
+        "categoryGroups[seo-mobile].description"
+      ],
+      "core/config/default-config.js | bestPracticesTrustSafetyGroupTitle": [
+        "categoryGroups[best-practices-trust-safety].title"
+      ],
+      "core/config/default-config.js | bestPracticesGeneralGroupTitle": [
+        "categoryGroups[best-practices-general].title"
+      ],
+      "core/config/default-config.js | bestPracticesUXGroupTitle": [
+        "categoryGroups[best-practices-ux].title"
+      ],
+      "core/config/default-config.js | bestPracticesBrowserCompatGroupTitle": [
+        "categoryGroups[best-practices-browser-compat].title"
+      ],
+      "core/config/default-config.js | agentAccessibilityGroupTitle": [
+        "categoryGroups[agent-accessibility].title"
+      ],
+      "core/config/default-config.js | agentAccessibilityGroupDescription": [
+        "categoryGroups[agent-accessibility].description"
+      ],
+      "core/config/default-config.js | webmcpGroupTitle": [
+        "categoryGroups.webmcp.title"
+      ],
+      "core/config/default-config.js | webmcpGroupDescription": [
+        "categoryGroups.webmcp.description"
+      ],
+      "core/config/default-config.js | agentDiscoverabilityGroupTitle": [
+        "categoryGroups[agent-discoverability].title"
+      ],
+      "core/config/default-config.js | agentDiscoverabilityGroupDescription": [
+        "categoryGroups[agent-discoverability].description"
+      ]
+    }
+  }
+}

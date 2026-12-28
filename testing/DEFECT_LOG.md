@@ -1,7 +1,7 @@
 # Danh sách Defect & Báo cáo lỗi chi tiết (Rubric TC2.5 — Bảng 6.2)
 
 - **Nguồn Bug Tracker:** GitHub Issues `AdaptivePlacementTestSystem/0.docs` (label `type:defect`)
-- **Thời điểm tổng hợp:** 2026-12-26 21:04
+- **Thời điểm tổng hợp:** 2026-12-28 18:43
 
 ## 1. Tổng hợp trạng thái Defect
 
@@ -21,30 +21,30 @@
 | DEF-026 | [#26](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/26) | STU_015 | BE | Nhánh Outlier Early Stop trong CheckStoppingCriterionUseCase dừng ngay tại câu thứ 8 khi θ > 1.5 hoặc θ < -2.5 mà không kiểm tra điều kiện hội tụ ΔSE < 0.01 trong 3 câu liên tiếp theo SRS Mục 4.5, đồng thời cấu hình mặc định CAT_SE_THRESHOLD trong mã nguồn vẫn là 0.35 thay vì 0.45 theo DC-46. | Major | High | dangpham258 | Chưa gán | Verified | `backend` nhánh `fix/uat-student-teacher-bugs` (`05bd5a4`) | `backend/src/modules/cat-engine/application/services/cat-engine.service.spec.ts :: checkStoppingCriterion (SRS Mục 4.5, DC-46) & fallback mặc định` (19 tests) + `backend/src/modules/test-session/application/use-cases/submit-response.use-case.spec.ts :: truyền seHistory và kiểm tra dừng sớm Outlier Early Stop` (3 tests) | Phương — 2026-12-12, Staging `BE@44bd3d3` / `FE@855b4e8` (deploy run BE `48935275284`, FE `48935278751`): phiên `7d514574` trả lời sai hết; θ < −2,5 từ câu 10 nhưng \|ΔSE\| luôn ≥ 0,023 nên Outlier Early Stop **không** kích hoạt sai; dừng `SE_THRESHOLD` ở câu 15 (SE 0,4488 < 0,45, θ −3,31) — xác nhận ngưỡng đã là 0,45. Nhánh dừng sớm khi điều kiện ΔSE < 0,01 thỏa chưa tái hiện được trên ngân hàng Staging; được bao bởi unit test (Regression Test Ref). |
 | DEF-028 | [#28](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/28) | ADM_035 | FE | Trang chi tiết kỳ thi ở trạng thái Bản nháp không có nút/giao diện thêm lẻ từng sinh viên, buộc Quản trị viên phải thao tác qua luồng Import file Excel. | Major | Medium | Hphuong01675 | Hphuong01675 | Verified | `backend` PR `#26` (`0a801de`) + `frontend` PR `#22` (`ef59715`) | `backend/src/modules/exam-round/application/use-cases/admin-exam-rounds.use-case.spec.ts` & `exam-round.controller.spec.ts` (43/43 pass) + `frontend/tests/unit/exam-round-detail.test.tsx` (5/5 pass) | Phương — 2026-12-12, Staging `BE@44bd3d3` / `FE@855b4e8` (deploy run BE `48935275284`, FE `48935278751`): kỳ Bản nháp có nút "Thêm thí sinh"; thêm MSSV 23110289 thành công và hiện trong danh sách. |
 | DEF-029 | [#29](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/29) | ADM_029 | FE | Khi mở 'Xem chi tiết' câu hỏi trong trang chi tiết lô, kết quả kiểm tra hiển thị mã kỹ thuật tiếng Anh thô và bị lặp nhiều dòng giống nhau. | Minor | Medium | Hphuong01675 | Hphuong01675 | Verified | `frontend` PR `#19` (`ff5f312`, `src/features/admin-item-batches/check-reason-labels.ts`, `batch-detail.tsx`) | `frontend/tests/unit/check-reason-labels.test.ts` (`formatCheckResults`: ánh xạ nhãn tiếng Việt và gộp dòng lặp) | Phương — 2026-12-12, Staging `BE@44bd3d3` / `FE@855b4e8` (deploy run BE `48935275284`, FE `48935278751`): chi tiết lô hiển thị nhãn tiếng Việt (ví dụ "Nghi trùng nội dung với câu hỏi khác"), không còn mã kỹ thuật thô `C1: DUPLICATE_NEAR_SUSPECT` và không lặp dòng. |
-| DEF-059 | [#59](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/59) | N/A | BE | [DEFECT][T-C1] GV A bấm APPROVE chốt sớm lô sang READY_TO_FINALIZE/DONE, khóa chết GV B và chặn Admin Import | Critical | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
-| DEF-060 | [#60](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/60) | N/A | BE | [DEFECT][T-H1] Marker PASS (INDEPENDENT_ANSWER_CHECKED) lọt vào flags GV A/B khiến mọi câu sạch hiện 'Cảnh báo mềm' | Major | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
-| DEF-061 | [#61](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/61) | N/A | BE | [DEFECT][T-H4/T-H5] S11 đếm sai decidedCount/trạng thái; GV B bỏ sót FINAL_APPROVED và lỗi 404 khi mở lô chưa có FIRST_APPROVED | Major | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
-| DEF-062 | [#62](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/62) | N/A | BE | [DEFECT][T-H2] Lộ câu AI_REJECTED cho GV qua TeacherItemAccess, GET /items và hộp việc GV A (vi phạm DC-43) | Major | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
-| DEF-063 | [#63](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/63) | N/A | BE | [DEFECT][S-C1] GET /api/v1/sessions/:id/resume trả raw Redis cacheState, rò rỉ theta, se, lastSkillPicked lúc đang thi | Critical | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
-| DEF-064 | [#64](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/64) | N/A | FE | [DEFECT][A-C1] Vòng lặp redirect vô hạn (ERR_TOO_MANY_REDIRECTS) khi token bị thu hồi server-side nhưng cookie apt_token chưa hết exp | Critical | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
-| DEF-065 | [#65](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/65) | N/A | FE | [DEFECT][A-C2] 3 route BFF Auth không forward X-Forwarded-For khiến mọi user dùng chung IP Next.js, dễ bị khóa rate-limit toàn hệ thống | Critical | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
-| DEF-066 | [#66](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/66) | N/A | BE | [DEFECT][S-M1] GET /exam-rounds/mine và GET /exam-rounds/:id làm lộ kỳ thi DRAFT chưa công bố cho sinh viên | Major | Medium | Hphuong01675 | dangpham258 | Verified | — | — | — |
-| DEF-067 | [#67](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/67) | N/A | BE | [DEFECT][S-H2] SubmitResponseUseCase không kiểm tra quá hạn expiresAt trước khi chấm/lưu đáp án (lách luật K5) | Major | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
-| DEF-068 | [#68](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/68) | N/A | FE | [DEFECT][A-H3] POST /api/auth/change-password biến lỗi JWT hết hạn (401) thành 400 CURRENT_PASSWORD_INVALID và giữ cookie chết | Major | High | Hphuong01675 | dangpham258 | Verified | — | — | — |
-| DEF-069 | [#69](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/69) | N/A | BE | [DEFECT][ADM-C1] Sai thứ tự T3/G5 tại C3 làm ẩn và bỏ qua cờ trùng ngữ nghĩa (DUPLICATE_SEMANTIC_SUSPECT) khi Import | Critical | High | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-070 | [#70](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/70) | N/A | FE | [DEFECT][ADM-H1] BFF Proxy & FE Client cắt timeout 15 giây đối với final-check và retry-checks | Major | High | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-071 | [#71](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/71) | N/A | BE | [DEFECT][ADM-M1] Lệch hợp đồng tìm kiếm Ngân hàng câu hỏi (AdminItemBank vs PrismaItemRepository.findAll) | Major | Medium | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-072 | [#72](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/72) | N/A | BE | [DEFECT][ADM-M2] GET /items thiếu validation enum query (status, skill, cefr, source) gây HTTP 500 | Major | Medium | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-073 | [#73](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/73) | N/A | BE | [DEFECT][ADM-L1] FinalCheckBatchUseCase đếm thiếu softFlagged trong response | Minor | Low | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-074 | [#74](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/74) | N/A | BE | [DEFECT][ADM-L2] GetSystemOverviewUseCase bỏ sót trạng thái FINAL_CHECKED trong batchesNeedingAction | Minor | Low | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-075 | [#75](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/75) | N/A | FE | [DEFECT][ADM-L3] Modal Hủy câu chờ duyệt tự đóng và xóa trắng lý do ngay cả khi API thất bại | Minor | Low | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-078 | [#78](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/78) | N/A | BE | [DEFECT][TCH-026] Phiếu PDF Hồ sơ năng lực A4 tràn thành 6 trang trắng footer, mất ký tự θ, chồng chữ và lộ topicTag thô | Major | High | Hphuong01675 | dangpham258, Hphuong01675 | Verified | — | — | — |
-| DEF-080 | [#80](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/80) | ADM_023 | FE | Sau khi bấm 'Xác nhận giao việc', trang chi tiết lô vẫn hiển thị trạng thái cũ 'Chờ giao việc' và 'Chưa giao' do chưa làm mới cache truy vấn (phải F5 mới thấy 'Đang duyệt'). | Major | High | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-081 | [#81](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/81) | ADM_018, ADM_019 | FE | Giao diện chi tiết lô câu hỏi và hộp thoại 'Xem chi tiết' không hiển thị nhãn chủ đề (topicTag) của từng câu dù API đã trả về đầy đủ. | Major | Medium | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-082 | [#82](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/82) | ADM_027 | FE | Sau khi giao việc hoặc điều chỉnh hạn chung, mốc hạn mới cập nhật đúng ở Hộp việc Giảng viên nhưng trang chi tiết lô phía Admin không hiển thị thông tin hạn vòng A / vòng B. | Minor | Medium | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-083 | [#83](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/83) | ADM_025 | BE | Hộp thoại 'Giao lại câu chưa duyệt' còn hiển thị mã trạng thái DB 'DRAFT' trên nhãn nút/thông báo và vô hiệu hóa nút xác nhận khi trống lý do thay vì báo lỗi hướng dẫn. | Minor | Low | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-084 | [#84](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/84) | ADM_007 | BE | Tài khoản Admin seed (admin@example.test) không xuất hiện trong tab 'Giảng viên' nên không thể kiểm tra khóa nút tự khóa / thu hồi quyền Admin cho chính mình trên UI. | Minor | Medium | dangpham258 | Hphuong01675 | Verified | — | — | — |
-| DEF-085 | [#85](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/85) | AUTH_001, AUTH_014, ADM_010, ADM_014, ADM_020 | FE | Gom 5 ca Fail Đợt 2 thuộc nhóm lệch nhãn/điều hướng/UX giữa code FE hiện tại và kỳ vọng trong cases-round2/*.yaml để chốt hướng sửa code hay cập nhật YAML. | Minor | Low | dangpham258 | Hphuong01675 | Verified | — | — | — |
+| DEF-059 | [#59](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/59) | N/A | BE | [DEFECT][T-C1] GV A bấm APPROVE chốt sớm lô sang READY_TO_FINALIZE/DONE, khóa chết GV B và chặn Admin Import | Critical | High | Hphuong01675 | dangpham258 | Verified | `backend` PR #43 (`24a56ce`) | `teacher-review.spec.ts` + `TCH_005`, `TCH_009`, `TCH_010`, `TCH_019` | Phương — 2026-12-26 |
+| DEF-060 | [#60](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/60) | N/A | BE | [DEFECT][T-H1] Marker PASS (INDEPENDENT_ANSWER_CHECKED) lọt vào flags GV A/B khiến mọi câu sạch hiện 'Cảnh báo mềm' | Major | High | Hphuong01675 | dangpham258 | Verified | `backend` PR #43 (`24a56ce`) + `frontend` PR #40 (`5eeee9b`) | `teacher-review.spec.ts` & `teacher-review-detail-pages.test.tsx` & `teacher-review-views.test.tsx` + `TCH_005`, `TCH_018` | Phương — 2026-12-26 |
+| DEF-061 | [#61](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/61) | N/A | BE | [DEFECT][T-H4/T-H5] S11 đếm sai decidedCount/trạng thái; GV B bỏ sót FINAL_APPROVED và lỗi 404 khi mở lô chưa có FIRST_APPROVED | Major | High | Hphuong01675 | dangpham258 | Verified | `backend` PR #43 (`24a56ce`) + `frontend` PR #40 (`5eeee9b`) | `teacher-review.spec.ts` & `teacher-review-detail-pages.test.tsx` & `teacher-review-views.test.tsx` + `TCH_004`, `TCH_005`, `TCH_009`, `TCH_010`, `TCH_016`, `TCH_019` | Phương — 2026-12-26 |
+| DEF-062 | [#62](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/62) | N/A | BE | [DEFECT][T-H2] Lộ câu AI_REJECTED cho GV qua TeacherItemAccess, GET /items và hộp việc GV A (vi phạm DC-43) | Major | High | Hphuong01675 | dangpham258 | Verified | `backend` PR #43 (`24a56ce`) | `teacher-item-access.spec.ts` & `item-bank-access.spec.ts` & `teacher-review.spec.ts` + `TCH_004`, `TCH_014`, `TCH_018` | Phương — 2026-12-26 |
+| DEF-063 | [#63](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/63) | N/A | BE | [DEFECT][S-C1] GET /api/v1/sessions/:id/resume trả raw Redis cacheState, rò rỉ theta, se, lastSkillPicked lúc đang thi | Critical | High | Hphuong01675 | dangpham258 | Verified | `backend` PR #43 (`24a56ce`) | `resume-security.spec.ts` & `resume-session.use-case.spec.ts` + `STU_006`, `STU_021`, `STU_027` | Phương — 2026-12-26 |
+| DEF-064 | [#64](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/64) | N/A | FE | [DEFECT][A-C1] Vòng lặp redirect vô hạn (ERR_TOO_MANY_REDIRECTS) khi token bị thu hồi server-side nhưng cookie apt_token chưa hết exp | Critical | High | Hphuong01675 | dangpham258 | Verified | `frontend` PR #40 (`5eeee9b`) + `frontend` PR #43 (`b9410c3`) | `tests/unit/auth-session.test.ts` | Phương — 2026-12-26 |
+| DEF-065 | [#65](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/65) | N/A | FE | [DEFECT][A-C2] 3 route BFF Auth không forward X-Forwarded-For khiến mọi user dùng chung IP Next.js, dễ bị khóa rate-limit toàn hệ thống | Critical | High | Hphuong01675 | dangpham258 | Verified | `frontend` PR #40 (`5eeee9b`) | `tests/unit/auth-password.test.ts` + `AUTH_003` | Phương — 2026-12-26 |
+| DEF-066 | [#66](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/66) | N/A | BE | [DEFECT][S-M1] GET /exam-rounds/mine và GET /exam-rounds/:id làm lộ kỳ thi DRAFT chưa công bố cho sinh viên | Major | Medium | Hphuong01675 | dangpham258 | Verified | `backend` PR #43 (`24a56ce`) | `get-student-exam-rounds.use-case.spec.ts` & `get-exam-round-detail.use-case.spec.ts` & `exam-round.controller.spec.ts` & `get-current-round-session.use-case.spec.ts` + `STU_001` | Phương — 2026-12-26 |
+| DEF-067 | [#67](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/67) | N/A | BE | [DEFECT][S-H2] SubmitResponseUseCase không kiểm tra quá hạn expiresAt trước khi chấm/lưu đáp án (lách luật K5) | Major | High | Hphuong01675 | dangpham258 | Verified | `backend` PR #43 (`24a56ce`) | `submit-response.use-case.spec.ts` & `session-cleanup.service.spec.ts` & `get-active-session.use-case.spec.ts` + `STU_011`, `STU_026` | Phương — 2026-12-26 |
+| DEF-068 | [#68](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/68) | N/A | FE | [DEFECT][A-H3] POST /api/auth/change-password biến lỗi JWT hết hạn (401) thành 400 CURRENT_PASSWORD_INVALID và giữ cookie chết | Major | High | Hphuong01675 | dangpham258 | Verified | `backend` PR #43 (`24a56ce`) + `frontend` PR #40 (`5eeee9b`) | `jwt-auth.guard.spec.ts` & `tests/unit/auth-password.test.ts` & `tests/unit/error-notifications.test.tsx` | Phương — 2026-12-26 |
+| DEF-069 | [#69](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/69) | N/A | BE | [DEFECT][ADM-C1] Sai thứ tự T3/G5 tại C3 làm ẩn và bỏ qua cờ trùng ngữ nghĩa (DUPLICATE_SEMANTIC_SUSPECT) khi Import | Critical | High | dangpham258 | Hphuong01675 | Verified | `backend` PR #42 (`9bc5a2c`) | `ADM_028`, `ADM_029`, `ADM_030` | Phương — 2026-12-26 |
+| DEF-070 | [#70](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/70) | N/A | FE | [DEFECT][ADM-H1] BFF Proxy & FE Client cắt timeout 15 giây đối với final-check và retry-checks | Major | High | dangpham258 | Hphuong01675 | Verified | `frontend` PR #39 (`277cf7a`) | `ADM_028`, `ADM_030`, `ADM_031` | Phương — 2026-12-26 |
+| DEF-071 | [#71](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/71) | N/A | BE | [DEFECT][ADM-M1] Lệch hợp đồng tìm kiếm Ngân hàng câu hỏi (AdminItemBank vs PrismaItemRepository.findAll) | Major | Medium | dangpham258 | Hphuong01675 | Verified | `backend` PR #42 (`9bc5a2c`) + `frontend` PR #39 (`277cf7a`) | `ADM_015`, `ADM_016`, `ADM_017` | Phương — 2026-12-26 |
+| DEF-072 | [#72](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/72) | N/A | BE | [DEFECT][ADM-M2] GET /items thiếu validation enum query (status, skill, cefr, source) gây HTTP 500 | Major | Medium | dangpham258 | Hphuong01675 | Verified | `backend` PR #42 (`9bc5a2c`) | `ADM_015`, `ADM_016` | Phương — 2026-12-26 |
+| DEF-073 | [#73](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/73) | N/A | BE | [DEFECT][ADM-L1] FinalCheckBatchUseCase đếm thiếu softFlagged trong response | Minor | Low | dangpham258 | Hphuong01675 | Verified | `backend` PR #42 (`9bc5a2c`) | `ADM_028`, `ADM_029` | Phương — 2026-12-26 |
+| DEF-074 | [#74](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/74) | N/A | BE | [DEFECT][ADM-L2] GetSystemOverviewUseCase bỏ sót trạng thái FINAL_CHECKED trong batchesNeedingAction | Minor | Low | dangpham258 | Hphuong01675 | Verified | `backend` PR #42 (`9bc5a2c`) + `0.docs` PR #76 (`9c011b4`) | `ADM_032` | Phương — 2026-12-26 |
+| DEF-075 | [#75](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/75) | N/A | FE | [DEFECT][ADM-L3] Modal Hủy câu chờ duyệt tự đóng và xóa trắng lý do ngay cả khi API thất bại | Minor | Low | dangpham258 | Hphuong01675 | Verified | `frontend` PR #39 (`277cf7a`) | `ADM_025` | Phương — 2026-12-26 |
+| DEF-078 | [#78](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/78) | N/A | BE | [DEFECT][TCH-026] Phiếu PDF Hồ sơ năng lực A4 tràn thành 6 trang trắng footer, mất ký tự θ, chồng chữ và lộ topicTag thô | Major | High | Hphuong01675 | dangpham258, Hphuong01675 | Verified | `backend` PR #44 (`58c2bcb`) | `topic-label.util.spec.ts` & `pdfkit-profile.generator.spec.ts` + `TCH_026` | Phương — 2026-12-26 |
+| DEF-080 | [#80](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/80) | ADM_023 | FE | Sau khi bấm 'Xác nhận giao việc', trang chi tiết lô vẫn hiển thị trạng thái cũ 'Chờ giao việc' và 'Chưa giao' do chưa làm mới cache truy vấn (phải F5 mới thấy 'Đang duyệt'). | Major | High | dangpham258 | Hphuong01675 | Verified | `frontend` PR #41 (`c6ad06d`, `4a34242`) | `tests/unit/assign-batch.test.tsx` + `ADM_023` | Đăng — 2026-12-26 |
+| DEF-081 | [#81](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/81) | ADM_018, ADM_019 | FE | Giao diện chi tiết lô câu hỏi và hộp thoại 'Xem chi tiết' không hiển thị nhãn chủ đề (topicTag) của từng câu dù API đã trả về đầy đủ. | Major | Medium | dangpham258 | Hphuong01675 | Verified | `frontend` PR #41 (`c6ad06d`, `4a34242`) | `tests/unit/admin-batch-detail.test.tsx` + `ADM_018`, `ADM_019` | Đăng — 2026-12-26 |
+| DEF-082 | [#82](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/82) | ADM_027 | FE | Sau khi giao việc hoặc điều chỉnh hạn chung, mốc hạn mới cập nhật đúng ở Hộp việc Giảng viên nhưng trang chi tiết lô phía Admin không hiển thị thông tin hạn vòng A / vòng B. | Minor | Medium | dangpham258 | Hphuong01675 | Verified | `backend` PR #45 (`92bfe06`, `cbd0812`) + `frontend` PR #41 (`c6ad06d`, `4a34242`) | `get-admin-batch.use-case.spec.ts` & `admin-batch-detail.test.tsx` + `ADM_027` | Đăng — 2026-12-26 |
+| DEF-083 | [#83](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/83) | ADM_025 | BE | Hộp thoại 'Giao lại câu chưa duyệt' còn hiển thị mã trạng thái DB 'DRAFT' trên nhãn nút/thông báo và vô hiệu hóa nút xác nhận khi trống lý do thay vì báo lỗi hướng dẫn. | Minor | Low | dangpham258 | Hphuong01675 | Verified | `frontend` PR #41 (`c6ad06d`, `4a34242`) + `backend` commit `e3a29ee` + `frontend` commit `587a672` | `tests/unit/batch-reassign.test.tsx` & `serializable-transaction.util.spec.ts` & `reassign-batch.use-case.spec.ts` + `ADM_025` | Đăng — 2026-12-26 |
+| DEF-084 | [#84](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/84) | ADM_007 | BE | Tài khoản Admin seed (admin@example.test) không xuất hiện trong tab 'Giảng viên' nên không thể kiểm tra khóa nút tự khóa / thu hồi quyền Admin cho chính mình trên UI. | Minor | Medium | dangpham258 | Hphuong01675 | Verified | commit `b5a7d33`, `433cbd7` | `ADM_007` | Đăng — 2026-12-26 |
+| DEF-085 | [#85](https://github.com/AdaptivePlacementTestSystem/0.docs/issues/85) | AUTH_001, AUTH_014, ADM_010, ADM_014, ADM_020 | FE | Gom 5 ca Fail Đợt 2 thuộc nhóm lệch nhãn/điều hướng/UX giữa code FE hiện tại và kỳ vọng trong cases-round2/*.yaml để chốt hướng sửa code hay cập nhật YAML. | Minor | Low | dangpham258 | Hphuong01675 | Verified | `frontend` PR #41 (`c6ad06d`, `4a34242`) | `AUTH_001`, `AUTH_014`, `ADM_010`, `ADM_014`, `ADM_020` | Đăng — 2026-12-26 |
 
 ## 3. Phiếu báo cáo lỗi chi tiết (14 trường chuẩn Bảng 6.2)
 
@@ -376,8 +376,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | dangpham258 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #43 (`24a56ce`) |
+| **Regression Test Ref** | `teacher-review.spec.ts` + `TCH_005`, `TCH_009`, `TCH_010`, `TCH_019` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -411,8 +411,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | dangpham258 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #43 (`24a56ce`) + `frontend` PR #40 (`5eeee9b`) |
+| **Regression Test Ref** | `teacher-review.spec.ts` & `teacher-review-detail-pages.test.tsx` & `teacher-review-views.test.tsx` + `TCH_005`, `TCH_018` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -446,8 +446,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | dangpham258 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #43 (`24a56ce`) + `frontend` PR #40 (`5eeee9b`) |
+| **Regression Test Ref** | `teacher-review.spec.ts` & `teacher-review-detail-pages.test.tsx` & `teacher-review-views.test.tsx` + `TCH_004`, `TCH_005`, `TCH_009`, `TCH_010`, `TCH_016`, `TCH_019` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -481,8 +481,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | dangpham258 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #43 (`24a56ce`) |
+| **Regression Test Ref** | `teacher-item-access.spec.ts` & `item-bank-access.spec.ts` & `teacher-review.spec.ts` + `TCH_004`, `TCH_014`, `TCH_018` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -516,8 +516,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | dangpham258 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #43 (`24a56ce`) |
+| **Regression Test Ref** | `resume-security.spec.ts` & `resume-session.use-case.spec.ts` + `STU_006`, `STU_021`, `STU_027` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -551,8 +551,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | dangpham258 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `frontend` PR #40 (`5eeee9b`) + `frontend` PR #43 (`b9410c3`) |
+| **Regression Test Ref** | `tests/unit/auth-session.test.ts` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -586,8 +586,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | dangpham258 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `frontend` PR #40 (`5eeee9b`) |
+| **Regression Test Ref** | `tests/unit/auth-password.test.ts` + `AUTH_003` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -621,8 +621,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | dangpham258 |
 | **Priority** | Medium |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #43 (`24a56ce`) |
+| **Regression Test Ref** | `get-student-exam-rounds.use-case.spec.ts` & `get-exam-round-detail.use-case.spec.ts` & `exam-round.controller.spec.ts` & `get-current-round-session.use-case.spec.ts` + `STU_001` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -656,8 +656,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | dangpham258 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #43 (`24a56ce`) |
+| **Regression Test Ref** | `submit-response.use-case.spec.ts` & `session-cleanup.service.spec.ts` & `get-active-session.use-case.spec.ts` + `STU_011`, `STU_026` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -691,8 +691,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | dangpham258 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #43 (`24a56ce`) + `frontend` PR #40 (`5eeee9b`) |
+| **Regression Test Ref** | `jwt-auth.guard.spec.ts` & `tests/unit/auth-password.test.ts` & `tests/unit/error-notifications.test.tsx` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -726,8 +726,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #42 (`9bc5a2c`) |
+| **Regression Test Ref** | `ADM_028`, `ADM_029`, `ADM_030` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -761,8 +761,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `frontend` PR #39 (`277cf7a`) |
+| **Regression Test Ref** | `ADM_028`, `ADM_030`, `ADM_031` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -796,8 +796,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | Medium |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #42 (`9bc5a2c`) + `frontend` PR #39 (`277cf7a`) |
+| **Regression Test Ref** | `ADM_015`, `ADM_016`, `ADM_017` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -831,8 +831,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | Medium |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #42 (`9bc5a2c`) |
+| **Regression Test Ref** | `ADM_015`, `ADM_016` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -866,8 +866,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | Low |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #42 (`9bc5a2c`) |
+| **Regression Test Ref** | `ADM_028`, `ADM_029` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -901,8 +901,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | Low |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #42 (`9bc5a2c`) + `0.docs` PR #76 (`9c011b4`) |
+| **Regression Test Ref** | `ADM_032` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -936,8 +936,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | Low |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `frontend` PR #39 (`277cf7a`) |
+| **Regression Test Ref** | `ADM_025` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -971,8 +971,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | dangpham258, Hphuong01675 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #44 (`58c2bcb`) |
+| **Regression Test Ref** | `topic-label.util.spec.ts` & `pdfkit-profile.generator.spec.ts` + `TCH_026` |
 | **CI Run Link** | — |
 
 **Description:** —
@@ -1006,8 +1006,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | High |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `frontend` PR #41 (`c6ad06d`, `4a34242`) |
+| **Regression Test Ref** | `tests/unit/assign-batch.test.tsx` + `ADM_023` |
 | **CI Run Link** | — |
 
 **Description:** Khi Quản trị viên giao việc cho lô câu hỏi đang ở trạng thái 'Chờ giao việc' và bấm 'Xác nhận giao việc', trình duyệt điều hướng về `/admin/item-batches/[batchId]` nhưng giao diện vẫn đọc cache cũ (trạng thái vẫn là 'Chờ giao việc', cột 'GV duyệt' và 'GV xác nhận' vẫn ghi 'Chưa giao'). Chỉ khi nhấn F5 tải lại trang thì UI mới hiển thị đúng 'Đang duyệt' và tên các giảng viên đã phân công. Điều này gây nhầm lẫn cho Admin (dễ bấm giao việc lại).
@@ -1046,8 +1046,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | Medium |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `frontend` PR #41 (`c6ad06d`, `4a34242`) |
+| **Regression Test Ref** | `tests/unit/admin-batch-detail.test.tsx` + `ADM_018`, `ADM_019` |
 | **CI Run Link** | — |
 
 **Description:** Trong cả 2 kịch bản sinh câu hỏi bằng AI — tự gán chủ đề (`ADM_018`, bỏ trống `topicTag`) và truyền chủ đề cố định (`ADM_019`, `topicTag = past_simple`) — backend đã gán và trả về đúng `topicTag` cho 100% câu hỏi trong payload API. Tuy nhiên, trên trang chi tiết lô `/admin/item-batches/[batchId]` (bảng 'Câu hỏi trong lô' lẫn hộp thoại 'Xem chi tiết'), giao diện không hiển thị nhãn chủ đề của từng câu nên Quản trị viên không thể đối chiếu trực quan chủ đề AI gán trên UI.
@@ -1085,8 +1085,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | Medium |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `backend` PR #45 (`92bfe06`, `cbd0812`) + `frontend` PR #41 (`c6ad06d`, `4a34242`) |
+| **Regression Test Ref** | `get-admin-batch.use-case.spec.ts` & `admin-batch-detail.test.tsx` + `ADM_027` |
 | **CI Run Link** | — |
 
 **Description:** Khi Quản trị viên dùng nút 'Điều chỉnh hạn chung' trên lô đang duyệt, hệ thống cập nhật hạn thành công (thông báo 'Đã cập nhật hạn cho các công việc chưa hoàn tất.') và phía Hộp việc Giảng viên hiển thị đúng mốc hạn mới (VD `'Hạn: 15:04 31/12/2026'`). Tuy nhiên, trên trang chi tiết lô `/admin/item-batches/[batchId]` của Admin không hiển thị mốc hạn vòng A / vòng B hiện tại nên Admin không theo dõi trực tiếp được hạn duyệt trên màn hình quản lý lô.
@@ -1124,8 +1124,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | Low |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `frontend` PR #41 (`c6ad06d`, `4a34242`) + `backend` commit `e3a29ee` + `frontend` commit `587a672` |
+| **Regression Test Ref** | `tests/unit/batch-reassign.test.tsx` & `serializable-transaction.util.spec.ts` & `reassign-batch.use-case.spec.ts` + `ADM_025` |
 | **CI Run Link** | — |
 
 **Description:** Trong hộp thoại 'Giao lại câu chưa duyệt' của lô đang duyệt:
@@ -1164,8 +1164,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | Medium |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | commit `b5a7d33`, `433cbd7` |
+| **Regression Test Ref** | `ADM_007` |
 | **CI Run Link** | — |
 
 **Description:** Các bước 1–5 của `ADM_007` (nâng 1 Giảng viên lên Admin, kiểm tra khóa nút 'Khóa'/'Gửi lại mật khẩu tạm' đối với Admin, thu hồi quyền Admin về Giảng viên) đều hoạt động chính xác. Tuy nhiên ở bước 6, khi tìm tài khoản Admin đang đăng nhập (`admin@example.test`) trong tab 'Giảng viên' (`/admin/users/teachers`), bảng trả về `'Không có tài khoản nào khớp.'` (nguyên nhân nhiều khả năng do query tab Giảng viên lọc theo `teacherProfile` có sẵn trong khi tài khoản Admin seed không có bản ghi `teacherProfile`).
@@ -1204,8 +1204,8 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 | **Assigned to** | Hphuong01675 |
 | **Priority** | Low |
 | **Status** | **Verified** |
-| **Fix PR / Commit** | — |
-| **Regression Test Ref** | — |
+| **Fix PR / Commit** | `frontend` PR #41 (`c6ad06d`, `4a34242`) |
+| **Regression Test Ref** | `AUTH_001`, `AUTH_014`, `ADM_010`, `ADM_014`, `ADM_020` |
 | **CI Run Link** | — |
 
 **Description:** Trong đợt kiểm thử 50 TC `reviewed_by: Đăng` trên Staging (`2026-12-26`), 5 ca sau bị Fail do lệch giữa hành vi FE hiện tại và mô tả kỳ vọng trong `cases-round2/{auth,admin}.yaml` (không làm hỏng luồng nghiệp vụ cốt lõi). Gom chung vào 1 Issue để Phương quyết định từng mục nên **chỉnh nhẹ FE** hay **cập nhật câu chữ YAML**:
@@ -1241,3 +1241,11 @@ ew ForbiddenException('Bạn không thuộc danh sách thí sinh của kỳ thi 
 - Phát hiện trong kiểm thử Đợt 2 Staging (`2026-12-26`, commit đối chiếu `0.docs@c846c1c`).
 
 ---
+
+## 4. Lịch sử lỗi đã phát hiện & sửa trước khi dùng GitHub Issues (Truy vết Git — không tạo Issue lùi ngày)
+
+| Mã | Ngày phát hiện | Module | Tóm tắt lỗi | Commit sửa | Ghi chú kiểm chứng |
+|---|---|---|---|---|---|
+| DEF-001 | 2026-12-12 | FE | Màn hình Ngân hàng câu hỏi (/admin/item-bank) không tải được danh sách câu hỏi dù ngân hàng có sẵn 591 câu Đã vào ngân hàng. | `frontend` PR `#14` (`72f16ca`, `src/features/admin-item-batches/admin-item-bank.tsx`) | `frontend/tests/unit/admin-item-bank.test.tsx` :: hiển thị dữ liệu và lọc tìm kiếm; Phương — 2026-12-12 (Verified trên Staging `BE@44bd3d3`/`FE@855b4e8`: `/admin/item-bank` hiển thị `Tổng cộng: 611 câu hỏi`, 20 dòng/trang) |
+| DEF-002 | 2026-12-12 | BE | Màn hình Nhập Excel lô câu hỏi (/admin/item-batches/import) thiếu nút tải file mẫu rõ ràng và file mẫu chỉ có dòng tiêu đề, không có dòng ví dụ hướng dẫn giá trị hợp lệ. | `backend` PR `#16` (`7f01922`, `parse-question-spreadsheet.use-case.ts`) + `frontend` PR `#14` (`72f16ca`, `import-batch.tsx`) | `backend/src/modules/item-generation/application/question-import.spec.ts` :: tạo mẫu Excel đúng tiêu đề và chứa 2 dòng ví dụ hợp lệ; Phương — 2026-12-12 (Verified trên Staging `BE@44bd3d3`/`FE@855b4e8`: nút `Tải mẫu Excel (.xlsx)`, file mẫu có 2 dòng ví dụ VOCABULARY A2, GRAMMAR B1) |
+| DEF-003 | 2026-12-12 | BE | Không tạo được lô câu hỏi bằng AI dù môi trường đã cấu hình `GEMINI_API_KEY` và `GEMINI_MODEL` (lỗi 503 'Chưa cấu hình dịch vụ AI cho tạo câu hỏi'). | `backend` PR `#16` (`7f01922`, `openai-compatible-url.ts`, `create-ai-batch.use-case.ts`, `process-ai-batch.use-case.ts`, `deploy/docker-compose.yml`) | `backend/src/modules/item-generation/application/create-ai-batch.use-case.spec.ts` :: falls back to Gemini OpenAI-compatible gateway when only GEMINI_API_KEY is configured (BUG-09); Phương — 2026-12-12 (Verified trên Staging `BE@44bd3d3`/`FE@855b4e8`: tạo lô AI thành công, không lỗi `503`, lô chuyển `Chờ giao việc` sau ~39 s) |

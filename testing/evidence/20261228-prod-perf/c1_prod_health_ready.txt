@@ -1,0 +1,9 @@
+Production Endpoint Health & Readiness Check
+Timestamp: 2026-12-28 16:59:42 +07:00
+Base URL: https://adaptiveplacementtest.id.vn
+
+=== GET /api/v1/health ===
+{"status":"ok","uptime":156294.619778542,"timestamp":"2026-12-28T09:59:42.235Z"} HTTP_CODE:200 TIME_TOTAL:0.256454s
+
+=== GET /api/v1/ready ===
+{"status":"ok","checks":{"database":"up","redis":"up"},"timestamp":"2026-12-28T09:59:42.590Z"} HTTP_CODE:200 TIME_TOTAL:0.341807s
