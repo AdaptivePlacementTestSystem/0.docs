@@ -70,7 +70,7 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: Antigravity (Staging QA)
+    tester: Phương(Antigravity hỗ trợ)
     date_tested: '2026-12-26'
     status: Pass
   prerequisites:
@@ -162,7 +162,7 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: Antigravity (Staging QA)
+    tester: Phương(Antigravity hỗ trợ)
     date_tested: '2026-12-26'
     status: Pass
   prerequisites:
@@ -262,7 +262,7 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: Antigravity (Staging QA)
+    tester: Phương(Antigravity hỗ trợ)
     date_tested: '2026-12-26'
     status: Pass
   prerequisites:
@@ -379,7 +379,7 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: Antigravity (Staging QA)
+    tester: Phương(Antigravity hỗ trợ)
     date_tested: '2026-12-26'
     status: Pass
   prerequisites:
@@ -479,7 +479,7 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: Antigravity (Staging QA)
+    tester: Phương(Antigravity hỗ trợ)
     date_tested: '2026-12-26'
     status: Pass
   prerequisites:
@@ -573,7 +573,7 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: Antigravity (Staging QA)
+    tester: Phương(Antigravity hỗ trợ)
     date_tested: '2026-12-26'
     status: Pass
   prerequisites:
@@ -625,7 +625,7 @@
   spec_ref: ''
   test_name: ''
   qa_log:
-    tester: Antigravity (Staging QA)
+    tester: Phương(Antigravity hỗ trợ)
     date_tested: '2026-12-26'
     status: Pass
   prerequisites:
